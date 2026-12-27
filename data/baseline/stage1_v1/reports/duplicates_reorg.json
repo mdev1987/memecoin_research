@@ -1,0 +1,166 @@
+{
+  "aggregate": {
+    "canonical_duplicate_extra_rows": 1708,
+    "canonical_duplicate_groups": 1589,
+    "raw_exact_duplicate_rows": 244,
+    "reorg_candidate_rows": 4,
+    "reorg_quarantined_rows": 4,
+    "same_identity_different_payload_rows": 9232,
+    "same_signature_multiple_block_tx_signatures": 2
+  },
+  "hours": {
+    "2026-12-05_12": {
+      "candidate_exclusions": {
+        "canonical_duplicate_createPools_excluded": 1,
+        "canonical_duplicate_migrations_excluded": 0,
+        "canonical_duplicate_top_level_pumpswap_buys_excluded": 640
+      },
+      "canonical_duplicate_extra_by_protocol_action": {
+        "METEORA:buy": 43,
+        "METEORA:createPool": 1,
+        "METEORA:sell": 23,
+        "METEORA_DBC:buy": 7,
+        "METEORA_DBC:sell": 2,
+        "ORCA:add": 11,
+        "ORCA:buy": 147,
+        "ORCA:remove": 9,
+        "ORCA:sell": 139,
+        "PUMPFUN:buy": 32,
+        "PUMPFUN:claimCreatorFees": 51,
+        "PUMPFUN:sell": 35,
+        "PUMPFUN:sweep": 7,
+        "PUMPFUN_MAYHEM:buy": 24,
+        "PUMPFUN_MAYHEM:sell": 40,
+        "PUMPSWAP:buy": 640,
+        "PUMPSWAP:claimCreatorFees": 3,
+        "PUMPSWAP:sell": 298
+      },
+      "canonical_duplicate_extra_rows": 1512,
+      "canonical_duplicate_group_size_histogram": {
+        "2": 1484,
+        "3": 5,
+        "4": 2,
+        "5": 3
+      },
+      "canonical_duplicate_groups": 1494,
+      "far_duplicate_group_line_span": {
+        "max_last_line": 616827,
+        "min_first_line": 611321
+      },
+      "far_duplicate_groups_span_at_least_100": 1459,
+      "near_duplicate_groups_span_under_100": 35,
+      "normalized_sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+      "raw_exact_duplicate_by_protocol_action": {
+        "PUMPFUN:claimCreatorFees": 47,
+        "PUMPSWAP:claimCreatorFees": 3
+      },
+      "raw_exact_duplicate_rows": 50,
+      "reorg_candidate_rows": 4,
+      "reorg_quarantined_rows": 4,
+      "same_identity_different_payload_by_protocol_action": {
+        "METEORA:buy": 6,
+        "METEORA:sell": 2,
+        "ORCA:add": 511,
+        "ORCA:buy": 26,
+        "ORCA:remove": 438,
+        "ORCA:sell": 11,
+        "PUMPFUN:sell": 2,
+        "PUMPFUN:sweep": 1319,
+        "PUMPFUN_MAYHEM:buy": 11,
+        "PUMPFUN_MAYHEM:create": 1,
+        "PUMPFUN_MAYHEM:sell": 4,
+        "PUMPSWAP:buy": 1,
+        "PUMPSWAP:sweep": 1963
+      },
+      "same_identity_different_payload_rows": 4295,
+      "same_signature_multiple_block_tx_details": [
+        {
+          "positions": [
+            [
+              477775925,
+              210
+            ],
+            [
+              477775936,
+              225
+            ]
+          ],
+          "reason": "same_signature_multiple_blocks",
+          "signature": "4sKtFWy1BThU4NaysKU9Qm3d28UGEaipFjJhjnDbZt7gYGpHRSG3eaMSh98GGDVV1tLReybAum2U4Xvc3Dhic38i"
+        },
+        {
+          "positions": [
+            [
+              477775925,
+              312
+            ],
+            [
+              477775936,
+              207
+            ]
+          ],
+          "reason": "same_signature_multiple_blocks",
+          "signature": "51CkJNA1ZYzLxV5mDyJxRadMuhKejSkn2vFQDcXvv7rw2wBAYe29gtVDfuP9Wtgniy5uheoo7G5fNwBzdff8tcq"
+        }
+      ],
+      "same_signature_multiple_block_tx_signatures": 2,
+      "source_archive_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09"
+    },
+    "2026-12-20_12": {
+      "candidate_exclusions": {
+        "canonical_duplicate_createPools_excluded": 0,
+        "canonical_duplicate_migrations_excluded": 0,
+        "canonical_duplicate_top_level_pumpswap_buys_excluded": 0
+      },
+      "canonical_duplicate_extra_by_protocol_action": {
+        "PUMPFUN:claimCreatorFees": 129,
+        "PUMPSWAP:claimCreatorFees": 1,
+        "RAYDIUM:remove": 66
+      },
+      "canonical_duplicate_extra_rows": 196,
+      "canonical_duplicate_group_size_histogram": {
+        "2": 31,
+        "3": 42,
+        "4": 12,
+        "5": 6,
+        "6": 3,
+        "7": 1
+      },
+      "canonical_duplicate_groups": 95,
+      "far_duplicate_group_line_span": {
+        "max_last_line": null,
+        "min_first_line": null
+      },
+      "far_duplicate_groups_span_at_least_100": 0,
+      "near_duplicate_groups_span_under_100": 95,
+      "normalized_sha256": "2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78",
+      "raw_exact_duplicate_by_protocol_action": {
+        "PUMPFUN:claimCreatorFees": 129,
+        "PUMPSWAP:claimCreatorFees": 1,
+        "RAYDIUM:remove": 64
+      },
+      "raw_exact_duplicate_rows": 194,
+      "reorg_candidate_rows": 0,
+      "reorg_quarantined_rows": 0,
+      "same_identity_different_payload_by_protocol_action": {
+        "ORCA:add": 985,
+        "ORCA:remove": 888,
+        "PUMPFUN:sweep": 1532,
+        "PUMPSWAP:sweep": 1466,
+        "RAYDIUM:add": 66
+      },
+      "same_identity_different_payload_rows": 4937,
+      "same_signature_multiple_block_tx_details": [],
+      "same_signature_multiple_block_tx_signatures": 0,
+      "source_archive_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4"
+    }
+  },
+  "pipeline": "stage1_v1",
+  "policy": {
+    "canonical_dedup_before_candidates": true,
+    "canonical_identity": "blake2b-128 digest of sorted event payload excluding only localTimestamp, pub, recv, pubUs, recvUs",
+    "conflict_policy": "same signature at multiple block/tx positions is quarantined; no automatic reorg winner is chosen",
+    "signature_alone_is_not_identity": true
+  },
+  "schema_version": "stage1_duplicates_reorg_report_v1"
+}

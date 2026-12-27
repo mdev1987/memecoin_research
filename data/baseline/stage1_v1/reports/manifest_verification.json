@@ -1,0 +1,53 @@
+{
+  "all_verified": true,
+  "archives": [
+    {
+      "actual_sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "actual_size_bytes": 545187738,
+      "expected_sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "expected_size_bytes": 545187738,
+      "hour": "2026-12-05_12",
+      "path": "data/raw/pumpapi/2026-12-05_12.jsonl.zst",
+      "provider": "pumpapi",
+      "status": "verified"
+    },
+    {
+      "actual_sha256": "7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c",
+      "actual_size_bytes": 450750761,
+      "expected_sha256": "7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c",
+      "expected_size_bytes": 450750761,
+      "hour": "2026-12-20_12",
+      "path": "data/raw/pumpapi/2026-12-20_12.jsonl.zst",
+      "provider": "pumpapi",
+      "status": "verified"
+    },
+    {
+      "actual_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+      "actual_size_bytes": 230342254,
+      "expected_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+      "expected_size_bytes": 230342254,
+      "hour": "2026-12-05_12",
+      "path": "data/raw/shrine/2026-12-05_12.jsonl.zst",
+      "provider": "shrine_replay",
+      "status": "verified"
+    },
+    {
+      "actual_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+      "actual_size_bytes": 267336592,
+      "expected_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+      "expected_size_bytes": 267336592,
+      "hour": "2026-12-20_12",
+      "path": "data/raw/shrine/2026-12-20_12.jsonl.zst",
+      "provider": "shrine_replay",
+      "status": "verified"
+    }
+  ],
+  "manifest": {
+    "path": "/home/mdev/Programming/memecoin_research/data/metadata/manifest.json",
+    "relative_path": "data/metadata/manifest.json",
+    "sha256": "e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134",
+    "size_bytes": 2899
+  },
+  "pipeline": "stage1_v1",
+  "schema_version": "stage1_manifest_verification_v1"
+}

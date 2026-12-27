@@ -1,0 +1,5508 @@
+{
+  "candidate_counts": {
+    "all_migration_pairs": {
+      "METEORA_DBC->METEORA": 96,
+      "PUMPFUN->PUMPSWAP": 40
+    },
+    "canonical_duplicate_createPools_excluded": 0,
+    "canonical_duplicate_migrations_excluded": 0,
+    "canonical_duplicate_top_level_pumpswap_buys_excluded": 0,
+    "canonical_unique_buy_candidates": 344132,
+    "canonical_unique_createPools": 148,
+    "canonical_unique_migrations": 40,
+    "canonical_unique_rows": 898592
+  },
+  "decisions": [
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483794494,
+      "canonical_id": "201e3854ddccf127f7dfab4192aac0c9",
+      "complete_gate": false,
+      "createPool_line": 40378,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483794527,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            2
+          ],
+          "max": [
+            1,
+            2
+          ],
+          "min": [
+            1,
+            2
+          ]
+        },
+        "canonical_id": "9ae20573d6b49878c1924b8127b65016",
+        "chain_delta_ms": 8000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 7182,
+        "decision_size_sol": 0.05,
+        "line": 42112,
+        "localTimestamp": 1797768188303,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.05,
+        "normalized_price_sol": 7.723430568683749e-11,
+        "observation_delta_ms": 7182,
+        "pre_trade_quote_reserve_raw": 90488453,
+        "pre_trade_quote_reserve_sol": 0.090488453,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3iJ4X6oL1mmAyRjhP69fLtvKP9R4kwrbMS31FHy2PDwjMrx5ps3xPTBVGPsA3bsCoAmQn7P8YsJYYzVQDYcZPAHN",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768188,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 50000000,
+        "top_level_quote_amount_sol": 0.05,
+        "txIndex": 95
+      },
+      "first_observed_buy": {
+        "block": 483794494,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "3930fdb5eee6a8ae42db303016f0b210",
+        "line": 40389,
+        "localTimestamp": 1797768181168,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 3e-05,
+        "normalized_price_sol": 1.3746944106620765e-09,
+        "pre_trade_quote_reserve_raw": 462360482,
+        "pre_trade_quote_reserve_sol": 0.462360482,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "criEMbcCvHYESua6mK8YhTosKUX18NJSWnFQkk5kzUi8HYKVFKnBBBki4K24PBu9y182iR24CPZJfpRixV9tDEk",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768180,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 30000,
+        "top_level_quote_amount_sol": 3e-05,
+        "txIndex": 337
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483794494,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "3930fdb5eee6a8ae42db303016f0b210",
+        "line": 40389,
+        "localTimestamp": 1797768181168,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 3e-05,
+        "normalized_price_sol": 1.3746944106620765e-09,
+        "pre_trade_quote_reserve_raw": 462360482,
+        "pre_trade_quote_reserve_sol": 0.462360482,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "criEMbcCvHYESua6mK8YhTosKUX18NJSWnFQkk5kzUi8HYKVFKnBBBki4K24PBu9y182iR24CPZJfpRixV9tDEk",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768180,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 30000,
+        "top_level_quote_amount_sol": 3e-05,
+        "txIndex": 337
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 40379,
+      "mint": "75wbdFWcGpNhx5FRypd1DSie1EsQ4bWdufz9XxAXuKrY",
+      "opening_quoteInPoolRaw": 749291584,
+      "opening_quoteInPool_sol": 0.749291584,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 19,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4pPAur64Jt4KEKHWhitPUccs1V55nosDcUpdYf3DtV7Z427HyuvEA17bJSXZh7ZDzsLB9nZ8pv9Mkjo1S53EJ3iy",
+      "source_hour": "2026-12-20_12",
+      "toPool": "F7bEJ4NbfqZakY4Ja3u38xqAXNXCyCscVQGdzUcFYKe9",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 230
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483794512,
+      "canonical_id": "4d57e5840044787384975e2051e3ade4",
+      "complete_gate": false,
+      "createPool_line": 41427,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483794512,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            3
+          ],
+          "max": [
+            4,
+            3
+          ],
+          "min": [
+            4,
+            3
+          ]
+        },
+        "canonical_id": "c0c4151de14cf1e8c3f252ba172e28fe",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 0,
+        "decision_size_sol": 0.25,
+        "line": 41429,
+        "localTimestamp": 1797768185114,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.25,
+        "normalized_price_sol": 4.1712295583014644e-07,
+        "observation_delta_ms": 0,
+        "pre_trade_quote_reserve_raw": 67405853951,
+        "pre_trade_quote_reserve_sol": 67.405853951,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "A4HNjdcQDYVxJqZRc75ZfZvTbJt6o5wATLcr9ATocr1HpkY2MLpaBCmd47fqox5mNTZvfnXFUSEU2JGHFTWt5uj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768184,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 250000000,
+        "top_level_quote_amount_sol": 0.25,
+        "txIndex": 15
+      },
+      "first_observed_buy": {
+        "block": 483794512,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            3
+          ],
+          "max": [
+            4,
+            3
+          ],
+          "min": [
+            4,
+            3
+          ]
+        },
+        "canonical_id": "c0c4151de14cf1e8c3f252ba172e28fe",
+        "line": 41429,
+        "localTimestamp": 1797768185114,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.25,
+        "normalized_price_sol": 4.1712295583014644e-07,
+        "pre_trade_quote_reserve_raw": 67405853951,
+        "pre_trade_quote_reserve_sol": 67.405853951,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "A4HNjdcQDYVxJqZRc75ZfZvTbJt6o5wATLcr9ATocr1HpkY2MLpaBCmd47fqox5mNTZvfnXFUSEU2JGHFTWt5uj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768184,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 250000000,
+        "top_level_quote_amount_sol": 0.25,
+        "txIndex": 15
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483794512,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            3
+          ],
+          "max": [
+            4,
+            3
+          ],
+          "min": [
+            4,
+            3
+          ]
+        },
+        "canonical_id": "c0c4151de14cf1e8c3f252ba172e28fe",
+        "line": 41429,
+        "localTimestamp": 1797768185114,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.25,
+        "normalized_price_sol": 4.1712295583014644e-07,
+        "pre_trade_quote_reserve_raw": 67405853951,
+        "pre_trade_quote_reserve_sol": 67.405853951,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "A4HNjdcQDYVxJqZRc75ZfZvTbJt6o5wATLcr9ATocr1HpkY2MLpaBCmd47fqox5mNTZvfnXFUSEU2JGHFTWt5uj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768184,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 250000000,
+        "top_level_quote_amount_sol": 0.25,
+        "txIndex": 15
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 41428,
+      "mint": "U9bGh2g1qG6wftL5gsjKScTXmQnhXSKi5sMsitJpump",
+      "opening_quoteInPoolRaw": 84990359287,
+      "opening_quoteInPool_sol": 84.990359287,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1073,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "33hGGGFVa9JFBqArgy9WJ4dhDdG8ZeQHPAGoJMdt1eYAuRJFtG4fpC3SpuHPBdkmNn31rctfZN1kGHe5fwpodfZE",
+      "source_hour": "2026-12-20_12",
+      "toPool": "3dZVsw3APipqEPpkZujzMoPVEEgGw7bN4uCYvapDSwj4",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 14
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483794948,
+      "canonical_id": "641e67fddb435d88d8e2f854e9aa20ee",
+      "complete_gate": false,
+      "createPool_line": 64074,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_valid_wsol_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483794949,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            10,
+            3
+          ],
+          "max": [
+            10,
+            3
+          ],
+          "min": [
+            10,
+            3
+          ]
+        },
+        "canonical_id": "caa32f4403d5832b6e40c4a444d48a49",
+        "line": 64102,
+        "localTimestamp": 1797768280578,
+        "normalization_status": "unsupported_non_wsol_quote",
+        "normalized_action": null,
+        "normalized_notional_sol": null,
+        "normalized_price_sol": null,
+        "pre_trade_quote_reserve_raw": 42014164,
+        "pre_trade_quote_reserve_sol": 0.042014164,
+        "quoteMint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+        "signature": "5ey9c5EvPnUE46hbRn4LRniTzA8b8qjaUTULHkF6ejQeSUZY9YBgXkDBYjfBi1JihtrWkkkfeaXEuUdHNfx7ko1P",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768280,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1347100,
+        "top_level_quote_amount_sol": null,
+        "txIndex": 63
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": null,
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": false,
+      "latency_clock": "observation_proxy",
+      "line": 64075,
+      "mint": "36isQmV6am9nYNDcTJuB9P4L7cnfH6ZQwzRRSp7Xpump",
+      "opening_quoteInPoolRaw": 60360296,
+      "opening_quoteInPool_sol": 0.060360296,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 6613,
+      "pre_buy_count": 0,
+      "quoteMint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "signature": "VHUu53WuqWfhAZr3wZSU8hRiJyzbSATppkkRpXv5bRJqoPHphDcFhfFyTapTmKMarJMJKsUVT64bTRrMDeSm2nZ",
+      "source_hour": "2026-12-20_12",
+      "toPool": "4QMr3huzGmpWqWm5er26Yqj5JaEBwJ1bPoXJR8k556ej",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 148
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483795011,
+      "canonical_id": "bcb567d06747804b5cba55e7598a38cc",
+      "complete_gate": false,
+      "createPool_line": 68499,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483795011,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "ac2e28cdecf39a2ca77308071b8d0ff0",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 2,
+        "decision_size_sol": 12.989877809,
+        "line": 68503,
+        "localTimestamp": 1797768294597,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "observation_delta_ms": 2,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2QdujicNqhwMaC39oprDkmv2TG6teL9x7yVWwMwP6dzAuxfzQBHwVfxqarmCpod9YfDUFq5iNkKogVgJP5WjaPJq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768294,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 311
+      },
+      "first_observed_buy": {
+        "block": 483795011,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "ac2e28cdecf39a2ca77308071b8d0ff0",
+        "line": 68503,
+        "localTimestamp": 1797768294597,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2QdujicNqhwMaC39oprDkmv2TG6teL9x7yVWwMwP6dzAuxfzQBHwVfxqarmCpod9YfDUFq5iNkKogVgJP5WjaPJq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768294,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 311
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483795011,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "ac2e28cdecf39a2ca77308071b8d0ff0",
+        "line": 68503,
+        "localTimestamp": 1797768294597,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2QdujicNqhwMaC39oprDkmv2TG6teL9x7yVWwMwP6dzAuxfzQBHwVfxqarmCpod9YfDUFq5iNkKogVgJP5WjaPJq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768294,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 311
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 68500,
+      "mint": "Ak6qDVQwTJHBrGBXzTjk4a36Wjk5jt4kiv5zdHb5pump",
+      "opening_quoteInPoolRaw": 84990359056,
+      "opening_quoteInPool_sol": 84.990359056,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 3320,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4TFUA4Hx3HYPctNB3gLuxCD4qCtHpr6bwCVoNt3MPRo6qGTqpz2LbaMEgEzMCjef2Rg47ULkb6inx4XCDowvuLCr",
+      "source_hour": "2026-12-20_12",
+      "toPool": "B84rwqhkc6Guv16HvTgz9pPdjv9EYHaBUZB3223EcEXm",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 310
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483795217,
+      "canonical_id": "3810dc687dfd2d177f872bdfc81817fe",
+      "complete_gate": false,
+      "createPool_line": 80421,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483795217,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "74c973ddfb52152540b61028f97b87ca",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1,
+        "decision_size_sol": 12.989877809,
+        "line": 80423,
+        "localTimestamp": 1797768338728,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "observation_delta_ms": 1,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5bzkqqaTMjzKMafWSUGixGhF6QarN6CSCCxB6XLWpwNG6TubQHXVTczDWgXoENPGgg2MBxP2ijU7UzVQ69XJqhCQ",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768338,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 222
+      },
+      "first_observed_buy": {
+        "block": 483795217,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "74c973ddfb52152540b61028f97b87ca",
+        "line": 80423,
+        "localTimestamp": 1797768338728,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5bzkqqaTMjzKMafWSUGixGhF6QarN6CSCCxB6XLWpwNG6TubQHXVTczDWgXoENPGgg2MBxP2ijU7UzVQ69XJqhCQ",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768338,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 222
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483795217,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "74c973ddfb52152540b61028f97b87ca",
+        "line": 80423,
+        "localTimestamp": 1797768338728,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5bzkqqaTMjzKMafWSUGixGhF6QarN6CSCCxB6XLWpwNG6TubQHXVTczDWgXoENPGgg2MBxP2ijU7UzVQ69XJqhCQ",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768338,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 222
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 80422,
+      "mint": "4MqEPfYYz8AY57aX4a33pPGe5c72PVmXcNZnba8Ppump",
+      "opening_quoteInPoolRaw": 84990359056,
+      "opening_quoteInPool_sol": 84.990359056,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 3896,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2fF1Y4ok94wvEwffTTsb8fwcjzXSXmWQAdUVHXE47y9rT1vjU3212aXkZud99whrhwrJH4ihsVjJ3sUekqvvchqd",
+      "source_hour": "2026-12-20_12",
+      "toPool": "8BLuGpWJddM8beY6m6QeiZUnpEjTt8anuTdQPGeFib7X",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 221
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483795673,
+      "canonical_id": "6a587169f6513bcea77d53397af6fd7f",
+      "complete_gate": false,
+      "createPool_line": 106983,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483795674,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "e6b68b07461afb10024f29d5868719ae",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 67,
+        "decision_size_sol": 0.0996,
+        "line": 107004,
+        "localTimestamp": 1797768437253,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1639604273835246e-07,
+        "observation_delta_ms": 67,
+        "pre_trade_quote_reserve_raw": 67405854256,
+        "pre_trade_quote_reserve_sol": 67.405854256,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "bCZ8GncXTY4kCbMVUrgRxZCng9RvFf1m9DvDMkMRZwHYdJCHg8kZzJ9CXVbfE9baiZ3695XrpFYmMZybFs69vQB",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768437,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 31
+      },
+      "first_observed_buy": {
+        "block": 483795674,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "e6b68b07461afb10024f29d5868719ae",
+        "line": 107004,
+        "localTimestamp": 1797768437253,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1639604273835246e-07,
+        "pre_trade_quote_reserve_raw": 67405854256,
+        "pre_trade_quote_reserve_sol": 67.405854256,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "bCZ8GncXTY4kCbMVUrgRxZCng9RvFf1m9DvDMkMRZwHYdJCHg8kZzJ9CXVbfE9baiZ3695XrpFYmMZybFs69vQB",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768437,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 31
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483795674,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "e6b68b07461afb10024f29d5868719ae",
+        "line": 107004,
+        "localTimestamp": 1797768437253,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1639604273835246e-07,
+        "pre_trade_quote_reserve_raw": 67405854256,
+        "pre_trade_quote_reserve_sol": 67.405854256,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "bCZ8GncXTY4kCbMVUrgRxZCng9RvFf1m9DvDMkMRZwHYdJCHg8kZzJ9CXVbfE9baiZ3695XrpFYmMZybFs69vQB",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768437,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 31
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 106984,
+      "mint": "J39t54mJyaM685gh61yEcrauKgRkYnQyud5LhAEHpump",
+      "opening_quoteInPoolRaw": 84990359671,
+      "opening_quoteInPool_sol": 84.990359671,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 218,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "3rJNfoNXsACeCWm51qmJeLwEUA7zjD5pdtGJbew6GBznEM5PUcTHqGV1V1Zw2NzVT77gsdzrLfUbUCU2RTG8qkF2",
+      "source_hour": "2026-12-20_12",
+      "toPool": "9XaYZeobd75vv3ZPZR5dCFqohHrnGxtnuLXMirFgNWRG",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 208
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483795821,
+      "canonical_id": "05d7e98ee04748689524aaccd6fd1039",
+      "complete_gate": false,
+      "createPool_line": 114140,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_valid_wsol_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483795824,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "3ffb3adf3745110192aebaa79999c42b",
+        "line": 114299,
+        "localTimestamp": 1797768468757,
+        "normalization_status": "unsupported_non_wsol_quote",
+        "normalized_action": null,
+        "normalized_notional_sol": null,
+        "normalized_price_sol": null,
+        "pre_trade_quote_reserve_raw": 694829811509058,
+        "pre_trade_quote_reserve_sol": 694829.811509058,
+        "quoteMint": "HzPbYgP9wBtZEenDGUaVBaqyVZ2qkJBypr8Bkbwtpump",
+        "signature": "5gZbHB9VcVjxx75Tt44mT8xfN7jtBKpD5N9QFeXZe3eAqBT4PxmWgUaCnHyjFKU3mQ4Xiubor6NG21fQhmQqcXTM",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768468,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 7693525645643,
+        "top_level_quote_amount_sol": null,
+        "txIndex": 229
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": null,
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": false,
+      "latency_clock": "observation_proxy",
+      "line": 114141,
+      "mint": "FcXyUcK1rGCLcu4kfpAvLiy8vbcAJ6rFkjpkXrd1pump",
+      "opening_quoteInPoolRaw": 863918287237481,
+      "opening_quoteInPool_sol": 863918.287237481,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 335,
+      "pre_buy_count": 0,
+      "quoteMint": "HzPbYgP9wBtZEenDGUaVBaqyVZ2qkJBypr8Bkbwtpump",
+      "signature": "4jaoHuziK5R4JwqWn5N1QGRgoCAGTmj1VVYYxYNJbSvNd1Be3Dr4jzWM9kVrDGVEU8HDbsq511EzGqxMVNB5rifz",
+      "source_hour": "2026-12-20_12",
+      "toPool": "4Z1CDAK2HTdmR9cBaG5G7eUv6ZAu6jKcDYbvwzEDnWX6",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 206
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483795849,
+      "canonical_id": "3485b92d60ba7c081463170b181f6a57",
+      "complete_gate": false,
+      "createPool_line": 115676,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483795851,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "47e1a343a14b47773f3bbedc92d13f1a",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 291,
+        "decision_size_sol": 0.083227261,
+        "line": 115766,
+        "localTimestamp": 1797768474353,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.083227261,
+        "normalized_price_sol": 5.596875511626246e-09,
+        "observation_delta_ms": 291,
+        "pre_trade_quote_reserve_raw": 1072541892,
+        "pre_trade_quote_reserve_sol": 1.072541892,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3PLTJCxWU2mYkUSpQoNZYA5oiqhLmExksfgYVbhYskCFZkUgnqAQZEhkJPiAuvfAH8SVnAvBf2pikxHHsuRNBZRv",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768474,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 83227261,
+        "top_level_quote_amount_sol": 0.083227261,
+        "txIndex": 91
+      },
+      "first_observed_buy": {
+        "block": 483795850,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "465a2eb69e3eec5ced8052b8ece88bbe",
+        "line": 115699,
+        "localTimestamp": 1797768474147,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 5.243184328734504e-09,
+        "pre_trade_quote_reserve_raw": 1070431892,
+        "pre_trade_quote_reserve_sol": 1.070431892,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "43yDZDHUFyUBS4Heeuate2xWh3zB1pFyGw7B5dWYjS7C87Tj7efkkiBtfnRLZDm6s1XRMsZxLyjTHUmJs6eTEPq8",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768474,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 28
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483795850,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "465a2eb69e3eec5ced8052b8ece88bbe",
+        "line": 115699,
+        "localTimestamp": 1797768474147,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 5.243184328734504e-09,
+        "pre_trade_quote_reserve_raw": 1070431892,
+        "pre_trade_quote_reserve_sol": 1.070431892,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "43yDZDHUFyUBS4Heeuate2xWh3zB1pFyGw7B5dWYjS7C87Tj7efkkiBtfnRLZDm6s1XRMsZxLyjTHUmJs6eTEPq8",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768474,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 28
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 115677,
+      "mint": "Hy3QPurFLrg74eN9m1ASvdbA7qtWT9QLMnNcstKdPEP8",
+      "opening_quoteInPoolRaw": 1070431892,
+      "opening_quoteInPool_sol": 1.070431892,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 100,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2oeMEjh1nR2EJNgtT4X1nSQX6pu1fK7xDayjjw7qQMDYkTp2mCXyJt1aPRAeoTBoGz4nT1xoscgz8g6RXAm4Ha55",
+      "source_hour": "2026-12-20_12",
+      "toPool": "5J56B9dqgmMpMXEFC1bqEtpcrcEf7uunem1RLCAifj99",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 210
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483797091,
+      "canonical_id": "c01a4c0c0b52531a6c1cbe1b54aabf8f",
+      "complete_gate": false,
+      "createPool_line": 181796,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483797091,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "984961a1ef12ad222c6586a6844e5c59",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 0,
+        "decision_size_sol": 12.989877809,
+        "line": 181799,
+        "localTimestamp": 1797768743970,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "observation_delta_ms": 0,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3yRURwNGoMzYoT4REfaaTpXRRmvB1psKvssavqf9dkAt1PU3PHet92t6XdgXPoBmeDdf5sqZDQuPTPqDVAYg3uL8",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768743,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 93
+      },
+      "first_observed_buy": {
+        "block": 483797091,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "984961a1ef12ad222c6586a6844e5c59",
+        "line": 181799,
+        "localTimestamp": 1797768743970,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3yRURwNGoMzYoT4REfaaTpXRRmvB1psKvssavqf9dkAt1PU3PHet92t6XdgXPoBmeDdf5sqZDQuPTPqDVAYg3uL8",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768743,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 93
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483797091,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "984961a1ef12ad222c6586a6844e5c59",
+        "line": 181799,
+        "localTimestamp": 1797768743970,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3yRURwNGoMzYoT4REfaaTpXRRmvB1psKvssavqf9dkAt1PU3PHet92t6XdgXPoBmeDdf5sqZDQuPTPqDVAYg3uL8",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768743,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 93
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 181797,
+      "mint": "HsnmntzjNRbmC2BNLaYUn9ekr8QHc2Dz2DPCAZFipump",
+      "opening_quoteInPoolRaw": 84990359056,
+      "opening_quoteInPool_sol": 84.990359056,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 3449,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4fecmwMXd4RoLjdUghqpNSu3qsVsMhLBP92m4u72YiSAihFDauWGhFxNcU5crMxUesm8WKwhNoabGzbGPEmQeBf8",
+      "source_hour": "2026-12-20_12",
+      "toPool": "AUwgvqzRKPM3csW6BAhQ8BqQCfh3Ri6RjhSv6qrJehPP",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 92
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483797234,
+      "canonical_id": "a862212cd4cb59f9aa04ba6cc25e426c",
+      "complete_gate": false,
+      "createPool_line": 188577,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483797234,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "f2b42c70c85b0f0a76ab4035466ff3fe",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 60,
+        "decision_size_sol": 0.0996,
+        "line": 188587,
+        "localTimestamp": 1797768774605,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1906225381180873e-07,
+        "observation_delta_ms": 60,
+        "pre_trade_quote_reserve_raw": 67677676470,
+        "pre_trade_quote_reserve_sol": 67.67767647,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4nDuieBhtQzp5oMqmDqetnvvkRGCV8F2cVaFafGST51SF4xDRx4vUsybzM6smwxrkZciVB7mJkuaD7QPYJL6PZ1m",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768774,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 122
+      },
+      "first_observed_buy": {
+        "block": 483797234,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "f2b42c70c85b0f0a76ab4035466ff3fe",
+        "line": 188587,
+        "localTimestamp": 1797768774605,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1906225381180873e-07,
+        "pre_trade_quote_reserve_raw": 67677676470,
+        "pre_trade_quote_reserve_sol": 67.67767647,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4nDuieBhtQzp5oMqmDqetnvvkRGCV8F2cVaFafGST51SF4xDRx4vUsybzM6smwxrkZciVB7mJkuaD7QPYJL6PZ1m",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768774,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 122
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483797234,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "f2b42c70c85b0f0a76ab4035466ff3fe",
+        "line": 188587,
+        "localTimestamp": 1797768774605,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1906225381180873e-07,
+        "pre_trade_quote_reserve_raw": 67677676470,
+        "pre_trade_quote_reserve_sol": 67.67767647,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4nDuieBhtQzp5oMqmDqetnvvkRGCV8F2cVaFafGST51SF4xDRx4vUsybzM6smwxrkZciVB7mJkuaD7QPYJL6PZ1m",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768774,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 122
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 188578,
+      "mint": "8Qt7vQXBxbNgmtymkZCkxcAgXRytvtnUoi2Mae4dpump",
+      "opening_quoteInPoolRaw": 85262181783,
+      "opening_quoteInPool_sol": 85.262181783,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 2448,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "a1Uo7MBfGS8uwLUqp8rR4HZ8iP2wiQwPN9rmUYPdvym43UMYPGM1nZSRjiQ29d47tttFHEXfTVqwY1B9N4kXbk5",
+      "source_hour": "2026-12-20_12",
+      "toPool": "8E8k4aVLLpoDgSs3a1ga233sVZECD3PvdzEY4D8pVG9M",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 64
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483797571,
+      "canonical_id": "57791d9ad39284188e8fd054c0964030",
+      "complete_gate": false,
+      "createPool_line": 206975,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483797582,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "3d56236ab649d9fe8033fc41f5627472",
+        "chain_delta_ms": 2000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 2247,
+        "decision_size_sol": 0.024426411,
+        "line": 207597,
+        "localTimestamp": 1797768850152,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.024426411,
+        "normalized_price_sol": 5.588488515556076e-10,
+        "observation_delta_ms": 2247,
+        "pre_trade_quote_reserve_raw": 62633506,
+        "pre_trade_quote_reserve_sol": 0.062633506,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3CRSgAsBuXNYjf9g3oWqRomqE67ZDDYdyPcmusTPPcJ6itoRufy8WjKDv59krHMAYq67sSvAqfwc8xhhBTiKTusQ",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768849,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 24426411,
+        "top_level_quote_amount_sol": 0.024426411,
+        "txIndex": 165
+      },
+      "first_observed_buy": {
+        "block": 483797572,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            10
+          ],
+          "max": [
+            6,
+            10
+          ],
+          "min": [
+            6,
+            10
+          ]
+        },
+        "canonical_id": "2a632727e289df29bc01f2285f8f30b6",
+        "line": 206997,
+        "localTimestamp": 1797768848017,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 2.5217804456057553e-10,
+        "pre_trade_quote_reserve_raw": 46593207,
+        "pre_trade_quote_reserve_sol": 0.046593207,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3zfMzS6jFqBHHeuzY11wtVyd6VQqTzV6CAsNt76UwFYfagDGKB9dDYw8Ec5WH9KPW5sLTi47nbmzH6KWWqJjXK1Q",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768847,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 47
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483797572,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            10
+          ],
+          "max": [
+            6,
+            10
+          ],
+          "min": [
+            6,
+            10
+          ]
+        },
+        "canonical_id": "2a632727e289df29bc01f2285f8f30b6",
+        "line": 206997,
+        "localTimestamp": 1797768848017,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 2.5217804456057553e-10,
+        "pre_trade_quote_reserve_raw": 46593207,
+        "pre_trade_quote_reserve_sol": 0.046593207,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3zfMzS6jFqBHHeuzY11wtVyd6VQqTzV6CAsNt76UwFYfagDGKB9dDYw8Ec5WH9KPW5sLTi47nbmzH6KWWqJjXK1Q",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797768847,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 47
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 206976,
+      "mint": "6HNwHMk3JVQf8bEHnQ4jP5fo5Yx3nFCXN9376679pump",
+      "opening_quoteInPoolRaw": 46593207,
+      "opening_quoteInPool_sol": 0.046593207,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 125,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2ptq8V1b2WRoqULd3vccTwdGx3yKF4oDEYf8afoSSNGxqTwgtxNQKKBab8nAvt6Mug4oEpw5ah6iGpdnUz6yAjBQ",
+      "source_hour": "2026-12-20_12",
+      "toPool": "6n4MrLPfSswnb29Q6eWYbF9syoKT2cB1crHGRuQ3hcv6",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 212
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483798380,
+      "canonical_id": "1c295050ae0fd88af503f7b08a1dcf86",
+      "complete_gate": false,
+      "createPool_line": 253798,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483798382,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            3
+          ],
+          "max": [
+            5,
+            3
+          ],
+          "min": [
+            5,
+            3
+          ]
+        },
+        "canonical_id": "c7147432aed5b39a093cf383460ba375",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 496,
+        "decision_size_sol": 0.05,
+        "line": 253882,
+        "localTimestamp": 1797769023016,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.05,
+        "normalized_price_sol": 3.6186446143724795e-09,
+        "observation_delta_ms": 496,
+        "pre_trade_quote_reserve_raw": 1188453869,
+        "pre_trade_quote_reserve_sol": 1.188453869,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2erPdq54hqPfP3pBAh24ZoBQUUTRypdcRjQUVCPJEb7c8HsUcVLXxqUnwKRQvv54zYAFd63Zmsn21RPLjWLTmiRq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769022,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 50000000,
+        "top_level_quote_amount_sol": 0.05,
+        "txIndex": 126
+      },
+      "first_observed_buy": {
+        "block": 483798381,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "4a37c805585831c413ecbb08870d8380",
+        "line": 253822,
+        "localTimestamp": 1797769022638,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 3.4669488378938254e-09,
+        "pre_trade_quote_reserve_raw": 1186887067,
+        "pre_trade_quote_reserve_sol": 1.186887067,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2VykVdday3twCrwoqENE8nKywHTQuf8bffAVmeNe63b6dbbxATikFRiHmoQVNF4YkaTQYx2vSBXzt6paQSeZ4981",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769022,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 21
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483798381,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "4a37c805585831c413ecbb08870d8380",
+        "line": 253822,
+        "localTimestamp": 1797769022638,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 3.4669488378938254e-09,
+        "pre_trade_quote_reserve_raw": 1186887067,
+        "pre_trade_quote_reserve_sol": 1.186887067,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2VykVdday3twCrwoqENE8nKywHTQuf8bffAVmeNe63b6dbbxATikFRiHmoQVNF4YkaTQYx2vSBXzt6paQSeZ4981",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769022,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 21
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 253799,
+      "mint": "G21s2h5MEAyVcN2jhTdSZQqRw8SvFuPoAW2ZqeJnDasj",
+      "opening_quoteInPoolRaw": 1957761379,
+      "opening_quoteInPool_sol": 1.957761379,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 40,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "3KM8zsM1yXfauBmHSTivju152SCPKmSYryHwMZSoeMfFUeQceGtXnKtKzjpdH2xE9kx6nA5pRrYS5WDSY5A4HZjr",
+      "source_hour": "2026-12-20_12",
+      "toPool": "F3GLrKxttnZakqZ3oQMtdrqk9FAsLBVFAwkcRtYD9Zhi",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 220
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483799060,
+      "canonical_id": "b86b04e40d05a468ac8295eea7c3b82a",
+      "complete_gate": false,
+      "createPool_line": 298951,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483799060,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            6
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            6
+          ]
+        },
+        "canonical_id": "0f1086ece56a3713854565b5ea8b31b8",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 0,
+        "decision_size_sol": 11.0,
+        "line": 298953,
+        "localTimestamp": 1797769170130,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.688955873822411e-07,
+        "observation_delta_ms": 0,
+        "pre_trade_quote_reserve_raw": 67405952500,
+        "pre_trade_quote_reserve_sol": 67.4059525,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3FA95A25YWjFjxxtnsf5v8GeE5JjbqVhL9RoogNcdGzQWMZKHggdBsSVRSTReB5D24DqbrpLAC3YWwPFgNFxzpeu",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769169,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 107
+      },
+      "first_observed_buy": {
+        "block": 483799060,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            6
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            6
+          ]
+        },
+        "canonical_id": "0f1086ece56a3713854565b5ea8b31b8",
+        "line": 298953,
+        "localTimestamp": 1797769170130,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.688955873822411e-07,
+        "pre_trade_quote_reserve_raw": 67405952500,
+        "pre_trade_quote_reserve_sol": 67.4059525,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3FA95A25YWjFjxxtnsf5v8GeE5JjbqVhL9RoogNcdGzQWMZKHggdBsSVRSTReB5D24DqbrpLAC3YWwPFgNFxzpeu",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769169,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 107
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483799060,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            6
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            6
+          ]
+        },
+        "canonical_id": "0f1086ece56a3713854565b5ea8b31b8",
+        "line": 298953,
+        "localTimestamp": 1797769170130,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.688955873822411e-07,
+        "pre_trade_quote_reserve_raw": 67405952500,
+        "pre_trade_quote_reserve_sol": 67.4059525,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3FA95A25YWjFjxxtnsf5v8GeE5JjbqVhL9RoogNcdGzQWMZKHggdBsSVRSTReB5D24DqbrpLAC3YWwPFgNFxzpeu",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769169,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 107
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 298952,
+      "mint": "3hFzzQWfvoqKuXmrFkAqwkzhTcsbs8W4djCu1opMLkSf",
+      "opening_quoteInPoolRaw": 84990457820,
+      "opening_quoteInPool_sol": 84.99045782,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 5296,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4kCLFt3ujh4YXjMwKumnfYeJk66fe41aQ1QX13xSRHau4QDCqTvNiZCLc93ACrmnqm9wp3Yo9rDJfxWcqZfuxCDh",
+      "source_hour": "2026-12-20_12",
+      "toPool": "DMd5m2p9W8tkmGFA5CogVECSgLVpzxPSquAV2rn2NyXJ",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 106
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483799194,
+      "canonical_id": "ec3d4a07629410b4fe3df5f464ea2d01",
+      "complete_gate": false,
+      "createPool_line": 309318,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483799204,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "5949f898ab88483abfee862357c0fb36",
+        "chain_delta_ms": 2000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 2024,
+        "decision_size_sol": 0.014535258,
+        "line": 309981,
+        "localTimestamp": 1797769201434,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.014535258,
+        "normalized_price_sol": 2.2194520738637219e-10,
+        "observation_delta_ms": 2024,
+        "pre_trade_quote_reserve_raw": 40761245,
+        "pre_trade_quote_reserve_sol": 0.040761245,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4MN2UyF4typEK3CLXQrwXeqRfcq1bEkdKjSsWDhg3gsuk2RzkMdEq41DMxSso41coC58kqoGRfqJsyBpMtB8aBJg",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769201,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 14535258,
+        "top_level_quote_amount_sol": 0.014535258,
+        "txIndex": 111
+      },
+      "first_observed_buy": {
+        "block": 483799195,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "d7879a59d49105b9a6b9c532509baa1b",
+        "line": 309338,
+        "localTimestamp": 1797769199493,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 2.600489157749665e-10,
+        "pre_trade_quote_reserve_raw": 48201585,
+        "pre_trade_quote_reserve_sol": 0.048201585,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2SsdcC3a7jnMvix62tZ9vL4VSqnq6Sjc9QGJXFRARJXdEKc5Lsi9p4E3mSE5jpyJo3xoT7XxHdGmGMN1TEmya3dw",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769199,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 29
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483799195,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "d7879a59d49105b9a6b9c532509baa1b",
+        "line": 309338,
+        "localTimestamp": 1797769199493,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 2.600489157749665e-10,
+        "pre_trade_quote_reserve_raw": 48201585,
+        "pre_trade_quote_reserve_sol": 0.048201585,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2SsdcC3a7jnMvix62tZ9vL4VSqnq6Sjc9QGJXFRARJXdEKc5Lsi9p4E3mSE5jpyJo3xoT7XxHdGmGMN1TEmya3dw",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769199,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 29
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 309319,
+      "mint": "G82ZuA8w7fmMU5z7oRD4ngg3Ta2vtMRHpgLuNvYW3ZtS",
+      "opening_quoteInPoolRaw": 48201585,
+      "opening_quoteInPool_sol": 0.048201585,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 117,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5ux24rcKUNESag6UFppR9qfS9jVHW544j5xyJSva81R7tqrRtToTxmToRNEQX7Q9sETxRGV7ZHv8VhnBQAgK6dum",
+      "source_hour": "2026-12-20_12",
+      "toPool": "6YDgefxTP9zBmt8WDVuBjLWFCGhuQyLUSi76UL3dc98e",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 173
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483799387,
+      "canonical_id": "0eca61ef9a22ddfb7100ed740725d67d",
+      "complete_gate": false,
+      "createPool_line": 323997,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483799390,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            3
+          ],
+          "max": [
+            5,
+            3
+          ],
+          "min": [
+            5,
+            3
+          ]
+        },
+        "canonical_id": "eed2b4ea4d04a38bb757d3c657b4bb2c",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 610,
+        "decision_size_sol": 0.05,
+        "line": 324128,
+        "localTimestamp": 1797769241128,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.05,
+        "normalized_price_sol": 3.1378071950514924e-09,
+        "observation_delta_ms": 610,
+        "pre_trade_quote_reserve_raw": 913459212,
+        "pre_trade_quote_reserve_sol": 0.913459212,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4d2TvpuhdJX6e2Jso4Nk9r9JG1tCTRFPXe8BDxB3WPDMnh7odGwJyU8mBF95xJ2FeDto3VG9cVrpzz6T297qqeYK",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769241,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 50000000,
+        "top_level_quote_amount_sol": 0.05,
+        "txIndex": 18
+      },
+      "first_observed_buy": {
+        "block": 483799387,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "b8809c2f956f5e86d59bb08191017f96",
+        "line": 324017,
+        "localTimestamp": 1797769240596,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 2.962382805464184e-09,
+        "pre_trade_quote_reserve_raw": 910863002,
+        "pre_trade_quote_reserve_sol": 0.910863002,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "8sRWiTrLhpDNBuTfrU7G8kJSR5ijinQMsCq2x4Sso1UrNEVWJdPoayaccJTYjNHZGufGinmE7x9rjJ4uVx8UYMX",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769240,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 97
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483799387,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "b8809c2f956f5e86d59bb08191017f96",
+        "line": 324017,
+        "localTimestamp": 1797769240596,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 2.962382805464184e-09,
+        "pre_trade_quote_reserve_raw": 910863002,
+        "pre_trade_quote_reserve_sol": 0.910863002,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "8sRWiTrLhpDNBuTfrU7G8kJSR5ijinQMsCq2x4Sso1UrNEVWJdPoayaccJTYjNHZGufGinmE7x9rjJ4uVx8UYMX",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769240,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 97
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 323998,
+      "mint": "A6E4pAHKSvKqeYFiuSV8qWTKjUedFSEVBHm3ELuGpump",
+      "opening_quoteInPoolRaw": 1355301372,
+      "opening_quoteInPool_sol": 1.355301372,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 38,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2TGVR5wSZGWAfcNz7P4iJg9qAiGaCmmHsfiENrxMeFFyyKEkrkPUEDGd7of6nBvt1KoUCn2jry9GYh87YVk8iyE5",
+      "source_hour": "2026-12-20_12",
+      "toPool": "Nb6S1k7i5uo7Rxpxf9QnNwBPd7QavhcYgPXtfdtJsSE",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 20
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483799809,
+      "canonical_id": "4c1ad3ce671b37f7ae16665b73be9d78",
+      "complete_gate": false,
+      "createPool_line": 348318,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "deadline_exceeded"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483799810,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            11
+          ],
+          "max": [
+            6,
+            11
+          ],
+          "min": [
+            6,
+            11
+          ]
+        },
+        "canonical_id": "352f45e6ed05b249e76a8fa9c8412616",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 271,
+        "decision_size_sol": 0.849989829,
+        "line": 348353,
+        "localTimestamp": 1797769331497,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.849989829,
+        "normalized_price_sol": 4.200240230882935e-07,
+        "observation_delta_ms": 271,
+        "pre_trade_quote_reserve_raw": 67405973662,
+        "pre_trade_quote_reserve_sol": 67.405973662,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3cCxgfcuc2NHrEvWUNorhJzZ2L7pehZWbYXdP5u6PzkbS5U6TFkq1acAbzrGtqPMVTUUyjT2gUadUDxz1bQXFN1h",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769331,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 839496126,
+        "top_level_quote_amount_sol": 0.839496126,
+        "txIndex": 188
+      },
+      "first_observed_buy": {
+        "block": 483799809,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            10,
+            3
+          ],
+          "max": [
+            10,
+            3
+          ],
+          "min": [
+            10,
+            3
+          ]
+        },
+        "canonical_id": "44aa7e443c3c6cb1c3f028fe016e142e",
+        "line": 348325,
+        "localTimestamp": 1797769331299,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1e-05,
+        "normalized_price_sol": 4.159796935352804e-07,
+        "pre_trade_quote_reserve_raw": 67405854214,
+        "pre_trade_quote_reserve_sol": 67.405854214,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "D8JBDGRpi9MufD1GEqjVpMFWuZgdeJVfEFwyYpKKEucAKcKwTtFqukx8ppgs46fSFSteNMqq8Ea6Qh8MxZYS3mp",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769331,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000,
+        "top_level_quote_amount_sol": 1e-05,
+        "txIndex": 252
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483799809,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            10,
+            3
+          ],
+          "max": [
+            10,
+            3
+          ],
+          "min": [
+            10,
+            3
+          ]
+        },
+        "canonical_id": "44aa7e443c3c6cb1c3f028fe016e142e",
+        "line": 348325,
+        "localTimestamp": 1797769331299,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1e-05,
+        "normalized_price_sol": 4.159796935352804e-07,
+        "pre_trade_quote_reserve_raw": 67405854214,
+        "pre_trade_quote_reserve_sol": 67.405854214,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "D8JBDGRpi9MufD1GEqjVpMFWuZgdeJVfEFwyYpKKEucAKcKwTtFqukx8ppgs46fSFSteNMqq8Ea6Qh8MxZYS3mp",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769331,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000,
+        "top_level_quote_amount_sol": 1e-05,
+        "txIndex": 252
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 348319,
+      "mint": "9PTvuDe4Y44nduyzoPtddsEcR9sEm9dGXiof4oG3pump",
+      "opening_quoteInPoolRaw": 84990359618,
+      "opening_quoteInPool_sol": 84.990359618,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 101,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "41w8EEnteQt37t4Ek1dYwCxLecJDzsA9JDCZX4meeasH3kFYEefgZLRnrVaAK5U2SWNCCFfLJS9SGBRWiX1ujxR8",
+      "source_hour": "2026-12-20_12",
+      "toPool": "47fyV6Xai1DYoiS8vVehwHf5vMLWgQixQSoCGam6e3YU",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 135
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483800113,
+      "canonical_id": "d23b72c5167cf40e72f311fa61968bf4",
+      "complete_gate": true,
+      "createPool_line": 364382,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [],
+      "eligible_with_buy_reserve_ge30": true,
+      "first_min_notional_buy": {
+        "block": 483800113,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            3,
+            12
+          ],
+          "max": [
+            3,
+            12
+          ],
+          "min": [
+            3,
+            12
+          ]
+        },
+        "canonical_id": "90270e58ce32a8601ad27947f0329214",
+        "chain_delta_ms": 0,
+        "complete_gate": true,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 2,
+        "decision_size_sol": 1.0,
+        "line": 364386,
+        "localTimestamp": 1797769395924,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.0,
+        "normalized_price_sol": 4.3012025540638895e-07,
+        "observation_delta_ms": 2,
+        "pre_trade_quote_reserve_raw": 68373785039,
+        "pre_trade_quote_reserve_sol": 68.373785039,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "nKGJdf3uYcsuB8T76vT2d67cuMy1pYRNewxfTKhZTcCnjD5u3aR447iqETgRMdTJePEBRG37A8YiXq4uZSSmCBa",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769395,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000000,
+        "top_level_quote_amount_sol": 1.0,
+        "txIndex": 24
+      },
+      "first_observed_buy": {
+        "block": 483800113,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            3,
+            12
+          ],
+          "max": [
+            3,
+            12
+          ],
+          "min": [
+            3,
+            12
+          ]
+        },
+        "canonical_id": "90270e58ce32a8601ad27947f0329214",
+        "line": 364386,
+        "localTimestamp": 1797769395924,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.0,
+        "normalized_price_sol": 4.3012025540638895e-07,
+        "pre_trade_quote_reserve_raw": 68373785039,
+        "pre_trade_quote_reserve_sol": 68.373785039,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "nKGJdf3uYcsuB8T76vT2d67cuMy1pYRNewxfTKhZTcCnjD5u3aR447iqETgRMdTJePEBRG37A8YiXq4uZSSmCBa",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769395,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000000,
+        "top_level_quote_amount_sol": 1.0,
+        "txIndex": 24
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483800113,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            3,
+            12
+          ],
+          "max": [
+            3,
+            12
+          ],
+          "min": [
+            3,
+            12
+          ]
+        },
+        "canonical_id": "90270e58ce32a8601ad27947f0329214",
+        "line": 364386,
+        "localTimestamp": 1797769395924,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.0,
+        "normalized_price_sol": 4.3012025540638895e-07,
+        "pre_trade_quote_reserve_raw": 68373785039,
+        "pre_trade_quote_reserve_sol": 68.373785039,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "nKGJdf3uYcsuB8T76vT2d67cuMy1pYRNewxfTKhZTcCnjD5u3aR447iqETgRMdTJePEBRG37A8YiXq4uZSSmCBa",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769395,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000000,
+        "top_level_quote_amount_sol": 1.0,
+        "txIndex": 24
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 364383,
+      "mint": "2sbTk9Rgd4gWhr2XjeF582kkxFMjd9aU2uKC9uSLpump",
+      "opening_quoteInPoolRaw": 85958290372,
+      "opening_quoteInPool_sol": 85.958290372,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1703,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4zoDFtDsmdQYVL1o53tzeCBuhRZt46a1qwvbV1QnwVaqbfLGRtgS9zzUBhHnjccLon5X866P4E8eptTcRDu1vdPy",
+      "source_hour": "2026-12-20_12",
+      "toPool": "47dcSvm4GsEjqkmfFDaHUa2jSuMZfCDPpWUNXu2DHpo8",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 23
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483800716,
+      "canonical_id": "144012ff0e49fcbde6b60a9609190232",
+      "complete_gate": false,
+      "createPool_line": 398374,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483800717,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            3
+          ],
+          "max": [
+            8,
+            3
+          ],
+          "min": [
+            8,
+            3
+          ]
+        },
+        "canonical_id": "ba0d867a69507d3a9ff92360a0f540b9",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 220,
+        "decision_size_sol": 0.324568337,
+        "line": 398446,
+        "localTimestamp": 1797769528110,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.324568337,
+        "normalized_price_sol": 3.7574853224293496e-07,
+        "observation_delta_ms": 220,
+        "pre_trade_quote_reserve_raw": 63057173473,
+        "pre_trade_quote_reserve_sol": 63.057173473,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4TG6cg6HDLNh8TfyXmPHYmVwcrUpkH3Grxi42kXEfo26qas1JhfQpYGgCWmPeC1cX8TEBkHgHsCfQp6BNX4aQuUG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769527,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 324568337,
+        "top_level_quote_amount_sol": 0.324568337,
+        "txIndex": 154
+      },
+      "first_observed_buy": {
+        "block": 483800717,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            3
+          ],
+          "max": [
+            8,
+            3
+          ],
+          "min": [
+            8,
+            3
+          ]
+        },
+        "canonical_id": "ba0d867a69507d3a9ff92360a0f540b9",
+        "line": 398446,
+        "localTimestamp": 1797769528110,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.324568337,
+        "normalized_price_sol": 3.7574853224293496e-07,
+        "pre_trade_quote_reserve_raw": 63057173473,
+        "pre_trade_quote_reserve_sol": 63.057173473,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4TG6cg6HDLNh8TfyXmPHYmVwcrUpkH3Grxi42kXEfo26qas1JhfQpYGgCWmPeC1cX8TEBkHgHsCfQp6BNX4aQuUG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769527,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 324568337,
+        "top_level_quote_amount_sol": 0.324568337,
+        "txIndex": 154
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483800717,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            3
+          ],
+          "max": [
+            8,
+            3
+          ],
+          "min": [
+            8,
+            3
+          ]
+        },
+        "canonical_id": "ba0d867a69507d3a9ff92360a0f540b9",
+        "line": 398446,
+        "localTimestamp": 1797769528110,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.324568337,
+        "normalized_price_sol": 3.7574853224293496e-07,
+        "pre_trade_quote_reserve_raw": 63057173473,
+        "pre_trade_quote_reserve_sol": 63.057173473,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4TG6cg6HDLNh8TfyXmPHYmVwcrUpkH3Grxi42kXEfo26qas1JhfQpYGgCWmPeC1cX8TEBkHgHsCfQp6BNX4aQuUG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769527,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 324568337,
+        "top_level_quote_amount_sol": 0.324568337,
+        "txIndex": 154
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 398375,
+      "mint": "EmDa8Z6BSGAQfBpJxcJ4EeMjioXsaTE6xm6KnQFCpump",
+      "opening_quoteInPoolRaw": 84990361982,
+      "opening_quoteInPool_sol": 84.990361982,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 3297,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5rnuk8LdfzZtfYC496UEoh99mA7sohYCjNvvNEtxvZZqf5DNnJBNeR3jzpPNU6uzW8ECEvbsdZCUUZEEh5ErxB4o",
+      "source_hour": "2026-12-20_12",
+      "toPool": "CShuGAqFqBP5STuqL6XQ8vaKxvqsFNMhXHg6hFHGZjPq",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 69
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483800946,
+      "canonical_id": "a82f1424e05a18c9a9df39ce511d3c27",
+      "complete_gate": false,
+      "createPool_line": 410805,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "deadline_exceeded"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483800947,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            6
+          ],
+          "max": [
+            8,
+            6
+          ],
+          "min": [
+            8,
+            6
+          ]
+        },
+        "canonical_id": "d005ae890f7a1b7f1b96789cd9c16baf",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 238,
+        "decision_size_sol": 1.332249235,
+        "line": 410869,
+        "localTimestamp": 1797769577899,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.332249235,
+        "normalized_price_sol": 3.226110158683844e-07,
+        "observation_delta_ms": 238,
+        "pre_trade_quote_reserve_raw": 56770665634,
+        "pre_trade_quote_reserve_sol": 56.770665634,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3MDTPPHy4kgGYF9V8zT9PeFLhJvLPBA4wU6MgFwyYCew4G7vueoW19kyZSLSwmi2qFtdo3cf3AddPM1DbUNYrSvC",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769577,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1315801712,
+        "top_level_quote_amount_sol": 1.315801712,
+        "txIndex": 129
+      },
+      "first_observed_buy": {
+        "block": 483800947,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            6
+          ],
+          "max": [
+            8,
+            6
+          ],
+          "min": [
+            8,
+            6
+          ]
+        },
+        "canonical_id": "d005ae890f7a1b7f1b96789cd9c16baf",
+        "line": 410869,
+        "localTimestamp": 1797769577899,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.332249235,
+        "normalized_price_sol": 3.226110158683844e-07,
+        "pre_trade_quote_reserve_raw": 56770665634,
+        "pre_trade_quote_reserve_sol": 56.770665634,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3MDTPPHy4kgGYF9V8zT9PeFLhJvLPBA4wU6MgFwyYCew4G7vueoW19kyZSLSwmi2qFtdo3cf3AddPM1DbUNYrSvC",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769577,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1315801712,
+        "top_level_quote_amount_sol": 1.315801712,
+        "txIndex": 129
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483800947,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            8,
+            6
+          ],
+          "max": [
+            8,
+            6
+          ],
+          "min": [
+            8,
+            6
+          ]
+        },
+        "canonical_id": "d005ae890f7a1b7f1b96789cd9c16baf",
+        "line": 410869,
+        "localTimestamp": 1797769577899,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1.332249235,
+        "normalized_price_sol": 3.226110158683844e-07,
+        "pre_trade_quote_reserve_raw": 56770665634,
+        "pre_trade_quote_reserve_sol": 56.770665634,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3MDTPPHy4kgGYF9V8zT9PeFLhJvLPBA4wU6MgFwyYCew4G7vueoW19kyZSLSwmi2qFtdo3cf3AddPM1DbUNYrSvC",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769577,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1315801712,
+        "top_level_quote_amount_sol": 1.315801712,
+        "txIndex": 129
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 410806,
+      "mint": "21xUb7B4jkkduYRcLb9d7LAj4Xb4CQZnrAnFBVxgpump",
+      "opening_quoteInPoolRaw": 89913816278,
+      "opening_quoteInPool_sol": 89.913816278,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 67,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "24TD3AMTYZbDAMMN72NVGdX1BCe4oYs8zJj5iJUHXgpGJzqx9qZnnsTGBV9gqa7uUeMj6QKAyDSFajyJiFWwZg5k",
+      "source_hour": "2026-12-20_12",
+      "toPool": "5tWi5Jm2jrK5sTh9PgxLQ6rhVJS2ZzYi3HPekMsnejpH",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 147
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483801400,
+      "canonical_id": "0d3001b473e124e03deaa7bd54e7ef3d",
+      "complete_gate": false,
+      "createPool_line": 434234,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483801402,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "b85e77de2038ed9f91db6d0bab75ab47",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 482,
+        "decision_size_sol": 0.139508583,
+        "line": 434329,
+        "localTimestamp": 1797769676730,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.139508583,
+        "normalized_price_sol": 2.508080411325307e-09,
+        "observation_delta_ms": 482,
+        "pre_trade_quote_reserve_raw": 377677964,
+        "pre_trade_quote_reserve_sol": 0.377677964,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2M1gqovEjaqmznWSfBjsyoNUNSMxqNgpArsmbGF873KSqDeRSJLJZtDSFzz8yBALwZXeDmoGTFYW11iaQPZrqayc",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769676,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 139508583,
+        "top_level_quote_amount_sol": 0.139508583,
+        "txIndex": 148
+      },
+      "first_observed_buy": {
+        "block": 483801400,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "a74fb64b7a422723e5bc71d508b704dc",
+        "line": 434254,
+        "localTimestamp": 1797769676344,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 1.8467572676859403e-09,
+        "pre_trade_quote_reserve_raw": 376388329,
+        "pre_trade_quote_reserve_sol": 0.376388329,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3grfkyHCsWG6jzzydjxXKm6eU5M25qYDmoa9QyANVy9ALVx8Agwj2Vh11o74NYtXZZfVnB85a9cM42s2iUMXeaJW",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769676,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 133
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483801400,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "a74fb64b7a422723e5bc71d508b704dc",
+        "line": 434254,
+        "localTimestamp": 1797769676344,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 1.8467572676859403e-09,
+        "pre_trade_quote_reserve_raw": 376388329,
+        "pre_trade_quote_reserve_sol": 0.376388329,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3grfkyHCsWG6jzzydjxXKm6eU5M25qYDmoa9QyANVy9ALVx8Agwj2Vh11o74NYtXZZfVnB85a9cM42s2iUMXeaJW",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769676,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 133
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 434235,
+      "mint": "ASV6VZMFJ5ShwW7mzUM4vVT26t2eTre9bCVDW3Ydpump",
+      "opening_quoteInPoolRaw": 376388329,
+      "opening_quoteInPool_sol": 0.376388329,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 98,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "eXwRbVPUiVdNPz4Fv7xNV2LzG8Sr263LvUYzCBSvs2XStQmHF5gqyb44D861cwRfA2guDXXgvppRqmxdWBYDFHY",
+      "source_hour": "2026-12-20_12",
+      "toPool": "54tv63doNaphtYDLJnt46LBmFNSmBqGCUTihYH8bDbVu",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 43
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483801919,
+      "canonical_id": "111080e033d4383477b441a8dad23d61",
+      "complete_gate": false,
+      "createPool_line": 463929,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483801926,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "e4bf483ddb162914555a44e78fe8f32b",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1687,
+        "decision_size_sol": 0.116256753,
+        "line": 464394,
+        "localTimestamp": 1797769790100,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.116256753,
+        "normalized_price_sol": 2.2611595113808587e-09,
+        "observation_delta_ms": 1687,
+        "pre_trade_quote_reserve_raw": 503779843,
+        "pre_trade_quote_reserve_sol": 0.503779843,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "46k5d8P924mxDqBimposrL4UPBrn4pWgVQLKRWuDiZaALvbLysTvfFbU8FXxrX9Wm9fwsnkQDJSJonefohPC3nuo",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769789,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 116256753,
+        "top_level_quote_amount_sol": 0.116256753,
+        "txIndex": 221
+      },
+      "first_observed_buy": {
+        "block": 483801920,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "01125438a8cb101daf95c731667bd7f7",
+        "line": 463933,
+        "localTimestamp": 1797769788480,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 3e-05,
+        "normalized_price_sol": 3.243761463067814e-09,
+        "pre_trade_quote_reserve_raw": 662782554,
+        "pre_trade_quote_reserve_sol": 0.662782554,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5z1fR1TaZW3d9fNf3TJipfufrpNWy3jUUn3QhfeMnEroJtiB9ht3UXsX8jz2CRsuSSkiZXraB8njzDyPbrpAEVgD",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769788,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 30000,
+        "top_level_quote_amount_sol": 3e-05,
+        "txIndex": 19
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483801920,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "01125438a8cb101daf95c731667bd7f7",
+        "line": 463933,
+        "localTimestamp": 1797769788480,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 3e-05,
+        "normalized_price_sol": 3.243761463067814e-09,
+        "pre_trade_quote_reserve_raw": 662782554,
+        "pre_trade_quote_reserve_sol": 0.662782554,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5z1fR1TaZW3d9fNf3TJipfufrpNWy3jUUn3QhfeMnEroJtiB9ht3UXsX8jz2CRsuSSkiZXraB8njzDyPbrpAEVgD",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769788,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 30000,
+        "top_level_quote_amount_sol": 3e-05,
+        "txIndex": 19
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 463930,
+      "mint": "42tqSTVDbjM25rRZu6qWr4GKKZA4bQCMSVANk1Bdpump",
+      "opening_quoteInPoolRaw": 662782554,
+      "opening_quoteInPool_sol": 0.662782554,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 136,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "421bCdsd2LZR4YiMqhedRJifrRvLZZExci1WWiJH2bmWLjPNGSEdcL8ume2XpmT6QS5z5toBLF5kc7XZfmchsYx4",
+      "source_hour": "2026-12-20_12",
+      "toPool": "6LWTche78PRmm2Aehsdnc6gkabJhh3Fw9GUYUdCdJ6Vo",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 277
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483802030,
+      "canonical_id": "83ed40d72c584ce77ded502780b26ebb",
+      "complete_gate": false,
+      "createPool_line": 470141,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_min_notional_qualified_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483802030,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "e9a5b7fe279a4a54d1ca700a6e34d95e",
+        "line": 470152,
+        "localTimestamp": 1797769813020,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 9.55082885469003e-11,
+        "pre_trade_quote_reserve_raw": 19456705,
+        "pre_trade_quote_reserve_sol": 0.019456705,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5h2uJdbyubYhRiQdZYM1gnQhyprP8gNqszz2tH3kj4acaK13U8KQxBi3hTJGC5T9kuyg4iu3gU56ckpRThuJ2s2B",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769812,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 197
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483802030,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "e9a5b7fe279a4a54d1ca700a6e34d95e",
+        "line": 470152,
+        "localTimestamp": 1797769813020,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 9.55082885469003e-11,
+        "pre_trade_quote_reserve_raw": 19456705,
+        "pre_trade_quote_reserve_sol": 0.019456705,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5h2uJdbyubYhRiQdZYM1gnQhyprP8gNqszz2tH3kj4acaK13U8KQxBi3hTJGC5T9kuyg4iu3gU56ckpRThuJ2s2B",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769812,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 197
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 470142,
+      "mint": "GHMRET83mXHZK3ADFUHQbd5hVVTcDB1c74sTou8f2ULR",
+      "opening_quoteInPoolRaw": 19456705,
+      "opening_quoteInPool_sol": 0.019456705,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 26,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "43BqpCRXpfsaYQBRn9ttdyYaS4LPtai8rtQLZuWzPtstkfG3yj4qeAaXnrFDn8Uoj4J7kpAWgEhwtVN9d5fzWGYN",
+      "source_hour": "2026-12-20_12",
+      "toPool": "Gk7gqK5MxxXUxSKeKwmwKcfVVoxPC5UuxYUN7LpHL9qZ",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 141
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483802507,
+      "canonical_id": "52f347af16254fdad4ea0604ba8feb4c",
+      "complete_gate": false,
+      "createPool_line": 495015,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483802510,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            3
+          ],
+          "max": [
+            1,
+            3
+          ],
+          "min": [
+            1,
+            3
+          ]
+        },
+        "canonical_id": "e7619eb3b1e6c94fd22236affb114c22",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 433,
+        "decision_size_sol": 0.017987779,
+        "line": 495133,
+        "localTimestamp": 1797769916886,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.017987779,
+        "normalized_price_sol": 8.301928195061608e-10,
+        "observation_delta_ms": 433,
+        "pre_trade_quote_reserve_raw": 240800745,
+        "pre_trade_quote_reserve_sol": 0.240800745,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4Kc3eX9CjnzC2RN9uWgeVDxg2cpdmx8H5xKfX8FpFGRACTMbxYat9AnCP1u4RBRCmZizaQHKqsF4NZi83bH9vUXc",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769916,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 17987779,
+        "top_level_quote_amount_sol": 0.017987779,
+        "txIndex": 28
+      },
+      "first_observed_buy": {
+        "block": 483802508,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "73cbf9d6f32e8a896c07e056624a9576",
+        "line": 495033,
+        "localTimestamp": 1797769916569,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 1.0256253402383068e-09,
+        "pre_trade_quote_reserve_raw": 275685167,
+        "pre_trade_quote_reserve_sol": 0.275685167,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4qseGZxckReZ6YZovaYHSh2J1QTVkBh5fPkwYoQAduxXDR2fPGgZmDm5S1DzoQjztNsW2Chj8q2kXYfEncndaXPG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769916,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 89
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483802508,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "73cbf9d6f32e8a896c07e056624a9576",
+        "line": 495033,
+        "localTimestamp": 1797769916569,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 1.0256253402383068e-09,
+        "pre_trade_quote_reserve_raw": 275685167,
+        "pre_trade_quote_reserve_sol": 0.275685167,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4qseGZxckReZ6YZovaYHSh2J1QTVkBh5fPkwYoQAduxXDR2fPGgZmDm5S1DzoQjztNsW2Chj8q2kXYfEncndaXPG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769916,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 89
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 495016,
+      "mint": "CBdqUVotftDygwr9C264j4kaxneFEDG7hYmNkyhrpump",
+      "opening_quoteInPoolRaw": 361115613,
+      "opening_quoteInPool_sol": 0.361115613,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 21,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "oc1JEQ7Amy2KxiGd9zGJromPyxapKwEbkQ8EUvZBRJJiB7nfupW5dki6bKyn1yYfRWtFCWGtGCiYZwf1eYfDshJ",
+      "source_hour": "2026-12-20_12",
+      "toPool": "14jX49z97PXAQmpaBHHSpyPqV3graU5JwtwLy6McfaAe",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 171
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483802739,
+      "canonical_id": "4daaa112b32e86c15687aa8d9219bd33",
+      "complete_gate": false,
+      "createPool_line": 507143,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_valid_wsol_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483802741,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            11
+          ],
+          "max": [
+            1,
+            11
+          ],
+          "min": [
+            1,
+            11
+          ]
+        },
+        "canonical_id": "3684b479bb6c62a6ddd4614087bc013f",
+        "line": 507222,
+        "localTimestamp": 1797769966622,
+        "normalization_status": "unsupported_non_wsol_quote",
+        "normalized_action": null,
+        "normalized_notional_sol": null,
+        "normalized_price_sol": null,
+        "pre_trade_quote_reserve_raw": 565057665214006,
+        "pre_trade_quote_reserve_sol": 565057.665214006,
+        "quoteMint": "8aqCjshR9ncDorxaaiMpZHFdvuZpXFzMWi8ZmkrFpump",
+        "signature": "261CXnQNpu53RokbSbqskwFkWcuJdML5Dqr7RusVYQQxidpNn3iBnWKjwgzTRmvrzx3H8Cvqodp3zdJXSXBBix12",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797769966,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1614702553465,
+        "top_level_quote_amount_sol": null,
+        "txIndex": 200
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": null,
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": false,
+      "latency_clock": "observation_proxy",
+      "line": 507144,
+      "mint": "BFs18wFrzz2VCpweMykyADTvvJoMjQxtyihQnxUHpump",
+      "opening_quoteInPoolRaw": 712204124430552,
+      "opening_quoteInPool_sol": 712204.124430552,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 73,
+      "pre_buy_count": 0,
+      "quoteMint": "8aqCjshR9ncDorxaaiMpZHFdvuZpXFzMWi8ZmkrFpump",
+      "signature": "483Ak2NDuLX5YnUJbQPzVFeXQusuvaU4Ak9L5ZaTpLHBstAGaf9cvcVKzhLorici3yiNiUxmewQ4mD44xmdpi6m6",
+      "source_hour": "2026-12-20_12",
+      "toPool": "4DbUq3FjAx2a7BtB2pD8uKBXq2P4coLdx4kT2AvApcxB",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 180
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483803710,
+      "canonical_id": "2928b4bf81b798430362b622c0adbbe6",
+      "complete_gate": false,
+      "createPool_line": 556612,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483803711,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "5b6b9d3ee342b956d71d1cd8abfe62f2",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 92,
+        "decision_size_sol": 0.0996,
+        "line": 556633,
+        "localTimestamp": 1797770177783,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1666210479880256e-07,
+        "observation_delta_ms": 92,
+        "pre_trade_quote_reserve_raw": 67433018368,
+        "pre_trade_quote_reserve_sol": 67.433018368,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2TyDmdZYpdRXUtc4QUipcX68zM3NeUr1GChKwA26gi6zAbqQHwAeCoNd915d8NrPzvJJgmkzBfEoDmcEwcYwULja",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770177,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 92
+      },
+      "first_observed_buy": {
+        "block": 483803711,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "5b6b9d3ee342b956d71d1cd8abfe62f2",
+        "line": 556633,
+        "localTimestamp": 1797770177783,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1666210479880256e-07,
+        "pre_trade_quote_reserve_raw": 67433018368,
+        "pre_trade_quote_reserve_sol": 67.433018368,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2TyDmdZYpdRXUtc4QUipcX68zM3NeUr1GChKwA26gi6zAbqQHwAeCoNd915d8NrPzvJJgmkzBfEoDmcEwcYwULja",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770177,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 92
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483803711,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "5b6b9d3ee342b956d71d1cd8abfe62f2",
+        "line": 556633,
+        "localTimestamp": 1797770177783,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.1666210479880256e-07,
+        "pre_trade_quote_reserve_raw": 67433018368,
+        "pre_trade_quote_reserve_sol": 67.433018368,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2TyDmdZYpdRXUtc4QUipcX68zM3NeUr1GChKwA26gi6zAbqQHwAeCoNd915d8NrPzvJJgmkzBfEoDmcEwcYwULja",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770177,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 92
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 556613,
+      "mint": "143niRedAVQZ8wyy4v4UU9r9AfGFkoK5Qf8UXv2fpump",
+      "opening_quoteInPoolRaw": 85017523683,
+      "opening_quoteInPool_sol": 85.017523683,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1858,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2X9SFgvSg4WUDb5yrdwuex3Ya7WDxBwwHmgrxAi387UohxCCegYgzuBiHvz6bQdh44o8boK4EU1kir6iNTsibtHS",
+      "source_hour": "2026-12-20_12",
+      "toPool": "ER1pwG4SvTiudFxACDpbckUWBF2K3D5LAauY9xtv7tM4",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 213
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483803765,
+      "canonical_id": "36f4c6a5103f71894e9b8a2d421794d9",
+      "complete_gate": false,
+      "createPool_line": 559441,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483803766,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "8a629363f3a1ad3f1080322e06883e08",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 46,
+        "decision_size_sol": 0.0996,
+        "line": 559453,
+        "localTimestamp": 1797770189805,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.4857272754478146e-07,
+        "observation_delta_ms": 46,
+        "pre_trade_quote_reserve_raw": 70652179140,
+        "pre_trade_quote_reserve_sol": 70.65217914,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "cc4VZaWPyKFiQV14kwcKEju4zG2k1q3MAgyK3X5nvUQ8DJUEA7cvFERTo7BnzGNySAQLfMwdbSHXjLKdhoM7LsT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770189,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 50
+      },
+      "first_observed_buy": {
+        "block": 483803766,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "8a629363f3a1ad3f1080322e06883e08",
+        "line": 559453,
+        "localTimestamp": 1797770189805,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.4857272754478146e-07,
+        "pre_trade_quote_reserve_raw": 70652179140,
+        "pre_trade_quote_reserve_sol": 70.65217914,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "cc4VZaWPyKFiQV14kwcKEju4zG2k1q3MAgyK3X5nvUQ8DJUEA7cvFERTo7BnzGNySAQLfMwdbSHXjLKdhoM7LsT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770189,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 50
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483803766,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "8a629363f3a1ad3f1080322e06883e08",
+        "line": 559453,
+        "localTimestamp": 1797770189805,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.4857272754478146e-07,
+        "pre_trade_quote_reserve_raw": 70652179140,
+        "pre_trade_quote_reserve_sol": 70.65217914,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "cc4VZaWPyKFiQV14kwcKEju4zG2k1q3MAgyK3X5nvUQ8DJUEA7cvFERTo7BnzGNySAQLfMwdbSHXjLKdhoM7LsT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770189,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 50
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 559442,
+      "mint": "CYXRRjeMVWUavmeyNdV9LSCe6iAybMp52ZvFbwY2pump",
+      "opening_quoteInPoolRaw": 88236684463,
+      "opening_quoteInPool_sol": 88.236684463,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 2561,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4eUUfP9B2ZA2tkrXdcaeYiKmVCxuRxuddMXUni38nywJ32Spn8DaebmMnKxUeaVWSimX55NjRoLb7Bc7XDP6g84v",
+      "source_hour": "2026-12-20_12",
+      "toPool": "4QADB598Bzunv5tPCGAx6REKGhNersaxAM4UFUzqGdog",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 196
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483804288,
+      "canonical_id": "d0af837891aeadb7d1386a6c825c5b59",
+      "complete_gate": false,
+      "createPool_line": 585460,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483804291,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            3
+          ],
+          "max": [
+            1,
+            3
+          ],
+          "min": [
+            1,
+            3
+          ]
+        },
+        "canonical_id": "ab834bf69ec46a61fcd62fafb570b815",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 521,
+        "decision_size_sol": 0.01,
+        "line": 585598,
+        "localTimestamp": 1797770303545,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.01,
+        "normalized_price_sol": 4.4398136860013573e-10,
+        "observation_delta_ms": 521,
+        "pre_trade_quote_reserve_raw": 96096716,
+        "pre_trade_quote_reserve_sol": 0.096096716,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3ocSoQ45TQ1NfZL6qdsK38z8k8mD4TvKRHZZ23soKBSXXh31PvXo1LDqUTUEWsJkrDZARPf1Ht5iswc8hemSFbSG",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770303,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000000,
+        "top_level_quote_amount_sol": 0.01,
+        "txIndex": 105
+      },
+      "first_observed_buy": {
+        "block": 483804289,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "b905c56c6365a1ab4ee145939da97717",
+        "line": 585467,
+        "localTimestamp": 1797770303088,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 5.717662714330352e-10,
+        "pre_trade_quote_reserve_raw": 111899659,
+        "pre_trade_quote_reserve_sol": 0.111899659,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "28Zi8M85KCE1hDKn5MFapdWcnyW2BFtnVGTwHBsPbijR8GbfHRgoUG8aYcwMrUm2pesSErtuAjVXoZjevKTDW6fq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770303,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 0
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483804289,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "b905c56c6365a1ab4ee145939da97717",
+        "line": 585467,
+        "localTimestamp": 1797770303088,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 5.717662714330352e-10,
+        "pre_trade_quote_reserve_raw": 111899659,
+        "pre_trade_quote_reserve_sol": 0.111899659,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "28Zi8M85KCE1hDKn5MFapdWcnyW2BFtnVGTwHBsPbijR8GbfHRgoUG8aYcwMrUm2pesSErtuAjVXoZjevKTDW6fq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770303,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 0
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 585461,
+      "mint": "G6G5DS1DTmaHvxqgSsYmK3Xno5DRrc8wLZFZ6yndpump",
+      "opening_quoteInPoolRaw": 111899659,
+      "opening_quoteInPool_sol": 0.111899659,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 50,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4A64zJpTfa8HPddMG4fhsC9RDxJF35M5gUego9DY5zrr2mwhdCNuq22GAnchad5bgvXcr1VhFo7K7P3MWAnZj5Xu",
+      "source_hour": "2026-12-20_12",
+      "toPool": "9cVFHDnNsR2eYSUQtrHVnyUCuTVU2GxXu2YTo5jzCy1r",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 149
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483804987,
+      "canonical_id": "50f60597c87d1afe20cdd929ffc99939",
+      "complete_gate": false,
+      "createPool_line": 619869,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483804987,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            11
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            11
+          ]
+        },
+        "canonical_id": "a2457db340f1654f51c34e6d2382296b",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1,
+        "decision_size_sol": 11.0,
+        "line": 619871,
+        "localTimestamp": 1797770454564,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.6889558764707616e-07,
+        "observation_delta_ms": 1,
+        "pre_trade_quote_reserve_raw": 67405952509,
+        "pre_trade_quote_reserve_sol": 67.405952509,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5nEFAm2jquWobcjcCCvMSCunPMsChcnqV61rbpPwvMTrjuthymm2Eh3jCH2HHD6QcHquPANB8FTvp8RtriY5MK9t",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770454,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 34
+      },
+      "first_observed_buy": {
+        "block": 483804987,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            11
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            11
+          ]
+        },
+        "canonical_id": "a2457db340f1654f51c34e6d2382296b",
+        "line": 619871,
+        "localTimestamp": 1797770454564,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.6889558764707616e-07,
+        "pre_trade_quote_reserve_raw": 67405952509,
+        "pre_trade_quote_reserve_sol": 67.405952509,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5nEFAm2jquWobcjcCCvMSCunPMsChcnqV61rbpPwvMTrjuthymm2Eh3jCH2HHD6QcHquPANB8FTvp8RtriY5MK9t",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770454,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 34
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483804987,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            11
+          ],
+          "max": [
+            9,
+            6
+          ],
+          "min": [
+            6,
+            11
+          ]
+        },
+        "canonical_id": "a2457db340f1654f51c34e6d2382296b",
+        "line": 619871,
+        "localTimestamp": 1797770454564,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 11.0,
+        "normalized_price_sol": 4.6889558764707616e-07,
+        "pre_trade_quote_reserve_raw": 67405952509,
+        "pre_trade_quote_reserve_sol": 67.405952509,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5nEFAm2jquWobcjcCCvMSCunPMsChcnqV61rbpPwvMTrjuthymm2Eh3jCH2HHD6QcHquPANB8FTvp8RtriY5MK9t",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770454,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 11000000000,
+        "top_level_quote_amount_sol": 11.0,
+        "txIndex": 34
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 619870,
+      "mint": "JC7zdTK1TtynkvT3qMwJ1LTM5hXuy4sCxRaMXnpt7dSr",
+      "opening_quoteInPoolRaw": 84990457820,
+      "opening_quoteInPool_sol": 84.99045782,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 4540,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "35aNCqQ5naTQdUgh9EHdzi6WXs4bRspnetrS1HPeiTzAnjALqaqUkWQ6GP8Axrr4bK4h2499ch3PvjKn5fK2ehkH",
+      "source_hour": "2026-12-20_12",
+      "toPool": "2Y1Qs2geCaP1pW1oqH5b6NJinMo36qshnrB9QQ619jX8",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 33
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483805402,
+      "canonical_id": "53235ffa747545744a5ce3a4a57ddaae",
+      "complete_gate": false,
+      "createPool_line": 642448,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483805408,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "ef1904d4ae70e10adeff22dc6aa29567",
+        "chain_delta_ms": 2000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1224,
+        "decision_size_sol": 2.501553469,
+        "line": 642681,
+        "localTimestamp": 1797770546367,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 2.501553469,
+        "normalized_price_sol": 5.557126896071979e-08,
+        "observation_delta_ms": 1224,
+        "pre_trade_quote_reserve_raw": 9306389464,
+        "pre_trade_quote_reserve_sol": 9.306389464,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5o7pS8Jzn9BVAtxTLrrqB48yDM9c4qQMxedwWYrSBnMoycQqooMDMPEbajEQeeu3oAJBQaJAEKARPYKyjuynbrEH",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770546,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 2501553469,
+        "top_level_quote_amount_sol": 2.501553469,
+        "txIndex": 95
+      },
+      "first_observed_buy": {
+        "block": 483805403,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "fd29011392e03b9d927cea7c1542a74d",
+        "line": 642457,
+        "localTimestamp": 1797770545220,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 4.677321228159907e-08,
+        "pre_trade_quote_reserve_raw": 9557480164,
+        "pre_trade_quote_reserve_sol": 9.557480164,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4UPEq7a5qaLSXdsanH7i7rLmwtEVNAKAhdEEFkngs8b6oRyJiSRWaJB3i8QWagkJgEnDLwguKotUFEUTwnjXGF73",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770545,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 22
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483805403,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "fd29011392e03b9d927cea7c1542a74d",
+        "line": 642457,
+        "localTimestamp": 1797770545220,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 4.677321228159907e-08,
+        "pre_trade_quote_reserve_raw": 9557480164,
+        "pre_trade_quote_reserve_sol": 9.557480164,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4UPEq7a5qaLSXdsanH7i7rLmwtEVNAKAhdEEFkngs8b6oRyJiSRWaJB3i8QWagkJgEnDLwguKotUFEUTwnjXGF73",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770545,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 22
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 642449,
+      "mint": "GuqAzLHipGLbZymMU9kTsbzyZsShy1fkujk7zqYSpump",
+      "opening_quoteInPoolRaw": 9557480164,
+      "opening_quoteInPool_sol": 9.557480164,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 651,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5Z3i9RMq3bna8G81bonGdBqU1iUBmYHuyEJpKFDscvxPeVvGWheGM2ygUaenVh87ioh6ms4mnA4WeK2egnw2UjLC",
+      "source_hour": "2026-12-20_12",
+      "toPool": "EcGf8FRx8aZJigLPqJ2gy9Hir5BnKWqEUgXgWk6A1Dub",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 173
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483806510,
+      "canonical_id": "746fdb2c1e193685d50ad5de382bbec0",
+      "complete_gate": false,
+      "createPool_line": 694988,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483806521,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "90c3f356297ef07ae5a779b8db0087cb",
+        "chain_delta_ms": 3000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 2667,
+        "decision_size_sol": 0.453432351,
+        "line": 695592,
+        "localTimestamp": 1797770783716,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.453432351,
+        "normalized_price_sol": 1.7247520671254065e-08,
+        "observation_delta_ms": 2667,
+        "pre_trade_quote_reserve_raw": 4017844402,
+        "pre_trade_quote_reserve_sol": 4.017844402,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4UA67QuUJBam7GFrDJjTLQhjSm1a29RfQQnnVYEbrkwspgjXjzrBFRRnYt1jz7GKjfAb48uZAv6f1WV1piEgweEU",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770783,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 453432351,
+        "top_level_quote_amount_sol": 0.453432351,
+        "txIndex": 38
+      },
+      "first_observed_buy": {
+        "block": 483806510,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "209b41dad50513bcac9120b992ed6989",
+        "line": 694997,
+        "localTimestamp": 1797770781083,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 2.4534819144097546e-08,
+        "pre_trade_quote_reserve_raw": 5013333876,
+        "pre_trade_quote_reserve_sol": 5.013333876,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4e29CpBPMuP8ZXyNvTHm1tqjTHsZGNAQVaJMRkdwB34bUhU8gJ7CYgx5kmctgDMt21SMpS7JzV2aRWp597EjkuSS",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770780,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 111
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483806510,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "209b41dad50513bcac9120b992ed6989",
+        "line": 694997,
+        "localTimestamp": 1797770781083,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 2.4534819144097546e-08,
+        "pre_trade_quote_reserve_raw": 5013333876,
+        "pre_trade_quote_reserve_sol": 5.013333876,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "4e29CpBPMuP8ZXyNvTHm1tqjTHsZGNAQVaJMRkdwB34bUhU8gJ7CYgx5kmctgDMt21SMpS7JzV2aRWp597EjkuSS",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770780,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 111
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 694989,
+      "mint": "EJtARKWm7ywFQjPfZWs5hQihVeQaJXhcXMEA69XBpump",
+      "opening_quoteInPoolRaw": 5013333876,
+      "opening_quoteInPool_sol": 5.013333876,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 235,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5kDxURrYU3Di1BV2BxiyruMM3NcB9ESUJpAvETPyf87Cr4xPEFnYETkQsRt1mAtLiDXA76vxyfG6FJbr7MCyBd1C",
+      "source_hour": "2026-12-20_12",
+      "toPool": "BCaPA9WaS3viDrKtJZsNw58PFdB1BrcTMXPrzKjZb8uc",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 69
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483807386,
+      "canonical_id": "76655f9560b653b8b44615fd2b369b27",
+      "complete_gate": false,
+      "createPool_line": 739544,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483807386,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "edd1763709f5f2ff6b1f57d0f7021678",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1,
+        "decision_size_sol": 12.989877809,
+        "line": 739547,
+        "localTimestamp": 1797770970531,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "observation_delta_ms": 1,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5XwU37tqDAtZ4LqqBhB967HxfhwPEWzxuh6xb3nRWDej7bGEzoX4Pot1ukqCxJeZXKgDfC9fsxGfgM6Wso3gYwwj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770970,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 46
+      },
+      "first_observed_buy": {
+        "block": 483807386,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "edd1763709f5f2ff6b1f57d0f7021678",
+        "line": 739547,
+        "localTimestamp": 1797770970531,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5XwU37tqDAtZ4LqqBhB967HxfhwPEWzxuh6xb3nRWDej7bGEzoX4Pot1ukqCxJeZXKgDfC9fsxGfgM6Wso3gYwwj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770970,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 46
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483807386,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "edd1763709f5f2ff6b1f57d0f7021678",
+        "line": 739547,
+        "localTimestamp": 1797770970531,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5XwU37tqDAtZ4LqqBhB967HxfhwPEWzxuh6xb3nRWDej7bGEzoX4Pot1ukqCxJeZXKgDfC9fsxGfgM6Wso3gYwwj",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797770970,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 46
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 739545,
+      "mint": "KWQUDd1d2MxmJiyu1sv7LG7J4rT93iPQGDJZZAtpump",
+      "opening_quoteInPoolRaw": 84990359056,
+      "opening_quoteInPool_sol": 84.990359056,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1573,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "3xfkh8YS9NYdNKDzdNTG2kgcHyyd7KAJPL5ZUyMHDLLLu8XLqqi8wQe8XwQXsm32v2XiWWErHcKYbsRDFrS82FGq",
+      "source_hour": "2026-12-20_12",
+      "toPool": "FduSZznSYEZptcjn8peQf69Pe13hixFx2cqvjKFsgzDf",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 45
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483808292,
+      "canonical_id": "e284b118840cbc0e5ca9c769458826f2",
+      "complete_gate": false,
+      "createPool_line": 789441,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_min_notional_qualified_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483808293,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "ecd9037a2307c742bad9364f83cddf39",
+        "line": 789448,
+        "localTimestamp": 1797771165161,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 8.361723446173068e-11,
+        "pre_trade_quote_reserve_raw": 12148545,
+        "pre_trade_quote_reserve_sol": 0.012148545,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "48LP4UqYqr7GGxa4VVLAMkk6SixH2fq4DsMoFBdACXXoKSKkBLtz7vm3Q5TvYjYZrHJ2JkrsKtDKauKoTEsf2km1",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771165,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 12
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483808293,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "ecd9037a2307c742bad9364f83cddf39",
+        "line": 789448,
+        "localTimestamp": 1797771165161,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 8.361723446173068e-11,
+        "pre_trade_quote_reserve_raw": 12148545,
+        "pre_trade_quote_reserve_sol": 0.012148545,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "48LP4UqYqr7GGxa4VVLAMkk6SixH2fq4DsMoFBdACXXoKSKkBLtz7vm3Q5TvYjYZrHJ2JkrsKtDKauKoTEsf2km1",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771165,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 12
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 789442,
+      "mint": "4LHdhtkosPec6Nu3fLqeqKv86iMusg4nNmTKAK2uvoyJ",
+      "opening_quoteInPoolRaw": 12148545,
+      "opening_quoteInPool_sol": 0.012148545,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 68,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "3NuWyRPJhX9bLz4qTArRbfGTHBq3AiVRzvnyajX6YqXoJFVAVyBJV9PG9npQsxMAEky5oXFKnqfs6cnizc9rAa8P",
+      "source_hour": "2026-12-20_12",
+      "toPool": "GZdqn3UfuEU2dbUNDP56pM4AAVNGK5oeb7ucYEeEKUN8",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 203
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483808320,
+      "canonical_id": "91e98365d24dea6ec44007a58e351ccd",
+      "complete_gate": false,
+      "createPool_line": 790888,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483808320,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            3,
+            11
+          ],
+          "max": [
+            3,
+            11
+          ],
+          "min": [
+            3,
+            11
+          ]
+        },
+        "canonical_id": "5c9c3e9fb56895e7049682d0741c8ca8",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 126,
+        "decision_size_sol": 0.095289379,
+        "line": 790961,
+        "localTimestamp": 1797771171059,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.095289379,
+        "normalized_price_sol": 1.747420584479715e-09,
+        "observation_delta_ms": 126,
+        "pre_trade_quote_reserve_raw": 266172181,
+        "pre_trade_quote_reserve_sol": 0.266172181,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2bLRpBWMvMSBHunYA4zqox2z1nm1zg4c5Ny9CTZf6FbgBXMt1E7PMf5BgdhCtmKwcWSKxGVBqcJsoQDMiyZjh7yT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771170,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 95289379,
+        "top_level_quote_amount_sol": 0.095289379,
+        "txIndex": 255
+      },
+      "first_observed_buy": {
+        "block": 483808320,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "c1882553eaaa9afbb9c31a720fd6a57a",
+        "line": 790949,
+        "localTimestamp": 1797771171054,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 1.3026044272875769e-09,
+        "pre_trade_quote_reserve_raw": 266112181,
+        "pre_trade_quote_reserve_sol": 0.266112181,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2svsnGmNdyJrdgBp5dN6bgL8pkaaef3T7dXcFtY8kshahnmJSAJATug56JFFcSe2RUgADns5vyLyfS3rigeKheA3",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771170,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 230
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483808320,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            5,
+            2
+          ],
+          "max": [
+            5,
+            2
+          ],
+          "min": [
+            5,
+            2
+          ]
+        },
+        "canonical_id": "c1882553eaaa9afbb9c31a720fd6a57a",
+        "line": 790949,
+        "localTimestamp": 1797771171054,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 6e-05,
+        "normalized_price_sol": 1.3026044272875769e-09,
+        "pre_trade_quote_reserve_raw": 266112181,
+        "pre_trade_quote_reserve_sol": 0.266112181,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2svsnGmNdyJrdgBp5dN6bgL8pkaaef3T7dXcFtY8kshahnmJSAJATug56JFFcSe2RUgADns5vyLyfS3rigeKheA3",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771170,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 60000,
+        "top_level_quote_amount_sol": 6e-05,
+        "txIndex": 230
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 790889,
+      "mint": "DsJ3oDhzY6Y1jC8CTNZa6evRHUkrz1HHo22H6HF2knJv",
+      "opening_quoteInPoolRaw": 266112181,
+      "opening_quoteInPool_sol": 0.266112181,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 203,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "2vSjdaAwHRqyGPrZQvxXGRQQun9Wzdo32oHwhPrDS95KB31dBkNWXWaDsJrpxAYot8oLgV95BWVU3emexpe1D6AD",
+      "source_hour": "2026-12-20_12",
+      "toPool": "73bvYZpQ1K1Mwyt8tvC6W1unbGfW1UdnwyKo1zi8mJzL",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 44
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483808332,
+      "canonical_id": "98e295f09ca74200fb2092c17b9c8ff6",
+      "complete_gate": false,
+      "createPool_line": 791587,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483808336,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "6d703058f844a6383e1a318703b6bfed",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 973,
+        "decision_size_sol": 0.697396847,
+        "line": 791817,
+        "localTimestamp": 1797771174378,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.697396847,
+        "normalized_price_sol": 3.134056311754841e-08,
+        "observation_delta_ms": 973,
+        "pre_trade_quote_reserve_raw": 6629261822,
+        "pre_trade_quote_reserve_sol": 6.629261822,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "YpSU12vzMkNkCuXipZr2pMJJmR5F4qov8wVbFvDDZ84qH63sbytdHmCPSW8JRqo6YtLhfC3RVNaSHBLsf5KGGQx",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771174,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 697396847,
+        "top_level_quote_amount_sol": 0.697396847,
+        "txIndex": 264
+      },
+      "first_observed_buy": {
+        "block": 483808333,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "905589d3f28446253190fa3c32d7e337",
+        "line": 791618,
+        "localTimestamp": 1797771173509,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 3.6659250543906144e-08,
+        "pre_trade_quote_reserve_raw": 7490154188,
+        "pre_trade_quote_reserve_sol": 7.490154188,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3xgFHZgePnNAcsaEriZf8YLVTxGugmA1DJrgWrU2fDUMweTjXmJQFxhGFhGVxcenmmHD8nLcyMK1Fe5LNb6dhzZf",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771173,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 28
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483808333,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            2
+          ],
+          "max": [
+            6,
+            2
+          ],
+          "min": [
+            6,
+            2
+          ]
+        },
+        "canonical_id": "905589d3f28446253190fa3c32d7e337",
+        "line": 791618,
+        "localTimestamp": 1797771173509,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.001,
+        "normalized_price_sol": 3.6659250543906144e-08,
+        "pre_trade_quote_reserve_raw": 7490154188,
+        "pre_trade_quote_reserve_sol": 7.490154188,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3xgFHZgePnNAcsaEriZf8YLVTxGugmA1DJrgWrU2fDUMweTjXmJQFxhGFhGVxcenmmHD8nLcyMK1Fe5LNb6dhzZf",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771173,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 1000000,
+        "top_level_quote_amount_sol": 0.001,
+        "txIndex": 28
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 791588,
+      "mint": "8LtyLy3Hv5fqLzU3xtTp2ZirThHPvcjQK3ytrrF4pump",
+      "opening_quoteInPoolRaw": 7490154188,
+      "opening_quoteInPool_sol": 7.490154188,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 275,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4966DU2fwc5QpfGGVUZx9niUUFLpAKJyy5TfFpbDMxXHXY2hhAnhjHMGcnfGrkbjJiTEq4SPpNc1G9bZgkqMzNtc",
+      "source_hour": "2026-12-20_12",
+      "toPool": "7yKrMRpPRAR8pwtQqSYnnqtDnXEHoHGVTkhoxa7yixKZ",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 171
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483808369,
+      "canonical_id": "e49feac76c889c6a991d3cae42843ef5",
+      "complete_gate": false,
+      "createPool_line": 793522,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "migration_gate_failed",
+        "deadline_exceeded",
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483808375,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            0,
+            3
+          ],
+          "max": [
+            0,
+            3
+          ],
+          "min": [
+            0,
+            3
+          ]
+        },
+        "canonical_id": "8d8697fdf4b9790f4f4ddcf214f1c08e",
+        "chain_delta_ms": 1000,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1225,
+        "decision_size_sol": 0.01,
+        "line": 793832,
+        "localTimestamp": 1797771182878,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.01,
+        "normalized_price_sol": 6.827254731405139e-10,
+        "observation_delta_ms": 1225,
+        "pre_trade_quote_reserve_raw": 135017263,
+        "pre_trade_quote_reserve_sol": 0.135017263,
+        "pre_trade_reserve_ge30": false,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3RGqw28mYgMqEDuLV3bb3iK1rcyNCVbP1VRqZ1o9eUSVYgWYeLrUkuyMv8LAmCF3ihWLTP9jCyk5FyXoU93CQL6m",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771182,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000000,
+        "top_level_quote_amount_sol": 0.01,
+        "txIndex": 221
+      },
+      "first_observed_buy": {
+        "block": 483808370,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "f63e07e5d2d211b86279319626f5ce10",
+        "line": 793527,
+        "localTimestamp": 1797771181717,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 7.094449602096267e-10,
+        "pre_trade_quote_reserve_raw": 140033695,
+        "pre_trade_quote_reserve_sol": 0.140033695,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2DeQimgepHY7yy9ap97VfpgHVsYKKaupueiVpoTuwKSHysGHPDv9aXMPyNJrPf4d6bFwsBArdinMvTBqDqbNZcxT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771181,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 9
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483808370,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            6,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ],
+          "min": [
+            6,
+            5
+          ]
+        },
+        "canonical_id": "f63e07e5d2d211b86279319626f5ce10",
+        "line": 793527,
+        "localTimestamp": 1797771181717,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.005,
+        "normalized_price_sol": 7.094449602096267e-10,
+        "pre_trade_quote_reserve_raw": 140033695,
+        "pre_trade_quote_reserve_sol": 0.140033695,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "2DeQimgepHY7yy9ap97VfpgHVsYKKaupueiVpoTuwKSHysGHPDv9aXMPyNJrPf4d6bFwsBArdinMvTBqDqbNZcxT",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771181,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 5000000,
+        "top_level_quote_amount_sol": 0.005,
+        "txIndex": 9
+      },
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": false,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 793523,
+      "mint": "5zcLwT7A1Fq9c3Vy97qMmNZJtJn3RkspjgFtkLcvpump",
+      "opening_quoteInPoolRaw": 140033695,
+      "opening_quoteInPool_sol": 0.140033695,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 73,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4nVRM5UFWSLW8LQrYwqZLpYHwRZG3bpXKF98JqZK8HeZRfh2YkYwpyMK58rXoXkVDtgzToM9xV9YWeG2GSxfPKW3",
+      "source_hour": "2026-12-20_12",
+      "toPool": "D1k9rR9EKxQTPHXP8SwkW7YKDYsJq9Ea8JPWXv7otD2Q",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 157
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483808551,
+      "canonical_id": "a402e36b0e72e778b22241dd18860f98",
+      "complete_gate": false,
+      "createPool_line": 802969,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483808551,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            11
+          ],
+          "max": [
+            1,
+            11
+          ],
+          "min": [
+            1,
+            11
+          ]
+        },
+        "canonical_id": "06df57c1d4d46d28a589876232668fcd",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 20,
+        "decision_size_sol": 0.0996,
+        "line": 802980,
+        "localTimestamp": 1797771221127,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.5651897079724354e-07,
+        "observation_delta_ms": 20,
+        "pre_trade_quote_reserve_raw": 71430716580,
+        "pre_trade_quote_reserve_sol": 71.43071658,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "J86H8Fwd1su7SRqfo7XSJQatxDFyUo5TzzoMsyDPnas35dKSfRXWQHYugcVSPZBR2XKkJTRoN6RKpXiL8kxjowy",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771220,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 220
+      },
+      "first_observed_buy": {
+        "block": 483808551,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            11
+          ],
+          "max": [
+            1,
+            11
+          ],
+          "min": [
+            1,
+            11
+          ]
+        },
+        "canonical_id": "06df57c1d4d46d28a589876232668fcd",
+        "line": 802980,
+        "localTimestamp": 1797771221127,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.5651897079724354e-07,
+        "pre_trade_quote_reserve_raw": 71430716580,
+        "pre_trade_quote_reserve_sol": 71.43071658,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "J86H8Fwd1su7SRqfo7XSJQatxDFyUo5TzzoMsyDPnas35dKSfRXWQHYugcVSPZBR2XKkJTRoN6RKpXiL8kxjowy",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771220,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 220
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483808551,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            1,
+            11
+          ],
+          "max": [
+            1,
+            11
+          ],
+          "min": [
+            1,
+            11
+          ]
+        },
+        "canonical_id": "06df57c1d4d46d28a589876232668fcd",
+        "line": 802980,
+        "localTimestamp": 1797771221127,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.5651897079724354e-07,
+        "pre_trade_quote_reserve_raw": 71430716580,
+        "pre_trade_quote_reserve_sol": 71.43071658,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "J86H8Fwd1su7SRqfo7XSJQatxDFyUo5TzzoMsyDPnas35dKSfRXWQHYugcVSPZBR2XKkJTRoN6RKpXiL8kxjowy",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771220,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98418971,
+        "top_level_quote_amount_sol": 0.098418971,
+        "txIndex": 220
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 802970,
+      "mint": "NA3R9DSr1h7Q6Tmq1aZeRToDiDQLF8uvTy1x43ppump",
+      "opening_quoteInPoolRaw": 89015221902,
+      "opening_quoteInPool_sol": 89.015221902,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 2524,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5YpqqmnikVimxDkuXuB2PRiUos3Bk4zgXuaejjj8Bi5kSKZG5b4vjpjqtXpMhXA3EyepedAeA64yVYXZgc5VDEg4",
+      "source_hour": "2026-12-20_12",
+      "toPool": "GSHv5h8sBcuUNuaaK9hAqK6NuwbTnbeohLjzPRPZfNZr",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 136
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483809235,
+      "canonical_id": "3653e55b7486e0def3ca969d126eaa6c",
+      "complete_gate": false,
+      "createPool_line": 840618,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_large"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483809235,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "51f7719eba74755236fd52591a40a2ad",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 1,
+        "decision_size_sol": 12.989877809,
+        "line": 840622,
+        "localTimestamp": 1797771369156,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "observation_delta_ms": 1,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5yP2xdUhK6GByuZVn2261akxfMdi4Ph9kwUs3C2uUbgKNsSJwSHCxGDwDkVDXoUXcqLMhNZccsdzn1jJix7jotYD",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771369,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 43
+      },
+      "first_observed_buy": {
+        "block": 483809235,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "51f7719eba74755236fd52591a40a2ad",
+        "line": 840622,
+        "localTimestamp": 1797771369156,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5yP2xdUhK6GByuZVn2261akxfMdi4Ph9kwUs3C2uUbgKNsSJwSHCxGDwDkVDXoUXcqLMhNZccsdzn1jJix7jotYD",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771369,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 43
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483809235,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            4,
+            11
+          ],
+          "max": [
+            7,
+            6
+          ],
+          "min": [
+            4,
+            11
+          ]
+        },
+        "canonical_id": "51f7719eba74755236fd52591a40a2ad",
+        "line": 840622,
+        "localTimestamp": 1797771369156,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 12.989877809,
+        "normalized_price_sol": 4.785120719974418e-07,
+        "pre_trade_quote_reserve_raw": 67405853768,
+        "pre_trade_quote_reserve_sol": 67.405853768,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "5yP2xdUhK6GByuZVn2261akxfMdi4Ph9kwUs3C2uUbgKNsSJwSHCxGDwDkVDXoUXcqLMhNZccsdzn1jJix7jotYD",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771369,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 12989877809,
+        "top_level_quote_amount_sol": 12.989877809,
+        "txIndex": 43
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 840619,
+      "mint": "6zNMdvoBsZqF9opP7zKFXSwxac2miQBdw42i7AM3pump",
+      "opening_quoteInPoolRaw": 84990359056,
+      "opening_quoteInPool_sol": 84.990359056,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1058,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "5KZjAGaouqHjxQpgiBuvrLYEuCHum92qLoTwTAYubyhVUuSWqfDa3YMAA555d5fXScySpLqBXq2nCAfpawU65x7f",
+      "source_hour": "2026-12-20_12",
+      "toPool": "3BCGT56JJvTyEZjTTwLpxxhkGFw6hnH7WfoXCVUD7peW",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 42
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483809486,
+      "canonical_id": "f2d37c50fd59c17dad33506984318676",
+      "complete_gate": false,
+      "createPool_line": 854276,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "no_valid_wsol_buy"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": null,
+      "first_observed_buy": {
+        "block": 483809489,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            2
+          ],
+          "max": [
+            2,
+            2
+          ],
+          "min": [
+            2,
+            2
+          ]
+        },
+        "canonical_id": "ca62031c4c22437dc0a78edb07f0739a",
+        "line": 854493,
+        "localTimestamp": 1797771424515,
+        "normalization_status": "unsupported_non_wsol_quote",
+        "normalized_action": null,
+        "normalized_notional_sol": null,
+        "normalized_price_sol": null,
+        "pre_trade_quote_reserve_raw": 39701171017366,
+        "pre_trade_quote_reserve_sol": 39701.171017366,
+        "quoteMint": "oQZM44fUc32JX2Mxv9wQKc22ndu1Ak2AhZ8zF1ipump",
+        "signature": "22teetPs9PwTRSzzPtsB97F5yMXNj7es6c5gdobVk7UaSs2uVeV4sGapgdQLcc3sBxkU6Hy6wAxL3rENHZ4gi3Jq",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771424,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 427305064070,
+        "top_level_quote_amount_sol": null,
+        "txIndex": 97
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": null,
+      "gate_ok": false,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": false,
+      "latency_clock": "observation_proxy",
+      "line": 854277,
+      "mint": "2t2Tn1Y9cR2SRDcGH3uvyye3f5PxeKrqA5sAmq3kpump",
+      "opening_quoteInPoolRaw": 49923780205655,
+      "opening_quoteInPool_sol": 49923.780205655,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 19,
+      "pre_buy_count": 0,
+      "quoteMint": "oQZM44fUc32JX2Mxv9wQKc22ndu1Ak2AhZ8zF1ipump",
+      "signature": "2pbUPwFvhcUfBDtZL1Ryq98p4ppA4eRkMssPUagHVawP4zBofZJ7K2kKAdiJ38KdEvfoNszD85gx8LMUAR3wTLve",
+      "source_hour": "2026-12-20_12",
+      "toPool": "7dFA9q14SQhg9K2AoJ3XHmk8qd8f3mH6mtiHaq7VHV16",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 216
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483809505,
+      "canonical_id": "e7d3230564fa1fb3fb77af32b0e1f1a8",
+      "complete_gate": false,
+      "createPool_line": 855410,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "first_print_too_small"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483809505,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "6729f33826cd6ff8995c487edbf3ef69",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 3,
+        "decision_size_sol": 0.0996,
+        "line": 855417,
+        "localTimestamp": 1797771427860,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.215443818743207e-07,
+        "observation_delta_ms": 3,
+        "pre_trade_quote_reserve_raw": 67929955258,
+        "pre_trade_quote_reserve_sol": 67.929955258,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "391paMojzGLpHjDoX7123cXdMhLB4L23hWXZJLrbZkX1dsfMvezkLH6tw3bfsnPBAZQUGRgdmv9mfeaBeQy2Tfrp",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771427,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 113
+      },
+      "first_observed_buy": {
+        "block": 483809505,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "6729f33826cd6ff8995c487edbf3ef69",
+        "line": 855417,
+        "localTimestamp": 1797771427860,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.215443818743207e-07,
+        "pre_trade_quote_reserve_raw": 67929955258,
+        "pre_trade_quote_reserve_sol": 67.929955258,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "391paMojzGLpHjDoX7123cXdMhLB4L23hWXZJLrbZkX1dsfMvezkLH6tw3bfsnPBAZQUGRgdmv9mfeaBeQy2Tfrp",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771427,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 113
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483809505,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            2,
+            11
+          ],
+          "max": [
+            2,
+            11
+          ],
+          "min": [
+            2,
+            11
+          ]
+        },
+        "canonical_id": "6729f33826cd6ff8995c487edbf3ef69",
+        "line": 855417,
+        "localTimestamp": 1797771427860,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 0.0996,
+        "normalized_price_sol": 4.215443818743207e-07,
+        "pre_trade_quote_reserve_raw": 67929955258,
+        "pre_trade_quote_reserve_sol": 67.929955258,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "391paMojzGLpHjDoX7123cXdMhLB4L23hWXZJLrbZkX1dsfMvezkLH6tw3bfsnPBAZQUGRgdmv9mfeaBeQy2Tfrp",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771427,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 98370368,
+        "top_level_quote_amount_sol": 0.098370368,
+        "txIndex": 113
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 855411,
+      "mint": "H766owCsEfFHdxipKz92ap5c9tweBfJqsHgx3VqLpump",
+      "opening_quoteInPoolRaw": 85514460570,
+      "opening_quoteInPool_sol": 85.51446057,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 1377,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "25Y1wuNJrDGs1rfXb8FEzUF2nrQwAu7KrqUkfdD3gmmcbpEc7DXdWrNGfVkQYRCWXCqKERgeb2dn5YdBmpMWgxhE",
+      "source_hour": "2026-12-20_12",
+      "toPool": "GG9YavwM2ndD8UoJGjXJQaaTRTKf4TgUbgYeYpzTzV3V",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 57
+    },
+    {
+      "ambiguous_reorg_buy_count": 0,
+      "ambiguous_same_tx_buy_count": 0,
+      "block": 483810260,
+      "canonical_id": "2836e6363e6fc8d3114da919f47bb6cc",
+      "complete_gate": false,
+      "createPool_line": 897138,
+      "createPool_match_status": "exact_one",
+      "decision_rejection_reasons": [
+        "deadline_exceeded"
+      ],
+      "eligible_with_buy_reserve_ge30": false,
+      "first_min_notional_buy": {
+        "block": 483810264,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            3,
+            3
+          ],
+          "max": [
+            3,
+            3
+          ],
+          "min": [
+            3,
+            3
+          ]
+        },
+        "canonical_id": "92ffaf09cfaf3aa69485e24d7c148e25",
+        "chain_delta_ms": 0,
+        "complete_gate": false,
+        "deadline_clock": "observation_proxy",
+        "deadline_delta_ms": 959,
+        "decision_size_sol": 2.5,
+        "line": 897327,
+        "localTimestamp": 1797771595361,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 2.5,
+        "normalized_price_sol": 2.6647417591039814e-07,
+        "observation_delta_ms": 959,
+        "pre_trade_quote_reserve_raw": 49364350305,
+        "pre_trade_quote_reserve_sol": 49.364350305,
+        "pre_trade_reserve_ge30": true,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "3zTN6nAWAjUh36nkCLQVmEbut78ioT3zcTN1cmRfkKNpaznXrEJQHTGv9foDM7xvuAGCtsLJ2yS1nmaayLaDqG2H",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771594,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 2500000000,
+        "top_level_quote_amount_sol": 2.5,
+        "txIndex": 182
+      },
+      "first_observed_buy": {
+        "block": 483810261,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            10,
+            3
+          ],
+          "max": [
+            10,
+            3
+          ],
+          "min": [
+            10,
+            3
+          ]
+        },
+        "canonical_id": "dfee78f2799e8f00a2ae5201d45bfe37",
+        "line": 897214,
+        "localTimestamp": 1797771594647,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1e-05,
+        "normalized_price_sol": 4.646736288096907e-07,
+        "pre_trade_quote_reserve_raw": 72265382286,
+        "pre_trade_quote_reserve_sol": 72.265382286,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "GDLMW7HnATC3oj7YEPsJkYXzcowPsU7wgug79jPtp1GK4ukQJ1ToHS8grmGLotzknrvxNTDFUZiFbAe8nVBT3pc",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771594,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000,
+        "top_level_quote_amount_sol": 1e-05,
+        "txIndex": 200
+      },
+      "first_qual_line_vs_chain_time_disagreement": false,
+      "first_qual_line_vs_observation_time_disagreement": false,
+      "first_valid_wsol_buy": {
+        "block": 483810261,
+        "breakdown_positions": {
+          "all_entries_have_instruction_indexes": true,
+          "first": [
+            10,
+            3
+          ],
+          "max": [
+            10,
+            3
+          ],
+          "min": [
+            10,
+            3
+          ]
+        },
+        "canonical_id": "dfee78f2799e8f00a2ae5201d45bfe37",
+        "line": 897214,
+        "localTimestamp": 1797771594647,
+        "normalization_status": "ok",
+        "normalized_action": "buy",
+        "normalized_notional_sol": 1e-05,
+        "normalized_price_sol": 4.646736288096907e-07,
+        "pre_trade_quote_reserve_raw": 72265382286,
+        "pre_trade_quote_reserve_sol": 72.265382286,
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "signature": "GDLMW7HnATC3oj7YEPsJkYXzcowPsU7wgug79jPtp1GK4ukQJ1ToHS8grmGLotzknrvxNTDFUZiFbAe8nVBT3pc",
+        "source_hour": "2026-12-20_12",
+        "timestamp": 1797771594,
+        "top_level_action": "buy",
+        "top_level_quote_amount_raw": 10000,
+        "top_level_quote_amount_sol": 1e-05,
+        "txIndex": 200
+      },
+      "gate_ok": true,
+      "gate_opening_reserve_ge30": true,
+      "gate_opening_reserve_valid": true,
+      "gate_wsol": true,
+      "latency_clock": "observation_proxy",
+      "line": 897139,
+      "mint": "GbXQrgXqt7HApdJGAm18RGWWjjDzYmXQ7vxkRMpF33o1",
+      "opening_quoteInPoolRaw": 89849888239,
+      "opening_quoteInPool_sol": 89.849888239,
+      "ordering_disagreement_count": 0,
+      "post_buy_count": 39,
+      "pre_buy_count": 0,
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "signature": "4raP2GuM7h5UPHhN6uZC8bV44onZ19K5N63snzc5LXfHYwMCH8NhvQz899PQBxtGXsDetaCMNuT9pExRZ4wNV9D7",
+      "source_hour": "2026-12-20_12",
+      "toPool": "1Hc2X3oQtPgCiyRvsHNuhYvM9AB98gbSnPWHe8xuej7",
+      "toProtocol": "PUMPSWAP",
+      "txIndex": 279
+    }
+  ],
+  "hour": "2026-12-20_12",
+  "pipeline": "stage1_v1",
+  "rejection_reason_counts": {
+    "deadline_exceeded": 18,
+    "first_print_too_large": 7,
+    "first_print_too_small": 21,
+    "migration_gate_failed": 15,
+    "no_min_notional_qualified_buy": 2,
+    "no_valid_wsol_buy": 4
+  },
+  "schema_version": "stage1_migrations_v1",
+  "selection_rules": {
+    "deadline_clock": "observation_proxy",
+    "entry_deadline_ms": 150,
+    "max_first_print_sol": 10.0,
+    "min_first_print_sol": 0.5,
+    "min_liquidity_sol": 30.0,
+    "min_notional_sol": 0.01
+  },
+  "summary": {
+    "complete_gate_accept": 1,
+    "createPool_match_exact_one": 40,
+    "duplicate_createPool_rows_excluded": 0,
+    "duplicate_migration_rows_excluded": 0,
+    "duplicate_pumpswap_buy_rows_excluded": 0,
+    "first_min_notional_buy_none": 6,
+    "first_min_notional_buy_present": 34,
+    "first_observed_buy_present": 40,
+    "first_qual_differs_from_first_observed": 17,
+    "first_qual_differs_from_first_valid_wsol": 17,
+    "first_valid_wsol_buy_none": 4,
+    "first_valid_wsol_buy_present": 36,
+    "gate_eligible_migrations": 19,
+    "gate_has_qual_buy": 19,
+    "gate_non_wsol": 4,
+    "gate_opening_reserve_ge30": 22,
+    "gate_opening_reserve_lt_30sol": 18,
+    "gate_wsol": 36,
+    "migrations_total": 40,
+    "post_stream_buy_present_migrations": 40,
+    "qual_buy_reserve_ge30": 19,
+    "qual_buy_reserve_lt_30sol": 15,
+    "qual_different_chain_second": 11,
+    "qual_outside_deadline": 18,
+    "qual_same_chain_second": 23,
+    "qual_within_deadline": 16
+  }
+}

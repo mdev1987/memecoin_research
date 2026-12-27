@@ -1,5 +1,5 @@
 project: memecoin_research
-status: stage_1_sample_verified_full_history_pending
+status: stage_1_1_contract_corrected_progressive_validation_pending
 
 sources:
   primary:
@@ -37,7 +37,12 @@ candles:
     - 15m
   completed_only: true
   missing_data_policy: do_not_fabricate
-  invalid_trade_policy: exclude_from_ohlc
+  invalid_trade_policy: quarantine_affected_minute_as_missing
+  quarantined_trade_policy: affected_pool_mint_minute_is_missing
+  no_trade_policy: carry_previous_valid_close_zero_volume_ema_hold
+  missing_values_policy: null_ohlc_volume_invalidate_ema_propagate_derived
+  canonical_swap_order: block_txIndex_ixIndex_innerIndex_breakdown_index
+  timestamp_resolution: second
 
 statuses:
   - valid
@@ -49,6 +54,16 @@ normalization:
   preserve_raw_fields: true
   quarantine_ambiguous: true
   reserve_validation_required: true
+  preserve_actual_and_virtual_reserves_independently: true
+  never_substitute_virtual_for_actual_reserves: true
+  preserve_individual_pumpswap_breakdown_swaps: true
+  swap_identity_fields:
+    - signature
+    - ixIndex
+    - innerIndex
+    - breakdown_index
+  separate_pool_price_and_trader_execution_price: true
+  reorg_policy: retain_later_block_mark_reorg_related_quarantine_conflicts
 
 liquidity:
   min_pool_wsol_sol: 10.0

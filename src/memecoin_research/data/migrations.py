@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import Any
 
 from .io import iter_zstd_json
-from .normalize import parse_raw_int
+from .normalize import infer_token_decimals, is_number, parse_raw_int
+from .validate import decode_base58
 
 WSOL = "So11111111111111111111111111111111111111112"
 
@@ -46,6 +47,93 @@ def _number_or_none(value: Any) -> float | None:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return float(value)
     return None
+
+
+def _valid_base58_len(value: Any, expected_bytes: int) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    try:
+        return len(decode_base58(value)) == expected_bytes
+    except ValueError:
+        return False
+
+
+def _valid_signature(value: Any) -> bool:
+    return _valid_base58_len(value, 64)
+
+
+def _valid_address(value: Any) -> bool:
+    return _valid_base58_len(value, 32)
+
+
+def _valid_instruction_position(value: Any) -> bool:
+    return value is None or (
+        isinstance(value, int) and not isinstance(value, bool) and value >= 0
+    )
+
+
+def _reference_identity_valid(row: dict[str, Any]) -> bool:
+    block = _int_or_none(row.get("block"))
+    tx_index = _int_or_none(row.get("txIndex"))
+    return bool(
+        _valid_signature(row.get("signature"))
+        and block is not None
+        and block >= 0
+        and tx_index is not None
+        and tx_index >= 0
+        and _valid_instruction_position(row.get("ixIndex"))
+        and _valid_instruction_position(row.get("innerIndex"))
+    )
+
+
+def _valid_wsol_reserve_ui(raw: int | None, ui: Any) -> bool:
+    if raw is None or raw <= 0 or not is_number(ui) or float(ui) <= 0:
+        return False
+    expected = raw / 1e9
+    return abs(float(ui) - expected) <= max(1e-9, abs(expected) * 1e-5)
+
+
+def _create_pool_reserve_validation(reference: dict[str, Any]) -> dict[str, Any]:
+    quote_raw = _raw_int_or_none(reference.get("quoteInPoolRaw"))
+    token_raw = _raw_int_or_none(reference.get("tokensInPoolRaw"))
+    quote_ui = reference.get("quoteInPool")
+    token_ui = reference.get("tokensInPool")
+    quote_valid = _valid_wsol_reserve_ui(quote_raw, quote_ui)
+    token_decimals = infer_token_decimals(reference)
+    token_reasons: list[str] = []
+    if (
+        token_raw is None
+        or token_raw <= 0
+        or not is_number(token_ui)
+        or float(token_ui) <= 0
+    ):
+        token_reasons.append("invalid_or_missing_opening_token_reserve")
+        token_valid = False
+    elif token_decimals is None:
+        token_reasons.append("opening_token_reserve_scale_unresolved")
+        token_valid = False
+    else:
+        expected_token_ui = token_raw / (10**token_decimals)
+        if abs(float(token_ui) - expected_token_ui) > max(
+            1e-9, abs(expected_token_ui) * 1e-5
+        ):
+            token_reasons.append("opening_token_reserve_scale_mismatch")
+            token_valid = False
+        else:
+            token_valid = True
+    reasons: list[str] = []
+    if quote_raw is None or quote_raw <= 0 or not is_number(quote_ui) or float(quote_ui) <= 0:
+        reasons.append("invalid_or_missing_opening_quote_reserve")
+    elif not quote_valid:
+        reasons.append("opening_quote_reserve_scale_mismatch")
+    reasons.extend(token_reasons)
+    return {
+        "valid": bool(quote_valid and token_valid),
+        "quote_valid": quote_valid,
+        "token_valid": token_valid,
+        "token_decimals": token_decimals,
+        "reasons": reasons,
+    }
 
 
 def _buy_breakdown_positions(row: dict[str, Any]) -> dict[str, Any]:
@@ -88,6 +176,8 @@ def _buy_candidate(row: dict[str, Any]) -> dict[str, Any]:
         "pool": trade.get("pool", row.get("pool")),
         "mint": trade.get("mint", row.get("mint")),
         "quoteMint": quote_mint,
+        "ixIndex": _int_or_none(row.get("ixIndex")),
+        "innerIndex": _int_or_none(row.get("innerIndex")),
         "top_level_action": row.get("action"),
         "normalized_action": trade.get("side", normalization.get("normalized_action")),
         "normalization_status": trade.get(
@@ -141,7 +231,9 @@ def _migration_record(row: dict[str, Any]) -> dict[str, Any]:
 
 def _create_pool_record(row: dict[str, Any]) -> dict[str, Any]:
     reference = row.get("reference") or {}
+    reserve_validation = _create_pool_reserve_validation(reference)
     return {
+        "reserve_validation": reserve_validation,
         "line": row.get("source_line"),
         "source_hour": row.get("source_hour"),
         "canonical_id": row.get("canonical_id"),
@@ -179,6 +271,11 @@ def collect_candidates(
     excluded_top_level_buys = 0
     excluded_create_pools = 0
     excluded_migrations = 0
+    quarantined_migrations_excluded = 0
+    invalid_migrations_excluded = 0
+    quarantined_create_pools_excluded = 0
+    invalid_create_pools_excluded = 0
+    quarantined_or_invalid_buys_excluded = 0
     canonical_rows_seen = 0
     all_migration_pairs: Counter[str] = Counter()
 
@@ -195,15 +292,44 @@ def collect_candidates(
             elif protocol == "PUMPSWAP" and action == "buy":
                 excluded_top_level_buys += 1
             continue
+        if row.get("disposition") == "quarantined":
+            if action == "migrate" and protocol == "PUMPFUN":
+                quarantined_migrations_excluded += 1
+            elif action == "createPool" and protocol == "PUMPSWAP":
+                quarantined_create_pools_excluded += 1
+            elif protocol == "PUMPSWAP" and action in ("buy", "sell"):
+                quarantined_or_invalid_buys_excluded += 1
+            continue
         canonical_rows_seen += 1
-        if action == "migrate":
+        if action == "migrate" and protocol == "PUMPFUN":
             reference = row.get("reference") or {}
             pair = f"{protocol}->{reference.get('toProtocol')}"
             all_migration_pairs[pair] += 1
-            if protocol == "PUMPFUN" and reference.get("toProtocol") == "PUMPSWAP":
-                migrations.append(_migration_record(row))
+            if reference.get("toProtocol") == "PUMPSWAP":
+                valid_identity = bool(
+                    row.get("disposition") == "reference_action"
+                    and _reference_identity_valid(row)
+                    and _valid_address(reference.get("mint", row.get("mint")))
+                    and _valid_address(reference.get("toPool"))
+                )
+                if valid_identity:
+                    migrations.append(_migration_record(row))
+                else:
+                    invalid_migrations_excluded += 1
         elif action == "createPool" and protocol == "PUMPSWAP":
-            create_pools.append(_create_pool_record(row))
+            reference = row.get("reference") or {}
+            valid_identity = bool(
+                row.get("disposition") == "reference_action"
+                and _reference_identity_valid(row)
+                and _valid_address(reference.get("pool", row.get("pool")))
+                and _valid_address(reference.get("mint", row.get("mint")))
+                and _valid_address(reference.get("quoteMint", row.get("quoteMint")))
+            )
+            reserve_validation = _create_pool_reserve_validation(reference)
+            if valid_identity and reserve_validation["valid"]:
+                create_pools.append(_create_pool_record(row))
+            else:
+                invalid_create_pools_excluded += 1
         if protocol != "PUMPSWAP" or action not in ("buy", "sell"):
             continue
         trade = row.get("trade") or {}
@@ -211,6 +337,35 @@ def collect_candidates(
         normalized_side = trade.get("side", normalization.get("normalized_action"))
         if action == "buy" or normalized_side == "buy":
             candidate = _buy_candidate(row)
+            reserve_raw = _raw_int_or_none(candidate.get("pre_trade_quote_reserve_raw"))
+            breakdown_positions = candidate.get("breakdown_positions") or {}
+            block_value = _int_or_none(candidate.get("block"))
+            tx_value = _int_or_none(candidate.get("txIndex"))
+            if not (
+                row.get("disposition") == "accepted_research_trade"
+                and candidate.get("quoteMint") == WSOL
+                and _valid_address(candidate.get("quoteMint"))
+                and _valid_address(candidate.get("pool"))
+                and _valid_address(candidate.get("mint"))
+                and _valid_signature(candidate.get("signature"))
+                and block_value is not None
+                and block_value >= 0
+                and tx_value is not None
+                and tx_value >= 0
+                and _valid_instruction_position(candidate.get("ixIndex"))
+                and _valid_instruction_position(candidate.get("innerIndex"))
+                and breakdown_positions.get("all_entries_have_instruction_indexes") is True
+                and reserve_raw is not None
+                and reserve_raw > 0
+                and normalization.get("status") == "ok"
+                and all(
+                    isinstance(swap, dict) and swap.get("valid")
+                    for swap in (row.get("swaps") or [])
+                )
+                and len(row.get("swaps") or []) > 0
+            ):
+                quarantined_or_invalid_buys_excluded += 1
+                continue
             if candidate["pool"]:
                 buys_by_pool[str(candidate["pool"])].append(candidate)
 
@@ -228,6 +383,11 @@ def collect_candidates(
             "canonical_duplicate_migrations_excluded": excluded_migrations,
             "canonical_duplicate_createPools_excluded": excluded_create_pools,
             "canonical_duplicate_top_level_pumpswap_buys_excluded": excluded_top_level_buys,
+            "quarantined_migrations_excluded": quarantined_migrations_excluded,
+            "invalid_migrations_excluded": invalid_migrations_excluded,
+            "quarantined_createPools_excluded": quarantined_create_pools_excluded,
+            "invalid_createPools_excluded": invalid_create_pools_excluded,
+            "quarantined_or_invalid_buys_excluded": quarantined_or_invalid_buys_excluded,
             "all_migration_pairs": dict(sorted(all_migration_pairs.items())),
         },
     }
@@ -394,6 +554,10 @@ def evaluate_migration(
         return decision
 
     cp = valid_matches[0]
+    reserve_validation = cp.get("reserve_validation") or {}
+    if not reserve_validation.get("valid"):
+        decision["decision_rejection_reasons"] = ["createPool_invalid_reserve"]
+        return decision
     cp_quote_mint = cp.get("quoteMint")
     opening_raw = _raw_int_or_none(cp.get("quoteInPoolRaw"))
     reserve_valid = opening_raw is not None and opening_raw > 0
@@ -665,8 +829,23 @@ def analyze_migration_decisions(
     summary["duplicate_pumpswap_buy_rows_excluded"] = candidates["counts"][
         "canonical_duplicate_top_level_pumpswap_buys_excluded"
     ]
+    summary["quarantined_migration_rows_excluded"] = candidates["counts"].get(
+        "quarantined_migrations_excluded", 0
+    )
+    summary["invalid_migration_rows_excluded"] = candidates["counts"].get(
+        "invalid_migrations_excluded", 0
+    )
+    summary["quarantined_createPool_rows_excluded"] = candidates["counts"].get(
+        "quarantined_createPools_excluded", 0
+    )
+    summary["invalid_createPool_rows_excluded"] = candidates["counts"].get(
+        "invalid_createPools_excluded", 0
+    )
+    summary["quarantined_or_invalid_buy_rows_excluded"] = candidates[
+        "counts"
+    ].get("quarantined_or_invalid_buys_excluded", 0)
     return {
-        "schema_version": "stage1_migrations_v1",
+        "schema_version": "stage1_migrations_v1_1",
         "selection_rules": {
             "min_liquidity_sol": rules.min_liquidity_sol,
             "min_notional_sol": rules.min_notional_sol,

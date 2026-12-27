@@ -19,7 +19,16 @@ trend_pullback:
   ema_periods:
     fast: 9
     mid: 21
-    slow: 50
+    slow: 50  # Provisional/unused: not part of the Stage 1 baseline contract.
+  baseline_ema_timeframe: 5m
+  baseline_ema_periods:
+    - 9
+    - 21
+  ema_period_usage:
+    fast_9: baseline
+    mid_21: baseline
+    slow_50: provisional_unused
+  ema_50_status: provisional_unused_not_part_of_baseline
   pullback_reference_ema: 21
   require_ema_alignment: true
   require_bullish_confirmation_candle: true

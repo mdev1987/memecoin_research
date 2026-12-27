@@ -32,7 +32,7 @@ def _load_pipeline_module():
 
 def _report_hashes(root: Path, names: list[str]) -> dict[str, str]:
     return {
-        name: hashlib.sha256((root / "data/reports" / name).read_bytes()).hexdigest()
+        name: hashlib.sha256((root / "data/reports/stage1_v1_1" / name).read_bytes()).hexdigest()
         for name in names
     }
 
@@ -104,7 +104,8 @@ def test_candle_validation_accepts_contract_statuses_and_rejects_fabrication(tmp
     no_trade_row = next(
         row for row in candles_1m if row["status"] == DataStatus.NO_TRADE.value
     )
-    with pytest.raises(ValueError, match="no_trade candle has OHLC"):
+    # no_trade carries the previous valid close; an inconsistent close is rejected.
+    with pytest.raises(ValueError, match="no_trade candle must use previous valid close"):
         pipeline._validate_candles(
             [{**no_trade_row, "close": 1.0}], interval="1m", interval_seconds=60
         )
@@ -179,7 +180,7 @@ def test_stage1_pipeline_artifacts_and_reports_are_deterministic(tmp_path):
         "coverage.json",
     ]
     first_hashes = _report_hashes(tmp_path, names)
-    candles_dir = tmp_path / "data/candles"
+    candles_dir = tmp_path / "data/candles/stage1_v1_1"
     candle_hashes = {
         path.name: hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(candles_dir.glob("*.zst"))
@@ -198,11 +199,15 @@ def test_stage1_pipeline_artifacts_and_reports_are_deterministic(tmp_path):
         for path in sorted(candles_dir.glob("*.zst"))
     } == candle_hashes
 
-    quarantine = pipeline._load_json(tmp_path / "data/reports/quarantine.json")
+    quarantine = pipeline._load_json(
+        tmp_path / "data/reports/stage1_v1_1/quarantine.json"
+    )
     assert quarantine["aggregate"]["by_quarantine_reason"][
         "protocol_quarantined_from_pumpswap_lane"
     ] == 1
-    coverage = pipeline._load_json(tmp_path / "data/reports/coverage.json")
+    coverage = pipeline._load_json(
+        tmp_path / "data/reports/stage1_v1_1/coverage.json"
+    )
     assert coverage["materialization"]["materialized_hours"] == [hour]
     assert coverage["materialization"]["reachable_hours_not_materialized_count"] == 557
 
@@ -212,9 +217,9 @@ def test_saved_summary_matches_current_artifacts_and_contract_counts():
     artifacts = pipeline._verify_summary_artifacts(ROOT)
     assert len(artifacts) == 20
     assert all(item["status"] == "verified" for item in artifacts)
-    summary = pipeline._load_json(ROOT / "data/reports/stage1_summary.json")
+    summary = pipeline._load_json(ROOT / "data/reports/stage1_v1_1/stage1_summary.json")
     assert summary["stage"] == "stage1_data_foundation"
-    assert summary["status"] == "sample_verified_full_history_pending"
+    assert summary["status"] == "stage1_1_sample_verified_progressive_10day_validation_pending"
     assert summary["providers"]["merged"] is False
     assert summary["coverage"]["index_count"] == 2472
     assert summary["coverage"]["reachable_hours_count"] == 558
@@ -224,10 +229,10 @@ def test_saved_summary_matches_current_artifacts_and_contract_counts():
     assert summary["stage1_checks"]["reconciliation_decision_mismatches_zero"] is True
     assert summary["hours"]["2026-12-05_12"]["candles"]["intervals"]["1m"][
         "summary"
-    ]["by_status"] == {"no_trade": 118763, "valid": 16297}
+    ]["by_status"] == {"missing": 4, "no_trade": 118756, "valid": 16300}
     assert summary["hours"]["2026-12-20_12"]["candles"]["intervals"]["1m"][
         "summary"
-    ]["by_status"] == {"no_trade": 118794, "valid": 16866}
+    ]["by_status"] == {"missing": 1, "no_trade": 118792, "valid": 16867}
 
 
 def test_saved_stage1_reports_are_present_and_parseable():
@@ -249,6 +254,10 @@ def test_saved_stage1_reports_are_present_and_parseable():
             ]
         )
     for name in reports:
-        payload = pipeline._load_json(ROOT / "data/reports" / name)
+        payload = pipeline._load_json(ROOT / "data/reports/stage1_v1_1" / name)
         assert payload["schema_version"].startswith("stage1_")
-        assert payload["pipeline"] == "stage1_v1"
+        assert payload["pipeline"] == "stage1_v1_1"
+    # Frozen Stage 1 v1 reports remain preserved at their original path.
+    baseline = pipeline._load_json(ROOT / "data/reports/stage1_summary.json")
+    assert baseline["pipeline"] == "stage1_v1"
+    assert baseline["schema_version"] == "stage1_summary_v1"

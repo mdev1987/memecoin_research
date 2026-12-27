@@ -103,6 +103,7 @@ class ShrineTrade:
     pre_trade_quote_reserve_raw: int | None
     breakdown_len: int | None
     disposition: str | None
+    event_net_status: str | None = None
 
 
 def _num(value: Any) -> float | None:
@@ -467,6 +468,7 @@ def _load_shrine_comparison(normalized_path: Path) -> dict[str, Any]:
                 ),
                 breakdown_len=_int(trade.get("breakdown_len")),
                 disposition=row.get("disposition"),
+                event_net_status=trade.get("event_net_status"),
             )
         )
     return {
@@ -588,10 +590,13 @@ def reconcile_hour(
                 )
         else:
             ps_parity["normalized_wsol_events_excluded"] += 1
-            ps_parity[
-                "normalized_wsol_events_excluded_"
-                f"{trade.normalization_status or 'unknown'}"
-            ] += 1
+            if trade.normalization_status not in (None, "ok"):
+                excluded_reason = trade.normalization_status
+            elif trade.event_net_status not in (None, "ok", "not_computed"):
+                excluded_reason = trade.event_net_status
+            else:
+                excluded_reason = "no_comparable_normalized_event_net"
+            ps_parity[f"normalized_wsol_events_excluded_{excluded_reason}"] += 1
         if (
             trade.top_quote_raw is not None
             and trade.top_quote_raw > 0
@@ -828,7 +833,7 @@ def reconcile_hour(
             parity["pa_only_migration"] += 1
 
     return {
-        "schema_version": "stage1_reconciliation_v1",
+        "schema_version": "stage1_reconciliation_v1_1",
         "hour": hour_label,
         "providers": {
             "primary": "shrine",

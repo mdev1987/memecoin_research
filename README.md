@@ -24,20 +24,43 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
 
 ## Current status
 
-- **Stage 1 implementation complete and verified on materialized sample hours**
-  `2026-12-05_12` and `2026-12-20_12`; raw Shrine + PumpAPI archives and
-  normalized data are preserved with verified hashes.
-- Pipeline outputs cover manifest verification, normalization, canonical
-  dedup/reorg quarantine, migration/createPool/BUY diagnostics, PumpAPI
-  reconciliation, validated 1m/5m/15m candles, coverage/missing-interval
-  reporting, quarantine/duplicate reports, and a deterministic summary.
-- **Full accessible-history expansion is pending:** the saved Shrine coverage
-  snapshot has 2,472 indexed hours, 558 directly reachable contiguous hours
-  (`2026-12-03_16`–`2026-12-26_21`; 1,914 non-200), and only two reachable hours
-  are materialized locally. The other 556 reachable hours require ~173.6 GB
-  compressed and are reported as explicit `missing`, never fabricated.
-- Stage 2 onward is not implemented and remains blocked until Stage 1 reports
-  and acceptance evidence are reviewed/approved.
+- **Stage 1.1 Data Contract corrections are implemented and verified on the
+  materialized sample hours** `2026-12-05_12` and `2026-12-20_12`, with
+  corrected artifacts and reports regenerated and compared against the frozen
+  baseline.
+  Corrected outputs use versioned locations (`stage1_v1_1`), while the frozen
+  Stage 1 `stage1_v1` baseline remains untouched at `data/baseline/stage1_v1/`
+  and at the original `data/reports/`, `data/normalized/`, and `data/candles/`
+  paths.
+- The corrected contract preserves actual and virtual reserves independently,
+  individual PumpSwap breakdown swaps with canonical ordering
+  (`block -> txIndex -> ixIndex -> innerIndex -> breakdown_index`), separate
+  pool and trader execution prices, deterministic reorg/conflict quarantine,
+  quarantine/invalid-event -> `missing` candle propagation, and fail-closed
+  migration/createPool/BUY candidates.
+- Corrected pipeline outputs cover manifest verification, normalization,
+  duplicate/reorg/identity-conflict diagnostics, migration/createPool/BUY
+  analysis, PumpAPI reconciliation without merging, validated 1m/5m/15m
+  candles, coverage/missing-interval reporting, quarantine reports, and a
+  deterministic summary. The frozen baseline comparison is documented in
+  `docs/STAGE1_PLAN.md`.
+- **Historical scope is capped at 10 consecutive days (240 hours)** and is
+  materialized progressively in 24-hour increments: Stage 1.1 corrections ->
+  24-hour validation -> 48-hour validation -> 72-hour validation -> daily
+  24-hour expansion -> maximum 240 hours -> final Stage 1 audit. All 556
+  remaining reachable Shrine hours are not downloaded. The saved coverage
+  snapshot still records 2,472 indexed hours and 558 directly reachable
+  contiguous hours (`2026-12-03_16`–`2026-12-26_21`; 1,914 non-200) as source
+  availability evidence; hours outside the selected materialized window remain
+  explicit `missing`, never fabricated.
+- **10-day sample-size feasibility gate:** minimum sample requirements are not
+  reduced. If the maximum 10-day dataset cannot support the Stage 2
+  population targets or the unchanged Validation/Final Test minimums, the
+  result is classified as `insufficient evidence`. A 10-day Test period
+  (~2 days) also carries an explicit market-regime coverage limitation.
+- Stage 2 onward is not implemented and remains blocked until Stage 1 reports,
+  progressive 24/48/72-hour validation, the 240-hour maximum, and the final
+  Stage 1 audit are reviewed/approved.
 - Cost fields that require Stage 1/4 calibration remain `null`; all strategy
   configs remain draft and disabled.
 
@@ -52,11 +75,14 @@ uv run ruff check .
 # verify manifest and summary artifact hashes
 uv run python scripts/run_stage1.py verify
 
-# run complete pipeline for discovered raw Shrine hours
+# run complete corrected pipeline for discovered raw Shrine hours
 uv run python scripts/run_stage1.py all
 
 # or stage-by-stage for selected hours
 uv run python scripts/run_stage1.py all --hours 2026-12-05_12 2026-12-20_12
+
+# materialize a progressive phase (example: first 24 consecutive hours)
+uv run python scripts/materialize_stage1.py --start-hour 2026-12-05_00 --hours 24
 ```
 
 ## Key artifacts
@@ -64,14 +90,20 @@ uv run python scripts/run_stage1.py all --hours 2026-12-05_12 2026-12-20_12
 - `data/metadata/manifest.json` — raw archive provenance (URL, retrieval time,
   size, SHA-256); `data/metadata/coverage/` — saved Shrine index, availability,
   and coverage snapshot evidence.
-- `data/normalized/<hour>.jsonl.zst` — row-level normalized Shrine events with
-  raw references, dispositions, quarantine reasons, normalization, and trade
-  view.
-- `data/candles/<hour>.{1m,5m,15m}.jsonl.zst` — validated UTC candles with
-  `valid` / `no_trade` / `missing` status; 5m/15m derived only from 1m.
-- `data/reports/<hour>.{normalize,migrations,reconciliation,candles}.json` and
-  consolidated `manifest_verification.json`, `coverage.json`,
-  `quarantine.json`, `duplicates_reorg.json`, and `stage1_summary.json`.
+- `data/baseline/stage1_v1/` — frozen Stage 1 `stage1_v1` baseline reports,
+  metadata, and hashes; original `data/reports/`, `data/normalized/`,
+  `data/candles/` remain preserved.
+- `data/normalized/stage1_v1_1/<hour>.jsonl.zst` — corrected row-level
+  normalized Shrine events with raw references, individual swaps, reserves,
+  prices, dispositions, quarantine reasons, and normalization/trade views.
+- `data/candles/stage1_v1_1/<hour>.{1m,5m,15m}.jsonl.zst` — validated UTC
+  candles with `valid` / `no_trade` / `missing` status, carry/EMA semantics,
+  canonical swap ordering, and missing propagation; 5m/15m derived only from
+  1m.
+- `data/reports/stage1_v1_1/<hour>.{normalize,migrations,reconciliation,candles}.json`
+  and consolidated `manifest_verification.json`, `coverage.json`,
+  `quarantine.json`, `duplicates_reorg.json`, `stage1_summary.json`, and the
+  baseline comparison evidence.
 
 ## Layout
 
@@ -98,8 +130,8 @@ experiments/             Local experiment records
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1 | Data foundation, validation, candles, coverage, reconciliation | Implemented; sample-verified, full-history expansion pending review |
-| 2 | Token survival analysis | Not started (blocked by Stage 1 approval) |
+| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections implemented; sample verification and progressive 24/48/72-hour -> 240-hour validation pending |
+| 2 | Token survival analysis | Not started (blocked by Stage 1 approval and 10-day feasibility gate) |
 | 3 | Strategy implementations and Random Entry baseline | Blocked by Stage 1 |
 | 4 | Reserve-based execution simulation and latency testing | Not started |
 | 5 | Risk management | Not started |
@@ -107,6 +139,9 @@ experiments/             Local experiment records
 | 7 | Frozen out-of-sample test | Not started |
 | 8 | Paper forward test | Not started |
 
-See `docs/PROJECT_PLAN.md`, `docs/DATA_CONTRACT.md`, and
-`docs/STAGE1_PLAN.md` for the finalized `stage1_v1` schema, policies, commands,
-hashes, coverage limitations, and acceptance evidence.
+See `docs/PROJECT_PLAN.md` (Revision 2, 2026-12-27, maximum 10 consecutive
+days / 240 hours; archived Revision 1 at
+`docs/archive/PROJECT_PLAN_v1_approved.md`), `docs/DATA_CONTRACT.md`
+(`stage1_v1_1`), and `docs/STAGE1_PLAN.md` for the corrected schema, policies,
+commands, hashes, progressive materialization plan, 10-day sample-size
+feasibility gate, coverage limitations, and acceptance evidence.

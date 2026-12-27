@@ -1,0 +1,72 @@
+{
+  "availability": {
+    "checked_at_utc": "2026-12-26T22:21:16Z",
+    "contiguous_ok_runs": [
+      {
+        "end": "2026/12/26/21",
+        "hours": 558,
+        "start": "2026/12/03/16"
+      }
+    ],
+    "not_ok_count": 1914,
+    "ok_count": 558,
+    "reachable_compressed_bytes": {
+      "max": 423209334,
+      "mean": 311100845.70430106,
+      "median": 311883838,
+      "min": 200833557,
+      "n": 558,
+      "p25": 277244985,
+      "p75": 342228633
+    },
+    "reachable_compressed_bytes_by_day": {
+      "2026-12-05": 6633986275,
+      "2026-12-20": 7338171981
+    },
+    "reachable_first": "2026/12/03/16",
+    "reachable_last": "2026/12/26/21",
+    "sample_hour_compressed_size_and_rank": {
+      "2026-12-05_12": {
+        "rank_smallest_first": 18,
+        "size": "230342254",
+        "status": 200
+      },
+      "2026-12-20_12": {
+        "rank_smallest_first": 99,
+        "size": "267336592",
+        "status": 200
+      }
+    },
+    "status_counts": {
+      "200": 558,
+      "404": 1914
+    }
+  },
+  "index": {
+    "base": "https://replay.shrine.trade/pump",
+    "by_month": {
+      "2026/09": 392,
+      "2026/10": 738,
+      "2026/11": 720,
+      "2026/12": 622
+    },
+    "count": 2472,
+    "first": "2026/09/14/15",
+    "gaps_gt_one_hour": [
+      {
+        "after": "2026/09/27/14",
+        "before": "2026/09/27/16",
+        "missing_hours": 1
+      },
+      {
+        "after": "2026/10/03/01",
+        "before": "2026/10/03/08",
+        "missing_hours": 6
+      }
+    ],
+    "hours_len": 2472,
+    "last": "2026/12/26/21",
+    "pattern": "<base>/<hour>.jsonl.zst",
+    "updatedAt": "2026-12-26T22:00:29.313587094+00:00"
+  }
+}

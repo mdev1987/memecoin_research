@@ -1,0 +1,65 @@
+{
+  "archives": [
+    {
+      "etag": null,
+      "hour": "2026-12-05_12",
+      "last_modified": null,
+      "notes": "Verified raw sample hour preserved for Stage 1; original source archive retained under /tmp/opencode/shrine_assessment until reviewed.",
+      "path": "data/raw/pumpapi/2026-12-05_12.jsonl.zst",
+      "provider": "pumpapi",
+      "retrieved_at_utc": "2026-12-26T23:06:08.582500+00:00",
+      "sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "size_bytes": 545187738,
+      "source": "preserved_verified_sample",
+      "status": "verified",
+      "url": "https://replay.pumpapi.io/2026/12/05/12.jsonl.zst",
+      "verified_at_utc": "2026-12-27T05:03:05.247637+00:00"
+    },
+    {
+      "etag": null,
+      "hour": "2026-12-20_12",
+      "last_modified": null,
+      "notes": "Verified raw sample hour preserved for Stage 1; original source archive retained under /tmp/opencode/shrine_assessment until reviewed.",
+      "path": "data/raw/pumpapi/2026-12-20_12.jsonl.zst",
+      "provider": "pumpapi",
+      "retrieved_at_utc": "2026-12-26T23:05:13.297211+00:00",
+      "sha256": "7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c",
+      "size_bytes": 450750761,
+      "source": "preserved_verified_sample",
+      "status": "verified",
+      "url": "https://replay.pumpapi.io/2026/12/20/12.jsonl.zst",
+      "verified_at_utc": "2026-12-27T05:03:08.421373+00:00"
+    },
+    {
+      "etag": null,
+      "hour": "2026-12-05_12",
+      "last_modified": null,
+      "notes": "Verified raw sample hour preserved for Stage 1; original source archive retained under /tmp/opencode/shrine_assessment until reviewed.",
+      "path": "data/raw/shrine/2026-12-05_12.jsonl.zst",
+      "provider": "shrine_replay",
+      "retrieved_at_utc": "2026-12-26T22:17:13.385496+00:00",
+      "sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+      "size_bytes": 230342254,
+      "source": "preserved_verified_sample",
+      "status": "verified",
+      "url": "https://replay.shrine.trade/pump/2026/12/05/12.jsonl.zst",
+      "verified_at_utc": "2026-12-27T05:02:59.408054+00:00"
+    },
+    {
+      "etag": null,
+      "hour": "2026-12-20_12",
+      "last_modified": null,
+      "notes": "Verified raw sample hour preserved for Stage 1; original source archive retained under /tmp/opencode/shrine_assessment until reviewed.",
+      "path": "data/raw/shrine/2026-12-20_12.jsonl.zst",
+      "provider": "shrine_replay",
+      "retrieved_at_utc": "2026-12-26T22:18:25.741112+00:00",
+      "sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+      "size_bytes": 267336592,
+      "source": "preserved_verified_sample",
+      "status": "verified",
+      "url": "https://replay.shrine.trade/pump/2026/12/20/12.jsonl.zst",
+      "verified_at_utc": "2026-12-27T05:03:01.304033+00:00"
+    }
+  ],
+  "version": 1
+}

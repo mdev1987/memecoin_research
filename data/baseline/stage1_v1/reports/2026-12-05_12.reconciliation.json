@@ -1,0 +1,464 @@
+{
+  "hour": "2026-12-05_12",
+  "migration_decision_parity": {
+    "counts": {
+      "both_have_first_min_notional_buy": 14,
+      "decision_both_accept": 1,
+      "decision_both_reject": 16,
+      "first_buy_reserve_matches_pa_post_trade_plus_notional": 9,
+      "first_buy_reserve_mismatch": 14,
+      "first_buy_reserve_unexplained_mismatch": 5,
+      "gate_both_fail": 7,
+      "gate_both_ok": 10,
+      "matched_migrations": 17,
+      "notional_exact_or_near": 14,
+      "opening_reserve_mismatch": 10,
+      "opening_reserve_near": 4,
+      "opening_reserve_non_wsol_not_compared": 3,
+      "same_first_min_notional_buy_signature": 14
+    },
+    "decision_mismatches": 0,
+    "first_buy_notional_abs_diff_sol": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 14,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "first_buy_notional_pct_diff": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 14,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "first_buy_reserve_abs_diff_sol": {
+      "max": 2789.681443496,
+      "mean": 338.4349711305,
+      "min": 0.011124257000000005,
+      "n": 14,
+      "p50": 0.24592592399999091,
+      "p95": 1945.036002902,
+      "p99": 2789.681443496
+    },
+    "mismatch_examples": [],
+    "opening_reserve_abs_diff_sol": {
+      "max": 17.584505965000005,
+      "mean": 12.34535443992857,
+      "min": 0.0,
+      "n": 14,
+      "p50": 17.584505288000003,
+      "p95": 17.584505855000003,
+      "p99": 17.584505965000005
+    },
+    "opening_reserve_pct_diff": {
+      "max": 26.087504728029455,
+      "mean": 17.82631092240209,
+      "min": 0.0,
+      "n": 14,
+      "p50": 26.055473835968478,
+      "p95": 26.087504727964923,
+      "p99": 26.087504728029455
+    },
+    "pumpapi_decisions": 17,
+    "reserve_examples": [
+      {
+        "abs_diff_sol": 16.040973011999995,
+        "kind": "opening_reserve",
+        "pa_value_sol": 91.598063091,
+        "shrine_value_sol": 107.639036103,
+        "signature": "3xN2Ut6SDXVA7oy32sS24dZ4Cp2vEhjKz29gvD7hg8syDknWCgX2K3txV2uSjkVfjogHksoXReu4H3WdfKtHhroS",
+        "snapshot_convention": "Shrine createPool opening vs PumpAPI migrate.quoteInPool"
+      },
+      {
+        "abs_diff_sol": 0.0,
+        "kind": "opening_reserve",
+        "pa_value_sol": 0.045840885,
+        "shrine_value_sol": 0.045840885,
+        "signature": "2AAkC9yUMGNzFfuQEGtovDFkMXrZYYkDp8y1MwP8Jgyi5DqRkyx1VP6dyNR6XLcZtA5GPfzTaHmeezQ6Hf6p4CBn",
+        "snapshot_convention": "Shrine createPool opening vs PumpAPI migrate.quoteInPool"
+      },
+      {
+        "abs_diff_sol": 17.584505291,
+        "kind": "opening_reserve",
+        "pa_value_sol": 67.405853777,
+        "shrine_value_sol": 84.990359068,
+        "signature": "2rtEK9W8SgVsRhuH5SYFffsJuNnR4huPqb73kQ9h4pnNNJ1pzzpuyuy7ndHhsWoc6rTzwckBwgb2NSksX3Z2hmY3",
+        "snapshot_convention": "Shrine createPool opening vs PumpAPI migrate.quoteInPool"
+      },
+      {
+        "expected_post_trade_residual_sol": 0.0024592610000127024,
+        "first_buy_notional_sol": 0.1992,
+        "kind": "first_buy_reserve",
+        "pa_buy_reserve_sol": 67.602594516,
+        "shrine_pre_trade_reserve_sol": 67.405853777,
+        "signature": "2rtEK9W8SgVsRhuH5SYFffsJuNnR4huPqb73kQ9h4pnNNJ1pzzpuyuy7ndHhsWoc6rTzwckBwgb2NSksX3Z2hmY3",
+        "snapshot_convention": "Shrine pre-trade vs PumpAPI post-trade/end-of-tx"
+      },
+      {
+        "abs_diff_sol": 0.0,
+        "kind": "opening_reserve",
+        "pa_value_sol": 1.365861778,
+        "shrine_value_sol": 1.365861778,
+        "signature": "56PxXqSDtkhMwgdWeKpEDMjm4A5DaM6toxKrehmzobCRd42wwLMLarqKNFqsQzt7zeNVH4nnRZAdJtmSiAfC3ipS",
+        "snapshot_convention": "Shrine createPool opening vs PumpAPI migrate.quoteInPool"
+      },
+      {
+        "expected_post_trade_residual_sol": 0.0024592610000127024,
+        "first_buy_notional_sol": 0.1992,
+        "kind": "first_buy_reserve",
+        "pa_buy_reserve_sol": 67.602594512,
+        "shrine_pre_trade_reserve_sol": 67.405853773,
+        "signature": "2uNfwU11MhiVH31yNjXEhu3eXWWQLax1sTLZEJSQaFpmmbGqPbq6uwUfh59fPdprNr3z3SrAyEAH6LdCxCJZBpzM",
+        "snapshot_convention": "Shrine pre-trade vs PumpAPI post-trade/end-of-tx"
+      },
+      {
+        "expected_post_trade_residual_sol": 0.003074076000004311,
+        "first_buy_notional_sol": 0.249,
+        "kind": "first_buy_reserve",
+        "pa_buy_reserve_sol": 67.651779705,
+        "shrine_pre_trade_reserve_sol": 67.405853781,
+        "signature": "gERM3BAo92sNp8ZjDcBXkEScBYg56RYryCBqooqQWHDRVKt83XMP3DkJTocprRrUrAukJFJzDhM4wtMxnvstTLa",
+        "snapshot_convention": "Shrine pre-trade vs PumpAPI post-trade/end-of-tx"
+      },
+      {
+        "expected_post_trade_residual_sol": 33.46882502799963,
+        "first_buy_notional_sol": 2823.150268524,
+        "kind": "first_buy_reserve",
+        "pa_buy_reserve_sol": 2857.087297264,
+        "shrine_pre_trade_reserve_sol": 67.405853768,
+        "signature": "54ehD4r4VBbjhfRmGNnzr7JmkC8vpW2sc9JNYfgvechPfWbwG9ze1PF4SNYku2UkLPMHR7bD2eNaRg8fFUj829BH",
+        "snapshot_convention": "Shrine pre-trade vs PumpAPI post-trade/end-of-tx"
+      },
+      {
+        "expected_post_trade_residual_sol": 23.333079739999903,
+        "first_buy_notional_sol": 1968.369082642,
+        "kind": "first_buy_reserve",
+        "pa_buy_reserve_sol": 2012.44185667,
+        "shrine_pre_trade_reserve_sol": 67.405853768,
+        "signature": "3TN3sUS1aQdr9hreSnnjnuigNtVmwuti4rHZWo3FQukctyPxSWFpuMipQCHfcqSSBebJzehNkVacntC8sJB2BZLR",
+        "snapshot_convention": "Shrine pre-trade vs PumpAPI post-trade/end-of-tx"
+      }
+    ],
+    "shrine_decisions": 17,
+    "snapshot_limitations": [
+      "Shrine migration/createPool opening reserves and PumpAPI migrate.quoteInPool are distinct snapshots.",
+      "PumpAPI buy quoteInPool is post-trade/end-of-tx while Shrine event reserves are pre-trade.",
+      "Decision parity applies only to the sampled verified hours and explicit Stage 1 rules."
+    ]
+  },
+  "pipeline": "stage1_v1",
+  "providers": {
+    "comparison": "pumpapi",
+    "merged": false,
+    "note": "Separate source rows and snapshots; no records merged and no missing reserves synthesized.",
+    "primary": "shrine"
+  },
+  "pumpapi_report": {
+    "counts_by_action": {
+      "add": 15244,
+      "buy": 606722,
+      "changeLiquidity": 27989,
+      "create": 1173,
+      "createConfig": 14,
+      "createPool": 107,
+      "distributeFees": 6517,
+      "leaders": 16831,
+      "migrate": 57,
+      "remove": 12745,
+      "sell": 469296,
+      "transfer": 1109421
+    },
+    "counts_by_venue": {
+      "": 1126252,
+      "meteora-damm-v1": 13169,
+      "meteora-damm-v2": 45216,
+      "meteora-dlmm": 146562,
+      "meteora-dlmm-pro": 6363,
+      "meteora-launchpad": 4292,
+      "orca-whirlpool": 180726,
+      "pump": 114896,
+      "pump-amm": 438503,
+      "raydium-clmm": 139316,
+      "raydium-cpmm": 17403,
+      "raydium-launchpad": 1553,
+      "raydium-v4": 31865
+    },
+    "counts_by_venue_action": {
+      ":leaders": 16831,
+      ":transfer": 1109421,
+      "meteora-damm-v1:buy": 5727,
+      "meteora-damm-v1:changeLiquidity": 1,
+      "meteora-damm-v1:remove": 1,
+      "meteora-damm-v1:sell": 7440,
+      "meteora-damm-v2:add": 30,
+      "meteora-damm-v2:buy": 22016,
+      "meteora-damm-v2:changeLiquidity": 146,
+      "meteora-damm-v2:createPool": 11,
+      "meteora-damm-v2:migrate": 39,
+      "meteora-damm-v2:remove": 116,
+      "meteora-damm-v2:sell": 22858,
+      "meteora-dlmm-pro:add": 14,
+      "meteora-dlmm-pro:buy": 2874,
+      "meteora-dlmm-pro:changeLiquidity": 52,
+      "meteora-dlmm-pro:remove": 38,
+      "meteora-dlmm-pro:sell": 3385,
+      "meteora-dlmm:add": 12973,
+      "meteora-dlmm:buy": 50921,
+      "meteora-dlmm:changeLiquidity": 23766,
+      "meteora-dlmm:createPool": 6,
+      "meteora-dlmm:remove": 10793,
+      "meteora-dlmm:sell": 48103,
+      "meteora-launchpad:buy": 2246,
+      "meteora-launchpad:create": 39,
+      "meteora-launchpad:createConfig": 7,
+      "meteora-launchpad:sell": 2000,
+      "orca-whirlpool:add": 1806,
+      "orca-whirlpool:buy": 84067,
+      "orca-whirlpool:changeLiquidity": 3169,
+      "orca-whirlpool:createPool": 1,
+      "orca-whirlpool:remove": 1363,
+      "orca-whirlpool:sell": 90320,
+      "pump-amm:add": 4,
+      "pump-amm:buy": 293015,
+      "pump-amm:changeLiquidity": 97,
+      "pump-amm:createPool": 80,
+      "pump-amm:distributeFees": 152,
+      "pump-amm:migrate": 17,
+      "pump-amm:remove": 93,
+      "pump-amm:sell": 145045,
+      "pump:buy": 55859,
+      "pump:create": 1123,
+      "pump:distributeFees": 6365,
+      "pump:sell": 51549,
+      "raydium-clmm:add": 414,
+      "raydium-clmm:buy": 63541,
+      "raydium-clmm:changeLiquidity": 700,
+      "raydium-clmm:createPool": 2,
+      "raydium-clmm:remove": 286,
+      "raydium-clmm:sell": 74373,
+      "raydium-cpmm:add": 3,
+      "raydium-cpmm:buy": 8765,
+      "raydium-cpmm:changeLiquidity": 58,
+      "raydium-cpmm:createPool": 7,
+      "raydium-cpmm:migrate": 1,
+      "raydium-cpmm:remove": 55,
+      "raydium-cpmm:sell": 8514,
+      "raydium-launchpad:buy": 879,
+      "raydium-launchpad:create": 11,
+      "raydium-launchpad:createConfig": 7,
+      "raydium-launchpad:sell": 656,
+      "raydium-v4:buy": 16812,
+      "raydium-v4:sell": 15053
+    },
+    "hour": "2026-12-05_12",
+    "provider": "pumpapi",
+    "raw_archive": {
+      "lines": 2266116,
+      "malformed_json_lines": 0,
+      "nonempty_lines": 2266116,
+      "path": "/home/mdev/Programming/memecoin_research/data/raw/pumpapi/2026-12-05_12.jsonl.zst",
+      "sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "size_bytes": 545187738
+    },
+    "role": "comparison_only",
+    "trade_rows_by_venue_action": {
+      "meteora-damm-v1:buy": 5727,
+      "meteora-damm-v1:sell": 7440,
+      "meteora-damm-v2:buy": 22016,
+      "meteora-damm-v2:sell": 22858,
+      "meteora-dlmm-pro:buy": 2874,
+      "meteora-dlmm-pro:sell": 3385,
+      "meteora-dlmm:buy": 50921,
+      "meteora-dlmm:sell": 48103,
+      "meteora-launchpad:buy": 2246,
+      "meteora-launchpad:sell": 2000,
+      "orca-whirlpool:buy": 84067,
+      "orca-whirlpool:sell": 90320,
+      "pump-amm:buy": 293015,
+      "pump-amm:sell": 145045,
+      "pump:buy": 55859,
+      "pump:sell": 51549,
+      "raydium-clmm:buy": 63541,
+      "raydium-clmm:sell": 74373,
+      "raydium-cpmm:buy": 8765,
+      "raydium-cpmm:sell": 8514,
+      "raydium-launchpad:buy": 879,
+      "raydium-launchpad:sell": 656,
+      "raydium-v4:buy": 16812,
+      "raydium-v4:sell": 15053
+    }
+  },
+  "pumpswap_trade_parity": {
+    "counts": {
+      "matched_rows": 438063,
+      "matched_rows_pa_non_wsol_excluded": 17997,
+      "normalized_action_matches_pa": 420065,
+      "normalized_wsol_events_compared": 420065,
+      "normalized_wsol_events_excluded": 1,
+      "normalized_wsol_events_excluded_invalid_breakdown_amount": 1,
+      "normalized_wsol_mismatch": 1,
+      "normalized_wsol_near": 420064,
+      "top_level_wsol_events_compared": 420064,
+      "top_level_wsol_mismatch": 121743,
+      "top_level_wsol_near": 298321
+    },
+    "match_status": {
+      "matched_exact_sig_venue_pool": 438063,
+      "no_pa_trade_sig_absent_from_pa_trades": 5
+    },
+    "normalized_mismatch_examples": [
+      {
+        "abs_diff_sol": 1.3400000000059198e-07,
+        "line": 330188,
+        "pa_notional_sol": 0.005812001,
+        "pct_diff": 0.00230557427640828,
+        "shrine_normalized_notional_sol": 0.005812135,
+        "signature": "51CkJNA1ZYzLxV5mDyJxRadMuhKejSkn2vFQDcXvv7rw2wBAYe29gtVDfuP9Wtgniy5uheoo7G5fNwBzdff8tcq"
+      }
+    ],
+    "normalized_vs_pa_abs_diff_sol": {
+      "max": 1.3400000000059198e-07,
+      "mean": 3.189982502722007e-13,
+      "min": 0.0,
+      "n": 420065,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "normalized_vs_pa_pct_diff": {
+      "max": 0.00230557427640828,
+      "mean": 5.488613134653637e-09,
+      "min": 0.0,
+      "n": 420065,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "reserve_snapshot_convention": "Shrine PumpSwap event/breakdown reserves are pre-trade; PumpAPI buy quoteInPool behaves as a post-trade/end-of-tx snapshot.",
+    "thresholds_sol": [
+      0.01,
+      0.5,
+      10.0
+    ],
+    "top_level_mismatch_examples": [
+      {
+        "abs_diff_sol": 1.0321999999999892e-05,
+        "line": 5,
+        "pa_notional_sol": 0.001936968,
+        "pct_diff": 0.5328947096699528,
+        "shrine_top_level_quote_sol": 0.00194729,
+        "signature": "3uZtvxyntMyFMD4aVdicZnRRPCijmPBs1Fyb78gYcqLmjKmmHT6C43cCyew1DwugcZbpnHeZeH5aBR92dMYSkhbB"
+      },
+      {
+        "abs_diff_sol": 0.0023785600000000295,
+        "line": 10,
+        "pa_notional_sol": 0.294941417,
+        "pct_diff": 0.8064516757916131,
+        "shrine_top_level_quote_sol": 0.297319977,
+        "signature": "5MetK9Uf6Djjvj2Ywg2Nj2xscJk4KfkvYZata9m3ZhgC66NUDqyCFUa76e8pFXDy94PWetyQp6Xf3S887RqwP1FK"
+      },
+      {
+        "abs_diff_sol": 2.7586000000000017e-05,
+        "line": 14,
+        "pa_notional_sol": 0.002271104,
+        "pct_diff": 1.2146515527250192,
+        "shrine_top_level_quote_sol": 0.00229869,
+        "signature": "yrkjxjHfMx9gxuHkzWHw62hE1bcKyA2Kg2UREo64FYpPrnFXAPjAjfBQsCh3yBU7UJhs1fKCeDkQgtiwJ45SS27"
+      },
+      {
+        "abs_diff_sol": 0.0006542629999999883,
+        "line": 22,
+        "pa_notional_sol": 0.069523911,
+        "pct_diff": 0.9410618456145086,
+        "shrine_top_level_quote_sol": 0.068869648,
+        "signature": "2JqfDxpJfEVbz3ogijbJ4QaA82knEoHLRLnjZ9Vy4Pk3n5p1EcQBFPbiM227uHcvR2hNyyeWNhPnWXVHcnTobaQ1"
+      },
+      {
+        "abs_diff_sol": 1.1380000000000287e-06,
+        "line": 24,
+        "pa_notional_sol": 0.000379741,
+        "pct_diff": 0.29967793838432744,
+        "shrine_top_level_quote_sol": 0.000378603,
+        "signature": "YadHH4bDrhMw2GuQcqkvRF1yAc4phkrsZVnoWSVwkdduKNCjKru4AyPn9VW1qdyjmH2nC4SAezEQXS5bQExGiom"
+      }
+    ],
+    "top_level_threshold_crossings_sol": {
+      "0.01": 41,
+      "0.5": 72,
+      "10": 4
+    },
+    "top_level_vs_pa_abs_diff_sol": {
+      "max": 33.47657811499994,
+      "mean": 0.0007005603223365959,
+      "min": 0.0,
+      "n": 420064,
+      "p50": 0.0,
+      "p95": 0.0016490819999999962,
+      "p99": 0.009623472000000022
+    },
+    "top_level_vs_pa_pct_diff": {
+      "max": 7746.306552782597,
+      "mean": 0.6002195590278298,
+      "min": 0.0,
+      "n": 420064,
+      "p50": 0.0,
+      "p95": 1.2146348134898097,
+      "p99": 1.2658276045627046
+    }
+  },
+  "schema_version": "stage1_reconciliation_v1",
+  "selection_rules": {
+    "entry_deadline_ms": 150,
+    "max_first_print_sol": 10.0,
+    "min_first_print_sol": 0.5,
+    "min_liquidity_sol": 30.0,
+    "min_notional_sol": 0.01,
+    "pumpapi_deadline_clock": "pumpapi_timestamp_ms",
+    "shrine_deadline_clock": "observation_proxy"
+  },
+  "shrine_counts": {
+    "canonical_pumpswap_trade_rows": 438068,
+    "shrine_unique_trade_signatures": 718595
+  },
+  "signature_coverage": {
+    "intersection": 717471,
+    "pumpapi_counts_by_venue_action": {
+      "meteora-damm-v1:buy": 5727,
+      "meteora-damm-v1:sell": 7440,
+      "meteora-damm-v2:buy": 22016,
+      "meteora-damm-v2:sell": 22858,
+      "meteora-dlmm-pro:buy": 2874,
+      "meteora-dlmm-pro:sell": 3385,
+      "meteora-dlmm:buy": 50921,
+      "meteora-dlmm:sell": 48103,
+      "meteora-launchpad:buy": 2246,
+      "meteora-launchpad:sell": 2000,
+      "orca-whirlpool:buy": 84067,
+      "orca-whirlpool:sell": 90320,
+      "pump-amm:buy": 293015,
+      "pump-amm:sell": 145045,
+      "pump:buy": 55859,
+      "pump:sell": 51549,
+      "raydium-clmm:buy": 63541,
+      "raydium-clmm:sell": 74373,
+      "raydium-cpmm:buy": 8765,
+      "raydium-cpmm:sell": 8514,
+      "raydium-launchpad:buy": 879,
+      "raydium-launchpad:sell": 656,
+      "raydium-v4:buy": 16812,
+      "raydium-v4:sell": 15053
+    },
+    "pumpapi_only": 185412,
+    "pumpapi_only_includes_archive_scope_trade_venue": 15,
+    "pumpapi_only_only_live_only_trade_venues": 185397,
+    "pumpapi_only_other_venue": 0,
+    "pumpapi_unique_trade_signatures": 902883,
+    "shrine_only": 1124,
+    "shrine_unique_trade_signatures": 718595
+  }
+}

@@ -1,5 +1,17 @@
 # Project Plan: Latency-Insensitive Solana Memecoin Trading Strategies
 
+Document version: **2.0 (Revision 2)**
+Revision date: **2026-12-27**
+Status: **active revision**
+Previous approved version: archived at `docs/archive/PROJECT_PLAN_v1_approved.md`
+
+## Revision Date and Change History
+
+| Version | Revision date | Summary |
+| --- | --- | --- |
+| 1.0 | 2026-12-05 | Initial approved project plan (archived unchanged). |
+| 2.0 | 2026-12-27 | Replaced the previous long-horizon/full-accessible-history requirement with a maximum of 10 consecutive days (240 hours) materialized progressively in 24-hour increments; preserved all minimum sample requirements, statistical acceptance criteria, risk parameters, chronological partitioning by migration timestamp, and the single untouched final Test; explicitly documented the statistical limitation of a 10-day dataset and the 10-day sample-size feasibility gate. |
+
 ## 1. Project Objective
 
 Develop, implement, backtest, and validate three independent Solana memecoin
@@ -380,6 +392,86 @@ Data requirements:
 - Before strategy development, verify historical coverage, missing intervals,
   price consistency, reserve consistency, and event ordering.
 
+### 7.1 Historical Data Scope and Progressive Materialization
+
+For the initial research version, the maximum historical dataset is **10
+consecutive days (240 hours)**. The previous long-horizon requirement and the plan to materialize the entire
+558-hour accessible Shrine archive (~173.6 GB) are removed from the active
+implementation plan. The archived Revision 1 remains
+available for audit only.
+
+Maximum dataset duration: **240 hours**, estimated **~75 GB compressed** at the
+observed average of approximately 312 MB per archive hour. Actual storage may
+differ.
+
+Progressive materialization phases (cumulative):
+
+| Phase | Cumulative duration | Estimated compressed size |
+| --- | --- | --- |
+| Phase 1 | 24 hours | 7.5 GB |
+| Phase 2 | 48 hours | 15 GB |
+| Phase 3 | 72 hours | 22.5 GB |
+| Phase 4 | 96 hours | 30 GB |
+| Phase 5 | 120 hours | 37.5 GB |
+| Phase 6 | 144 hours | 45 GB |
+| Phase 7 | 168 hours | 52.5 GB |
+| Phase 8 | 192 hours | 60 GB |
+| Phase 9 | 216 hours | 67.5 GB |
+| Phase 10 | 240 hours | 75 GB |
+
+Execution sequence:
+
+1. Complete Stage 1.1 Data Contract corrections.
+2. Download and validate the first 24 consecutive hours.
+3. Run the complete data-processing pipeline and review archive integrity,
+   normalization, deduplication/reorg handling, reserve handling, candle
+   generation, coverage, and source reconciliation.
+4. If validation passes, extend the dataset to 48 hours; repeat validation at
+   72 hours.
+5. Continue adding 24 hours per day after each passing validation, reusing all
+   previously verified archives rather than downloading them again.
+6. Stop increasing the dataset immediately if any validation fails or if the
+   sample-size feasibility gate classifies the dataset as insufficient
+   evidence; resolve the issue before any further expansion.
+7. Do not download all 556 remaining reachable Shrine hours. At the 240-hour
+   maximum, run the final Stage 1 audit.
+
+### 7.2 Sample-Size Feasibility Gate
+
+Reducing the historical window to a maximum of 10 days does not reduce any
+minimum sample requirement. The 10-day dataset must pass an explicit feasibility
+gate:
+
+- **Structural data gate (Stage 1, at each progressive phase):** after every
+  24-hour expansion, report migrated-token population, valid-token count,
+  indicator warm-up capacity, observation horizons, and right-censoring. At
+  240 hours, if the available data cannot support the Stage 2 minimum of at
+  least 300 valid tokens and at least 200 tokens with sufficient warm-up data,
+  classify the dataset as **insufficient evidence** and do not lower the target.
+- **Signal/trade feasibility gate (Validation/Test preparation):** before final
+  Test, confirm the frozen candidate's Validation signal count and expected
+  Test trade/cluster capacity against the unchanged minimums (at least 200
+  Validation signals per strategy, at least 200 Test completed trades, and at
+  least 30 independent token clusters). If the 10-day dataset cannot provide
+  these minimums, classify the result as **insufficient evidence** rather than
+  weakening the thresholds or running an underpowered final Test.
+- The initial version stops at the 240-hour maximum. Extending beyond 10 days
+  requires a newly approved, dated revision of this plan; it must not be done
+  ad hoc during an experiment.
+- A feasibility failure is not a strategy pass or fail: it is an evidence
+  limitation and must be reported explicitly.
+
+### 7.3 Statistical Limitation of a 10-Day Dataset
+
+With 10 consecutive days of history, the chronological allocation gives an
+approximately two-day final Test period. Even if every acceptance criterion is
+satisfied, the evidence remains limited across different market regimes. A
+successful result supports only the conclusion that the selected strategy
+performed well within the tested historical population and execution
+assumptions. It does not establish long-term profitability or prove that the
+strategy remains profitable under all future market conditions. The final
+report must state this limitation explicitly.
+
 ## 8. Stage 1 — Data Foundation
 
 ### Tasks
@@ -397,7 +489,13 @@ Data requirements:
 11. Derive 5-minute and 15-minute candles.
 12. Generate data-quality and coverage reports.
 13. Compare selected records with PumpAPI without merging datasets.
-14. Expand to full accessible historical dataset.
+14. Complete Stage 1.1 Data Contract corrections (reorg, reserves, per-swap
+    candles, versioned reports, contract tests).
+15. Progressively materialize and validate 24, 48, and 72 consecutive hours,
+    then expand by 24 hours per day to a maximum of 10 consecutive days
+    (240 hours), reusing verified archives and stopping on validation failure.
+16. Apply the 10-day sample-size feasibility gate and run the final Stage 1
+    audit at or before the 240-hour maximum.
 
 ### Deliverables
 
@@ -417,6 +515,11 @@ Stage 1 passes only when:
 - Suspicious records are excluded from valid candles.
 - Candle generation is reproducible.
 - No look-ahead data is introduced.
+- Progressive materialization validation passes at 24, 48, and 72 hours and at
+  every subsequent daily expansion up to the 240-hour maximum.
+- The 10-day sample-size feasibility gate is evaluated and documented; if the
+  maximum dataset cannot satisfy minimum sample requirements, the result is
+  classified as insufficient evidence.
 
 Do not proceed to strategy optimization until the data foundation is reliable.
 
@@ -516,9 +619,14 @@ exposure limits. Stops must not be assumed to execute at theoretical prices.
 
 ## 13. Stage 6 — Chronological Validation
 
-Partition chronologically by each token's Migration timestamp: 60% Train, 20%
-Validation, 20% Test. Every Mint belongs to exactly one partition. Never allow
-the same Mint across partitions.
+For the initial maximum 10-day (240-hour) dataset, partition chronologically by
+each token's Migration timestamp: 6 days (60%) Train, 2 days (20%) Validation,
+2 days (20%) Test. Preserve the chronological ordering of market observations.
+Every Mint must belong to exactly one partition; never allow the same Mint
+across partitions. Any additional exclusion required to prevent data leakage
+must be documented. The same migration-timestamp partitioning rule applies to
+each smaller progressive phase without changing the single untouched final Test
+requirement.
 
 Use Train for feature development, strategy implementation, parameter
 exploration, initial cost-model calibration, and warm-up analysis. Use
@@ -544,8 +652,13 @@ independent. Acceptance criteria:
 7. Latency results show acceptable behavior at 5 and 10 seconds.
 
 If any mandatory condition fails, the strategy does not pass. Do not reuse Test
-data to optimize. Ensure historical Test contains at least 60 days of relevant
-data before final evaluation.
+data to optimize. The initial dataset has a maximum of 10 consecutive days, so
+the final Test period covers approximately two days. Before running the single
+final Test, confirm the unchanged minimums (at least 200 completed trades and at
+least 30 independent token clusters); if the 10-day dataset cannot provide them,
+report **insufficient evidence** instead of weakening the thresholds or treating
+the Test as completed. Explicitly document the 10-day regime-coverage
+limitation in the final report.
 
 ## 15. Stage 8 — Paper Forward Testing
 

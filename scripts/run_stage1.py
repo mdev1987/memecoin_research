@@ -46,9 +46,14 @@ from memecoin_research.data.validate import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-PIPELINE = "stage1_v1"
+PIPELINE = "stage1_v1_1"
+PIPELINE_VERSION = "stage1_v1_1"
 WSOL = "So11111111111111111111111111111111111111112"
 ALLOWED_CANDLE_STATUSES = frozenset({"valid", "no_trade", "missing"})
+BASELINE_REPORTS_REL = "data/reports"
+CORRECTED_REPORTS_REL = "data/reports/stage1_v1_1"
+CORRECTED_NORMALIZED_REL = "data/normalized/stage1_v1_1"
+CORRECTED_CANDLES_REL = "data/candles/stage1_v1_1"
 
 
 def _raw_shrine(root: Path, hour: str) -> Path:
@@ -60,15 +65,19 @@ def _raw_pumpapi(root: Path, hour: str) -> Path:
 
 
 def _normalized_path(root: Path, hour: str) -> Path:
-    return root / "data/normalized" / f"{hour}.jsonl.zst"
+    return root / CORRECTED_NORMALIZED_REL / f"{hour}.jsonl.zst"
 
 
 def _report_path(root: Path, hour: str, kind: str) -> Path:
-    return root / "data/reports" / f"{hour}.{kind}.json"
+    return root / CORRECTED_REPORTS_REL / f"{hour}.{kind}.json"
+
+
+def _aggregate_report_path(root: Path, name: str) -> Path:
+    return root / CORRECTED_REPORTS_REL / name
 
 
 def _candle_path(root: Path, hour: str, interval: str) -> Path:
-    return root / "data/candles" / f"{hour}.{interval}.jsonl.zst"
+    return root / CORRECTED_CANDLES_REL / f"{hour}.{interval}.jsonl.zst"
 
 
 def _relative(root: Path, path: Path) -> str:
@@ -99,7 +108,9 @@ def discover_raw_shrine_hours(root: Path) -> list[str]:
 
 
 def discover_normalized_hours(root: Path) -> list[str]:
-    normalized_dir = root / "data/normalized"
+    normalized_dir = root / CORRECTED_NORMALIZED_REL
+    if not normalized_dir.exists():
+        return []
     hours = [
         parse_hour_label(path.name.removesuffix(".jsonl.zst")).label
         for path in normalized_dir.glob("*.jsonl.zst")
@@ -149,18 +160,23 @@ def _write_manifest_verification(root: Path) -> tuple[dict[str, Any], bool]:
             )
         archives.append(record)
     report = {
-        "schema_version": "stage1_manifest_verification_v1",
+        "schema_version": "stage1_manifest_verification_v1_1",
         "pipeline": PIPELINE,
         "manifest": _file_identity(root, manifest_path),
         "all_verified": all_verified,
         "archives": archives,
     }
-    save_json_atomic(root / "data/reports/manifest_verification.json", report)
+    save_json_atomic(_aggregate_report_path(root, "manifest_verification.json"), report)
     return report, all_verified
 
 
-def _verify_summary_artifacts(root: Path) -> list[dict[str, Any]]:
-    summary_path = root / "data/reports/stage1_summary.json"
+def _verify_summary_artifacts(
+    root: Path, *, reports_dir: Path | None = None
+) -> list[dict[str, Any]]:
+    reports_dir = (
+        root / CORRECTED_REPORTS_REL if reports_dir is None else Path(reports_dir)
+    )
+    summary_path = reports_dir / "stage1_summary.json"
     if not summary_path.exists():
         return []
     summary = _load_json(summary_path)
@@ -198,21 +214,25 @@ def cmd_verify(root: Path) -> int:
         failed = [item for item in report["archives"] if item["status"] != "verified"]
         print(f"manifest verification failed: {failed}", file=sys.stderr)
         return 1
-    artifacts = _verify_summary_artifacts(root)
-    if artifacts:
-        failed_artifacts = [
-            item for item in artifacts if item["status"] != "verified"
-        ]
-        print(
-            f"summary artifacts verified={len(artifacts)} "
-            f"failed={len(failed_artifacts)}"
-        )
-        if failed_artifacts:
+    for label, reports_dir in (
+        ("baseline", root / BASELINE_REPORTS_REL),
+        ("corrected", root / CORRECTED_REPORTS_REL),
+    ):
+        artifacts = _verify_summary_artifacts(root, reports_dir=reports_dir)
+        if artifacts:
+            failed_artifacts = [
+                item for item in artifacts if item["status"] != "verified"
+            ]
             print(
-                f"artifact verification failed: {failed_artifacts}",
-                file=sys.stderr,
+                f"{label} summary artifacts verified={len(artifacts)} "
+                f"failed={len(failed_artifacts)}"
             )
-            return 1
+            if failed_artifacts:
+                print(
+                    f"{label} artifact verification failed: {failed_artifacts}",
+                    file=sys.stderr,
+                )
+                return 1
     return 0
 
 
@@ -317,7 +337,20 @@ def _validate_candles(
 ) -> dict[str, Any]:
     missing_buckets: set[int] = set()
     missing_rows = 0
-    for candle in candles:
+    no_trade_rows = 0
+    ordered = sorted(
+        candles,
+        key=lambda candle: (
+            str(candle.get("pool")),
+            int(candle.get("bucket_start_epoch"))
+            if isinstance(candle.get("bucket_start_epoch"), int)
+            and not isinstance(candle.get("bucket_start_epoch"), bool)
+            else 0,
+        ),
+    )
+    previous_close: dict[str, float | None] = {}
+    seen_pool: set[str] = set()
+    for candle in ordered:
         if candle.get("interval") != interval:
             raise ValueError(f"unexpected candle interval: {candle.get('interval')!r}")
         if candle.get("interval_seconds") != interval_seconds:
@@ -327,6 +360,7 @@ def _validate_candles(
             )
         if candle.get("quote_mint") != WSOL:
             raise ValueError("candles must contain WSOL-quoted PumpSwap trades only")
+        pool = str(candle.get("pool"))
         bucket = candle.get("bucket_start_epoch")
         if (
             not isinstance(bucket, int)
@@ -361,10 +395,41 @@ def _validate_candles(
                 raise ValueError("candle total volume does not equal side-volume sum")
             if not isinstance(candle.get("trade_count"), int) or candle["trade_count"] <= 0:
                 raise ValueError("valid candle must contain at least one trade")
+            previous_close[pool] = float(candle["close"])
         elif status == "no_trade":
-            for field in ("open", "high", "low", "close"):
-                if candle.get(field) is not None:
-                    raise ValueError(f"no_trade candle has OHLC field {field}")
+            no_trade_rows += 1
+            ohlc_values = [candle.get(field) for field in ("open", "high", "low", "close")]
+            all_null = all(value is None for value in ohlc_values)
+            all_numbers = all(_is_number(value) for value in ohlc_values)
+            if not all_null and not all_numbers:
+                raise ValueError(
+                    "no_trade candle OHLC fields must be all null or all populated"
+                )
+            if all_numbers:
+                if any(float(value) <= 0 for value in ohlc_values):
+                    raise ValueError("no_trade candle OHLC must be positive when populated")
+                if len({float(value) for value in ohlc_values}) != 1:
+                    raise ValueError(
+                        "no_trade candle must use previous valid close for OHLC"
+                    )
+                carry = float(ohlc_values[0])
+                expected_previous = previous_close.get(pool)
+                if expected_previous is not None and abs(carry - expected_previous) > max(
+                    1e-12, abs(expected_previous) * 1e-12
+                ):
+                    raise ValueError(
+                        "no_trade candle close does not match previous valid close"
+                    )
+                if expected_previous is None and pool in seen_pool:
+                    raise ValueError(
+                        "no_trade candle must not carry stale close across missing"
+                    )
+                previous_close[pool] = carry
+            else:
+                if previous_close.get(pool) is not None:
+                    raise ValueError(
+                        "no_trade candle must carry previous valid close when available"
+                    )
             if float(candle.get("volume_sol")) != 0.0:
                 raise ValueError("no_trade candle must have zero volume")
             if float(candle.get("buy_volume_sol")) != 0.0:
@@ -376,6 +441,7 @@ def _validate_candles(
         else:
             missing_rows += 1
             missing_buckets.add(bucket)
+            previous_close[pool] = None
             for field in (
                 "open",
                 "high",
@@ -388,13 +454,17 @@ def _validate_candles(
             ):
                 if candle.get(field) is not None:
                     raise ValueError(f"missing candle fabricated value in {field}")
+        seen_pool.add(pool)
     return {
         "all_statuses_allowed": True,
         "all_buckets_utc_aligned": True,
         "valid_ohlc_finite_and_consistent": True,
         "no_trade_zero_volume": True,
+        "no_trade_carries_previous_valid_close": True,
         "missing_values_not_fabricated": True,
+        "missing_resets_carry_and_ema_window": True,
         "missing_row_count": missing_rows,
+        "no_trade_row_count": no_trade_rows,
         "missing_bucket_start_epochs": sorted(missing_buckets),
         "missing_bucket_start_utc": [
             datetime.fromtimestamp(bucket, tz=UTC)
@@ -442,7 +512,7 @@ def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
             "derived_from": "1m" if interval != "1m" else None,
         }
     report = {
-        "schema_version": "stage1_candles_v1",
+        "schema_version": "stage1_candles_v1_1",
         "pipeline": PIPELINE,
         "hour": hour,
         "hour_start_epoch": window_start,
@@ -455,6 +525,12 @@ def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
             "market_event_clock": "chain_timestamp",
             "statuses": ["valid", "no_trade", "missing"],
             "missing_data_policy": "do_not_fabricate",
+            "no_trade_policy": (
+                "previous_valid_close carry for OHLC, zero volume, EMA hold"
+            ),
+            "missing_policy": (
+                "null OHLC/volume, invalidates carry/EMA window, propagates to 5m/15m"
+            ),
             "derived_only_from_validated_1m": True,
         },
         "intervals": intervals_report,
@@ -526,7 +602,7 @@ def build_quarantine_report(root: Path, hours: list[str]) -> dict[str, Any]:
             "examples_by_reason": _scan_quarantine_examples(normalized_path),
         }
     report = {
-        "schema_version": "stage1_quarantine_report_v1",
+        "schema_version": "stage1_quarantine_report_v1_1",
         "pipeline": PIPELINE,
         "policy": {
             "preserve_quarantined_rows": True,
@@ -543,7 +619,7 @@ def build_quarantine_report(root: Path, hours: list[str]) -> dict[str, Any]:
             "by_warning": dict(sorted(warnings.items())),
         },
     }
-    save_json_atomic(root / "data/reports/quarantine.json", report)
+    save_json_atomic(_aggregate_report_path(root, "quarantine.json"), report)
     print(f"quarantine {len(hours)} hours reasons={len(reasons)}")
     return report
 
@@ -562,20 +638,33 @@ def build_duplicates_reorg_report(root: Path, hours: list[str]) -> dict[str, Any
         "raw_exact_duplicate_rows",
         "raw_exact_duplicate_by_protocol_action",
         "same_identity_different_payload_rows",
+        "same_identity_different_payload_conflict_groups",
         "same_identity_different_payload_by_protocol_action",
+        "same_identity_examples",
+        "same_identity_conflict_quarantined_rows",
         "same_signature_multiple_block_tx_signatures",
+        "same_signature_multiple_tx_position_signatures",
         "same_signature_multiple_block_tx_details",
         "reorg_candidate_rows",
+        "reorg_related_rows",
         "reorg_quarantined_rows",
+        "reorg_retained_rows",
+        "conflict_quarantined_rows",
     )
     numeric_keys = (
         "canonical_duplicate_groups",
         "canonical_duplicate_extra_rows",
         "raw_exact_duplicate_rows",
         "same_identity_different_payload_rows",
+        "same_identity_different_payload_conflict_groups",
+        "same_identity_conflict_quarantined_rows",
         "same_signature_multiple_block_tx_signatures",
+        "same_signature_multiple_tx_position_signatures",
         "reorg_candidate_rows",
+        "reorg_related_rows",
         "reorg_quarantined_rows",
+        "reorg_retained_rows",
+        "conflict_quarantined_rows",
     )
     for hour in hours:
         normalize_report = _load_json(_report_path(root, hour, "normalize"))
@@ -605,10 +694,25 @@ def build_duplicates_reorg_report(root: Path, hours: list[str]) -> dict[str, Any
                         "canonical_duplicate_top_level_pumpswap_buys_excluded", 0
                     )
                 ),
+                "quarantined_migrations_excluded": candidate_counts.get(
+                    "quarantined_migrations_excluded", 0
+                ),
+                "invalid_migrations_excluded": candidate_counts.get(
+                    "invalid_migrations_excluded", 0
+                ),
+                "quarantined_createPools_excluded": candidate_counts.get(
+                    "quarantined_createPools_excluded", 0
+                ),
+                "invalid_createPools_excluded": candidate_counts.get(
+                    "invalid_createPools_excluded", 0
+                ),
+                "quarantined_or_invalid_buys_excluded": candidate_counts.get(
+                    "quarantined_or_invalid_buys_excluded", 0
+                ),
             }
         hour_reports[hour] = hour_data
     report = {
-        "schema_version": "stage1_duplicates_reorg_report_v1",
+        "schema_version": "stage1_duplicates_reorg_report_v1_1",
         "pipeline": PIPELINE,
         "policy": {
             "canonical_identity": (
@@ -618,14 +722,18 @@ def build_duplicates_reorg_report(root: Path, hours: list[str]) -> dict[str, Any
             "signature_alone_is_not_identity": True,
             "canonical_dedup_before_candidates": True,
             "conflict_policy": (
-                "same signature at multiple block/tx positions is quarantined; "
-                "no automatic reorg winner is chosen"
+                "same signature at a later block retains the later block and "
+                "quarantines superseded earlier-block rows as reorg-related; "
+                "same signature/same pool/same block conflicting content and "
+                "same instruction identity with different payload quarantine "
+                "all conflicting rows; distinct valid instruction identities "
+                "remain independent swaps"
             ),
         },
         "hours": hour_reports,
         "aggregate": dict(sorted(totals.items())),
     }
-    save_json_atomic(root / "data/reports/duplicates_reorg.json", report)
+    save_json_atomic(_aggregate_report_path(root, "duplicates_reorg.json"), report)
     print(f"duplicates_reorg {len(hours)} hours groups={totals['canonical_duplicate_groups']}")
     return report
 
@@ -667,7 +775,7 @@ def build_coverage_report(
             for interval, data in candle_report["intervals"].items()
         }
     report = {
-        "schema_version": "stage1_coverage_report_v1",
+        "schema_version": "stage1_coverage_report_v1_1",
         "pipeline": PIPELINE,
         "evidence": {
             "index": _file_identity(root, index_path),
@@ -695,7 +803,7 @@ def build_coverage_report(
             ),
         ],
     }
-    save_json_atomic(root / "data/reports/coverage.json", report)
+    save_json_atomic(_aggregate_report_path(root, "coverage.json"), report)
     print(
         f"coverage indexed={materialization['index_count']} "
         f"reachable={materialization['reachable_hours_count']} "
@@ -832,6 +940,18 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
                 "reorg_candidate_rows": normalize_report["identity"][
                     "reorg_candidate_rows"
                 ],
+                "reorg_related_rows": normalize_report["identity"].get(
+                    "reorg_related_rows", 0
+                ),
+                "reorg_retained_rows": normalize_report["identity"].get(
+                    "reorg_retained_rows", 0
+                ),
+                "reorg_quarantined_rows": normalize_report["identity"].get(
+                    "reorg_quarantined_rows", 0
+                ),
+                "same_identity_different_payload_rows": normalize_report[
+                    "identity"
+                ].get("same_identity_different_payload_rows", 0),
                 "pumpswap": {
                     "canonical_trade_rows": normalize_report["pumpswap"][
                         "canonical_trade_rows"
@@ -842,6 +962,12 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
                     "normalization_status": normalize_report["pumpswap"][
                         "normalization_status"
                     ],
+                    "valid_breakdown_swaps": normalize_report["pumpswap"].get(
+                        "valid_breakdown_swaps", 0
+                    ),
+                    "rows_with_multiple_swaps": normalize_report["pumpswap"].get(
+                        "rows_with_multiple_swaps", 0
+                    ),
                 },
             },
             "migrations": {
@@ -854,10 +980,10 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
             "reconciliation": reconciliation_summary,
             "candles": candles_summary,
         }
-    coverage_path = root / "data/reports/coverage.json"
-    quarantine_path = root / "data/reports/quarantine.json"
-    duplicates_path = root / "data/reports/duplicates_reorg.json"
-    manifest_path = root / "data/reports/manifest_verification.json"
+    coverage_path = _aggregate_report_path(root, "coverage.json")
+    quarantine_path = _aggregate_report_path(root, "quarantine.json")
+    duplicates_path = _aggregate_report_path(root, "duplicates_reorg.json")
+    manifest_path = _aggregate_report_path(root, "manifest_verification.json")
     for path in (coverage_path, quarantine_path, duplicates_path, manifest_path):
         if not path.exists():
             raise FileNotFoundError(f"required Stage 1 report missing: {path}")
@@ -889,13 +1015,13 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
         materialization["reachable_hours_not_materialized_count"] == 0
     )
     report = {
-        "schema_version": "stage1_summary_v1",
+        "schema_version": "stage1_summary_v1_1",
         "pipeline": PIPELINE,
         "stage": "stage1_data_foundation",
         "status": (
-            "full_reachable_history_materialized"
+            "max_10day_window_materialized"
             if full_history_materialized
-            else "sample_verified_full_history_pending"
+            else "stage1_1_sample_verified_progressive_10day_validation_pending"
         ),
         "providers": {
             "primary": "shrine_replay",
@@ -948,6 +1074,9 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
                 count == 0 for count in reconciliation_mismatches
             ),
             "full_reachable_history_materialized": full_history_materialized,
+            "corrected_contract_v1_1": True,
+            "baseline_v1_preserved_separately": True,
+            "initial_history_cap_consecutive_hours": 240,
         },
         "limitations": [
             (
@@ -956,12 +1085,24 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
             ),
             (
                 "The saved Shrine coverage snapshot reports 558 directly "
-                "reachable contiguous hours; 173.6 GB compressed is not "
-                "downloaded locally."
+                "reachable contiguous hours; active historical scope is capped "
+                "at 10 consecutive days (240 hours, ~75 GB estimated). All 556 "
+                "remaining reachable hours are not downloaded."
             ),
             (
-                "Reachable but unmaterialized hours remain explicit missing "
-                "data and are never filled or synthesized."
+                "Reachable hours outside the progressive 24/48/72-hour and "
+                "daily expansion window remain explicit missing data and are "
+                "never filled or synthesized."
+            ),
+            (
+                "A maximum 10-day dataset has an approximately two-day final "
+                "Test period; passing acceptance criteria does not establish "
+                "long-term profitability across all market regimes."
+            ),
+            (
+                "Actual and virtual reserve snapshots are preserved "
+                "independently; virtual reserves are never substituted for "
+                "actual execution reserves."
             ),
             (
                 "Reserve comparisons preserve source snapshot conventions "
@@ -970,7 +1111,7 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
         ],
         "artifacts": artifacts,
     }
-    save_json_atomic(root / "data/reports/stage1_summary.json", report)
+    save_json_atomic(_aggregate_report_path(root, "stage1_summary.json"), report)
     print(
         f"summary status={report['status']} hours={len(hours)} "
         f"artifacts={len(artifacts)}"
@@ -979,9 +1120,13 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
 
 
 def cmd_all(root: Path, hours: list[str]) -> int:
-    verify_status = cmd_verify(root)
-    if verify_status != 0:
-        return verify_status
+    manifest_report, all_verified = _write_manifest_verification(root)
+    if not all_verified:
+        failed = [
+            item for item in manifest_report["archives"] if item["status"] != "verified"
+        ]
+        print(f"manifest verification failed: {failed}", file=sys.stderr)
+        return 1
     cmd_normalize(root, hours)
     cmd_migrations(root, hours)
     cmd_reconcile(root, hours)
@@ -995,7 +1140,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("verify", help="Verify raw manifest archives and summary artifacts")
+    verify_parser = subparsers.add_parser(
+        "verify", help="Verify raw manifest archives and summary artifacts"
+    )
+    verify_parser.add_argument(
+        "--root", default=str(ROOT), help=argparse.SUPPRESS
+    )
 
     for name, help_text in (
         ("normalize", "Normalize Shrine raw archives for selected hours"),
@@ -1014,12 +1164,13 @@ def build_parser() -> argparse.ArgumentParser:
             metavar="HOUR",
             help="UTC archive hour label(s), e.g. 2026-12-05_12",
         )
+        subparser.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    root = ROOT
+    root = Path(getattr(args, "root", ROOT)).resolve()
     if args.command == "verify":
         return cmd_verify(root)
     if args.command == "all":

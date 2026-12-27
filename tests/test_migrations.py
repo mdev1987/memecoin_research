@@ -181,16 +181,18 @@ def test_same_transaction_buy_requires_instruction_order_and_classifies_ambiguit
         )
         return [create_pool, migration, buy]
 
-    _, _, ambiguous = _analyze(
+    candidates, _, ambiguous = _analyze(
         tmp_path,
         events_for_case(2, None),
         name="same_tx_no_instruction_order",
     )
     assert ambiguous["post_buy_count"] == 0
-    assert ambiguous["ambiguous_same_tx_buy_count"] == 1
+    assert ambiguous["ambiguous_same_tx_buy_count"] == 0
     assert ambiguous["first_observed_buy"] is None
     assert ambiguous["first_min_notional_buy"] is None
     assert ambiguous["decision_rejection_reasons"] == ["no_valid_wsol_buy"]
+    # Missing instruction identity quarantines the BUY row before candidates.
+    assert candidates["counts"]["quarantined_or_invalid_buys_excluded"] == 1
 
     _, _, post_instruction = _analyze(
         tmp_path, events_for_case(2, 3), name="same_tx_post_instruction"
@@ -209,9 +211,19 @@ def test_same_transaction_buy_requires_instruction_order_and_classifies_ambiguit
     assert pre_instruction["first_min_notional_buy"] is None
     assert pre_instruction["decision_rejection_reasons"] == ["no_valid_wsol_buy"]
 
+    overlap_events = events_for_case(2, 1)
+    overlap_buy = overlap_events[2]
+    overlap_buy["ixIndex"] = 1
+    overlap_buy["innerIndex"] = 0
+    overlap_buy["breakdown"] = [
+        breakdown_entry(action="buy", ix_index=1, inner_index=0),
+        breakdown_entry(action="buy", ix_index=3, inner_index=0),
+    ]
     _, _, overlapping = _analyze(
-        tmp_path, events_for_case(2, 1), name="same_tx_overlap"
+        tmp_path, overlap_events, name="same_tx_overlap"
     )
+    assert overlapping["ambiguous_same_tx_buy_count"] == 1
+    assert overlapping["post_buy_count"] == 0
     assert overlapping["complete_gate"] is False
 
 
@@ -282,7 +294,7 @@ def test_createpool_join_and_opening_reserve_fail_closed_scenarios(tmp_path):
 
     _, report_ambiguous, ambiguous = _analyze(
         tmp_path,
-        [cp(), cp(extra={"creator": address("creator-2")}), migration(), buy],
+        [cp(ix_index=1), cp(ix_index=3), migration(), buy],
         name="join_ambiguous",
     )
     assert ambiguous["createPool_match_status"] == "ambiguous_multiple"
@@ -302,19 +314,22 @@ def test_createpool_join_and_opening_reserve_fail_closed_scenarios(tmp_path):
     assert mint_mismatch["decision_rejection_reasons"] == ["createPool_mint_mismatch"]
     assert mint_mismatch["complete_gate"] is False
 
-    _, report_no_reserve, no_reserve = _analyze(
+    candidates_no_reserve, report_no_reserve, no_reserve = _analyze(
         tmp_path,
         [cp(quote_reserve_raw=0), migration(), buy],
         name="join_zero_reserve",
     )
-    assert no_reserve["createPool_match_status"] == "exact_one"
+    # Invalid opening reserves fail closed before candidate acceptance; no
+    # opening reserve is ever inferred from later transactions.
+    assert candidates_no_reserve["counts"]["invalid_createPools_excluded"] == 1
+    assert no_reserve["createPool_match_status"] == "missing"
+    assert no_reserve["createPool_line"] is None
     assert no_reserve["gate_opening_reserve_valid"] is False
     assert no_reserve["gate_ok"] is False
     assert no_reserve["complete_gate"] is False
-    assert "migration_gate_failed" in no_reserve["decision_rejection_reasons"]
+    assert no_reserve["decision_rejection_reasons"] == ["createPool_missing"]
     assert (
-        report_no_reserve["summary"]["gate_opening_reserve_missing_or_nonpositive"]
-        == 1
+        report_no_reserve["summary"]["invalid_createPool_rows_excluded"] == 1
     )
 
     _, report_non_wsol, non_wsol = _analyze(

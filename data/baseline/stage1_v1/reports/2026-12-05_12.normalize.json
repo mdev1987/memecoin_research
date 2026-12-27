@@ -1,0 +1,550 @@
+{
+  "amounts_and_breakdowns": {
+    "breakdown_length_histogram": {
+      "1": 756480,
+      "2": 51675,
+      "3": 261,
+      "4": 719,
+      "5": 2,
+      "6": 9,
+      "7": 1
+    },
+    "trade_raw_missing_or_nonpositive_by_protocol_action": {
+      "METEORA:buy": 1169,
+      "METEORA:sell": 587,
+      "ORCA:buy": 1279,
+      "ORCA:sell": 1172,
+      "PUMPFUN:buy": 4,
+      "PUMPFUN:sell": 4,
+      "PUMPSWAP:buy": 449,
+      "PUMPSWAP:sell": 1
+    }
+  },
+  "counts": {
+    "by_action": {
+      "add": 2394,
+      "buy": 475243,
+      "claimCreatorFees": 19681,
+      "create": 1174,
+      "createPool": 118,
+      "curveComplete": 17,
+      "migrate": 56,
+      "remove": 2415,
+      "sell": 333904,
+      "sweep": 10357
+    },
+    "by_disposition": {
+      "accepted_research_trade": 420052,
+      "canonical_duplicate": 1512,
+      "quarantined": 264200,
+      "reference_action": 6143,
+      "scope_excluded": 153452
+    },
+    "by_protocol": {
+      "BONK": 638,
+      "METEORA": 44962,
+      "METEORA_DBC": 4344,
+      "ORCA": 215257,
+      "PUMPFUN": 80312,
+      "PUMPFUN_MAYHEM": 53774,
+      "PUMPSWAP": 445135,
+      "RAYDIUM": 19,
+      "STONKFUN": 918
+    },
+    "by_protocol_action": {
+      "BONK:buy": 422,
+      "BONK:create": 7,
+      "BONK:sell": 209,
+      "METEORA:buy": 21763,
+      "METEORA:createPool": 12,
+      "METEORA:sell": 23187,
+      "METEORA_DBC:buy": 2266,
+      "METEORA_DBC:create": 39,
+      "METEORA_DBC:migrate": 39,
+      "METEORA_DBC:sell": 2000,
+      "ORCA:add": 2387,
+      "ORCA:buy": 99873,
+      "ORCA:createPool": 2,
+      "ORCA:remove": 2313,
+      "ORCA:sell": 110682,
+      "PUMPFUN:buy": 30108,
+      "PUMPFUN:claimCreatorFees": 19463,
+      "PUMPFUN:create": 447,
+      "PUMPFUN:curveComplete": 17,
+      "PUMPFUN:migrate": 17,
+      "PUMPFUN:sell": 25620,
+      "PUMPFUN:sweep": 4640,
+      "PUMPFUN_MAYHEM:buy": 26941,
+      "PUMPFUN_MAYHEM:create": 677,
+      "PUMPFUN_MAYHEM:sell": 26156,
+      "PUMPSWAP:add": 4,
+      "PUMPSWAP:buy": 293403,
+      "PUMPSWAP:claimCreatorFees": 218,
+      "PUMPSWAP:createPool": 97,
+      "PUMPSWAP:remove": 93,
+      "PUMPSWAP:sell": 145603,
+      "PUMPSWAP:sweep": 5717,
+      "RAYDIUM:add": 3,
+      "RAYDIUM:createPool": 7,
+      "RAYDIUM:remove": 9,
+      "STONKFUN:buy": 467,
+      "STONKFUN:create": 4,
+      "STONKFUN:sell": 447
+    },
+    "by_quarantine_reason": {
+      "canonical_duplicate": 1512,
+      "chain_timestamp_outside_archive_hour": 14,
+      "invalid_breakdown_amount": 1,
+      "outside_pumpswap_research_lane": 135436,
+      "protocol_quarantined_from_pumpswap_lane": 264181,
+      "raydium_auxiliary_action": 19,
+      "same_signature_multiple_blocks": 4,
+      "unsupported_non_wsol_quote": 17997
+    },
+    "by_warning": {
+      "price_not_computed": 17998,
+      "price_zero_net_token": 40,
+      "top_level_action_differs_from_normalized": 257
+    }
+  },
+  "hour": "2026-12-05_12",
+  "hour_end_epoch": 1796475600,
+  "hour_start_epoch": 1796472000,
+  "identity": {
+    "addresses": {
+      "creator": {
+        "missing_or_empty": 2,
+        "present": 20971,
+        "valid_32_bytes": 20971
+      },
+      "fromPool": {
+        "present": 56,
+        "valid_32_bytes": 56
+      },
+      "mint": {
+        "missing_or_empty": 77601,
+        "present": 747548,
+        "valid_32_bytes": 747548
+      },
+      "owner": {
+        "missing_or_empty": 4700,
+        "present": 109,
+        "valid_32_bytes": 109
+      },
+      "pool": {
+        "present": 825622,
+        "valid_32_bytes": 825622
+      },
+      "quoteMint": {
+        "present": 825132,
+        "valid_32_bytes": 825132
+      },
+      "recipient": {
+        "present": 10357,
+        "valid_32_bytes": 10357
+      },
+      "toPool": {
+        "present": 56,
+        "valid_32_bytes": 56
+      },
+      "txSigner": {
+        "present": 845359,
+        "valid_32_bytes": 845359
+      }
+    },
+    "canonical_duplicate_extra_by_protocol_action": {
+      "METEORA:buy": 43,
+      "METEORA:createPool": 1,
+      "METEORA:sell": 23,
+      "METEORA_DBC:buy": 7,
+      "METEORA_DBC:sell": 2,
+      "ORCA:add": 11,
+      "ORCA:buy": 147,
+      "ORCA:remove": 9,
+      "ORCA:sell": 139,
+      "PUMPFUN:buy": 32,
+      "PUMPFUN:claimCreatorFees": 51,
+      "PUMPFUN:sell": 35,
+      "PUMPFUN:sweep": 7,
+      "PUMPFUN_MAYHEM:buy": 24,
+      "PUMPFUN_MAYHEM:sell": 40,
+      "PUMPSWAP:buy": 640,
+      "PUMPSWAP:claimCreatorFees": 3,
+      "PUMPSWAP:sell": 298
+    },
+    "canonical_duplicate_extra_rows": 1512,
+    "canonical_duplicate_group_size_histogram": {
+      "2": 1484,
+      "3": 5,
+      "4": 2,
+      "5": 3
+    },
+    "canonical_duplicate_groups": 1494,
+    "far_duplicate_group_line_span": {
+      "max_last_line": 616827,
+      "min_first_line": 611321
+    },
+    "far_duplicate_groups_span_at_least_100": 1459,
+    "near_duplicate_groups_span_under_100": 35,
+    "raw_exact_duplicate_by_protocol_action": {
+      "PUMPFUN:claimCreatorFees": 47,
+      "PUMPSWAP:claimCreatorFees": 3
+    },
+    "raw_exact_duplicate_rows": 50,
+    "reorg_candidate_rows": 4,
+    "reorg_quarantined_rows": 4,
+    "same_identity_different_payload_by_protocol_action": {
+      "METEORA:buy": 6,
+      "METEORA:sell": 2,
+      "ORCA:add": 511,
+      "ORCA:buy": 26,
+      "ORCA:remove": 438,
+      "ORCA:sell": 11,
+      "PUMPFUN:sell": 2,
+      "PUMPFUN:sweep": 1319,
+      "PUMPFUN_MAYHEM:buy": 11,
+      "PUMPFUN_MAYHEM:create": 1,
+      "PUMPFUN_MAYHEM:sell": 4,
+      "PUMPSWAP:buy": 1,
+      "PUMPSWAP:sweep": 1963
+    },
+    "same_identity_different_payload_rows": 4295,
+    "same_identity_examples": [
+      {
+        "action": "remove",
+        "block": 477769410,
+        "line": 13490,
+        "protocol": "ORCA",
+        "signature": "2ghtSPSk6ZrRgeEofhf5go6WdwFm2s3e2gotoFC4tdWXa64ypuJax6gk3bztBPdVcfjT1AYAG47wAKL4XYv4guRc",
+        "txIndex": 156
+      },
+      {
+        "action": "add",
+        "block": 477769410,
+        "line": 13492,
+        "protocol": "ORCA",
+        "signature": "2ghtSPSk6ZrRgeEofhf5go6WdwFm2s3e2gotoFC4tdWXa64ypuJax6gk3bztBPdVcfjT1AYAG47wAKL4XYv4guRc",
+        "txIndex": 156
+      },
+      {
+        "action": "add",
+        "block": 477769468,
+        "line": 15999,
+        "protocol": "ORCA",
+        "signature": "4FvXJN8sNR5MZgg3Bi8npC5YJ12JWs6WKwEKGbiHNWxNAhmswHLKyxQZ2SYDCDhuxALKHCgjmKHoKpa4sQkNEeuN",
+        "txIndex": 189
+      },
+      {
+        "action": "add",
+        "block": 477769468,
+        "line": 16000,
+        "protocol": "ORCA",
+        "signature": "4FvXJN8sNR5MZgg3Bi8npC5YJ12JWs6WKwEKGbiHNWxNAhmswHLKyxQZ2SYDCDhuxALKHCgjmKHoKpa4sQkNEeuN",
+        "txIndex": 189
+      },
+      {
+        "action": "remove",
+        "block": 477769556,
+        "line": 19511,
+        "protocol": "ORCA",
+        "signature": "4W9am4eE4aSqyxjT2qTGUw3VNj28xVZy9pmEZ1rgkQofKnUdTgtGX3zYuY13VHZPXzWowitkg4s1tTEXDF5nNc14",
+        "txIndex": 91
+      }
+    ],
+    "same_signature_multiple_block_tx_details": [
+      {
+        "positions": [
+          [
+            477775925,
+            210
+          ],
+          [
+            477775936,
+            225
+          ]
+        ],
+        "reason": "same_signature_multiple_blocks",
+        "signature": "4sKtFWy1BThU4NaysKU9Qm3d28UGEaipFjJhjnDbZt7gYGpHRSG3eaMSh98GGDVV1tLReybAum2U4Xvc3Dhic38i"
+      },
+      {
+        "positions": [
+          [
+            477775925,
+            312
+          ],
+          [
+            477775936,
+            207
+          ]
+        ],
+        "reason": "same_signature_multiple_blocks",
+        "signature": "51CkJNA1ZYzLxV5mDyJxRadMuhKejSkn2vFQDcXvv7rw2wBAYe29gtVDfuP9Wtgniy5uheoo7G5fNwBzdff8tcq"
+      }
+    ],
+    "same_signature_multiple_block_tx_signatures": 2,
+    "signature": {
+      "present": 845359,
+      "valid_64_bytes": 845359
+    }
+  },
+  "normalized_file": {
+    "path": "/home/mdev/Programming/memecoin_research/data/normalized/2026-12-05_12.jsonl.zst",
+    "sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+    "size_bytes": 270907808
+  },
+  "ordering": {
+    "counts": {
+      "block_adjacent_decrease": 373,
+      "block_adjacent_increase": 17165,
+      "local_ms_adjacent_decrease": 3765,
+      "same_block_tx_adjacent_decrease": 215176,
+      "same_block_tx_increase": 513593,
+      "same_block_tx_repeat": 99051
+    },
+    "examples": [
+      {
+        "current": [
+          477770076,
+          6
+        ],
+        "kind": "block",
+        "line": 41156,
+        "previous": [
+          477770081,
+          142
+        ]
+      },
+      {
+        "current": [
+          477770076,
+          161
+        ],
+        "kind": "block",
+        "line": 41176,
+        "previous": [
+          477770077,
+          41
+        ]
+      },
+      {
+        "current": [
+          477770077,
+          179
+        ],
+        "kind": "block",
+        "line": 41205,
+        "previous": [
+          477770078,
+          38
+        ]
+      },
+      {
+        "current": [
+          477770079,
+          254
+        ],
+        "kind": "block",
+        "line": 41214,
+        "previous": [
+          477770081,
+          155
+        ]
+      },
+      {
+        "current": [
+          477770077,
+          197
+        ],
+        "kind": "block",
+        "line": 41220,
+        "previous": [
+          477770080,
+          409
+        ]
+      }
+    ],
+    "max_block_back_on_adjacent": 25,
+    "max_local_ms_back_on_adjacent": 10
+  },
+  "pipeline": "stage1_v1",
+  "pumpswap": {
+    "all_breakdown_reserves_positive_rows": 438067,
+    "canonical_trade_rows": 438068,
+    "distinct_non_wsol_quote_mints": 306,
+    "event_reserves_differ_first_breakdown_rows": 0,
+    "event_reserves_equal_first_breakdown_rows": 438067,
+    "event_reserves_positive_rows": 438068,
+    "invalid_breakdown_rows": 1,
+    "missing_breakdown_rows": 0,
+    "non_wsol_quote_rows": 17997,
+    "normalization_status": {
+      "invalid_breakdown_amount": 1,
+      "ok": 420070,
+      "unsupported_non_wsol_quote": 17997
+    },
+    "normalized_action_mismatches_vs_top_level": 257,
+    "reserve_scale_checks": 1783624,
+    "reserve_scale_mismatches": 0,
+    "top_level_vs_normalized_notional": {
+      "abs_diff_sol": {
+        "max": 33.47657811499994,
+        "mean": 0.0007005519846787071,
+        "min": 0.0,
+        "n": 420069,
+        "p50": 0.0,
+        "p95": 0.0016490819999999962,
+        "p99": 0.009623472000000022
+      },
+      "band_rule": "below_min_notional < 0.01; in_min_notional_below_first_print < 0.5; in_first_print_bounds < 10; above_first_print_cap >= 10",
+      "pct_diff": {
+        "max": 2471.9999999999995,
+        "mean": 0.21393448576134164,
+        "min": 0.0,
+        "n": 420069,
+        "p50": 0.0,
+        "p95": 0.012000716221790006,
+        "p99": 0.012500057223150535
+      },
+      "threshold_crossings": {
+        "0.01": 41,
+        "0.5": 72,
+        "10": 4
+      },
+      "thresholds_sol": [
+        0.01,
+        0.5,
+        10.0
+      ]
+    },
+    "virtual_event_kind_rows": {
+      "quote": 203923,
+      "token": 234145
+    },
+    "wsol_quote_rows": 420071
+  },
+  "raw_archive": {
+    "blank_lines": 0,
+    "decompressed_bytes": 1304933340,
+    "lines": 845359,
+    "malformed_json_lines": 0,
+    "nonempty_lines": 845359,
+    "path": "/home/mdev/Programming/memecoin_research/data/raw/shrine/2026-12-05_12.jsonl.zst",
+    "sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+    "size_bytes": 230342254
+  },
+  "reference_actions": {
+    "add": 4,
+    "claimCreatorFees": 215,
+    "createPool": 97,
+    "migrate_to_pumpswap": 17,
+    "remove": 93,
+    "sweep": 5717
+  },
+  "schema_version": "stage1_v1",
+  "timestamps": {
+    "by_field": {
+      "localTimestamp": {
+        "max": 1796475599999.0,
+        "min": 1796472000015.0,
+        "non_numeric": 0,
+        "present": 845359
+      },
+      "pub": {
+        "max": 1796475599999.0,
+        "min": 1796472000015.0,
+        "non_numeric": 0,
+        "present": 845359
+      },
+      "pubUs": {
+        "max": null,
+        "min": null,
+        "non_numeric": 0,
+        "present": 0
+      },
+      "recv": {
+        "max": 1796475599999.0,
+        "min": 1796472000015.0,
+        "non_numeric": 0,
+        "present": 845359
+      },
+      "recvUs": {
+        "max": null,
+        "min": null,
+        "non_numeric": 0,
+        "present": 0
+      },
+      "timestamp": {
+        "max": 1796475599.0,
+        "min": 1796471999.0,
+        "non_numeric": 0,
+        "present": 845359
+      }
+    },
+    "chain_timestamp_containment": {
+      "before": 16,
+      "within": 845343
+    },
+    "local_minus_chain_ms": {
+      "max": 6283.0,
+      "mean": 663.9807643853085,
+      "min": -404.0,
+      "n": 845359,
+      "p50": 656.0,
+      "p95": 1126.0,
+      "p99": 1224.0
+    },
+    "local_minus_pub_ms": {
+      "max": 16.0,
+      "mean": 0.1300772807765695,
+      "min": 0.0,
+      "n": 845359,
+      "p50": 0.0,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "local_minus_recv_ms": {
+      "max": 94.0,
+      "mean": 0.9706657171686822,
+      "min": 0.0,
+      "n": 845359,
+      "p50": 1.0,
+      "p95": 3.0,
+      "p99": 8.0
+    },
+    "local_timestamp_outside_hour": 0,
+    "negative_local_minus_chain": 105,
+    "negative_local_minus_chain_examples": [
+      {
+        "delta_ms": -53,
+        "line": 616757,
+        "localTimestamp": 1796474673947,
+        "timestamp": 1796474674
+      },
+      {
+        "delta_ms": -52,
+        "line": 616758,
+        "localTimestamp": 1796474673948,
+        "timestamp": 1796474674
+      },
+      {
+        "delta_ms": -51,
+        "line": 616759,
+        "localTimestamp": 1796474673949,
+        "timestamp": 1796474674
+      }
+    ],
+    "pub_minus_recv_ms": {
+      "max": 94.0,
+      "mean": 0.8405884363921127,
+      "min": 0.0,
+      "n": 845359,
+      "p50": 0.0,
+      "p95": 3.0,
+      "p99": 7.0
+    },
+    "pub_us_minus_pub_floor_ms": null,
+    "pub_us_mod_1000": null,
+    "recv_us_minus_recv_floor_ms": null,
+    "recv_us_mod_1000": null
+  }
+}

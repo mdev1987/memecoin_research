@@ -1,52 +1,71 @@
-# Data Contract — Stage 1 (`stage1_v1`)
+# Data Contract — Stage 1 (`stage1_v1_1`)
 
-Status: **finalized and verified on the materialized sample hours; full
-558-hour accessible-history expansion pending (see §12)**
+Document version: **1.1 (Stage 1.1 contract corrections)**
+Revision date: **2026-12-27**
+Status: **corrected contract implemented; corrected reports regenerated on the
+materialized sample hours. Progressive 24/48/72-hour and maximum 10-day
+(240-hour) validation remains pending.**
 
-This document defines the rules that normalized data, migration candidates,
-candles, coverage reports, and reconciliation reports satisfy. Any rule change
-must be recorded here and covered by an automated test.
+The frozen `stage1_v1` baseline and its reports/artifacts remain unchanged at
+`data/baseline/stage1_v1/` and the original `data/reports/`,
+`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1 outputs are
+written to versioned locations:
+
+- `data/normalized/stage1_v1_1/`
+- `data/candles/stage1_v1_1/`
+- `data/reports/stage1_v1_1/`
 
 Schema version identifiers:
 
-- Normalized Shrine rows and normalize reports: `stage1_v1`
-- Candle rows: `stage1_candles_v1`
-- Migration reports: `stage1_migrations_v1`
-- Reconciliation reports: `stage1_reconciliation_v1`
-- Pipeline summary and audit reports: `stage1_*_v1`
+- Normalized Shrine rows and normalize reports: `stage1_v1_1`
+- Candle rows: `stage1_candles_v1_1`
+- Migration reports: `stage1_migrations_v1_1`
+- Reconciliation reports: `stage1_reconciliation_v1_1`
+- Manifest verification: `stage1_manifest_verification_v1_1`
+- Duplicate/reorg, quarantine, coverage, summary, audit reports:
+  `stage1_*_v1_1`
 
-## 1. Sources and provenance
+## 1. Sources, provenance, and versioning
 
 - **Shrine Replay is the primary historical source** for market events, pool
   state, reserves, and candles.
 - **PumpAPI is a comparison source only.** It is used for reconciliation and is
-  never merged into Shrine normalized rows, candidates, or candles.
+  never merged into Shrine normalized rows, candidates, candles, or reports.
 - Raw archives are immutable local artifacts under `data/raw/`; an existing
   archive is never overwritten with different bytes.
 - Every raw archive is recorded in `data/metadata/manifest.json` with provider,
   hour label, URL/request identity, retrieval timestamp, local path, byte size,
   and SHA-256. `uv run python scripts/run_stage1.py verify` re-checks all
-  manifest hashes/sizes and writes `data/reports/manifest_verification.json`.
-- Normalized rows retain `provider`, `source_hour`, `source_line`, and
-  `source_archive_sha256`. `raw_payload_ref` (`archive_sha256`, `hour`, `line`)
-  points to the exact immutable raw line; selected raw fields are also copied
-  into `reference`.
+  manifest hashes/sizes and writes
+  `data/reports/stage1_v1_1/manifest_verification.json`.
+- Normalized rows retain `provider`, `source_hour`, `source_line`,
+  `source_archive_sha256`, and `raw_payload_ref` (`archive_sha256`, `hour`,
+  `line`) pointing to the exact immutable raw line. Selected raw fields are
+  copied into `reference`.
+- Frozen `stage1_v1` outputs are preserved separately and are not overwritten
+  by Stage 1.1 processing.
 
 ## 2. Time and ordering
 
-- Chain `timestamp` (integer epoch seconds) is the market-event clock and the
-  only clock used for candle boundaries and event-time decisions.
+- Chain `timestamp` is the market-event clock and the only clock used for
+  candle boundaries and event-time decisions. Timestamps are second-resolution
+  integer seconds; fractional/non-integer or non-finite timestamps fail closed
+  and are quarantined for trades.
 - `localTimestamp` (milliseconds), `pub`, `recv`, `pubUs`, and `recvUs` are
   server observation/transport fields retained for diagnostics only. They are
   never execution timestamps or market ordering keys.
-- Archive stream order is preserved by 1-based `source_line`. First eligible
-  event selection uses stream order; chain-time and observation-time
-  disagreement diagnostics are reported separately.
+- Archive stream order is preserved by 1-based `source_line` for provenance and
+  first-eligible-event selection where explicitly documented. Archive line
+  order is never a candle ordering key.
+- **Canonical swap/candle ordering** is:
+  `block -> txIndex -> ixIndex -> innerIndex -> breakdown_index`.
+  Each swap carries an `order_key` with that exact ordering plus a stable
+  `swap_id = signature:ixIndex:innerIndex:breakdown_index`.
 - Same-transaction relationships require instruction identifiers (`ixIndex`,
-  `innerIndex`). Missing or conflicting identifiers are classified as ambiguous
-  and excluded/quarantined rather than guessed.
+  `innerIndex`). Missing or conflicting identifiers are quarantined/ambiguous
+  rather than guessed.
 
-## 3. Canonical identity, duplicates, and reorgs
+## 3. Canonical identity, duplicates, reorgs, and conflicts
 
 - **Canonical identity** is the 128-bit BLAKE2b digest (`canonical_id`, hex) of
   the sorted event payload excluding only volatile fields:
@@ -56,239 +75,268 @@ Schema version identifiers:
   row stays in the normalized stream with `disposition=canonical_duplicate`,
   `canonical_duplicate=true`, `raw_duplicate`, and `duplicate_of_line`.
 - **Deduplication never uses signature alone.** Multiple economically distinct
-  events can share a signature.
-- Same signature observed at multiple block/transaction positions is a reorg
-  candidate: all affected rows are quarantined with
-  `same_signature_multiple_blocks` (or
-  `same_signature_multiple_tx_positions`) and flagged `reorg_candidate=true`.
-  No automatic reorg winner is selected.
-- Same signature/position with a different payload is counted in identity
-  diagnostics (`same_identity_different_payload_rows`) instead of being merged.
+  events/swaps can share a signature and remain independent.
+- **Reorg rule — same signature at different blocks:** retain the later block
+  as a reorg-related row (`reorg_candidate=true`, `reorg_related=true`,
+  `reorg_resolution=retained_later_block`); quarantine superseded earlier-block
+  rows with `same_signature_multiple_blocks` and
+  `reorg_resolution=superseded_earlier_block`. No earlier-block row enters
+  candidates or candles; both rows are flagged `reorg_related=true`.
+- **Same signature at the same block with conflicting transaction positions**
+  fails closed: all affected rows are quarantined with
+  `same_signature_multiple_tx_positions` and marked reorg-related.
+- **Same signature / same pool / same block conflicting content** at the same
+  instruction identity is quarantined consistently on every affected row with
+  `same_identity_different_payload` and `same_identity_conflict=true`.
+  Conflict identity keys include `(protocol, signature, block, txIndex, pool,
+  ixIndex, innerIndex, breakdown_index)` for PumpSwap trades and
+  `(protocol, signature, block, txIndex, ixIndex, innerIndex, pool, mint)` for
+  non-trade rows.
+- **Distinct valid instruction identities are preserved as legitimate
+  independent swaps.** For example, the same signature/pool/block with
+  different `innerIndex` or `breakdown_index` values survives as separate
+  swaps.
+- Conflict diagnostics include row/conflict-group counts, per-protocol/action
+  counts, examples, and the `same_identity_conflict_quarantined_rows` counter.
 
 ## 4. Normalized Shrine row schema
 
-Base fields present on every normalized row:
+Base fields present on every normalized row include:
 
 | Field | Meaning |
 |---|---|
-| `schema_version` | `stage1_v1` |
-| `provider` | `shrine` |
-| `source_hour` | UTC hour label `YYYY-MM-DD_HH` |
-| `source_line` | 1-based raw archive line number |
-| `source_archive_sha256` | Raw archive hash |
-| `raw_payload_ref` | `{archive_sha256, hour, line}` immutable pointer |
+| `schema_version` | `stage1_v1_1` |
+| `provider`, `source_hour`, `source_line`, `source_archive_sha256`, `raw_payload_ref` | Provenance |
 | `canonical_id` | 128-bit canonical payload digest (hex) |
 | `canonical_duplicate`, `duplicate_of_line`, `raw_duplicate` | Duplicate diagnostics |
-| `reorg_candidate` | Same-signature conflicting position flag |
-| `disposition` | Final classification (below) |
-| `quarantine_reasons` | Sorted machine-readable reason codes |
-| `warnings` | Sorted non-fatal diagnostics |
+| `reorg_candidate`, `reorg_related`, `reorg_resolution` | Reorg diagnostics |
+| `same_identity_conflict` | Same instruction identity with conflicting payload |
+| `disposition`, `quarantine_reasons`, `warnings` | Classification and audit codes |
 | `protocol`, `action` | Raw event classification |
 | `block`, `txIndex`, `ixIndex`, `innerIndex` | Chain/transaction/instruction position when present |
-| `signature` | Transaction signature |
-| `timestamp` | Chain timestamp (epoch seconds) |
-| `localTimestamp` | Server observation timestamp (ms, diagnostics only) |
+| `signature`, `timestamp`, `localTimestamp` | Signature, chain time, observation time |
 | `mint`, `quoteMint`, `pool`, `txSigner` | Token/pool/trader identifiers |
 
 Optional per-row blocks:
 
-- `reference`: raw pool/mint/quote and quote/reserve fields
-  (`quoteInPool`, `quoteInPoolRaw`, `tokensInPool`, `tokensInPoolRaw`,
-  `quoteAmount`, `quoteAmountRaw`, `tokenAmount`, `tokenAmountRaw`) for
-  reference/scope rows.
-- `normalization`: full breakdown-level normalization details including raw
-  and normalized values, side, notional, price, reserve checks, status, and
-  reasons.
-- `trade`: compact research-trade view used for candle inputs:
-  `pool`, `mint`, `quote_mint`, `side`, `normalization_status`,
-  `normalization_reasons`, raw/normalized quote and token amounts and prices,
-  `top_level_action_raw`, `top_level_quote_amount_raw`,
-  `top_level_quote_amount_sol`, `price_status`, `token_decimals`,
-  `pre_trade_quote_reserve_raw`, `pre_trade_quote_reserve_sol`,
-  `pre_trade_token_reserve_raw`, `event_reserves_positive`,
-  `all_breakdown_reserves_positive`, `reserve_convention`, `breakdown_len`.
+- `reference`: raw pool/mint/quote/reserve and reference fields.
+- `normalization`: full breakdown-level normalization details: `entries`
+  (every breakdown including invalid entries), valid `swaps`, per-entry raw and
+  UI amounts, fees, actual/virtual reserves, pool/trader prices, status/reasons,
+  event-level signed net diagnostics, and reserve/scale counters.
+- `trade`: compact event-level research/reconciliation view; event-level net is
+  retained for reconciliation and liquidity checks but does not replace
+  individual swaps.
+- `swaps`: row-level copy of individually valid swap records ordered by
+  breakdown index; each has `swap_identity`, `swap_id`, `order_key`, side,
+  raw pool/trader amounts, fees, and reserves.
 
 Dispositions:
 
-- `accepted_research_trade`: validated PumpSwap WSOL trade with
-  `normalization.status == ok` and `price_status == ok`.
-- `canonical_duplicate`: duplicate payload retained for audit.
-- `quarantined`: suspicious or out-of-lane row retained with reason codes.
+- `accepted_research_trade`: all breakdown swaps are individually valid WSOL
+  swaps with resolved prices and actual reserves. A multi-breakdown event whose
+  signed event net is zero may still be accepted when its individual swaps are
+  valid; it carries a `zero_net_trader_quote` / `zero_net_token` warning and an
+  event-level net diagnostic for reconciliation.
+- `canonical_duplicate`: exact canonical duplicate retained for audit.
+- `quarantined`: suspicious/invalid/ambiguous/conflicting/reorg-superseded row
+  retained with machine-readable reason codes.
 - `reference_action`: non-trade PumpSwap/migration reference row.
-- `scope_excluded`: valid row outside the PumpSwap WSOL trade lane (for
-  example RAYDIUM trading or non-WSOL quote assets).
+- `scope_excluded`: valid row outside the PumpSwap WSOL lane (e.g. RAYDIUM or
+  valid non-WSOL quote row).
 - `malformed`: malformed JSON or non-object raw line (minimal audit row).
 
-## 5. PumpSwap economics and notional normalization
+## 5. PumpSwap swaps, fees, prices, and reserves
 
-- For PumpSwap buys/sells, **trader-side breakdown-level quote fields** are the
-  source for WSOL notional and economic side. Top-level `action` is retained
-  as raw metadata and compared against normalized action
-  (`top_level_action_differs_from_normalized` warning when different).
-- Top-level Shrine quote fields are retained under `reference` /
-  `top_level_quote_amount_raw`, but they are **not** treated as
-  PumpAPI-equivalent strategy notional. The two values are stored side by side.
-- Normalized action and notional derive from signed net trader-side breakdown
-  quote movement (`userQuoteAmountRaw`/`quoteAmountRaw` trader-side accounting
-  as implemented in `normalize_pumpswap_trade`). Raw and normalized values
-  remain side by side.
-- Explicit classifications:
-  - `unsupported_non_wsol_quote` (scope excluded, never treated as WSOL),
-  - `zero_net_trader_quote` / `zero_net_token`,
-  - `invalid_breakdown_amount`, `invalid_breakdown_entry`,
-    `invalid_breakdown_action`, `missing_breakdown`,
-  - missing/invalid signature, pool, mint, quoteMint, txSigner, timestamp, or
-    timestamp outside the archive hour.
-- Price validation failures appear as warnings (`price_invalid`,
-  `price_zero_net_token`, `price_not_computed`) and do not enter candles.
-- Shrine PumpSwap event/breakdown reserves are **pre-trade** reserves
-  (`reserve_convention = pre_trade`). Scale consistency checks compare event and
-  breakdown reserves; virtual fields are recorded as diagnostics only and never
-  substituted for actual reserves.
+- Every valid PumpSwap breakdown is preserved as an independently identifiable
+  swap with identity `(signature, ixIndex, innerIndex, breakdown_index)`.
+- Raw pool-side amounts (`quoteAmount*`, `tokenAmount*`), raw trader-side
+  amounts (`userQuoteAmount*`, `userTokenAmount*`), original raw strings, and
+  fees (`fees` and/or `tokenFees`, raw and UI) are preserved without loss.
+- **Prices are separated:**
+  - `pool_price_sol` is the pool-side, fee-free price derived from pool
+    `quoteAmountRaw` / `tokenAmountRaw` and token decimals.
+  - `trader_execution_price_sol` is the trader-side execution price derived
+    from trader quantities (`userQuoteAmountRaw`/`userTokenAmountRaw` where
+    present; falls back to the matching pool-side raw amount only when that
+    user-side raw field is genuinely absent).
+  - Missing/invalid user fields, unresolved token decimals, non-positive
+    amounts, or non-finite prices make reconstruction ambiguous: the swap is
+    invalid, the row is quarantined with `ambiguous_price_reconstruction` (and
+    specific reasons), and it is excluded from candles.
+- **Actual and virtual reserves are preserved independently** as reserve
+  records with raw original value, parsed raw integer, UI value, presence flags,
+  nullable support, and validation status (`ok`, `missing`, `missing_raw`,
+  `invalid_raw`, `negative`, `zero`, `missing_or_invalid_ui`, `negative_ui`,
+  `unresolved_scale`, `scale_mismatch`). Suspicious/negative/zero/mismatched
+  values are retained exactly and marked invalid/suspicious; they are never
+  dropped.
+- Actual reserves are never substituted with virtual reserves. Missing/zero/
+  invalid/malformed actual reserves fail closed (`missing_or_nonpositive_reserve`)
+  even when virtual reserves are present. Virtual reserves are diagnostics
+  only; negative/suspicious virtual values do not replace actual reserves.
+- Shrine PumpSwap event/breakdown reserves are pre-trade snapshots
+  (`reserve_convention = pre_trade`); top-level and per-breakdown reserves can
+  differ and per-breakdown reserves are used for each swap.
+- Event-level signed net trader quote is retained only as a diagnostic/
+  reconciliation summary; it never replaces individual swaps in candles or
+  candidate/swap identity.
 
 ## 6. Migration, `createPool`, and first-BUY selection
 
-- Candidate collections are built only from canonical-unique normalized Shrine
-  rows after duplicate/reorg quarantine.
+- Candidate collections are built only from canonical-unique, non-quarantined
+  normalized Shrine rows with valid signatures/chain identity, valid
+  addresses, valid mint/pool identity, and valid actual opening reserves.
+- Invalid/quarantined/reorg-superseded rows are excluded from migrations,
+  `createPool`, and BUY candidate lists and are counted explicitly in report
+  exclusion counters.
 - Migration pairs supported by the Stage 1 PumpSwap lane:
   `METEORA_DBC -> METEORA` and `PUMPFUN -> PUMPSWAP` (reported separately).
 - A migration requires exactly one unambiguous same-transaction `createPool`
   join using signature, block, transaction index, pool, and mint. Missing or
-  ambiguous joins fail closed.
-- Opening reserves must be present, valid, positive, and WSOL-denominated.
-  Missing/invalid/non-WSOL opening reserves fail closed for gate decisions and
-  are reported as not compared (`opening_reserve_non_wsol_not_compared`).
-- Same-transaction migration/BUY ordering uses transaction/instruction
-  indices; if ordering is missing or ambiguous, the relationship is
-  quarantined (`same_tx_buy_ambiguous_*`).
-- First eligible post-migration BUY is selected by normalized archive stream
-  line order. Chain-time and observation-time are evaluated independently for
-  latency/deadline diagnostics and disagreement flags.
+  ambiguous joins fail closed. Multiple distinct valid `createPool` candidates
+  are ambiguous (`ambiguous_multiple`); conflicting same-identity candidates are
+  quarantined and excluded before joins.
+- `createPool` opening reserves must be present, positive, scale-valid actual
+  reserves (never virtual), and WSOL gate checks are reported separately.
+  Invalid-reserve `createPool` events are excluded from candidates. Opening
+  reserves are never inferred from later transactions or from migration-row
+  decoy fields.
+- For BUY candidates, valid accepted WSOL rows with individually valid swaps
+  and positive actual pre-trade reserves are required.
+- Same-transaction migration/BUY ordering uses instruction indices; missing or
+  overlapping instruction order is quarantined/ambiguous (`same_tx_buy_*`) and
+  fails closed. Archive stream line order selects the first eligible
+  post-migration BUY; chain time and observation time are evaluated
+  independently for latency/deadline diagnostics and disagreement flags.
 - Stage 1 audit thresholds (`SelectionRules`, not strategy parameters):
   min opening liquidity 30 SOL, min first-BUY notional 0.01 SOL, first-print
   diagnostic band 0.5–10 SOL, entry deadline 150 ms evaluated against an
   explicitly labelled observation proxy (never used for candle boundaries).
-- Rejection reason codes are reported per migration; complete gate acceptance
-  requires all checks. Decision parity with PumpAPI is compared without merging
-  datasets.
+- Decision parity with PumpAPI is compared without merging datasets.
 
 ## 7. Protocol lanes and quarantine
 
 - Initial research lane: **PumpSwap WSOL** trades/pools.
 - ORCA, METEORA, and METEORA_DBC rows are quarantined from the PumpSwap lane
   (`protocol_quarantined_from_pumpswap_lane`).
-- RAYDIUM rows are classified by protocol/action:
-  auxiliary actions are `scope_excluded` with `raydium_auxiliary_action`;
-  live-only trades carry `raydium_live_only_trade` and never enter PumpSwap
-  candles.
+- RAYDIUM rows are classified by protocol/action: auxiliary actions are
+  `scope_excluded` with `raydium_auxiliary_action`; live-only trades carry
+  `raydium_live_only_trade` and never enter PumpSwap candles.
+- Valid non-WSOL PumpSwap trades are `scope_excluded` and never enter WSOL
+  candles. Invalid/quarantined PumpSwap trade events with an identifiable
+  `(mint, pool, minute)` make that minute `missing`.
 - Every exclusion retains source row reference and machine-readable reason
-  code. `data/reports/quarantine.json` aggregates dispositions, reason counts,
-  warnings, and representative examples per reason.
+  code. `data/reports/stage1_v1_1/quarantine.json` aggregates dispositions,
+  reasons, warnings, and representative examples.
 
-## 8. Reserves and liquidity
+## 8. Validated candles
 
-- Only actual historical reserves may be used; virtual, synthetic,
-  constant-product, interpolated, or fabricated reserves are never used as
-  substitutes.
-- Shrine event/breakdown reserves are pre-trade snapshots. PumpAPI trade
-  `quoteInPool` behaves as a post-trade/end-of-tx snapshot; PumpAPI migration
-  opening reserves are a distinct snapshot. Reconciliation reports these
-  conventions and quantifies differences instead of forcing equality.
-- Missing/zero/invalid/malformed/unsupported-quote reserves fail closed.
-- First-buy reserve checks distinguish exact/near match, explained difference
-  consistent with PumpAPI post-trade reserve = Shrine pre-trade reserve + BUY
-  notional, and unexplained mismatch.
+Candles are generated per pool from individually valid swaps of canonical-unique
+`accepted_research_trade` rows with `quote_mint == WSOL`, valid swap identity,
+chain timestamp inside the interval, positive pool price, and positive trader
+notional. Duplicate rows are excluded. Ordering uses the canonical order key
+`block -> txIndex -> ixIndex -> innerIndex -> breakdown_index`; archive line and
+`localTimestamp` never affect bucket assignment or trade order.
 
-## 9. Validated candles
-
-Candles are generated only per pool from canonical-unique
-`accepted_research_trade` rows with `quote_mint == WSOL`,
-`normalization_status == ok`, `price_status == ok`, positive price and notional,
-and chain timestamp inside the interval. Quarantined and duplicate rows are
-excluded.
-
-1-minute candle fields:
-
-- `schema_version=stage1_candles_v1`, `provider=shrine`, `interval=1m`,
-  `interval_seconds=60`
-- `bucket_start_epoch`, `bucket_start_utc` (UTC `Z`, minute aligned)
-- `pool`, `mint`, `quote_mint`
-- `status` ∈ `valid | no_trade | missing`
-- `open`, `high`, `low`, `close`, `volume_sol`, `buy_volume_sol`,
-  `sell_volume_sol`, `trade_count`
-- `source_hours`
+1-minute candle fields include `schema_version=stage1_candles_v1_1`,
+`provider=shrine`, `interval=1m`, `interval_seconds=60`,
+`bucket_start_epoch`, `bucket_start_utc`, `pool`, `mint`, `quote_mint`,
+`status`, `open`, `high`, `low`, `close`, `volume_sol`, `buy_volume_sol`,
+`sell_volume_sol`, `trade_count`, and `source_hours`.
 
 Status semantics:
 
-- `valid`: verified covered interval with at least one validated trade; OHLC
-  and volumes populated.
-- `no_trade`: verified covered interval with zero validated trades; OHLC is
-  `null`, volumes are `0.0`, `trade_count=0`.
-- `missing`: hour is not verified covered; all price/volume/count fields are
-  `null` and are never fabricated.
+- `valid`: verified covered interval with at least one validated individual
+  swap; OHLC and volumes populated; volume/trade count sum individual swaps.
+- `no_trade`: verified covered interval with zero validated swaps and no
+  quarantined/invalid trade event affecting the minute. OHLC carries the
+  previous valid close (or null before any valid close), volumes are `0.0`,
+  `trade_count=0`, and EMA state holds (no update).
+- `missing`: hour not verified covered, or a quarantined/invalid trade event
+  affects that `(mint, pool, minute)`. OHLC, volumes, and trade count are
+  `null`; the carry/EMA window is invalidated. Missing is never merged with or
+  replaced by `no_trade`, and states are never fabricated.
 
 Derived 5m/15m candles are produced only from validated 1m rows, aligned to UTC
 multiples of 300s/900s, and include `derived_from=1m`,
 `constituent_minute_count`, `valid_minute_count`, `no_trade_minute_count`, and
 `missing_minute_count`. A derived bucket containing any missing minute is
-`missing` with all price/volume fields `null`. Valid OHLC is aggregated from
-valid minute opens/closes/highs/lows; volume and trade count are sums.
+`missing` with all price/volume fields `null`; missing propagates from 1m.
+Valid OHLC aggregates valid minute opens/closes/highs/lows; volume and trade
+count are sums. A derived all-`no_trade` bucket carries the previous valid close
+(or null after a missing bucket) with zero volume and EMA hold.
 
 Candle reports include per-interval summaries, validation results, missing
 bucket lists, input normalized file identity, and SHA-256/size of each output.
-Candle boundaries use chain timestamps only; `localTimestamp` never affects
-bucket assignment.
 
-## 10. Reconciliation reports
+## 9. Reconciliation reports
 
-For selected verified sample hours, `reconcile_hour()` loads Shrine normalized
-rows and PumpAPI raw rows separately and reports:
+For selected verified hours, `reconcile_hour()` loads Shrine normalized rows and
+PumpAPI raw rows separately and reports:
 
 - trade parity grouped by exact signature/venue/pool match, PumpAPI non-WSOL
   exclusions, action/notional near-match, mismatch, and explicit exclusions;
-- top-level Shrine WSOL notional parity separately from normalized WSOL parity
-  (to show why top-level values must not be treated as strategy notional);
+- top-level Shrine WSOL notional parity separately from normalized WSOL parity;
+- event-level normalized net parity retained for reconciliation while
+  individual Shrine swaps remain preserved in normalized rows/candles;
 - migration decision parity (matched migrations, gate outcomes, accepted/
   rejected decisions, decision mismatches);
 - reserve comparison by snapshot convention, including explained
   post-trade/pre-trade differences and unexplained mismatches;
-- signature coverage intersection, PumpAPI-only (live-only/archive-scope), and
-  Shrine-only counts.
+- signature coverage intersection, PumpAPI-only, and Shrine-only counts.
 
 Reconciliation never merges rows and never claims parity outside the sampled
-hours. `data/reports/<hour>.reconciliation.json` stores the per-hour report.
+hours. `data/reports/stage1_v1_1/<hour>.reconciliation.json` stores the
+per-hour report.
 
-## 11. Coverage, missing data, and determinism
+## 10. Coverage, progressive materialization, and determinism
 
-- Saved Shrine coverage evidence in `data/metadata/coverage/`:
-  index count `2472`; direct-HEAD status 200 `558` contiguous reachable hours
-  `2026-12-03_16` through `2026-12-26_21`; `1914` indexed hours returned
-  non-200 and are classed as missing.
-- Materialized hours: `2026-12-05_12` and `2026-12-20_12` (two of 558
-  reachable). The other 556 reachable hours are explicit missing intervals in
-  `data/reports/coverage.json`; they are not downloaded, interpolated, or
-  fabricated. Full 558-hour compressed data is ~173.6 GB and is intentionally
-  not materialized in this local workspace.
+- Saved Shrine coverage evidence in `data/metadata/coverage/` remains source
+  availability evidence: index count `2472`; direct-HEAD status 200 `558`
+  contiguous reachable hours `2026-12-03_16`–`2026-12-26_21`; `1914` indexed
+  hours returned non-200 and are classed missing.
+- **Active historical scope is a maximum of 10 consecutive days (240 hours)**,
+  materialized progressively in 24-hour increments (24 -> 48 -> 72 -> daily
+  -> maximum 240 hours; estimated ~75 GB compressed at ~312 MB/hour). Do not
+  download all 556 remaining reachable hours. Previously verified archives are
+  reused; expansion stops on validation failure. All hours outside the
+  selected/materialized window remain explicit `missing`, never fabricated.
+- Progressive phases: Stage 1.1 contract corrections, then 24-hour
+  materialization/integrity/pipeline validation, then 48 -> 72 -> daily
+  validation to 240 hours, then final Stage 1 audit.
+- **10-day sample-size feasibility gate:** do not weaken minimum sample
+  requirements. At or before 240 hours, check Stage 2 population targets
+  (>=300 valid tokens, >=200 with sufficient warm-up) and later unchanged
+  Validation/Test minimums (>=200 signals per strategy; >=200 completed Test
+  trades and >=30 independent token clusters). If the maximum 10-day dataset
+  cannot provide them, classify the result as **insufficient evidence** and
+  document the limitation; extending beyond 10 days requires a new approved
+  revision.
+- Statistical limitation: with 10 days, the final Test spans approximately two
+  days; even passing acceptance criteria only supports performance within the
+  tested historical population/execution assumptions, not long-term
+  profitability across all market regimes. Final reports must document this.
 - Repeated processing of identical raw inputs produces identical normalized
   rows, candles, and reports. Reports contain no wall-clock generation
   timestamps; ordered structures and atomic sorted-key JSON are used.
 - All artifacts and reports carry source/version identifiers.
 
-## 12. Stage 1 completion checklist
+## 11. Stage 1 completion checklist
 
-- [x] Finalized normalized event schema and stable field names.
+- [x] Finalized normalized event schema and stable field names (`stage1_v1_1`).
 - [x] Verified accessible Shrine archive coverage and documented gaps/404 hours.
-- [x] Verified same-transaction ordering fields and quarantine policy on
-      archives/tests.
-- [x] Confirmed canonical identity fields and duplicate/reorg policy.
-- [x] Confirmed PumpSwap WSOL breakdown normalization rule, including
-      non-WSOL, zero-net, and malformed records.
+- [x] Verified same-transaction ordering fields and quarantine policy.
+- [x] Confirmed canonical identity fields and corrected duplicate/reorg policy.
+- [x] Confirmed individual-breakdown swap preservation, price separation, and
+      reserve preservation/no-substitution rules.
 - [x] Confirmed reserve snapshot conventions and quantified differences.
-- [x] Implemented and tested deterministic 1m/5m/15m candles with no
-      fabrication and no look-ahead.
-- [x] Produced coverage, missing-data, duplicate/reorg, quarantine, candle,
-      and reconciliation reports for the initial verified dataset.
-- [ ] Materialize all 558 reachable hours (~173.6 GB) and expand reports to
-      full accessible history — pending an operational/storage decision; the
-      streaming pipeline and CLI are ready for additional hours without code
-      changes.
+- [x] Implemented and tested deterministic canonical-order 1m/5m/15m candles
+      with `valid`/`no_trade`/`missing`, carry/EMA, and quarantine->missing
+      propagation rules.
+- [x] Produced corrected versioned reports for materialized sample hours and
+      compared against frozen `stage1_v1`.
+- [x] Updated dedicated `tests/data/test_stage1_contract.py` and existing tests.
+- [ ] Progressive 24-hour materialization validation, then 48 and 72 hours,
+      then daily 24-hour expansion to the 240-hour maximum.
+- [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.

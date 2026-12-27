@@ -95,13 +95,19 @@ def test_signature_alone_is_not_canonical_identity_but_multiblock_conflict_is_qu
         tmp_path, [first, other_block], name="reorg_conflict"
     )
     assert [row["reorg_candidate"] for row in conflict_rows] == [True, True]
-    assert [row["disposition"] for row in conflict_rows] == ["quarantined", "quarantined"]
-    assert all(
-        "same_signature_multiple_blocks" in row["quarantine_reasons"]
-        for row in conflict_rows
-    )
+    assert [row["reorg_related"] for row in conflict_rows] == [True, True]
+    assert [row["disposition"] for row in conflict_rows] == [
+        "quarantined",
+        "accepted_research_trade",
+    ]
+    assert conflict_rows[0]["reorg_resolution"] == "superseded_earlier_block"
+    assert conflict_rows[1]["reorg_resolution"] == "retained_later_block"
+    assert "same_signature_multiple_blocks" in conflict_rows[0]["quarantine_reasons"]
+    assert conflict_rows[1]["quarantine_reasons"] == []
     assert conflict_report["identity"]["same_signature_multiple_block_tx_signatures"] == 1
-    assert conflict_report["identity"]["reorg_quarantined_rows"] == 2
+    assert conflict_report["identity"]["reorg_related_rows"] == 2
+    assert conflict_report["identity"]["reorg_quarantined_rows"] == 1
+    assert conflict_report["identity"]["reorg_retained_rows"] == 1
 
 
 def test_pumpswap_notional_classification_preserves_raw_and_normalized_fields(tmp_path):
@@ -189,10 +195,13 @@ def test_pumpswap_notional_classification_preserves_raw_and_normalized_fields(tm
     assert non_wsol_row["trade"]["normalized_notional_sol"] is None
 
     zero_net_row = by_sig[zero_net["signature"]]
-    assert zero_net_row["disposition"] == "quarantined"
-    assert "zero_net_trader_quote" in zero_net_row["quarantine_reasons"]
+    assert zero_net_row["disposition"] == "accepted_research_trade"
+    assert "zero_net_trader_quote" in zero_net_row["warnings"]
     assert zero_net_row["trade"]["side"] is None
     assert zero_net_row["trade"]["normalized_notional_sol"] is None
+    assert zero_net_row["normalization"]["event_net_status"] == "zero_net_trader_quote"
+    assert len(zero_net_row["swaps"]) == 2
+    assert [swap["action"] for swap in zero_net_row["swaps"]] == ["buy", "sell"]
 
     invalid_row = by_sig[invalid_amount["signature"]]
     assert invalid_row["disposition"] == "quarantined"
@@ -200,11 +209,12 @@ def test_pumpswap_notional_classification_preserves_raw_and_normalized_fields(tm
     assert invalid_row["trade"]["normalized_notional_sol"] is None
 
     pumpswap = report["pumpswap"]
-    assert pumpswap["normalization_status"]["ok"] == 3
+    assert pumpswap["normalization_status"]["ok"] == 4
     assert pumpswap["normalization_status"]["unsupported_non_wsol_quote"] == 1
-    assert pumpswap["normalization_status"]["zero_net_trader_quote"] == 1
     assert pumpswap["normalization_status"]["invalid_breakdown_amount"] == 1
+    assert pumpswap["rows_with_zero_net"] == 1
     assert report["counts"]["by_warning"]["top_level_action_differs_from_normalized"] == 1
+    assert report["counts"]["by_warning"]["zero_net_trader_quote"] == 1
 
 
 def test_protocol_lanes_quarantine_and_raydium_action_classification(tmp_path):

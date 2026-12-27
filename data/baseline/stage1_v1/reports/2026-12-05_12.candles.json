@@ -1,0 +1,123 @@
+{
+  "covered_hour_starts": [
+    1796472000
+  ],
+  "hour": "2026-12-05_12",
+  "hour_end_epoch": 1796475600,
+  "hour_start_epoch": 1796472000,
+  "input_normalized": {
+    "path": "/home/mdev/Programming/memecoin_research/data/normalized/2026-12-05_12.jsonl.zst",
+    "relative_path": "data/normalized/2026-12-05_12.jsonl.zst",
+    "sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+    "size_bytes": 270907808
+  },
+  "intervals": {
+    "15m": {
+      "derived_from": "1m",
+      "path": "/home/mdev/Programming/memecoin_research/data/candles/2026-12-05_12.15m.jsonl.zst",
+      "sha256": "725c2f82bead9deb6377003fa47648238cda668fb4f679709e09404809500e09",
+      "size_bytes": 463469,
+      "summary": {
+        "by_interval_status": {
+          "15m": {
+            "no_trade": 4639,
+            "valid": 4365
+          }
+        },
+        "by_status": {
+          "no_trade": 4639,
+          "valid": 4365
+        },
+        "pools": 2251,
+        "rows": 9004
+      },
+      "validation": {
+        "all_buckets_utc_aligned": true,
+        "all_statuses_allowed": true,
+        "missing_bucket_start_epochs": [],
+        "missing_bucket_start_utc": [],
+        "missing_row_count": 0,
+        "missing_values_not_fabricated": true,
+        "no_trade_zero_volume": true,
+        "valid_ohlc_finite_and_consistent": true
+      }
+    },
+    "1m": {
+      "derived_from": null,
+      "path": "/home/mdev/Programming/memecoin_research/data/candles/2026-12-05_12.1m.jsonl.zst",
+      "sha256": "77ef858ec903fde6d8e11086b8a472a21fc73eb5aab13e8ccca7ba3e3b3f51ba",
+      "size_bytes": 1561029,
+      "summary": {
+        "by_interval_status": {
+          "1m": {
+            "no_trade": 118763,
+            "valid": 16297
+          }
+        },
+        "by_status": {
+          "no_trade": 118763,
+          "valid": 16297
+        },
+        "pools": 2251,
+        "rows": 135060
+      },
+      "validation": {
+        "all_buckets_utc_aligned": true,
+        "all_statuses_allowed": true,
+        "missing_bucket_start_epochs": [],
+        "missing_bucket_start_utc": [],
+        "missing_row_count": 0,
+        "missing_values_not_fabricated": true,
+        "no_trade_zero_volume": true,
+        "valid_ohlc_finite_and_consistent": true
+      }
+    },
+    "5m": {
+      "derived_from": "1m",
+      "path": "/home/mdev/Programming/memecoin_research/data/candles/2026-12-05_12.5m.jsonl.zst",
+      "sha256": "de27c20a05c6257182ceb8b3e57470d98f11477573014d282d5c2713f0574669",
+      "size_bytes": 721717,
+      "summary": {
+        "by_interval_status": {
+          "5m": {
+            "no_trade": 19740,
+            "valid": 7272
+          }
+        },
+        "by_status": {
+          "no_trade": 19740,
+          "valid": 7272
+        },
+        "pools": 2251,
+        "rows": 27012
+      },
+      "validation": {
+        "all_buckets_utc_aligned": true,
+        "all_statuses_allowed": true,
+        "missing_bucket_start_epochs": [],
+        "missing_bucket_start_utc": [],
+        "missing_row_count": 0,
+        "missing_values_not_fabricated": true,
+        "no_trade_zero_volume": true,
+        "valid_ohlc_finite_and_consistent": true
+      }
+    }
+  },
+  "pipeline": "stage1_v1",
+  "policy": {
+    "base_interval": "1m",
+    "derived_intervals": [
+      "5m",
+      "15m"
+    ],
+    "derived_only_from_validated_1m": true,
+    "market_event_clock": "chain_timestamp",
+    "missing_data_policy": "do_not_fabricate",
+    "statuses": [
+      "valid",
+      "no_trade",
+      "missing"
+    ]
+  },
+  "schema_version": "stage1_candles_v1"
+}

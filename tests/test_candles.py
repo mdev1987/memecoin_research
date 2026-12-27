@@ -121,12 +121,21 @@ def test_generate_1m_candles_valid_no_trade_missing_and_chain_boundaries(tmp_pat
     assert minute1["volume_sol"] == pytest.approx(2.0)
     assert minute1["trade_count"] == 1
 
-    # Suspicious/quarantined rows do not enter candles, but the complete hour
-    # still produces explicit no_trade intervals for the known pool.
+    # Valid non-WSOL events stay outside the WSOL candle lane. The zero-net
+    # event still contains two individually valid breakdown swaps and therefore
+    # produces a valid candle with both sides represented.
     assert by_bucket[HOUR_START + 120]["status"] == DataStatus.NO_TRADE.value
     assert by_bucket[HOUR_START + 120]["volume_sol"] == 0.0
     assert by_bucket[HOUR_START + 120]["trade_count"] == 0
-    assert by_bucket[HOUR_START + 180]["status"] == DataStatus.NO_TRADE.value
+    # no_trade carries the previous valid close into OHLC with zero volume.
+    assert by_bucket[HOUR_START + 120]["open"] == pytest.approx(2e-6)
+    assert by_bucket[HOUR_START + 120]["close"] == pytest.approx(2e-6)
+    zero_net_candle = by_bucket[HOUR_START + 180]
+    assert zero_net_candle["status"] == DataStatus.VALID.value
+    assert zero_net_candle["buy_volume_sol"] == pytest.approx(1.0)
+    assert zero_net_candle["sell_volume_sol"] == pytest.approx(1.0)
+    assert zero_net_candle["volume_sol"] == pytest.approx(2.0)
+    assert zero_net_candle["trade_count"] == 2
     assert all(
         candle["bucket_start_epoch"] % 60 == 0 for candle in candles
     )
@@ -138,8 +147,8 @@ def test_generate_1m_candles_valid_no_trade_missing_and_chain_boundaries(tmp_pat
         for candle in candles
     )
     assert summarize_candles(candles)["by_status"] == {
-        "no_trade": 58,
-        "valid": 2,
+        "no_trade": 57,
+        "valid": 3,
     }
 
     derived_5m = derive_candles(candles, factor=5)
@@ -182,8 +191,8 @@ def test_generate_1m_candles_valid_no_trade_missing_and_chain_boundaries(tmp_pat
         assert all(row[field] is None for row in missing_rows)
     assert summarize_candles(two_hours)["by_status"] == {
         "missing": 60,
-        "no_trade": 58,
-        "valid": 2,
+        "no_trade": 57,
+        "valid": 3,
     }
 
     # Generating twice and writing twice produces identical rows and bytes.

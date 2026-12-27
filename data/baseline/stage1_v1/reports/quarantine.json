@@ -1,0 +1,461 @@
+{
+  "aggregate": {
+    "by_quarantine_reason": {
+      "canonical_duplicate": 1708,
+      "chain_timestamp_outside_archive_hour": 23,
+      "invalid_breakdown_amount": 2,
+      "outside_pumpswap_research_lane": 307371,
+      "protocol_quarantined_from_pumpswap_lane": 461898,
+      "raydium_auxiliary_action": 174,
+      "same_signature_multiple_blocks": 4,
+      "unsupported_non_wsol_quote": 42789,
+      "zero_net_trader_quote": 125
+    },
+    "by_warning": {
+      "price_invalid": 125,
+      "price_not_computed": 42791,
+      "price_zero_net_token": 531,
+      "top_level_action_differs_from_normalized": 365
+    },
+    "dispositions": {
+      "accepted_research_trade": 918412,
+      "canonical_duplicate": 1708,
+      "quarantined": 462052,
+      "reference_action": 11642,
+      "scope_excluded": 350333
+    }
+  },
+  "hours": {
+    "2026-12-05_12": {
+      "by_quarantine_reason": {
+        "canonical_duplicate": 1512,
+        "chain_timestamp_outside_archive_hour": 14,
+        "invalid_breakdown_amount": 1,
+        "outside_pumpswap_research_lane": 135436,
+        "protocol_quarantined_from_pumpswap_lane": 264181,
+        "raydium_auxiliary_action": 19,
+        "same_signature_multiple_blocks": 4,
+        "unsupported_non_wsol_quote": 17997
+      },
+      "by_warning": {
+        "price_not_computed": 17998,
+        "price_zero_net_token": 40,
+        "top_level_action_differs_from_normalized": 257
+      },
+      "dispositions": {
+        "accepted_research_trade": 420052,
+        "canonical_duplicate": 1512,
+        "quarantined": 264200,
+        "reference_action": 6143,
+        "scope_excluded": 153452
+      },
+      "examples_by_reason": {
+        "canonical_duplicate": [
+          {
+            "action": "claimCreatorFees",
+            "canonical_id": "2a6c570a37e06bbf6d864999b0cfeebb",
+            "disposition": "canonical_duplicate",
+            "protocol": "PUMPFUN",
+            "quarantine_reasons": [
+              "canonical_duplicate"
+            ],
+            "signature": "5BfUpESHDaSwGRbK3RFY7xAawpB178tWAmwQw4FH6sdkwzfW7c5ZZir4iDspUvrutJ35whKbNBPKnQqPkmiptFv8",
+            "source_line": 8188
+          },
+          {
+            "action": "claimCreatorFees",
+            "canonical_id": "ab842d8afba37613591e636493a2f355",
+            "disposition": "canonical_duplicate",
+            "protocol": "PUMPFUN",
+            "quarantine_reasons": [
+              "canonical_duplicate"
+            ],
+            "signature": "381QZ6At4AYyuJodBuXq1pFuFoXh5DNieQNfsJCPP47g36wvTBVv6XQvvcSGTKEUfY3rt7zULLuq9Buy3pDunDkS",
+            "source_line": 8462
+          }
+        ],
+        "chain_timestamp_outside_archive_hour": [
+          {
+            "action": "buy",
+            "canonical_id": "aef77d527d131c9cca7b6904774c0a5b",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "chain_timestamp_outside_archive_hour"
+            ],
+            "signature": "DFdQd8n3GYwXL4p9HFtE5i3zSkGMQBHNZRqon9wRrhEEWRkpEC1JY6hmtT4KkfyAWLnzEKhtDL5vvEVHhkLe5W8",
+            "source_line": 1
+          },
+          {
+            "action": "buy",
+            "canonical_id": "c02182bea75f3e3e0b2edfa80efd0e83",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "chain_timestamp_outside_archive_hour"
+            ],
+            "signature": "5eTqrB8kFXs7bvvVYEBtzPuNe3dZ737QWdop3uCq12j61iko7emiMetV8NR8jUtaDNK7LSjpRg1bu9dQJXpZRTn8",
+            "source_line": 2
+          }
+        ],
+        "invalid_breakdown_amount": [
+          {
+            "action": "sell",
+            "canonical_id": "6259ab3d2b7529840a19ea7bfd4f6f60",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "invalid_breakdown_amount"
+            ],
+            "signature": "3GtxLH5M9nUZUNvR3NR3FZYYaP4FoDpNP71a2L8ovEoieZ32Q1pL7CGqisR3FLZkipyTtrpD6NLD6FFdTgkr32yn",
+            "source_line": 751969
+          }
+        ],
+        "outside_pumpswap_research_lane": [
+          {
+            "action": "sell",
+            "canonical_id": "18e231c32467ea7cbc1a98a33e9b6193",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPFUN_MAYHEM",
+            "quarantine_reasons": [
+              "outside_pumpswap_research_lane"
+            ],
+            "signature": "dYvmf6SpjEJh1xpGFPKtYTK6owg4dXkL1oiWsJDzESWCdqGguLmRZgeCc1ShwKrGBPVGWsRnXH98rd6RBTpTZSe",
+            "source_line": 15
+          },
+          {
+            "action": "claimCreatorFees",
+            "canonical_id": "623ffab518673b824b5cf80f89d8d56e",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPFUN",
+            "quarantine_reasons": [
+              "outside_pumpswap_research_lane"
+            ],
+            "signature": "rsdBG49rMah4KeP1N6dK5PMJW2jp2CbQ3b4tsaYRE4SJo6QQriZX1Mv96mVgzm4Ejs2VmEE7E1zSveZex6G7Qsr",
+            "source_line": 17
+          }
+        ],
+        "protocol_quarantined_from_pumpswap_lane": [
+          {
+            "action": "buy",
+            "canonical_id": "4e5adef0e0e284fd1fafd56a79eced09",
+            "disposition": "quarantined",
+            "protocol": "METEORA",
+            "quarantine_reasons": [
+              "protocol_quarantined_from_pumpswap_lane"
+            ],
+            "signature": "3rt9bGsYtoeAd3ryftzSnjQeytN11sFQ7rVD7S4d4GzLpyCcCXoCrCksxZzAa5upGzEFQewbkUs9eZBxTM1siqbL",
+            "source_line": 3
+          },
+          {
+            "action": "sell",
+            "canonical_id": "c5bd82a6f575e72727ba690a07475929",
+            "disposition": "quarantined",
+            "protocol": "METEORA",
+            "quarantine_reasons": [
+              "protocol_quarantined_from_pumpswap_lane"
+            ],
+            "signature": "JpvcYXqmtLfq38grYfv8nU5xXnJLMBeheqcMKFj8wo6E2R57qEhLirBHTSdUv7N2YTBzJTerZgKVDfeiGQU65LS",
+            "source_line": 18
+          }
+        ],
+        "raydium_auxiliary_action": [
+          {
+            "action": "remove",
+            "canonical_id": "b566581fbd1993dfe22f643bb17240a9",
+            "disposition": "scope_excluded",
+            "protocol": "RAYDIUM",
+            "quarantine_reasons": [
+              "raydium_auxiliary_action"
+            ],
+            "signature": "3BCWj3zujAytVSEWMSJ4YseVHHVRkQ45bn8jwvxnNgwaVutG5xDCxexyTVWFpFCKGruG5MCjJPMMNU6dro5D8PMA",
+            "source_line": 19972
+          },
+          {
+            "action": "createPool",
+            "canonical_id": "7952b0c04c9203e4444271972df6e8c6",
+            "disposition": "scope_excluded",
+            "protocol": "RAYDIUM",
+            "quarantine_reasons": [
+              "raydium_auxiliary_action"
+            ],
+            "signature": "4AsDwgJqNyU9eDmKHcPeiswKLv4EjcrzHQZkYwdemdfCSsafUB3PQeFtJcPcimiyZdDNFpFLcc2tuW6LPMfkM7Gy",
+            "source_line": 44553
+          }
+        ],
+        "same_signature_multiple_blocks": [
+          {
+            "action": "buy",
+            "canonical_id": "10e94cb5633a4f8ffac261f494c73fb8",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "same_signature_multiple_blocks"
+            ],
+            "signature": "4sKtFWy1BThU4NaysKU9Qm3d28UGEaipFjJhjnDbZt7gYGpHRSG3eaMSh98GGDVV1tLReybAum2U4Xvc3Dhic38i",
+            "source_line": 329816
+          },
+          {
+            "action": "sell",
+            "canonical_id": "fa9439860afe9d7bcbfb2a917a966571",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "same_signature_multiple_blocks"
+            ],
+            "signature": "51CkJNA1ZYzLxV5mDyJxRadMuhKejSkn2vFQDcXvv7rw2wBAYe29gtVDfuP9Wtgniy5uheoo7G5fNwBzdff8tcq",
+            "source_line": 329820
+          }
+        ],
+        "unsupported_non_wsol_quote": [
+          {
+            "action": "sell",
+            "canonical_id": "ece53cad3874d537e73eb0ce0d1c82e5",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "unsupported_non_wsol_quote"
+            ],
+            "signature": "2cZVUSRMJDFREeE48uUP4C8WBns57Q6e4R9s2YJMh3aDq2MLWrktFB137rJrVbNi5fvWkEcQXPi737f6vi9ZPB2t",
+            "source_line": 84
+          },
+          {
+            "action": "sell",
+            "canonical_id": "b2ac57f19198e4ddefd2d26962e96124",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "unsupported_non_wsol_quote"
+            ],
+            "signature": "4dbjAfZAPe9BvQpwYDn4g9RHGu8FhpzT9XVyi2aQFfTb1NN82ALbzh8n7C37QJNy1Vm8UE1tZYD3QMK48y549yjs",
+            "source_line": 189
+          }
+        ]
+      },
+      "normalized_path": "/home/mdev/Programming/memecoin_research/data/normalized/2026-12-05_12.jsonl.zst",
+      "normalized_sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+      "provider": "shrine",
+      "source_archive_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09"
+    },
+    "2026-12-20_12": {
+      "by_quarantine_reason": {
+        "canonical_duplicate": 196,
+        "chain_timestamp_outside_archive_hour": 9,
+        "invalid_breakdown_amount": 1,
+        "outside_pumpswap_research_lane": 171935,
+        "protocol_quarantined_from_pumpswap_lane": 197717,
+        "raydium_auxiliary_action": 155,
+        "unsupported_non_wsol_quote": 24792,
+        "zero_net_trader_quote": 125
+      },
+      "by_warning": {
+        "price_invalid": 125,
+        "price_not_computed": 24793,
+        "price_zero_net_token": 491,
+        "top_level_action_differs_from_normalized": 108
+      },
+      "dispositions": {
+        "accepted_research_trade": 498360,
+        "canonical_duplicate": 196,
+        "quarantined": 197852,
+        "reference_action": 5499,
+        "scope_excluded": 196881
+      },
+      "examples_by_reason": {
+        "canonical_duplicate": [
+          {
+            "action": "claimCreatorFees",
+            "canonical_id": "95db9d9c7acd02ed281bbf53e0172b82",
+            "disposition": "canonical_duplicate",
+            "protocol": "PUMPFUN",
+            "quarantine_reasons": [
+              "canonical_duplicate"
+            ],
+            "signature": "6hDPmgfaZnASZbWMMdQWDGinje94ZFiDtveRtviXKF6VCC9kCbvtrZ8RSkYSexajCvfojj3qGRuruaHWyJgyLvD",
+            "source_line": 48157
+          },
+          {
+            "action": "claimCreatorFees",
+            "canonical_id": "5ab94faeb600958599bdc79577c9a7fb",
+            "disposition": "canonical_duplicate",
+            "protocol": "PUMPFUN",
+            "quarantine_reasons": [
+              "canonical_duplicate"
+            ],
+            "signature": "2uzuiNiCDkYseJN8xLdRQ3WpM8o6kvVA3CtkqFw3Jh2QoCtAJvrJeLx6C2WVsVgJbeLian7vhBRmVKaumYQWiPt7",
+            "source_line": 49463
+          }
+        ],
+        "chain_timestamp_outside_archive_hour": [
+          {
+            "action": "buy",
+            "canonical_id": "1b9aa387440ee534040bbc71dbbc1890",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "chain_timestamp_outside_archive_hour"
+            ],
+            "signature": "R9RmqXcH9cRsbmYgmTrsuRiRZ9wVTTTAiFTDCbMJ28gcu1pkGTNvD2HZdvoH3uhBTkm6o8qhdekEzvK6w8FnRwc",
+            "source_line": 2
+          },
+          {
+            "action": "buy",
+            "canonical_id": "667e88daf1c4f097fb27041497353e3b",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "chain_timestamp_outside_archive_hour"
+            ],
+            "signature": "5MXisAvjJVpqxFc2FzpA8SfG8ccV4qEMjKZXEztg31KWx5xGs9nhvN15hBN1x7Y19pzHVhj9upnM4jLHXTAmKo4q",
+            "source_line": 3
+          }
+        ],
+        "invalid_breakdown_amount": [
+          {
+            "action": "sell",
+            "canonical_id": "42b48a2ab1e8df9dc150bf970cc59677",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "invalid_breakdown_amount"
+            ],
+            "signature": "yqmMjhACpkZ6MXh1zAK62Yhpj2hgJbd6eoWvXCP4J5XHZgNrb1fDiABQJS7yVVE4peny9c5huiTBkv3brhaMNHB",
+            "source_line": 213762
+          }
+        ],
+        "outside_pumpswap_research_lane": [
+          {
+            "action": "sell",
+            "canonical_id": "7d50bae1080989ef42a14563b3b87c05",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPFUN_MAYHEM",
+            "quarantine_reasons": [
+              "outside_pumpswap_research_lane"
+            ],
+            "signature": "2xm9Bu78KrtjiH3A88U3kuyQBgSok4rrnsaN1qLDMh8djtMmYVsehuCBESzJWD8faqiPdsjUJHsR8qA2LR3pnBXU",
+            "source_line": 1
+          },
+          {
+            "action": "buy",
+            "canonical_id": "ad103d5184a44c682b828d83de14748e",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPFUN_MAYHEM",
+            "quarantine_reasons": [
+              "outside_pumpswap_research_lane"
+            ],
+            "signature": "3qGfuTUsLcjq5WuDxbreD775shEX25PPASzPEoA3Xyr3YLgUSZKTuHDEoWNLbUojYGUZ25f3KAdb3DYzQsT8i1Nt",
+            "source_line": 4
+          }
+        ],
+        "protocol_quarantined_from_pumpswap_lane": [
+          {
+            "action": "buy",
+            "canonical_id": "b057eb83f5368da8cc3783ab03c70d56",
+            "disposition": "quarantined",
+            "protocol": "METEORA",
+            "quarantine_reasons": [
+              "protocol_quarantined_from_pumpswap_lane"
+            ],
+            "signature": "5FTb1rbzxbqvAP7JLyAUu6XE3371R2hT6QDdPSVV1hHzdLtWdrW2RCuTiZosvJnEkHTPJTM3jtJxCmvQJjzqHmyF",
+            "source_line": 7
+          },
+          {
+            "action": "sell",
+            "canonical_id": "9bab97ae33bfda0aa7de8458e60c15ad",
+            "disposition": "quarantined",
+            "protocol": "ORCA",
+            "quarantine_reasons": [
+              "protocol_quarantined_from_pumpswap_lane"
+            ],
+            "signature": "5nfHqn4XjbPHnRoYsDbuAivNXJz5ZctoWM6fiY5zXL2MTRNP2PLg9uSNws3bM9Cd3mYP8L6LrpuutJZ4qVQ3FQK6",
+            "source_line": 12
+          }
+        ],
+        "raydium_auxiliary_action": [
+          {
+            "action": "add",
+            "canonical_id": "0c3663348fe49c1f08d42a579d48c758",
+            "disposition": "scope_excluded",
+            "protocol": "RAYDIUM",
+            "quarantine_reasons": [
+              "raydium_auxiliary_action"
+            ],
+            "signature": "3YSeq1LpGMTLVW3K8N39ivLJL14VU3Fs5jBfPZkEseR9gTmxPMF4wQuWE5ZfLAQgxFvds9Ye4rMvbjqVCmvbgkU2",
+            "source_line": 267981
+          },
+          {
+            "action": "add",
+            "canonical_id": "036a9a8eba95fb5a85b9e6c25b9929e5",
+            "disposition": "scope_excluded",
+            "protocol": "RAYDIUM",
+            "quarantine_reasons": [
+              "raydium_auxiliary_action"
+            ],
+            "signature": "d5iWZ4XsSrkbKWCfvEDGr1EnKWZWsUZNpQciQNUBssFvKfCsTWLJiza9G3KzEdbfU5aQaqaJ3uBo9qvt9u3recX",
+            "source_line": 317127
+          }
+        ],
+        "unsupported_non_wsol_quote": [
+          {
+            "action": "sell",
+            "canonical_id": "f9f3b59cbbadec3fc8ddf6f9a134b51b",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "chain_timestamp_outside_archive_hour",
+              "unsupported_non_wsol_quote"
+            ],
+            "signature": "4PrdhzBgDoJPAWK5i32NZiiqMwJdZR8KQebz9btbyevfyzmr7dWbGsaTvT96dxLfJbeGks5RDa6ibzJLdjeiP5yn",
+            "source_line": 18
+          },
+          {
+            "action": "buy",
+            "canonical_id": "546213fb5edd653e55cc14b8e39951c8",
+            "disposition": "scope_excluded",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "unsupported_non_wsol_quote"
+            ],
+            "signature": "2UiTQmYb6vnke6kj73vFHQkYu4Vta6kRnEtjRDSUYakNxBWGcwcbdq4gHKUsGF44xCP7zoxHUPwodhZB2HhfgDX",
+            "source_line": 24
+          }
+        ],
+        "zero_net_trader_quote": [
+          {
+            "action": "sell",
+            "canonical_id": "554eb8f06ae582bf80495e90ced49746",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "zero_net_trader_quote"
+            ],
+            "signature": "2utZToDf4YZoksBA1UQM6Q2FaGiVmmyuuqmgpYNGQM9SgW1A3TbrrTasr2scYvd8tDDyA8qVVhKBZzZBbT2QSR6F",
+            "source_line": 18555
+          },
+          {
+            "action": "sell",
+            "canonical_id": "72a3442e26e96624ee81665ffdf0b944",
+            "disposition": "quarantined",
+            "protocol": "PUMPSWAP",
+            "quarantine_reasons": [
+              "zero_net_trader_quote"
+            ],
+            "signature": "3W4kG6ZdAXTTiCXfXTEyP6ok37Q31G5VLjRnXm4zQD1jP1Nw7NeHhZgU6PbnMHojXSq2DsHjPZDpXfWxBjqH2AYQ",
+            "source_line": 28080
+          }
+        ]
+      },
+      "normalized_path": "/home/mdev/Programming/memecoin_research/data/normalized/2026-12-20_12.jsonl.zst",
+      "normalized_sha256": "2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78",
+      "provider": "shrine",
+      "source_archive_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4"
+    }
+  },
+  "pipeline": "stage1_v1",
+  "policy": {
+    "preserve_quarantined_rows": true,
+    "row_level_audit_location": "normalized JSONL.zst files retain disposition and quarantine_reasons per row",
+    "suspicious_rows_excluded_from_candles": true
+  },
+  "schema_version": "stage1_quarantine_report_v1"
+}

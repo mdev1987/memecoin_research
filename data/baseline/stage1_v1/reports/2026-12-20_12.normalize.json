@@ -1,0 +1,539 @@
+{
+  "amounts_and_breakdowns": {
+    "breakdown_length_histogram": {
+      "1": 806215,
+      "2": 65430,
+      "3": 46,
+      "4": 310,
+      "5": 10,
+      "6": 46,
+      "7": 8,
+      "8": 7
+    },
+    "trade_raw_missing_or_nonpositive_by_protocol_action": {
+      "METEORA:buy": 3061,
+      "METEORA:sell": 320,
+      "METEORA_DBC:sell": 1,
+      "ORCA:buy": 1583,
+      "ORCA:sell": 1618,
+      "PUMPFUN:buy": 14,
+      "PUMPFUN_MAYHEM:buy": 24,
+      "PUMPFUN_MAYHEM:sell": 2,
+      "PUMPSWAP:buy": 112,
+      "PUMPSWAP:sell": 126
+    }
+  },
+  "counts": {
+    "by_action": {
+      "add": 3514,
+      "buy": 534195,
+      "claimCreatorFees": 7068,
+      "create": 1827,
+      "createPool": 211,
+      "curveComplete": 41,
+      "migrate": 136,
+      "remove": 3368,
+      "sell": 337877,
+      "sweep": 10551
+    },
+    "by_disposition": {
+      "accepted_research_trade": 498360,
+      "canonical_duplicate": 196,
+      "quarantined": 197852,
+      "reference_action": 5499,
+      "scope_excluded": 196881
+    },
+    "by_protocol": {
+      "BONK": 1238,
+      "METEORA": 130707,
+      "METEORA_DBC": 9329,
+      "ORCA": 57681,
+      "PUMPFUN": 76782,
+      "PUMPFUN_MAYHEM": 93796,
+      "PUMPSWAP": 528746,
+      "RAYDIUM": 221,
+      "STONKFUN": 288
+    },
+    "by_protocol_action": {
+      "BONK:buy": 667,
+      "BONK:create": 11,
+      "BONK:sell": 560,
+      "METEORA:buy": 75596,
+      "METEORA:createPool": 55,
+      "METEORA:sell": 55056,
+      "METEORA_DBC:buy": 4667,
+      "METEORA_DBC:create": 116,
+      "METEORA_DBC:curveComplete": 1,
+      "METEORA_DBC:migrate": 96,
+      "METEORA_DBC:sell": 4449,
+      "ORCA:add": 3399,
+      "ORCA:buy": 25446,
+      "ORCA:createPool": 5,
+      "ORCA:remove": 3158,
+      "ORCA:sell": 25673,
+      "PUMPFUN:buy": 35030,
+      "PUMPFUN:claimCreatorFees": 6655,
+      "PUMPFUN:create": 639,
+      "PUMPFUN:curveComplete": 40,
+      "PUMPFUN:migrate": 40,
+      "PUMPFUN:sell": 28619,
+      "PUMPFUN:sweep": 5759,
+      "PUMPFUN_MAYHEM:buy": 48626,
+      "PUMPFUN_MAYHEM:create": 1059,
+      "PUMPFUN_MAYHEM:sell": 44111,
+      "PUMPSWAP:add": 4,
+      "PUMPSWAP:buy": 344024,
+      "PUMPSWAP:claimCreatorFees": 413,
+      "PUMPSWAP:createPool": 148,
+      "PUMPSWAP:remove": 103,
+      "PUMPSWAP:sell": 179262,
+      "PUMPSWAP:sweep": 4792,
+      "RAYDIUM:add": 111,
+      "RAYDIUM:createPool": 3,
+      "RAYDIUM:remove": 107,
+      "STONKFUN:buy": 139,
+      "STONKFUN:create": 2,
+      "STONKFUN:sell": 147
+    },
+    "by_quarantine_reason": {
+      "canonical_duplicate": 196,
+      "chain_timestamp_outside_archive_hour": 9,
+      "invalid_breakdown_amount": 1,
+      "outside_pumpswap_research_lane": 171935,
+      "protocol_quarantined_from_pumpswap_lane": 197717,
+      "raydium_auxiliary_action": 155,
+      "unsupported_non_wsol_quote": 24792,
+      "zero_net_trader_quote": 125
+    },
+    "by_warning": {
+      "price_invalid": 125,
+      "price_not_computed": 24793,
+      "price_zero_net_token": 491,
+      "top_level_action_differs_from_normalized": 108
+    }
+  },
+  "hour": "2026-12-20_12",
+  "hour_end_epoch": 1797771600,
+  "hour_start_epoch": 1797768000,
+  "identity": {
+    "addresses": {
+      "creator": {
+        "missing_or_empty": 5,
+        "present": 9101,
+        "valid_32_bytes": 9101
+      },
+      "fromPool": {
+        "present": 136,
+        "valid_32_bytes": 136
+      },
+      "mint": {
+        "missing_or_empty": 20062,
+        "present": 871319,
+        "valid_32_bytes": 871319
+      },
+      "owner": {
+        "missing_or_empty": 6557,
+        "present": 325,
+        "valid_32_bytes": 325
+      },
+      "pool": {
+        "present": 891584,
+        "valid_32_bytes": 891584
+      },
+      "quoteMint": {
+        "present": 891341,
+        "valid_32_bytes": 891341
+      },
+      "recipient": {
+        "present": 10551,
+        "valid_32_bytes": 10551
+      },
+      "toPool": {
+        "present": 136,
+        "valid_32_bytes": 136
+      },
+      "txSigner": {
+        "present": 898788,
+        "valid_32_bytes": 898788
+      }
+    },
+    "canonical_duplicate_extra_by_protocol_action": {
+      "PUMPFUN:claimCreatorFees": 129,
+      "PUMPSWAP:claimCreatorFees": 1,
+      "RAYDIUM:remove": 66
+    },
+    "canonical_duplicate_extra_rows": 196,
+    "canonical_duplicate_group_size_histogram": {
+      "2": 31,
+      "3": 42,
+      "4": 12,
+      "5": 6,
+      "6": 3,
+      "7": 1
+    },
+    "canonical_duplicate_groups": 95,
+    "far_duplicate_group_line_span": {
+      "max_last_line": null,
+      "min_first_line": null
+    },
+    "far_duplicate_groups_span_at_least_100": 0,
+    "near_duplicate_groups_span_under_100": 95,
+    "raw_exact_duplicate_by_protocol_action": {
+      "PUMPFUN:claimCreatorFees": 129,
+      "PUMPSWAP:claimCreatorFees": 1,
+      "RAYDIUM:remove": 64
+    },
+    "raw_exact_duplicate_rows": 194,
+    "reorg_candidate_rows": 0,
+    "reorg_quarantined_rows": 0,
+    "same_identity_different_payload_by_protocol_action": {
+      "ORCA:add": 985,
+      "ORCA:remove": 888,
+      "PUMPFUN:sweep": 1532,
+      "PUMPSWAP:sweep": 1466,
+      "RAYDIUM:add": 66
+    },
+    "same_identity_different_payload_rows": 4937,
+    "same_identity_examples": [
+      {
+        "action": "add",
+        "block": 483793672,
+        "line": 959,
+        "protocol": "ORCA",
+        "signature": "3dnDZHEzieFj1pusKmBsrfFSPkFaFpExToSBaAZRyhDgcCXeZJpX1bLBfYgf86XEWsuNjPn7nks6iBS1EbCr4j8V",
+        "txIndex": 116
+      },
+      {
+        "action": "add",
+        "block": 483793707,
+        "line": 2532,
+        "protocol": "ORCA",
+        "signature": "3jrUe5dCBygxBm6FfnWYqoBqAMF5yHjzYAFzKmNVc2ze1eTSMS7kaRVmbCYMHmbMKoXAksox6KgVbMn8E7MLbHNB",
+        "txIndex": 154
+      },
+      {
+        "action": "remove",
+        "block": 483793715,
+        "line": 2951,
+        "protocol": "ORCA",
+        "signature": "iQwGMu5rrZJGviXRE8A2KinA9JpKu7CUBQTrZ9m8XptrzDZehPhvGSwdnF7uogg6ewjFtXwvAExHAhDUWdU5S5L",
+        "txIndex": 52
+      },
+      {
+        "action": "add",
+        "block": 483793715,
+        "line": 2953,
+        "protocol": "ORCA",
+        "signature": "iQwGMu5rrZJGviXRE8A2KinA9JpKu7CUBQTrZ9m8XptrzDZehPhvGSwdnF7uogg6ewjFtXwvAExHAhDUWdU5S5L",
+        "txIndex": 52
+      },
+      {
+        "action": "remove",
+        "block": 483793762,
+        "line": 5055,
+        "protocol": "ORCA",
+        "signature": "5oFEE4WqqNogcJb5Y5Yr8WEw3Dz6ZbwMhDxkBJeZDAyXBfLN2XJZn1sGmDspiwEzpmdbCpGNhZkdBKAjTY1jfvKq",
+        "txIndex": 74
+      }
+    ],
+    "same_signature_multiple_block_tx_details": [],
+    "same_signature_multiple_block_tx_signatures": 0,
+    "signature": {
+      "present": 898788,
+      "valid_64_bytes": 898788
+    }
+  },
+  "normalized_file": {
+    "path": "/home/mdev/Programming/memecoin_research/data/normalized/2026-12-20_12.jsonl.zst",
+    "sha256": "2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78",
+    "size_bytes": 307200780
+  },
+  "ordering": {
+    "counts": {
+      "block_adjacent_decrease": 36,
+      "block_adjacent_increase": 16668,
+      "local_ms_adjacent_decrease": 5035,
+      "same_block_tx_adjacent_decrease": 267840,
+      "same_block_tx_increase": 549202,
+      "same_block_tx_repeat": 65041
+    },
+    "examples": [
+      {
+        "current": [
+          483795308,
+          211
+        ],
+        "kind": "block",
+        "line": 85164,
+        "previous": [
+          483795309,
+          23
+        ]
+      },
+      {
+        "current": [
+          483795308,
+          211
+        ],
+        "kind": "block",
+        "line": 85166,
+        "previous": [
+          483795309,
+          18
+        ]
+      },
+      {
+        "current": [
+          483796838,
+          447
+        ],
+        "kind": "block",
+        "line": 169420,
+        "previous": [
+          483796839,
+          28
+        ]
+      },
+      {
+        "current": [
+          483796992,
+          272
+        ],
+        "kind": "block",
+        "line": 176692,
+        "previous": [
+          483796993,
+          25
+        ]
+      },
+      {
+        "current": [
+          483797397,
+          199
+        ],
+        "kind": "block",
+        "line": 197293,
+        "previous": [
+          483797398,
+          22
+        ]
+      }
+    ],
+    "max_block_back_on_adjacent": 1,
+    "max_local_ms_back_on_adjacent": 44
+  },
+  "pipeline": "stage1_v1",
+  "pumpswap": {
+    "all_breakdown_reserves_positive_rows": 523285,
+    "canonical_trade_rows": 523286,
+    "distinct_non_wsol_quote_mints": 258,
+    "event_reserves_differ_first_breakdown_rows": 0,
+    "event_reserves_equal_first_breakdown_rows": 523285,
+    "event_reserves_positive_rows": 523286,
+    "invalid_breakdown_rows": 1,
+    "missing_breakdown_rows": 0,
+    "non_wsol_quote_rows": 24792,
+    "normalization_status": {
+      "invalid_breakdown_amount": 1,
+      "ok": 498368,
+      "unsupported_non_wsol_quote": 24792,
+      "zero_net_trader_quote": 125
+    },
+    "normalized_action_mismatches_vs_top_level": 108,
+    "reserve_scale_checks": 2111770,
+    "reserve_scale_mismatches": 0,
+    "top_level_vs_normalized_notional": {
+      "abs_diff_sol": {
+        "max": 1.482672014000002,
+        "mean": 0.0004651812476814229,
+        "min": 0.0,
+        "n": 498366,
+        "p50": 0.0,
+        "p95": 0.0009198049999999958,
+        "p99": 0.009393939999999934
+      },
+      "band_rule": "below_min_notional < 0.01; in_min_notional_below_first_print < 0.5; in_first_print_bounds < 10; above_first_print_cap >= 10",
+      "pct_diff": {
+        "max": 23677.0,
+        "mean": 0.28254071907316003,
+        "min": 0.0,
+        "n": 498366,
+        "p50": 0.0,
+        "p95": 0.01250000760555515,
+        "p99": 0.013185002060156516
+      },
+      "threshold_crossings": {
+        "0.01": 66,
+        "0.5": 113,
+        "10": 13
+      },
+      "thresholds_sol": [
+        0.01,
+        0.5,
+        10.0
+      ]
+    },
+    "virtual_event_kind_rows": {
+      "quote": 251324,
+      "token": 271962
+    },
+    "wsol_quote_rows": 498494
+  },
+  "raw_archive": {
+    "blank_lines": 0,
+    "decompressed_bytes": 1512413621,
+    "lines": 898788,
+    "malformed_json_lines": 0,
+    "nonempty_lines": 898788,
+    "path": "/home/mdev/Programming/memecoin_research/data/raw/shrine/2026-12-20_12.jsonl.zst",
+    "sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+    "size_bytes": 267336592
+  },
+  "reference_actions": {
+    "add": 4,
+    "claimCreatorFees": 412,
+    "createPool": 148,
+    "migrate_to_pumpswap": 40,
+    "remove": 103,
+    "sweep": 4792
+  },
+  "schema_version": "stage1_v1",
+  "timestamps": {
+    "by_field": {
+      "localTimestamp": {
+        "max": 1797771599989.0,
+        "min": 1797768000000.0,
+        "non_numeric": 0,
+        "present": 898788
+      },
+      "pub": {
+        "max": 1797771599989.0,
+        "min": 1797768000000.0,
+        "non_numeric": 0,
+        "present": 898788
+      },
+      "pubUs": {
+        "max": 1797771599989657.0,
+        "min": 1797768000000695.0,
+        "non_numeric": 0,
+        "present": 898788
+      },
+      "recv": {
+        "max": 1797771599988.0,
+        "min": 1797768000000.0,
+        "non_numeric": 0,
+        "present": 898788
+      },
+      "recvUs": {
+        "max": 1797771599988016.0,
+        "min": 1797768000000261.0,
+        "non_numeric": 0,
+        "present": 898788
+      },
+      "timestamp": {
+        "max": 1797771599.0,
+        "min": 1797767999.0,
+        "non_numeric": 0,
+        "present": 898788
+      }
+    },
+    "chain_timestamp_containment": {
+      "before": 19,
+      "within": 898769
+    },
+    "local_minus_chain_ms": {
+      "max": 2070.0,
+      "mean": 661.2871889700352,
+      "min": -445.0,
+      "n": 898788,
+      "p50": 663.0,
+      "p95": 1128.0,
+      "p99": 1224.0
+    },
+    "local_minus_pub_ms": {
+      "max": 10.0,
+      "mean": 0.10449405199001321,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 0.0,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "local_minus_recv_ms": {
+      "max": 155.0,
+      "mean": 1.3156328299888294,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 1.0,
+      "p95": 4.0,
+      "p99": 9.0
+    },
+    "local_timestamp_outside_hour": 0,
+    "negative_local_minus_chain": 617,
+    "negative_local_minus_chain_examples": [
+      {
+        "delta_ms": -302,
+        "line": 16855,
+        "localTimestamp": 1797768075698,
+        "timestamp": 1797768076
+      },
+      {
+        "delta_ms": -302,
+        "line": 16856,
+        "localTimestamp": 1797768075698,
+        "timestamp": 1797768076
+      },
+      {
+        "delta_ms": -302,
+        "line": 16857,
+        "localTimestamp": 1797768075698,
+        "timestamp": 1797768076
+      }
+    ],
+    "pub_minus_recv_ms": {
+      "max": 155.0,
+      "mean": 1.211138777998816,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 1.0,
+      "p95": 4.0,
+      "p99": 9.0
+    },
+    "pub_us_minus_pub_floor_ms": {
+      "max": 0.999,
+      "mean": 0.5036453446196434,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 0.506,
+      "p95": 0.951,
+      "p99": 0.99
+    },
+    "pub_us_mod_1000": {
+      "max": 999.0,
+      "mean": 503.64534461964337,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 506.0,
+      "p95": 951.0,
+      "p99": 990.0
+    },
+    "recv_us_minus_recv_floor_ms": {
+      "max": 0.999,
+      "mean": 0.5039817153767073,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 0.51,
+      "p95": 0.952,
+      "p99": 0.99
+    },
+    "recv_us_mod_1000": {
+      "max": 999.0,
+      "mean": 503.9817153767073,
+      "min": 0.0,
+      "n": 898788,
+      "p50": 510.0,
+      "p95": 952.0,
+      "p99": 990.0
+    }
+  }
+}

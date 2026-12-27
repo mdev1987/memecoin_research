@@ -1,27 +1,41 @@
 # Stage 1 — Data Foundation Plan
 
-Status: **implemented and verified on materialized sample hours; full-history
-expansion pending review/decision**
+Document version: **1.1 (Stage 1.1 contract corrections and 10-day plan)**
+Revision date: **2026-12-27**
+Status: **Stage 1.1 corrected contract implemented and sample-verified; corrected
+reports regenerated under versioned `stage1_v1_1` paths; progressive 24-hour
+validation is next, followed by 48/72-hour validation and daily expansion to the
+240-hour maximum.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
-begins. No strategy optimization belongs in this stage.
+begins. No strategy optimization belongs in this stage. The active project plan
+is `docs/PROJECT_PLAN.md` (Revision 2, 2026-12-27); the previous approved plan
+is archived unchanged at `docs/archive/PROJECT_PLAN_v1_approved.md`.
+
+The frozen Stage 1 `stage1_v1` baseline (commit `b3d97b9`, 29 artifacts) remains
+preserved at `data/baseline/stage1_v1/` and at the original `data/reports/`,
+`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1 outputs are
+written to `data/reports/stage1_v1_1/`,
+`data/normalized/stage1_v1_1/`, and `data/candles/stage1_v1_1/`.
 
 ## 1. Deliverables
 
 | Deliverable | Location | Status |
 |---|---|---|
-| Reproducible raw archive fetch / preservation flow | `src/memecoin_research/data/fetch.py` | Implemented; manifest URL provenance recorded |
-| Data Contract | `docs/DATA_CONTRACT.md` | Finalized `stage1_v1` schema and policies |
-| Normalization pipeline | `src/memecoin_research/data/normalize.py` | Implemented, tested on samples + synthetic cases |
-| Archive validation + manifest | `src/memecoin_research/data/validate.py`, `data/metadata/manifest.json` | Implemented; 4 raw archives verify |
-| Migration/createPool/BUY analysis | `src/memecoin_research/data/migrations.py` | Implemented, tested, reports generated |
-| Validated 1m/5m/15m candle generator | `src/memecoin_research/data/candles.py` | Implemented for both sample hours, tested |
-| Coverage and missing-data report | `src/memecoin_research/data/coverage.py`, `data/reports/coverage.json` | Implemented; index/404 materialization gaps reported |
-| Duplicate/reorg report | `scripts/run_stage1.py`, `data/reports/duplicates_reorg.json` | Generated for both sample hours |
-| Quarantine report | `scripts/run_stage1.py`, `data/reports/quarantine.json` | Generated for both sample hours |
-| Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/<hour>.reconciliation.json` | Generated for both sample hours |
-| Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all |
-| Automated tests | `tests/` | 36 tests covering invariants, artifacts, determinism, coverage |
+| Reproducible raw archive fetch / preservation flow | `src/memecoin_research/data/fetch.py`, `scripts/materialize_stage1.py` | Implemented; resumable bounded-concurrency materialization with SHA-256 verification and manifest provenance; max 240 consecutive hours per phase |
+| Corrected Data Contract | `docs/DATA_CONTRACT.md` | Implemented `stage1_v1_1` contract: reserves, individual swaps, separated prices, canonical ordering, reorg/conflict rules, candle status/EMA semantics, candidate fail-closed rules |
+| Normalization pipeline | `src/memecoin_research/data/normalize.py` | Implemented; per-breakdown swaps, actual/virtual reserve records, raw fees/amounts, pool/trader prices, corrected reorg/conflict quarantine |
+| Archive validation + manifest | `src/memecoin_research/data/validate.py`, `data/metadata/manifest.json` | Implemented; existing raw archives verify |
+| Migration/createPool/BUY analysis | `src/memecoin_research/data/migrations.py` | Implemented; canonical/non-quarantined/valid-identity/reserve candidates; ambiguous joins fail closed; no inferred opening reserves |
+| Validated 1m/5m/15m candle generator | `src/memecoin_research/data/candles.py` | Implemented; canonical swap ordering, `valid`/`no_trade`/`missing`, carry/EMA semantics, quarantine->missing propagation to 5m/15m |
+| Coverage and missing-data report | `src/memecoin_research/data/coverage.py`, `data/reports/stage1_v1_1/coverage.json` | Implemented; saved availability evidence + progressive materialization gaps |
+| Duplicate/reorg report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/duplicates_reorg.json` | Generated for corrected sample hours |
+| Quarantine report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/quarantine.json` | Generated for corrected sample hours |
+| Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/stage1_v1_1/<hour>.reconciliation.json` | Generated for corrected sample hours without merging providers |
+| Baseline comparison evidence | `scripts/compare_stage1_baseline.py`, `data/reports/stage1_v1_1/comparison_vs_stage1_v1.json` | Generated; verifies all 29 frozen baseline hashes and explains normalized/candle/migration differences |
+| Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all with versioned outputs |
+| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases up to the 240-hour cap |
+| Automated tests | `tests/`, `tests/data/test_stage1_contract.py` | Corrected contract regression suite plus updated existing tests |
 
 ## 2. Commands
 
@@ -31,25 +45,28 @@ uv sync
 uv run pytest
 uv run ruff check .
 
-# verify raw manifest + summary artifact hashes
+# verify raw manifest + baseline and corrected summary artifact hashes
 uv run python scripts/run_stage1.py verify
 
-# run individual stages for selected hours
-uv run python scripts/run_stage1.py normalize --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py migrations --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py reconcile --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py candles --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py audit --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py coverage --hours 2026-12-05_12 2026-12-20_12
-uv run python scripts/run_stage1.py summary --hours 2026-12-05_12 2026-12-20_12
+# corrected pipeline for materialized sample hours
+uv run python scripts/run_stage1.py all --hours 2026-12-05_12 2026-12-20_12
 
-# complete pipeline for discovered raw Shrine hours
-uv run python scripts/run_stage1.py all
+# materialize a progressive phase (example: first 24 consecutive hours)
+uv run python scripts/materialize_stage1.py --start-hour 2026-12-05_00 --hours 24
+
+# compare corrected reports with frozen stage1_v1 baseline
+uv run python scripts/compare_stage1_baseline.py --hours 2026-12-05_12 2026-12-20_12
 ```
 
 ## 3. Sample verification evidence
 
-Verified raw archives (preserved under `data/raw/` and in manifest):
+Frozen Stage 1 `stage1_v1` baseline:
+
+- Commit `b3d97b9c0679a25f986107cf17206e6d42115cfe` (`Complete Stage 1 data
+  foundation`), branch `main`; 29 preserved artifacts with recorded SHA-256 and
+  size in `data/baseline/stage1_v1/baseline.json`; baseline reports copy in
+  `data/baseline/stage1_v1/reports/`; baseline test evidence `36 passed`.
+- Original raw archives (preserved under `data/raw/` and in manifest):
 
 | Provider | Hour | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -58,132 +75,202 @@ Verified raw archives (preserved under `data/raw/` and in manifest):
 | PumpAPI | `2026-12-05_12` | 545,187,738 | `3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da` |
 | PumpAPI | `2026-12-20_12` | 450,750,761 | `7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c` |
 
-Normalized artifacts (deterministic, raw fields preserved, row-level quarantine
-and duplicate audit retained):
+Corrected Stage 1.1 normalized artifacts (`stage1_v1_1`):
 
-| Hour | Bytes | SHA-256 | Accepted | Quarantined | Duplicates | Reorg |
-|---|---:|---|---:|---:|---:|---:|
-| `2026-12-05_12` | 270,907,808 | `2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b` | 420,052 | 264,200 | 1,512 (1,494 groups) | 4 |
-| `2026-12-20_12` | 307,200,780 | `2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78` | 498,360 | 197,852 | 196 (95 groups) | 0 |
+| Hour | Bytes | SHA-256 | Accepted | Quarantined | Duplicate rows | Reorg related/retained/quarantined | Valid breakdown swaps | `same_identity_different_payload` |
+|---|---:|---|---:|---:|---:|---|---:|---|
+| `2026-12-05_12` | 454,519,954 | `c025142fd143efd5ad365c97a021d0f93fc2550b479bf666b831db0a12f771ea` | 420,052 | 273,064 | 1,512 | 4/2/2 | 471,742 (50,087 multi-swap rows) | 12,450 rows/5,416 groups |
+| `2026-12-20_12` | 526,632,353 | `855aac5bf2aaab95c1e3af1414a940dd1b4df3397cfc53e5129fd55073902c13` | 498,485 | 207,103 | 196 | 0/0/0 | 557,392 (58,398 multi-swap rows) | 16,221 rows/6,493 groups |
 
-Migration/createPool/BUY reports:
+Corrected migration/createPool/BUY reports (`stage1_migrations_v1_1`):
 
-- `2026-12-05_12`: 17 migrations, 97 createPools, 293,020 canonical-unique BUY
-  candidates, 640 duplicate BUY rows excluded; exact-one createPool joins 17/17;
-  complete gate accepted 1.
-- `2026-12-20_12`: 40 migrations, 148 createPools, 344,132 canonical-unique BUY
-  candidates, 0 duplicate BUY rows excluded; exact-one createPool joins 40/40;
-  complete gate accepted 1.
+- `2026-12-05_12`: 17 migrations, 93 valid createPools (4 invalid reserve excluded; 1 canonical duplicate excluded), 282,795 BUY candidates (640 canonical duplicate and 10,231 quarantined/invalid excluded); createPool missing/ambiguous enrichment 3; complete gate accepted 1; reconciliation decision mismatches 0.
+- `2026-12-20_12`: 40 migrations, 143 valid createPools (5 invalid reserve excluded; 0 canonical duplicate excluded), 329,391 BUY candidates (0 canonical duplicate and 14,744 quarantined/invalid excluded); createPool missing/ambiguous enrichment 4; complete gate accepted 1; reconciliation decision mismatches 0.
 
-Candle artifacts (`stage1_candles_v1`, all intervals validated against
-`valid`/`no_trade`/`missing` contract; zero `missing` rows inside covered sample
-hours):
+Corrected candle artifacts (`stage1_candles_v1_1`, all intervals validated;
+quarantined/invalid trade events make affected minutes `missing`; `no_trade`
+carries previous valid close with zero volume and EMA hold; missing propagates
+to 5m/15m):
 
-| Hour | Interval | Rows | Valid | No-trade | Bytes | SHA-256 |
-|---|---|---:|---:|---:|---:|---|
-| `2026-12-05_12` | 1m | 135,060 | 16,297 | 118,763 | 1,561,029 | `77ef858ec903fde6d8e11086b8a472a21fc73eb5aab13e8ccca7ba3e3b3f51ba` |
-| `2026-12-05_12` | 5m | 27,012 | 7,272 | 19,740 | 721,717 | `de27c20a05c6257182ceb8b3e57470d98f11477573014d282d5c2713f0574669` |
-| `2026-12-05_12` | 15m | 9,004 | 4,365 | 4,639 | 463,469 | `725c2f82bead9deb6377003fa47648238cda668fb4f679709e09404809500e09` |
-| `2026-12-20_12` | 1m | 135,660 | 16,866 | 118,794 | 1,613,346 | `824cdbb1ba5b95ea2178e4788af056cf3444750a70671718d73ad89dc860341b` |
-| `2026-12-20_12` | 5m | 27,132 | 7,088 | 20,044 | 729,299 | `2b60deed74664290d753e3badda32ac1f5da2c56232b9e42df03d9c848460e7d` |
-| `2026-12-20_12` | 15m | 9,044 | 4,213 | 4,831 | 463,328 | `78c782b2a4d79a52781ae6efbd1659522b3b9d8c684c5a4ae8a0f15c1e38c99f` |
+| Hour | Interval | Rows | Valid | No-trade | Missing | Bytes | SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---|
+| `2026-12-05_12` | 1m | 135,060 | 16,300 | 118,756 | 4 | 1,838,098 | `863c9c97cc26aead49ba2e9a6a0202421d229fb43d4263d9b5a04ba6b543c1cc` |
+| `2026-12-05_12` | 5m | 27,012 | 7,268 | 19,740 | 4 | 779,515 | `b984b64cbf25af9dfadd10e2dd60cdc6809eb5a0423d48e618cf5dd9a8f7cd1e` |
+| `2026-12-05_12` | 15m | 9,004 | 4,361 | 4,639 | 4 | 481,574 | `cf2796e61dd80fada64e87a0167a23e9640661a2d1d143e24906dac8d88b6acb` |
+| `2026-12-20_12` | 1m | 135,660 | 16,867 | 118,792 | 1 | 1,892,570 | `243ccbcb5a59c35b51ae79164396886bea89be145a62898c2ad0c936e0ac4562` |
+| `2026-12-20_12` | 5m | 27,132 | 7,088 | 20,043 | 1 | 787,210 | `c7e96b0ea6f91d75df292ca784c1ea200ed3214cd508cfb019a8db8c60ed793a` |
+| `2026-12-20_12` | 15m | 9,044 | 4,213 | 4,830 | 1 | 483,985 | `b3d1fec365eeb768c5e2018d8a31a3b2d34f40ad5aef764d3241a948962d6bcc` |
 
 Reconciliation highlights (Shrine vs PumpAPI, never merged):
 
-- `2026-12-05_12`: 420,065 normalized WSOL events compared (420,064 near,
-  1 invalid-breakdown excluded/mismatch); top-level WSOL shows 121,743/420,064
-  mismatches, confirming top-level quote is not normalized notional; migration
-  decision mismatches 0/17; first-buy reserves: 9 explained by
-  post-trade + notional, 5 unexplained.
-- `2026-12-20_12`: 498,363 normalized WSOL events compared (498,363 near, 126
-  excluded: 125 zero-net, 1 invalid breakdown); top-level WSOL shows
-  146,733/498,361 mismatches; migration decision mismatches 0/40; first-buy
-  reserves: 19 explained, 15 unexplained.
+- `2026-12-05_12`: 420,065 normalized WSOL events compared (420,064 near, 1 mismatch, 1 excluded: 1 invalid breakdown); top-level WSOL notional mismatches 121,743/420,064; migration decision mismatches 0.
+- `2026-12-20_12`: 498,363 normalized WSOL events compared (498,363 near, 0 mismatch, 126 excluded: 1 invalid breakdown, 125 zero-net trader quote); top-level WSOL notional mismatches 146,733/498,361; migration decision mismatches 0.
 
-Coverage evidence (`data/reports/coverage.json`):
+Baseline comparison and explanations (`comparison_vs_stage1_v1.json`):
 
-- Indexed hours: 2,472.
-- Direct-HEAD reachable: 558 contiguous hours `2026-12-03_16`–`2026-12-26_21`.
-- Indexed unreachable (non-200): 1,914 hours in three ranges
-  `2026-09-14_15`–`2026-09-27_14` (312), `2026-09-27_16`–`2026-10-03_01`
-  (130), `2026-10-03_08`–`2026-12-03_15` (1,472).
-- Materialized: 2 hours; 556 reachable hours remain explicit `missing` (three
-  ranges `2026-12-03_16`–`2026-12-05_11` 44h,
-  `2026-12-05_13`–`2026-12-20_11` 359h,
-  `2026-12-20_13`–`2026-12-26_21` 153h). ~173.6 GB compressed is required for
-  full materialization.
+- Frozen baseline integrity: 29 artifacts verified = `True` (commit `b3d97b9`).
+- `2026-12-05_12` normalized disposition transitions: `accepted_research_trade->quarantined`: 2, `quarantined->accepted_research_trade`: 2, `reference_action->quarantined`: 3926, `scope_excluded->quarantined`: 4938; 1m candle status transitions: `no_trade->no_trade`: 118756, `no_trade->valid`: 7, `valid->missing`: 4, `valid->valid`: 16293; changed 1m rows 83,642/135,060; migration candidate counts baseline->corrected createPools 97->93, BUY candidates 293,020->282,795; decision changes {'createPool_match_status_changed': 3, 'rejection_reasons_changed': 3}; complete-gate accepts 1->1.
+- `2026-12-20_12` normalized disposition transitions: `quarantined->accepted_research_trade`: 125, `reference_action->quarantined`: 2932, `scope_excluded->quarantined`: 6444; 1m candle status transitions: `no_trade->no_trade`: 118792, `no_trade->valid`: 2, `valid->missing`: 1, `valid->valid`: 16865; changed 1m rows 88,108/135,660; migration candidate counts baseline->corrected createPools 148->143, BUY candidates 344,132->329,391; decision changes {'createPool_match_status_changed': 4, 'rejection_reasons_changed': 4}; complete-gate accepts 1->1.
+- Explanations: normalized changes are the corrected reorg/conflict quarantine, non-WSOL scope preservation, per-breakdown swaps/raw fields/reserve/price records, and accepted zero-net events with individually valid swaps. Candle changes are canonical per-swap ordering and prices, `no_trade` previous-close OHLC carry (replacing null OHLC), quarantined/invalid-event -> `missing` minutes (4 on Dec 5, 1 on Dec 20) with 5m/15m propagation, and per-swap volume/trade counts. Migration changes are invalid-reserve/conflicting `createPool` exclusions (3 on Dec 5, 4 on Dec 20 migrations become `createPool_missing`); complete-gate acceptances are unchanged (1 each).
 
-Audit reports:
+## 4. Revised historical data scope — maximum 10 consecutive days
 
-- `data/reports/stage1_summary.json` — consolidated status, checks, hashes,
-  limitations, and linked artifacts.
-- `data/reports/manifest_verification.json` — manifest hash/size verification.
-- `data/reports/quarantine.json` — aggregate dispositions, reason counts,
-  warnings, examples.
-- `data/reports/duplicates_reorg.json` — duplicate groups/rows, signatures,
-  reorg candidates, candidate duplicate exclusions.
-- `data/reports/coverage.json` — index/availability/materialization gaps and
-  candle missing-interval summary.
+Active scope is a **maximum of 10 consecutive days (240 hours)** from
+`docs/PROJECT_PLAN.md` Revision 2 (2026-12-27). The previous long-horizon
+requirement and the plan to materialize all 556 remaining reachable Shrine
+hours (~173.6 GB) are removed from active implementation. The saved coverage
+snapshot remains source availability evidence: 2,472 indexed hours, 558
+directly reachable contiguous hours `2026-12-03_16`–`2026-12-26_21`, and 1,914
+non-200 indexed hours. Hours outside the selected materialized window remain
+explicit `missing`, never fabricated.
 
-## 4. Data-quality invariants requiring tests
+Progressive materialization phases (cumulative):
 
-All checked in `tests/` (36 tests passing):
+| Phase | Cumulative duration | Estimated compressed size |
+| --- | --- | --- |
+| Phase 1 | 24 hours | 7.5 GB |
+| Phase 2 | 48 hours | 15 GB |
+| Phase 3 | 72 hours | 22.5 GB |
+| Phase 4 | 96 hours | 30 GB |
+| Phase 5 | 120 hours | 37.5 GB |
+| Phase 6 | 144 hours | 45 GB |
+| Phase 7 | 168 hours | 52.5 GB |
+| Phase 8 | 192 hours | 60 GB |
+| Phase 9 | 216 hours | 67.5 GB |
+| Phase 10 | 240 hours | 75 GB |
 
-- [x] Canonical deduplication occurs before migration, `createPool`, and trade
-      candidate collections.
-- [x] Deduplication never uses signature alone.
-- [x] Re-emitted events cannot re-enter candidate collections.
-- [x] First eligible post-migration BUY selection uses archive stream order;
-      timestamps are used independently for latency/deadline checks.
-- [x] Timestamp order and stream order disagreement is detected and reported.
-- [x] Same-transaction instruction ordering is validated when present;
-      ambiguous same-transaction relationships are quarantined.
-- [x] Migration enrichment requires exactly one unambiguous matching
-      `createPool`; missing/ambiguous joins and missing reserves are rejected.
-- [x] PumpSwap WSOL notional is normalized from trader-side breakdown fields;
-      raw and normalized values are both preserved.
-- [x] Non-WSOL, zero-net, and invalid breakdowns are classified explicitly.
-- [x] Top-level Shrine quote amount is never silently used as PumpAPI-equivalent
-      strategy notional.
-- [x] Empty-signature statistics count each row exactly once.
-- [x] ORCA/METEORA records are quarantined from the PumpSwap research lane.
-- [x] RAYDIUM is classified by protocol/action rather than blanket-discarded.
-- [x] Shrine vs PumpAPI comparison reports snapshot conventions and unexplained
-      mismatches rather than forcing parity.
-- [x] 1m candles are gap-free only where data is present; `missing` intervals
-      are never filled.
-- [x] 5m/15m candles are derived only from validated 1m data with UTC alignment.
-- [x] Repeated processing of the same raw inputs produces identical normalized
-      data and reports.
-- [x] Existing raw archive is never overwritten with different bytes; manifest
-      conflicts are rejected.
+Execution sequence:
 
-## 5. Acceptance criteria
+1. Complete Stage 1.1 Data Contract corrections (this version).
+2. Materialize and validate the first 24 consecutive UTC hours; download,
+   verify hashes, normalize, reconcile selected PumpAPI records, build candles,
+   audit quarantine/reorg, and verify determinism.
+3. If validation passes, extend to 48 hours, validate, then 72 hours, validate.
+4. Continue adding 24 hours per day after each passing validation, reusing
+   previously verified archives, until the 240-hour maximum.
+5. Stop expansion immediately on any validation failure; fix before extending.
+6. At the 240-hour maximum run the final Stage 1 audit and the 10-day
+   sample-size feasibility gate. Do not download all 556 remaining reachable
+   hours.
+
+Phase 1 (24-hour real-data materialization) is pending: the download mirror's
+observed sustained throughput in this environment was about 0.6 MB/s aggregate,
+which makes the ~7.5 GB / 24-hour phase a multi-hour transfer. No partial
+archives or manifest changes were retained; the existing baseline manifest and
+all 29 frozen hashes remain intact. `scripts/materialize_stage1.py` is ready to
+resume the 24-hour phase with bounded concurrency, reuse of already verified
+archives, and a separate phase manifest without modifying the frozen source
+manifest.
+
+### 10-day sample-size feasibility gate
+
+Minimum sample requirements are preserved; reducing history never weakens them.
+At each progressive phase and at the 240-hour cap, evaluate:
+
+- Stage 1 structural gate: migrated-token population, valid-token count,
+  indicator warm-up capacity, observation horizons, and right-censoring. If the
+  maximum 240-hour dataset cannot support Stage 2's target of at least 300
+  valid tokens and at least 200 tokens with sufficient warm-up data, classify
+  the dataset as **insufficient evidence**.
+- Validation/Test readiness gate: unchanged minimums of at least 200 signals
+  per strategy in Validation, at least 200 completed trades and at least 30
+  independent token clusters in the single untouched final Test; if the 10-day
+  dataset cannot provide these, report insufficient evidence rather than
+  weakening thresholds or running an underpowered Test.
+- A feasibility failure is an evidence limitation, not a pass/fail strategy
+  result. Extending beyond 240 hours requires a new approved, dated revision;
+  it is not done ad hoc.
+
+### Statistical limitation of a 10-day dataset
+
+With 10 days, the chronological allocation is 6 days Train (60%), 2 days
+Validation (20%), and 2 days Test (20%), partitioned by migration timestamp
+with each mint in exactly one partition. The final Test covers only about two
+days. Even if all acceptance criteria pass, evidence is limited across market
+regimes and supports only performance within the tested historical population
+and execution assumptions, not long-term profitability. Final reports must
+document this limitation explicitly.
+
+## 5. Data-quality invariants requiring tests
+
+All covered by the updated test suite (including
+`tests/data/test_stage1_contract.py`):
+
+- [x] Canonical deduplication occurs before migration, `createPool`, BUY, and
+      candle inputs; signature alone is never identity.
+- [x] Same signature at different blocks retains the later block and marks
+      reorg-related rows; superseded earlier-block rows are quarantined.
+- [x] Same signature/same pool/same block conflicting instruction identity and
+      `same_identity_different_payload` quarantine all affected rows; distinct
+      valid instruction identities remain independent swaps.
+- [x] Canonical duplicate/re-emission rows never re-enter candidates/candles.
+- [x] Actual and virtual reserves are preserved independently with raw/UI,
+      nullable support, statuses, and retained suspicious/negative values;
+      virtual reserves are never substituted for actual reserves.
+- [x] Every valid PumpSwap breakdown is an independently identified swap
+      (`signature + ixIndex + innerIndex + breakdown_index`) with raw pool/trader
+      amounts, fees, reserves, pool price, and trader execution price; event net
+      is diagnostics/reconciliation only.
+- [x] Pool fee-free price is separated from trader execution price; ambiguous
+      price reconstruction quarantines the row.
+- [x] Candle ordering is canonical `block -> txIndex -> ixIndex -> innerIndex ->
+      breakdown_index`; chain timestamps are second resolution; archive line
+      and `localTimestamp` are provenance/observation only.
+- [x] Quarantined/invalid trade events affecting `(mint, pool, minute)` make
+      that minute `missing`; missing propagates to derived 5m/15m.
+- [x] `no_trade` carries previous valid close for OHLC, zero volume, EMA hold;
+      `missing` has null OHLC/volume and resets carry/EMA window; states never
+      merge.
+- [x] Migration/createPool/BUY candidates accept only canonical,
+      non-quarantined, valid-identity/mint/pool/reserve events; ambiguous joins
+      fail closed; opening reserves are never inferred from later transactions.
+- [x] First eligible post-migration BUY uses archive line order; latency
+      timestamps remain independent diagnostics; same-transaction ordering
+      validates instruction identities.
+- [x] Non-WSOL, zero-net, malformed, and protocol-lane classifications are
+      explicit; top-level Shrine quote is not silently used as PumpAPI notional.
+- [x] Shrine vs PumpAPI reconciliation reports snapshot conventions and
+      unexplained mismatches without merging sources.
+- [x] Repeated processing produces identical normalized rows, candles, and
+      reports; raw archives are immutable/hash-verified.
+- [x] EMA 50 is marked provisional/unused in `config/strategies.yaml` and is
+      not implied to be part of the baseline (baseline uses EMA 9/21 on 5m).
+- [x] Corrected outputs use versioned paths while the 29 frozen baseline
+      artifacts remain intact with verified hashes.
+
+## 6. Acceptance criteria
 
 Stage 1 acceptance evidence:
 
-- [x] Raw data is reproducible and traced to source (manifest + preserved raw
+- [x] Raw data reproducible and traced to source (manifest + preserved raw
       archives with hashes).
-- [x] Archive integrity is verified (`verify` passes for 4 archives + 20 summary
-      artifacts).
-- [x] Missing intervals are identified (archived 404 ranges, 556 reachable
+- [x] Archive integrity verified (`verify` passes for raw archives + baseline
+      and corrected summary artifacts).
+- [x] Stage 1.1 contract corrections implemented, tested, and regenerated on
+      both materialized sample hours into versioned paths; baseline preserved
+      and differences explained.
+- [x] Missing intervals identified (archived 404 ranges, reachable
       unmaterialized hours, candle report validation fields).
-- [x] Duplicate and reorg handling is deterministic (`duplicates_reorg.json`,
+- [x] Duplicate/reorg/conflict handling deterministic (`duplicates_reorg.json`,
       tests).
-- [x] Suspicious records are excluded from valid candles and visibly
-      quarantined (`quarantine.json`, row-level normalized dispositions).
-- [x] Candle generation is reproducible and no-look-ahead (deterministic tests;
-      chain-timestamp boundary tests).
-- [x] Reconciliation with PumpAPI covers selected samples and separates known
-      snapshot/convention differences from unexplained mismatches.
+- [x] Suspicious records quarantined; affected candle minutes are explicit
+      `missing`, never `no_trade` or fabricated.
+- [x] Candle generation reproducible/no-look-ahead with canonical ordering and
+      carry/EMA semantics.
+- [x] Reconciliation covers selected sample hours and separates snapshot
+      conventions from unexplained mismatches.
 - [x] Full test suite (`uv run pytest`) and lint (`uv run ruff check .`) pass.
-- [ ] Full accessible-history expansion (558 reachable hours, ~173.6 GB) —
-      pending storage/operational decision; pipeline is streaming and requires
-      no code changes to add verified hours.
+- [ ] Progressive 24-hour materialization validation.
+- [ ] Progressive 48-hour and 72-hour validation.
+- [ ] Daily 24-hour expansion through the 240-hour maximum.
+- [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
-## 6. Explicit stop condition
+## 7. Explicit stop condition
 
-Do not proceed to Stage 2 until Stage 1 reports and acceptance evidence have
-been reviewed and approved, and the full-history expansion decision (if
-required before Stage 2) is recorded. Stage 2/3 strategy code remains
-unimplemented and all strategy configs remain disabled/draft.
+Do not proceed to Stage 2 until Stage 1.1 corrections, the progressive 24-hour
+validation, subsequent 48/72-hour and daily validations through the 240-hour
+maximum (or the recorded feasibility gate outcome), and the final Stage 1
+audit are complete and approved. Stage 2/3 strategy code remains unimplemented
+and all strategy configs remain disabled/draft. No strategy implementation,
+optimization, paper deployment, VPS changes, or live-trading modifications are
+authorized during the data-foundation phase.
