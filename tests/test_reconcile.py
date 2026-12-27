@@ -176,6 +176,24 @@ def test_reconcile_reports_snapshot_differences_without_merging_sources(tmp_path
     assert parity["top_level_mismatch_examples"][0]["pa_notional_sol"] == 1.0
     assert "pre-trade" in parity["reserve_snapshot_convention"]
 
+    layers = report["reconciliation_layers"]
+    assert set(layers) == {
+        "migration_decision_agreement",
+        "field_level_differences",
+        "numerical_discrepancies",
+        "reserve_and_liquidity_discrepancies",
+        "missing_or_unavailable_source_fields",
+    }
+    assert layers["migration_decision_agreement"]["decision_mismatches"] == 0
+    assert layers["field_level_differences"]["normalized_action_mismatch_pa"] == 0
+    assert (
+        layers["reserve_and_liquidity_discrepancies"][
+            "first_buy_reserve_matches_pa_post_trade_plus_notional"
+        ]
+        == 1
+    )
+    assert "shrine_only_trade_signatures" in layers["missing_or_unavailable_source_fields"]
+
     migration_parity = report["migration_decision_parity"]
     assert migration_parity["decision_mismatches"] == 0
     counts = migration_parity["counts"]

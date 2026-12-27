@@ -832,6 +832,96 @@ def reconcile_hour(
         if key not in matched_keys:
             parity["pa_only_migration"] += 1
 
+    decision_counts = dict(sorted(parity.items()))
+    trade_counts = dict(sorted(ps_parity.items()))
+    match_counts = dict(sorted(match_status.items()))
+    reconciliation_layers = {
+        "migration_decision_agreement": {
+            "matched_migrations": parity.get("matched_migrations", 0),
+            "decision_both_accept": parity.get("decision_both_accept", 0),
+            "decision_both_reject": parity.get("decision_both_reject", 0),
+            "decision_shrine_accept_pa_reject": parity.get(
+                "decision_shrine_accept_pa_reject", 0
+            ),
+            "decision_pa_accept_shrine_reject": parity.get(
+                "decision_pa_accept_shrine_reject", 0
+            ),
+            "decision_mismatches": parity.get("decision_shrine_accept_pa_reject", 0)
+            + parity.get("decision_pa_accept_shrine_reject", 0),
+        },
+        "field_level_differences": {
+            "matched_shrine_trade_rows": ps_parity.get("matched_rows", 0),
+            "normalized_wsol_events_compared": ps_parity.get(
+                "normalized_wsol_events_compared", 0
+            ),
+            "normalized_action_mismatch_pa": ps_parity.get(
+                "normalized_action_mismatch_pa", 0
+            ),
+            "normalized_action_matches_pa": ps_parity.get(
+                "normalized_action_matches_pa", 0
+            ),
+            "top_level_wsol_events_compared": ps_parity.get(
+                "top_level_wsol_events_compared", 0
+            ),
+            "top_level_wsol_mismatch": ps_parity.get("top_level_wsol_mismatch", 0),
+            "match_status_counts": match_counts,
+        },
+        "numerical_discrepancies": {
+            "normalized_wsol_near": ps_parity.get("normalized_wsol_near", 0),
+            "normalized_wsol_mismatch": ps_parity.get(
+                "normalized_wsol_mismatch", 0
+            ),
+            "top_level_wsol_mismatch": ps_parity.get("top_level_wsol_mismatch", 0),
+            "top_level_threshold_crossings_sol": dict(
+                sorted(threshold_crossings.items())
+            ),
+            "first_buy_notional_exact_or_near": parity.get(
+                "notional_exact_or_near", 0
+            ),
+            "first_buy_notional_mismatch": parity.get("notional_mismatch", 0),
+        },
+        "reserve_and_liquidity_discrepancies": {
+            "opening_reserve_near": parity.get("opening_reserve_near", 0),
+            "opening_reserve_mismatch": parity.get("opening_reserve_mismatch", 0),
+            "first_buy_reserve_matches_pa_post_trade_plus_notional": parity.get(
+                "first_buy_reserve_matches_pa_post_trade_plus_notional", 0
+            ),
+            "first_buy_reserve_unexplained_mismatch": parity.get(
+                "first_buy_reserve_unexplained_mismatch", 0
+            ),
+            "snapshot_convention": (
+                "Shrine reserves are pre-trade; PumpAPI buy reserves are "
+                "post-trade/end-of-tx; opening migration reserves are distinct "
+                "snapshots and are not forced to equal Shrine."
+            ),
+        },
+        "missing_or_unavailable_source_fields": {
+            "matched_rows_pa_notional_missing": ps_parity.get(
+                "matched_rows_pa_notional_missing", 0
+            ),
+            "normalized_wsol_events_excluded": ps_parity.get(
+                "normalized_wsol_events_excluded", 0
+            ),
+            "normalized_wsol_events_excluded_by_reason": {
+                key: value
+                for key, value in trade_counts.items()
+                if key.startswith("normalized_wsol_events_excluded_")
+                and key != "normalized_wsol_events_excluded"
+            },
+            "opening_reserve_non_wsol_not_compared": parity.get(
+                "opening_reserve_non_wsol_not_compared", 0
+            ),
+            "shrine_only_migrations": parity.get("shrine_only_migration", 0),
+            "pumpapi_only_migrations": parity.get("pa_only_migration", 0),
+            "pumpapi_only_trade_signatures": signature_coverage.get(
+                "pumpapi_only", 0
+            ),
+            "shrine_only_trade_signatures": signature_coverage.get(
+                "shrine_only", 0
+            ),
+        },
+    }
+
     return {
         "schema_version": "stage1_reconciliation_v1_1",
         "hour": hour_label,
@@ -861,9 +951,10 @@ def reconcile_hour(
         },
         "pumpapi_report": pa["report"],
         "signature_coverage": signature_coverage,
+        "reconciliation_layers": reconciliation_layers,
         "pumpswap_trade_parity": {
-            "match_status": dict(sorted(match_status.items())),
-            "counts": dict(sorted(ps_parity.items())),
+            "match_status": match_counts,
+            "counts": trade_counts,
             "normalized_vs_pa_abs_diff_sol": _quantiles(norm_abs),
             "normalized_vs_pa_pct_diff": _quantiles(norm_pct),
             "top_level_vs_pa_abs_diff_sol": _quantiles(top_abs),
@@ -880,7 +971,7 @@ def reconcile_hour(
             ),
         },
         "migration_decision_parity": {
-            "counts": dict(sorted(parity.items())),
+            "counts": decision_counts,
             "shrine_decisions": len(shrine_decisions),
             "pumpapi_decisions": len(pa_decisions),
             "decision_mismatches": parity.get("decision_shrine_accept_pa_reject", 0)

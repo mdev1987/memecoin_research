@@ -228,7 +228,11 @@ Dispositions:
   `(mint, pool, minute)` make that minute `missing`.
 - Every exclusion retains source row reference and machine-readable reason
   code. `data/reports/stage1_v1_1/quarantine.json` aggregates dispositions,
-  reasons, warnings, and representative examples.
+  reasons, warnings, and representative examples;
+  `data/reports/stage1_v1_1/quarantine_analysis.json` provides the detailed
+  quarantine investigation grouped by reason code/category, with parent-event
+  and individual-breakdown counts, PumpSwap-specific acceptance/quarantine
+  rates, candle missing impact, and candidate-exclusion isolation checks.
 
 ## 8. Validated candles
 
@@ -285,6 +289,17 @@ PumpAPI raw rows separately and reports:
 - reserve comparison by snapshot convention, including explained
   post-trade/pre-trade differences and unexplained mismatches;
 - signature coverage intersection, PumpAPI-only, and Shrine-only counts.
+
+Reconciliation reports keep five agreement layers explicitly separate in
+`reconciliation_layers`: migration decision agreement (matched migrations and
+accept/reject decisions), field-level differences (matched rows, action
+agreement, normalized vs top-level fields, match-status fallback counts),
+numerical discrepancies (notional differences and threshold crossings),
+reserve/liquidity discrepancies (snapshot-convention comparisons), and
+missing/unavailable source fields (excluded events, missing PumpAPI notionals,
+non-WSOL reserve non-comparisons, source-only signatures/migrations). A
+migration decision can match while numerical or reserve fields differ; decision
+agreement is never presented as field-level parity.
 
 Reconciliation never merges rows and never claims parity outside the sampled
 hours. `data/reports/stage1_v1_1/<hour>.reconciliation.json` stores the
