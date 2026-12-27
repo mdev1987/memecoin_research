@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Raw and derived datasets are local artifacts, not committed source.
+data/raw/*
+data/normalized/*
+data/candles/*
+data/metadata/*
+data/reports/*
+!data/**/.gitkeep
+
+# Local experiment outputs.
+experiments/*
+!experiments/.gitkeep

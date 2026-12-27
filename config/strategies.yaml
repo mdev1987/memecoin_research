@@ -1,0 +1,59 @@
+status: draft_not_frozen
+freeze_before_stage: 3
+active_strategy: null
+
+shared:
+  signal_timeframe: 5m
+  confirmation_timeframe: 1m
+  entry_latency_seconds:
+    - 0.5
+    - 2
+    - 5
+    - 10
+  cancel_if_invalid_during_delay: true
+  opportunity_window_seconds: null  # Select on Train, then freeze before Validation.
+  completed_candles_only: true
+
+trend_pullback:
+  enabled: false
+  ema_periods:
+    fast: 9
+    mid: 21
+    slow: 50
+  pullback_reference_ema: 21
+  require_ema_alignment: true
+  require_bullish_confirmation_candle: true
+  require_close_above_previous_high: false  # Candidate alternative to test on Train.
+  excessive_extension_threshold: null
+  stop_buffer: null
+
+breakout_retest:
+  enabled: false
+  resistance_lookback_candles_5m: 12
+  max_retest_wait_minutes: 15
+  retest_tolerance_fraction: null
+  min_breakout_buffer_fraction: null
+  min_volume_confirmation: null
+  require_bullish_confirmation_candle: true
+  excessive_extension_threshold: null
+  stop_buffer: null
+
+volume_momentum:
+  enabled: false
+  volume_median_lookback: 20
+  volume_multiple_threshold: 2.0
+  volume_confirmation_consecutive_candles: null
+  buying_pressure_persistence_candles: null
+  momentum_confirmation_rule: null
+  excessive_extension_threshold: null
+  stop_buffer: null
+
+exits:
+  shared_framework: true
+  partial_take_profit_r: 2.0
+  partial_take_profit_fraction: 0.5
+  trailing_stop_timeframe: 5m
+  trailing_stop_indicator: atr
+  trailing_stop_period: 14
+  trailing_stop_multiplier: 2.0
+  time_exit_minutes: 60
