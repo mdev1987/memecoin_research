@@ -6,9 +6,12 @@ Revision date: **2026-12-28**
 Status: **Stage 1.1 corrected contract implemented and sample-verified; revised
 phase-continuous candle/coverage contract implemented under versioned
 `stage1_v1_2` paths while `stage1_v1_1` outputs remain preserved; revised
-24-hour validation results and Go/No-Go recorded below. Progressive 48-hour
-then 72-hour validation and daily expansion to the 240-hour maximum remain
-blocked pending approval of the revised 24-hour evidence.**
+24-hour validation results recorded below. Independent review of `94cdcf9`
+confirmed the candle pipeline and identified two materializer P1 issues
+(contiguous research-window enforcement and interrupted-phase recovery); both
+are corrected and revalidated against the existing 24-hour dataset. Progressive
+48-hour then 72-hour validation and daily expansion to the 240-hour maximum
+remain blocked pending approval of this corrected evidence.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -40,7 +43,7 @@ separately at `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
 | Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/stage1_v1_1/<hour>.reconciliation.json` | Generated for corrected sample hours without merging providers |
 | Baseline comparison evidence | `scripts/compare_stage1_baseline.py`, `data/reports/stage1_v1_1/comparison_vs_stage1_v1.json` | Generated; verifies all 29 frozen baseline hashes and explains normalized/candle/migration differences |
 | Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all with versioned outputs |
-| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases up to the 240-hour unique research-hour cap; cumulative validation recorded per phase manifest; diagnostic scopes tracked separately and excluded from research count |
+| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases; enforces one contiguous historical research window and cumulative 240 unique-hour cap; reconstructs verified hours from completed and incomplete phase manifests; fail-closed corrupt/conflicting evidence; diagnostic scopes tracked separately |
 | Phase candle comparison | `scripts/compare_phase_candle_versions.py` | Compares pre-review `stage1_v1_1` and revised `stage1_v1_2` phase candle reports deterministically |
 | Automated tests | `tests/`, `tests/data/test_stage1_contract.py`, `tests/data/test_phase_candles_and_materialization.py` | Corrected contract, phase continuity, unlocalized quarantine, ghost-pool prevention, cumulative cap, and version comparison regression suite |
 
@@ -327,14 +330,26 @@ Review corrections implemented after pre-review Phase 1:
   validation flags; summary/verify include the phase report. `stage1_v1_1`
   candle/coverage/summary outputs remain preserved; revised outputs are under
   `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
-- **Cumulative research-hour cap metadata:** separate research phase manifests
-  and materialization records now record `materialization_validation` /
-  `cumulative_validation` (unique-hour counting across phases, overlap not
-  double counted, 240-hour cap, contiguous window span). Diagnostic scopes use
+- **Cumulative research-hour cap and contiguous window enforcement:**
+  separate research phase manifests and materialization records record
+  `materialization_validation` / `cumulative_validation` with unique-hour
+  counting across phases (overlap not double counted), 240-hour limit, and
+  enforced historical contiguity (`within_hour_limit`,
+  `research_window_contiguous`, `within_cap`). A discontiguous request or
+  existing gap is rejected before download/state changes. Diagnostic scopes use
   separate `diagnostic_manifests`/`diagnostic_materialization` and never count
   toward the research cap. The frozen `data/metadata/manifest.json` remains
   byte-identical (`sha256
   e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134`).
+- **Interrupted-phase recovery:** cumulative accounting scans all research
+  phase manifests directly in addition to final materialization metadata, so
+  successfully downloaded archives in a failed/interrupted phase remain counted
+  with unique-hour dedup. Verified records are checked against local archive
+  paths, sizes, and SHA-256; failed/partial/invalid records are visible in the
+  accounting report but excluded from the count. Corrupt, incomplete,
+  conflicting, or inconsistent evidence fails closed. A download failure now
+  records successful archives plus explicit failed entries and raises after
+  persisting them, without writing final phase metadata.
 
 Revised 24-hour processing reused the already-verified 24 Shrine archives and
 the preserved `stage1_v1_1` normalized artifacts (no re-download; normalization,
@@ -397,12 +412,67 @@ and `data/candles/stage1_v1_2/` with compact copy under
   artifacts match their recorded SHA-256/size, and the frozen
   `data/metadata/manifest.json` remains byte-identical.
 
-**Revised 24-hour Go/No-Go decision:** PASS for the corrected Stage 1.1
-contract and revised `stage1_v1_2` 24-hour revalidation (integrity, phase
-continuity, unlocalized coverage, cumulative cap, preserved baseline, and
-deterministic repeat all verified). Recommendation: **Go** for 48-hour
-expansion only after this revised evidence is reviewed/approved; no 48-hour
-archives are materialized until that approval.
+### Independent review corrections (materializer P1 fixes)
+
+Independent review of `94cdcf9` confirmed the continuous candle contract
+(phase-level generation, hour-boundary carry, complete no-trade pool coverage,
+pool creation boundaries, missing propagation, unlocalized quarantine handling)
+and placed a HOLD on 48-hour expansion for two materializer corrections:
+
+1. **Contiguous research-window enforcement (fixed):**
+   `validate_cumulative_materialization` now rejects a research request that
+   exceeds 240 unique hours **or** creates any gap in the historical window,
+   rejects an existing non-contiguous window, requires requested hours to be
+   consecutive, and counts overlapping hours once. Returned validation/report
+   fields enumerate `within_hour_limit`, `research_window_contiguous`, and
+   `within_cap` (`within_cap` true only when both pass). Rejections happen
+   before creating phase manifests/downloading archives.
+2. **Interrupted materialization recovery (fixed):**
+   `collect_materialization_evidence` / `load_materialized_phase_hours` scan all
+   JSON phase manifests (including incomplete/failed phases without final
+   `phase_*.json` metadata), verify every verified archive against its local
+   file path/size/SHA-256, count unique verified hours only, expose failed
+   statuses, and fail closed on corrupt, incomplete, conflicting, or
+   inconsistent manifests/metadata. `materialize_phase` records successful
+   archives and explicit failed entries even when another download fails, then
+   raises without writing final phase metadata; a recovery rerun reuses
+   verified archives and completes the phase. Accounting reports distinguish
+   completed, incomplete, and failed phases.
+
+Regression tests were added for discontiguous rejection, contiguous extension
+at the beginning and at the end, overlapping requests without double-counting,
+cumulative >240-hour rejection, interrupted partial downloads, recovery and
+accounting reports, partial-phase bypass rejection, corrupt/incomplete/manifest
+integrity failures, failed/partial archive exclusion, and overlapping/repeated
+manifests.
+
+**Revalidated existing 24-hour dataset (no re-download):** the corrected
+materializer reconstructs the existing phase from
+`data/metadata/phase_manifests/manifest_2026-12-05_06_24h.json` and final
+metadata, verifies all 24 archive files against their recorded SHA-256/size,
+and reports a single `completed_phases` entry, zero incomplete/failed phases,
+zero failed archives, `cumulative_research_hours=24`, window
+`2026-12-05_06`–`2026-12-06_05`, `research_window_span_hours=24`,
+`research_window_contiguous=true`, `within_hour_limit=true`, `within_cap=true`.
+The accounting report is saved as `accounting_report.json` and the phase
+manifest/metadata validations were refreshed with the new explicit fields;
+candle outputs were not regenerated (unchanged) and 174/174 revised artifacts
+plus 29/29 frozen baseline artifacts remain verified. The final test suite has
+**73 passed** tests and `ruff check .` passes.
+
+A compact, separately shareable evidence bundle for independent audit is
+tracked at `evidence/stage1_v1_2_24h/` (reviewed commit, phase identity, UTC
+window, contract versions, archive/artifact verification, normalization and
+candle summaries, quarantine/migration/reconciliation reports, determinism and
+complete artifact hash inventory, baseline verification, test/lint summaries).
+
+**Revised 24-hour Go/No-Go decision after materializer corrections:** PASS for
+the corrected contiguous-window/recovery contract and existing 24-hour
+revalidation (24/24 archives, 174/174 artifacts, 29/29 baseline artifacts,
+contiguous 24/240 hours, deterministic repeat verified). Recommendation:
+**Go** for 48-hour expansion after this corrected evidence is reviewed and
+approved; no 48-hour archives have been materialized and 48-hour expansion
+remains blocked until that approval.
 
 ### 10-day sample-size feasibility gate
 
@@ -503,18 +573,19 @@ Stage 1 acceptance evidence:
       conventions from unexplained mismatches.
 - [x] Full test suite (`uv run pytest`) and lint (`uv run ruff check .`) pass.
 - [x] Progressive 24-hour materialization validation (pre-review Phase 1 PASS preserved: 24/24 archives verified, 173/173 pre-review artifacts verified, determinism matched).
-- [x] Revised phase-continuous 24-hour revalidation (`stage1_v1_2`: 24/24 archives and 174/174 revised artifacts verified; 14,857-pool phase universe; all candle validations passed; cumulative research cap 24/240; comparison vs `stage1_v1_1` explained; determinism repeat matched; revised Go/No-Go PASS pending review approval).
-- [ ] Progressive 48-hour and 72-hour validation (blocked until revised 24-hour review approval).
+- [x] Revised phase-continuous 24-hour revalidation (`stage1_v1_2`: 24/24 archives and 174/174 revised artifacts verified; 14,857-pool phase universe; all candle validations passed; cumulative research cap 24/240; comparison vs `stage1_v1_1` explained; determinism repeat matched).
+- [x] Independent-review materializer corrections: contiguous research-window enforcement, interrupted-phase recovery/accounting, fail-closed manifest integrity, regression tests; revalidated existing 24 hours (`within_hour_limit=true`, `research_window_contiguous=true`, `within_cap=true`, completed phase, zero failed archives); 73 tests pass; compact evidence bundle at `evidence/stage1_v1_2_24h/`.
+- [ ] Progressive 48-hour and 72-hour validation (blocked until corrected 24-hour evidence review approval).
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
 ## 7. Explicit stop condition
 
-Do not proceed to Stage 2 until Stage 1.1 corrections, the revised
-phase-continuous 24-hour validation review approval, subsequent 48/72-hour and
-daily validations through the 240-hour maximum (or the recorded feasibility gate
-outcome), and the final Stage 1 audit are complete and approved. Stage 2/3
-strategy code remains unimplemented and all strategy configs remain
-disabled/draft. No strategy implementation, optimization, paper deployment, VPS
-changes, or live-trading modifications are authorized during the
-data-foundation phase.
+Do not proceed to Stage 2 until Stage 1.1 corrections, approval of the
+corrected phase-continuous / contiguity / recovery 24-hour validation evidence,
+subsequent 48/72-hour and daily validations through the 240-hour maximum (or
+the recorded feasibility gate outcome), and the final Stage 1 audit are
+complete and approved. Stage 2/3 strategy code remains unimplemented and all
+strategy configs remain disabled/draft. No strategy implementation,
+optimization, paper deployment, VPS changes, or live-trading modifications are
+authorized during the data-foundation phase.

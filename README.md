@@ -54,14 +54,18 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   `localTimestamp`), ghost-WSOL-pool prevention, a deterministic phase report,
   and cumulative research-hour validation recorded in separate phase manifests.
 - **Historical scope is capped at 10 consecutive days (240 hours)** and is
-  materialized progressively in 24-hour increments: Stage 1.1 corrections ->
-  pre-review Phase 1 24-hour validation (retained) -> revised `stage1_v1_2`
-  24-hour revalidation (14,857-pool phase universe, 13,315,772 1m rows, all
-  interval validations passed, 174/174 revised artifacts verified, cumulative
-  research-hour cap 24/240 within cap; deterministic repeat and Go/No-Go in
-  `docs/STAGE1_PLAN.md`) -> 48-hour validation -> 72-hour validation -> daily
-  24-hour expansion -> maximum 240 hours -> final Stage 1 audit. All 556
-  remaining reachable Shrine hours are not downloaded.
+  materialized progressively in 24-hour increments. The materializer enforces
+  one contiguous historical research window (no gaps) as well as the 240
+  unique-hour cap, and reconstructs verified hours from both completed and
+  interrupted phase manifests with fail-closed integrity checks. Revised
+  `stage1_v1_2` 24-hour revalidation (14,857-pool phase universe, 13,315,772 1m
+  rows, all interval validations passed, 174/174 revised artifacts verified,
+  contiguous 24/240 cap `within_cap=true`, deterministic repeat) and reviewed
+  materializer corrections are recorded in `docs/STAGE1_PLAN.md`; a compact
+  evidence bundle is at `evidence/stage1_v1_2_24h/`. 48-hour validation remains
+  blocked pending approval of the corrected 24-hour evidence, then 72-hour and
+  daily expansion to 240 hours and final Stage 1 audit. All 556 remaining
+  reachable Shrine hours are not downloaded.
   Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
   `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable

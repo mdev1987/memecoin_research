@@ -376,18 +376,34 @@ per-hour report (unchanged by the candle/coverage revision).
   phase-continuous candle contract, then 24-hour
   materialization/integrity/pipeline validation, then 48 -> 72 -> daily
   validation to 240 hours, then final Stage 1 audit.
-- **Cumulative research-hour cap:** research phases are recorded under
-  `data/metadata/phase_manifests/` and `data/metadata/materialization/`
-  (`phase_<start>_<count>h.json`). The cap counts unique Shrine archive hours
-  across all research phases; overlapping or repeated phases never double
-  count. Exceeding 240 unique hours fails before downloading or modifying
-  state. Each research phase manifest records `materialization_validation`
+- **Cumulative research-hour cap and contiguous window:** research phases are
+  recorded under `data/metadata/phase_manifests/` and
+  `data/metadata/materialization/` (`phase_<start>_<count>h.json`). The cap
+  counts unique verified Shrine archive hours across all research phases;
+  overlapping or repeated phases never double count. The research dataset must
+  be **one continuous historical window of no more than 240 unique UTC hours**:
+  exceeding 240 unique hours or introducing a gap (discontiguous window) fails
+  before downloading or modifying state. An existing non-contiguous window
+  also fails closed. New phases must connect immediately before/after or
+  overlap the existing window, and a non-contiguous request is rejected.
+  Each research phase manifest records `materialization_validation`
   (`requested_hours`, `existing_research_hours`,
   `overlapping_research_hours`, `new_research_hours`,
-  `cumulative_research_hours`, contiguous window span/flag,
+  `cumulative_research_hours`, window start/end/span,
+  `research_window_contiguous`, `within_hour_limit`,
   `max_initial_hours`, `within_cap`), and the phase materialization record
-  records the same under `cumulative_validation`. Validation is preserved on
-  reruns of an existing phase manifest.
+  records the same under `cumulative_validation`. `within_cap` requires both
+  `within_hour_limit` and `research_window_contiguous`. Validation is
+  preserved on reruns of an existing phase manifest.
+- **Interrupted-phase recovery:** cumulative accounting reconstructs hours
+  from **all authoritative phase manifests**, including incomplete phases
+  whose final `phase_*.json` materialization metadata was never written.
+  Verified archive records are checked against their local files (path,
+  size, SHA-256) before counting; failed/partial/invalid records are excluded
+  from the count but retained in the accounting report. Corrupt, unreadable,
+  inconsistent, or conflicting manifests/metadata fail closed with an explicit
+  validation error. The accounting report distinguishes `completed_phases`,
+  `incomplete_phases`, `failed_phases`, and `failed_archives`.
 - **Diagnostic scopes:** reconciliation/analysis samples outside the approved
   research window are materialized with `scope=diagnostic` into separate
   `data/metadata/diagnostic_manifests/` and

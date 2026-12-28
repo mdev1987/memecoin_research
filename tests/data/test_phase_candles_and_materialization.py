@@ -335,37 +335,71 @@ def test_unlocalized_quarantined_event_marks_pool_hour_missing_without_local_tim
     )
 
 
-def _seed_phase_record(root: Path, *, scope: str, hours: list[str], name: str):
+def _write_seed_archive(root: Path, hour: str) -> tuple[str, str, int]:
+    rel = f"data/raw/shrine/{hour}.jsonl.zst"
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = f"archive:{hour}.jsonl.zst".encode()
+    path.write_bytes(payload)
+    digest = digest_archive(path)
+    return rel, digest.sha256, digest.size_bytes
+
+
+def _seed_phase_record(
+    root: Path,
+    *,
+    scope: str,
+    hours: list[str],
+    name: str,
+    include_metadata: bool = True,
+):
     if scope == "research":
         manifest_rel = f"data/metadata/phase_manifests/{name}.json"
         phase_rel = f"data/metadata/materialization/phase_{name}.json"
     else:
         manifest_rel = f"data/metadata/diagnostic_manifests/{name}.json"
         phase_rel = f"data/metadata/diagnostic_materialization/phase_{name}.json"
-    manifest = {
-        "version": 1,
-        "archives": [
+    archive_entries = []
+    for hour in hours:
+        rel, sha256, size_bytes = _write_seed_archive(root, hour)
+        archive_entries.append(
             {
                 "provider": "shrine_replay",
                 "hour": hour,
-                "path": f"data/raw/shrine/{hour}.jsonl.zst",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
             }
-            for hour in hours
-        ],
+        )
+    manifest = {
+        "version": 1,
+        "scope": scope,
+        "requested_start_hour": hours[0],
+        "requested_hour_count": len(hours),
+        "archives": archive_entries,
     }
     phase = {
         "schema_version": "stage1_materialization_phase_v1_2",
         "scope": scope,
         "phase_manifest_path": manifest_rel,
+        "start_hour": hours[0],
+        "end_hour": hours[-1],
         "hour_count": len(hours),
-        "hours": [{"hour": hour} for hour in hours],
+        "hours": [
+            {"hour": hour, "status": "downloaded", "path": entry["path"]}
+            for hour, entry in zip(hours, archive_entries, strict=True)
+        ],
     }
     mpath = root / manifest_rel
     ppath = root / phase_rel
     mpath.parent.mkdir(parents=True, exist_ok=True)
     ppath.parent.mkdir(parents=True, exist_ok=True)
     mpath.write_text(json.dumps(manifest))
-    ppath.write_text(json.dumps(phase))
+    if include_metadata:
+        ppath.write_text(json.dumps(phase))
+    return mpath, ppath
 
 
 def _consecutive(start: str, count: int) -> list[str]:
@@ -450,19 +484,277 @@ def test_cumulative_materialization_cap_and_diagnostic_scope(tmp_path, monkeypat
     assert (tmp_path / diagnostic["phase_manifest_path"]).exists()
     assert "data/metadata/diagnostic_manifests" in diagnostic["phase_manifest_path"]
 
-    # Reaching exactly 240 unique research hours is allowed (existing 48 +
-    # seeded 168 + new 24).
-    seeded_168 = _consecutive("2026-12-10_00", 168)
+    # Reaching exactly 240 contiguous unique research hours is allowed
+    # (existing 48 + seeded 168 + new 24).
+    assert first["cumulative_validation"]["within_hour_limit"] is True
+    assert first["cumulative_validation"]["research_window_contiguous"] is True
+    assert first["cumulative_validation"]["within_cap"] is True
+    seeded_168 = _consecutive("2026-12-07_06", 168)
     _seed_phase_record(tmp_path, scope="research", hours=seeded_168, name="seed_168h")
     exactly = module.materialize_phase(
-        tmp_path, start_hour="2026-12-17_00", count=24
+        tmp_path, start_hour="2026-12-14_06", count=24
     )
     assert exactly["cumulative_validation"]["cumulative_research_hours"] == 240
+    assert exactly["cumulative_validation"]["within_hour_limit"] is True
+    assert exactly["cumulative_validation"]["research_window_contiguous"] is True
+    assert exactly["cumulative_validation"]["within_cap"] is True
 
     # Any additional research hour would exceed the cap and must fail before
     # downloading or modifying state.
     with pytest.raises(ValueError, match="exceeding the 240-hour"):
-        module.materialize_phase(tmp_path, start_hour="2026-12-18_00", count=1)
+        module.materialize_phase(tmp_path, start_hour="2026-12-15_06", count=1)
+
+
+def _fake_download_factory(fail_hours: set[str] | None = None):
+    fail_hours = fail_hours or set()
+
+    def fake_download(url, destination, *, timeout=120.0):
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        hour = destination.name.removesuffix(".jsonl.zst")
+        if hour in fail_hours:
+            raise RuntimeError(f"simulated download failure for {hour}")
+        payload = f"archive:{destination.name}".encode()
+        destination.write_bytes(payload)
+        return {
+            "status": "downloaded",
+            "digest": digest_archive(destination),
+            "headers": {},
+        }
+
+    return fake_download
+
+
+def test_discontiguous_research_window_is_rejected(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=24)
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    before = sorted(path.name for path in manifest_dir.glob("*.json"))
+    with pytest.raises(ValueError, match="contiguous historical window"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-10_06", count=24)
+    # Rejected before creating a manifest or downloading raw files.
+    assert sorted(path.name for path in manifest_dir.glob("*.json")) == before
+    assert not (tmp_path / "data/raw/shrine/2026-12-10_06.jsonl.zst").exists()
+
+
+def test_contiguous_extension_at_beginning_is_accepted(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=24)
+    earlier = module.materialize_phase(tmp_path, start_hour="2026-12-04_06", count=24)
+    validation = earlier["cumulative_validation"]
+    assert validation["cumulative_research_hours"] == 48
+    assert validation["new_research_hours"] == 24
+    assert validation["research_window_start"] == "2026-12-04_06"
+    assert validation["research_window_end"] == "2026-12-06_05"
+    assert validation["research_window_contiguous"] is True
+    assert validation["within_cap"] is True
+
+
+def test_contiguous_extension_at_end_is_accepted(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=24)
+    later = module.materialize_phase(tmp_path, start_hour="2026-12-06_06", count=24)
+    validation = later["cumulative_validation"]
+    assert validation["cumulative_research_hours"] == 48
+    assert validation["new_research_hours"] == 24
+    assert validation["research_window_start"] == "2026-12-05_06"
+    assert validation["research_window_end"] == "2026-12-07_05"
+    assert validation["research_window_contiguous"] is True
+
+
+def test_overlapping_phase_request_counts_unique_hours_once(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=24)
+    overlap = module.materialize_phase(tmp_path, start_hour="2026-12-05_18", count=24)
+    validation = overlap["cumulative_validation"]
+    assert validation["cumulative_research_hours"] == 36
+    assert validation["new_research_hours"] == 12
+    assert len(validation["overlapping_research_hours"]) == 12
+    assert validation["research_window_span_hours"] == 36
+    assert validation["research_window_contiguous"] is True
+
+
+def test_more_than_240_contiguous_hours_is_rejected(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=24)
+    # 217 adjacent hours would make 241 contiguous hours -> rejected.
+    with pytest.raises(ValueError, match="exceeding the 240-hour"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-06_06", count=217)
+
+
+def test_interrupted_materialization_keeps_successful_partial_downloads(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    fail_hours = set(_consecutive("2026-12-05_09", 3))
+    monkeypatch.setattr(
+        module, "download_archive", _fake_download_factory(fail_hours=fail_hours)
+    )
+    with pytest.raises(RuntimeError, match="materialization failed"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=6)
+    manifest_path = tmp_path / "data/metadata/phase_manifests/manifest_2026-12-05_06_6h.json"
+    phase_metadata = tmp_path / "data/metadata/materialization/phase_2026-12-05_06_6h.json"
+    assert manifest_path.exists()
+    assert not phase_metadata.exists()
+    manifest = json.loads(manifest_path.read_text())
+    verified = {
+        item["hour"]
+        for item in manifest["archives"]
+        if item["status"] == "verified"
+    }
+    assert verified == set(_consecutive("2026-12-05_06", 3))
+    assert {item["hour"] for item in manifest["failed_archives"]} == fail_hours
+    hours_by_file = module.load_materialized_phase_hours(tmp_path)
+    assert set().union(*hours_by_file.values()) == verified
+
+
+def test_interrupted_materialization_recovery_report_and_extension(tmp_path, monkeypatch):
+    module = _load_script("materialize_stage1")
+    fail_hours = set(_consecutive("2026-12-05_09", 3))
+    monkeypatch.setattr(
+        module, "download_archive", _fake_download_factory(fail_hours=fail_hours)
+    )
+    with pytest.raises(RuntimeError, match="materialization failed"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=6)
+    accounting = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_06", 6)
+    )
+    assert accounting["verified_hours"] == _consecutive("2026-12-05_06", 3)
+    assert accounting["incomplete_phases"] == ["manifest_2026-12-05_06_6h.json"]
+    assert {item["hour"] for item in accounting["failed_archives"]} == fail_hours
+    assert accounting["research_window_contiguous"] is True
+    assert accounting["existing_research_hours_count"] == 3
+
+    # A different, non-connecting range cannot bypass the partial phase.
+    with pytest.raises(ValueError, match="contiguous historical window"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-10_06", count=6)
+    # Recovery retry completes the original phase; successes are reused and
+    # failed hours become verified without double counting.
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    recovered = module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=6)
+    assert recovered["cumulative_validation"]["cumulative_research_hours"] == 6
+    assert recovered["cumulative_validation"]["new_research_hours"] == 3
+    assert recovered["cumulative_validation"]["within_cap"] is True
+    accounting_after = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_06", 6)
+    )
+    assert accounting_after["completed_phases"] == ["manifest_2026-12-05_06_6h.json"]
+    assert accounting_after["incomplete_phases"] == []
+    assert accounting_after["failed_archives"] == []
+
+
+def test_corrupt_or_incomplete_phase_manifest_fails_closed(tmp_path):
+    module = _load_script("materialize_stage1")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    (manifest_dir / "manifest_corrupt.json").write_text("{not json")
+    with pytest.raises(ValueError, match="invalid phase manifest"):
+        module.load_materialized_phase_hours(tmp_path)
+    (manifest_dir / "manifest_corrupt.json").write_text(
+        json.dumps({"version": 1, "archives": [{"provider": "shrine_replay"}]})
+    )
+    with pytest.raises(ValueError, match="invalid hour|no status|invalid hour in"):
+        module.load_materialized_phase_hours(tmp_path)
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    (manifest_dir / "manifest_corrupt.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "scope": "research",
+                "archives": [
+                    {
+                        "provider": "shrine_replay",
+                        "hour": "2026-12-05_06",
+                        "path": rel,
+                        "status": "verified",
+                        "sha256": "0" * 64,
+                        "size_bytes": size_bytes,
+                    }
+                ],
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="failed integrity verification"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_failed_and_partial_archive_records_are_not_counted(tmp_path):
+    module = _load_script("materialize_stage1")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_hour_count": 3,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            },
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_07",
+                "path": "data/raw/shrine/2026-12-05_07.jsonl.zst",
+                "status": "failed",
+                "error": "simulated failure",
+            },
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_08",
+                "path": "data/raw/shrine/2026-12-05_08.jsonl.zst",
+                "status": "partial",
+            },
+        ],
+    }
+    (manifest_dir / "manifest_partial.json").write_text(json.dumps(manifest))
+    accounting = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_06", 3)
+    )
+    assert accounting["verified_hours"] == ["2026-12-05_06"]
+    assert accounting["incomplete_phases"] == ["manifest_partial.json"]
+    assert {item["status"] for item in accounting["failed_archives"]} == {
+        "failed",
+        "partial",
+    }
+    assert {item["hour"] for item in accounting["failed_archives"]} == {
+        "2026-12-05_07",
+        "2026-12-05_08",
+    }
+    assert set(module.load_materialized_phase_hours(tmp_path)["manifest_partial.json"]) == {
+        "2026-12-05_06"
+    }
+
+
+def test_overlapping_and_repeated_phase_manifests_count_unique_hours(tmp_path):
+    module = _load_script("materialize_stage1")
+    first_hours = _consecutive("2026-12-05_06", 4)
+    overlap_hours = _consecutive("2026-12-05_08", 4)
+    _seed_phase_record(tmp_path, scope="research", hours=first_hours, name="a_4h")
+    _seed_phase_record(tmp_path, scope="research", hours=overlap_hours, name="b_4h")
+    hours_by_file = module.load_materialized_phase_hours(tmp_path)
+    assert len(hours_by_file) == 2
+    accounting = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_06", 6)
+    )
+    assert accounting["verified_hours"] == _consecutive("2026-12-05_06", 6)
+    assert accounting["existing_research_hours_count"] == 6
+    assert accounting["research_window_contiguous"] is True
+    validation = module.validate_cumulative_materialization(
+        tmp_path, _consecutive("2026-12-05_06", 6)
+    )
+    assert validation["cumulative_research_hours"] == 6
+    assert validation["new_research_hours"] == 0
+    assert validation["overlapping_research_hours"] == _consecutive("2026-12-05_06", 6)
 
 
 def test_cross_hour_canonical_duplicate_is_deduplicated_before_candles(tmp_path):
