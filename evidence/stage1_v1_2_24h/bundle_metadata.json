@@ -10,7 +10,7 @@
   "baseline_artifacts_verified": 29,
   "branch": "main",
   "candle_version": "stage1_v1_2",
-  "correction_commit": "c153e65",
+  "correction_commit": "c93b4a6",
   "cumulative_validation": {
     "cumulative_research_hours": 24,
     "diagnostic_samples_not_counted": false,
@@ -68,16 +68,23 @@
     "span_hours": 24,
     "start_hour": "2026-12-05_06"
   },
+  "manifest_request_window": {
+    "requested_end_hour": "2026-12-06_05",
+    "requested_hour_count": 24,
+    "requested_start_hour": "2026-12-05_06"
+  },
+  "manifest_schema_version": "stage1_phase_manifest_v1",
+  "metadata_schema_version": "stage1_materialization_phase_v1_2",
   "normalization_version": "stage1_v1_1",
   "phase_id": "2026-12-05_06_24h",
   "phase_root": "experiments/stage1_phase_24h",
   "requested_hours": 24,
-  "reviewed_commit": "c02f50c",
+  "reviewed_commit": "757542b",
   "schema_version": "stage1_evidence_bundle_v1_2",
   "successfully_materialized_hours": 24,
   "test_summary": {
     "compileall_returncode": 0,
-    "pytest_output": "77 passed in 5.05s",
+    "pytest_output": "82 passed in 4.74s",
     "pytest_returncode": 0,
     "ruff_returncode": 0
   },

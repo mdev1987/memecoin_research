@@ -391,6 +391,7 @@
   "requested_end_hour": "2026-12-06_05",
   "requested_hour_count": 24,
   "requested_start_hour": "2026-12-05_06",
+  "schema_version": "stage1_phase_manifest_v1",
   "scope": "research",
   "version": 1
 }

@@ -12,7 +12,8 @@
       "file": "phase_2026-12-05_06_24h.json",
       "listed_hours_count": 24,
       "path": "data/metadata/materialization/phase_2026-12-05_06_24h.json",
-      "phase_manifest_path": "data/metadata/phase_manifests/manifest_2026-12-05_06_24h.json"
+      "phase_manifest_path": "data/metadata/phase_manifests/manifest_2026-12-05_06_24h.json",
+      "schema_version": "stage1_materialization_phase_v1_2"
     }
   ],
   "phase_manifests": [
@@ -24,6 +25,7 @@
         "phase_2026-12-05_06_24h.json"
       ],
       "requested_hours_count": 24,
+      "schema_version": "stage1_phase_manifest_v1",
       "status": "completed",
       "verified_hours": [
         "2026-12-05_06",

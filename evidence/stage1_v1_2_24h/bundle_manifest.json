@@ -1,14 +1,14 @@
 {
-  "correction_commit": "c153e65",
+  "correction_commit": "c93b4a6",
   "file_count": 20,
   "files": {
     "README.md": {
-      "sha256": "abdc9e1c42339bd7c76f61f9f040b89875dae44cfe2b9f3a0a6930f601c5e8ef",
-      "size_bytes": 1757
+      "sha256": "1771634340585bf2fd0f5e4c2c8c3ac34ab86cae353b32844b721b4397cd139d",
+      "size_bytes": 2078
     },
     "accounting_report.json": {
-      "sha256": "90eba77ca257254fe547fc9056d034f6e6890d8682bb19d1e0e755a266cda5c1",
-      "size_bytes": 3417
+      "sha256": "f9bcf02ad0af3b0e91cccbe7f6c7d1fa5c75869736820e1e1994d5328c6614a9",
+      "size_bytes": 3530
     },
     "archive_manifest_verification.json": {
       "sha256": "f59e65abb2bbe69d228ccb61b0a224503f7e83d64475a50d47fde99dcc3c074a",
@@ -23,8 +23,8 @@
       "size_bytes": 10552
     },
     "bundle_metadata.json": {
-      "sha256": "c51b0a17cc8de46a0f77f5716d8c53daf5e86941dffedecc6b0c2efbd65ff3fb",
-      "size_bytes": 2312
+      "sha256": "e4ffbe525527b9ad3b63ced080dc2d1e682fd235026f2cdb610227429e3ade5f",
+      "size_bytes": 2590
     },
     "candle_validation_phase_24h.json": {
       "sha256": "1638d457058ec728792e34f0b75903164847722eb67d63fb3e7744c2b90102e7",
@@ -59,8 +59,8 @@
       "size_bytes": 2814
     },
     "phase_manifest.json": {
-      "sha256": "5352762b2dc0c9c72f3ccdeede1d0a4c4c71ba08d7d0dc89800b3f7a7c94f8b4",
-      "size_bytes": 16277
+      "sha256": "3e9b77f4d3ae92da095fa7c59b2867443ce6348c315e5d369afc8defb9146f3f",
+      "size_bytes": 16325
     },
     "quarantine_analysis.json": {
       "sha256": "7828d91cacd01ac82f61d0167c44307ef50288233ecbd1a245dc6aa1dd9141c1",
@@ -79,11 +79,11 @@
       "size_bytes": 13032
     },
     "test_and_lint_summary.json": {
-      "sha256": "bbe776cd2f91b89149244acc681a99d6c679f7c72312bd42c639d8b774552b45",
+      "sha256": "972f12a1b779127963042a10b6344915984f8c20b0a27cb920f3b04d96ea28b7",
       "size_bytes": 653
     }
   },
   "phase_id": "2026-12-05_06_24h",
-  "reviewed_commit": "c02f50c",
+  "reviewed_commit": "757542b",
   "schema_version": "stage1_evidence_bundle_manifest_v1_2"
 }

@@ -1,7 +1,7 @@
 # Stage 1.1 / `stage1_v1_2` 24-hour Evidence Bundle
 
-- **Reviewed commit:** `c02f50c`
-- **Correction commit:** `c153e65` (manifest requested-window, archive-path, and metadata end-hour hardening)
+- **Reviewed commit:** `757542b`
+- **Correction commit:** `c93b4a6` (mandatory manifest/metadata schema versions and requested-window fields)
 - **Phase ID:** `2026-12-05_06_24h`
 - **Historical UTC window:** `2026-12-05_06`–`2026-12-06_05` (24 consecutive hours)
 - **Requested / successfully materialized hours:** 24 / 24
@@ -12,6 +12,8 @@
 - **Data Contract version:** 1.2
 - **Normalization version:** `stage1_v1_1`
 - **Candle version:** `stage1_v1_2`
+- **Phase manifest schema version:** `stage1_phase_manifest_v1`
+- **Materialization metadata schema version:** `stage1_materialization_phase_v1_2`
 
 ## Materialization revalidation
 
@@ -22,6 +24,8 @@
 - Incomplete phases: none
 - Failed phases: none
 - Failed archives: none
+- Phase manifest request window: `2026-12-05_06`–`2026-12-06_05`, 24 hours (mandatory and validated)
+- Verification commands: 82 tests passed; Ruff clean; compileall passed
 
 ## Key reports
 
