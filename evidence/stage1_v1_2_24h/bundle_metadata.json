@@ -1,0 +1,86 @@
+{
+  "accounting_status": {
+    "completed_phases": [
+      "manifest_2026-12-05_06_24h.json"
+    ],
+    "failed_archives": [],
+    "failed_phases": [],
+    "incomplete_phases": []
+  },
+  "baseline_artifacts_verified": 29,
+  "branch": "main",
+  "candle_version": "stage1_v1_2",
+  "correction_commit": "de1b03d",
+  "cumulative_validation": {
+    "cumulative_research_hours": 24,
+    "diagnostic_samples_not_counted": false,
+    "existing_research_hours": 24,
+    "materialization_evidence": {
+      "completed_phases": [
+        "manifest_2026-12-05_06_24h.json"
+      ],
+      "failed_archives": [],
+      "failed_phases": [],
+      "incomplete_phases": [],
+      "materialization_metadata_count": 1,
+      "phase_manifest_count": 1
+    },
+    "max_initial_hours": 240,
+    "new_research_hours": 0,
+    "overlapping_research_hours": [
+      "2026-12-05_06",
+      "2026-12-05_07",
+      "2026-12-05_08",
+      "2026-12-05_09",
+      "2026-12-05_10",
+      "2026-12-05_11",
+      "2026-12-05_12",
+      "2026-12-05_13",
+      "2026-12-05_14",
+      "2026-12-05_15",
+      "2026-12-05_16",
+      "2026-12-05_17",
+      "2026-12-05_18",
+      "2026-12-05_19",
+      "2026-12-05_20",
+      "2026-12-05_21",
+      "2026-12-05_22",
+      "2026-12-05_23",
+      "2026-12-06_00",
+      "2026-12-06_01",
+      "2026-12-06_02",
+      "2026-12-06_03",
+      "2026-12-06_04",
+      "2026-12-06_05"
+    ],
+    "requested_hours": 24,
+    "research_window_contiguous": true,
+    "research_window_end": "2026-12-06_05",
+    "research_window_span_hours": 24,
+    "research_window_start": "2026-12-05_06",
+    "scope": "research",
+    "within_cap": true,
+    "within_hour_limit": true
+  },
+  "data_contract_version": "1.2",
+  "historical_window_utc": {
+    "end_hour": "2026-12-06_05",
+    "span_hours": 24,
+    "start_hour": "2026-12-05_06"
+  },
+  "normalization_version": "stage1_v1_1",
+  "phase_id": "2026-12-05_06_24h",
+  "phase_root": "experiments/stage1_phase_24h",
+  "requested_hours": 24,
+  "reviewed_commit": "94cdcf9",
+  "schema_version": "stage1_evidence_bundle_v1_2",
+  "successfully_materialized_hours": 24,
+  "test_summary": {
+    "compileall_returncode": 0,
+    "pytest_output": "73 passed in 4.02s",
+    "pytest_returncode": 0,
+    "ruff_returncode": 0
+  },
+  "verified_archives": 24,
+  "verified_artifacts": 174
+}

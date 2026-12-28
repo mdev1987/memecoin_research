@@ -1,0 +1,22 @@
+{
+  "all_passed": true,
+  "compileall": {
+    "command": "python3 -m compileall -q src scripts tests",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "pytest": {
+    "command": "uv run pytest -q -o addopts=",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "........................................................................ [ 98%]\n.                                                                        [100%]\n73 passed in 4.02s"
+  },
+  "ruff": {
+    "command": "uv run ruff check .",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "All checks passed!"
+  },
+  "schema_version": "stage1_verification_commands_v1_2"
+}

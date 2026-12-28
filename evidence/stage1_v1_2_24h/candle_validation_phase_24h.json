@@ -1,0 +1,3605 @@
+{
+  "aggregate": {
+    "15m": {
+      "all_validations_passed": true,
+      "by_status": {
+        "missing": 553,
+        "no_trade": 774189,
+        "valid": 111638
+      },
+      "missing_reason_counts": {
+        "constituent_minute_missing": 553
+      },
+      "missing_row_count": 553,
+      "rows": 886380
+    },
+    "1m": {
+      "all_validations_passed": true,
+      "by_status": {
+        "missing": 767,
+        "no_trade": 12881549,
+        "valid": 433456
+      },
+      "missing_reason_counts": {
+        "quarantined_or_invalid_trade_event": 767,
+        "reason:ambiguous_price_reconstruction": 27,
+        "reason:chain_timestamp_outside_archive_hour": 383,
+        "reason:invalid_breakdown_amount": 25,
+        "reason:invalid_breakdown_user_quote_amount": 27,
+        "reason:same_identity_different_payload": 10,
+        "reason:same_signature_multiple_blocks": 347
+      },
+      "missing_row_count": 767,
+      "rows": 13315772
+    },
+    "5m": {
+      "all_validations_passed": true,
+      "by_status": {
+        "missing": 677,
+        "no_trade": 2467461,
+        "valid": 193877
+      },
+      "missing_reason_counts": {
+        "constituent_minute_missing": 677
+      },
+      "missing_row_count": 677,
+      "rows": 2662015
+    }
+  },
+  "diagnostics": {
+    "eligible_pool_creation_records": 3521,
+    "eligible_pool_creation_records_by_hour": {
+      "2026-12-05_06": 109,
+      "2026-12-05_07": 148,
+      "2026-12-05_08": 130,
+      "2026-12-05_09": 107,
+      "2026-12-05_10": 139,
+      "2026-12-05_11": 109,
+      "2026-12-05_12": 110,
+      "2026-12-05_13": 133,
+      "2026-12-05_14": 124,
+      "2026-12-05_15": 130,
+      "2026-12-05_16": 143,
+      "2026-12-05_17": 164,
+      "2026-12-05_18": 163,
+      "2026-12-05_19": 192,
+      "2026-12-05_20": 195,
+      "2026-12-05_21": 182,
+      "2026-12-05_22": 197,
+      "2026-12-05_23": 148,
+      "2026-12-06_00": 151,
+      "2026-12-06_01": 141,
+      "2026-12-06_02": 165,
+      "2026-12-06_03": 172,
+      "2026-12-06_04": 116,
+      "2026-12-06_05": 153
+    },
+    "pool_universe_size": 14857,
+    "pools_with_creation_boundary": 2898,
+    "pools_with_first_observed_hour": 14857,
+    "unlocalized_affected_pool_hours": [],
+    "unlocalized_quarantine_event_count": 0,
+    "unlocalized_quarantine_event_count_by_hour": {},
+    "unlocalized_quarantine_examples": []
+  },
+  "hours": {
+    "2026-12-05_06": {
+      "hour_end_epoch": 1796454000,
+      "hour_start_epoch": 1796450400,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_06.15m.jsonl.zst",
+          "sha256": "3eb0773f35764077d2353eec16ba71c3a92163f05669e8937b7228200cac41de",
+          "size_bytes": 451013,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 32,
+                "no_trade": 4498,
+                "valid": 3936
+              }
+            },
+            "by_status": {
+              "missing": 32,
+              "no_trade": 4498,
+              "valid": 3936
+            },
+            "pools": 2152,
+            "rows": 8466
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796453100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T06:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 32
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 32,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 4498,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_06.1m.jsonl.zst",
+          "sha256": "487cbf9fb9b777826b5fc28b019b32f42fd6eb081fbf514c0bc6807884cf682a",
+          "size_bytes": 1756788,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 42,
+                "no_trade": 112631,
+                "valid": 14978
+              }
+            },
+            "by_status": {
+              "missing": 42,
+              "no_trade": 112631,
+              "valid": 14978
+            },
+            "pools": 2168,
+            "rows": 127651
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796452980,
+              1796453400,
+              1796453640,
+              1796453940
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T06:43:00Z",
+              "2026-12-05T06:50:00Z",
+              "2026-12-05T06:54:00Z",
+              "2026-12-05T06:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 42,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 13,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 2,
+              "reason:same_signature_multiple_blocks": 27
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 42,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 112631,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_06.5m.jsonl.zst",
+          "sha256": "daa825b279feb9e3f29f2cd9052c1bed374821cf84480619447042ba5708ff35",
+          "size_bytes": 728703,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 39,
+                "no_trade": 18964,
+                "valid": 6489
+              }
+            },
+            "by_status": {
+              "missing": 39,
+              "no_trade": 18964,
+              "valid": 6489
+            },
+            "pools": 2163,
+            "rows": 25492
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796453400,
+              1796453700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T06:50:00Z",
+              "2026-12-05T06:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 39
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 39,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 18964,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_06.candles.json",
+      "report_sha256": "fd8702c01bf51dda556640951453c157e68e46181088671bca207c6b1ee02cfa",
+      "report_size_bytes": 6912
+    },
+    "2026-12-05_07": {
+      "hour_end_epoch": 1796457600,
+      "hour_start_epoch": 1796454000,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_07.15m.jsonl.zst",
+          "sha256": "26983868497abf7327a6e7a022110aacdf2c7f43c7b6901f87ad47bfe581b775",
+          "size_bytes": 573015,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 13,
+                "no_trade": 8303,
+                "valid": 3905
+              }
+            },
+            "by_status": {
+              "missing": 13,
+              "no_trade": 8303,
+              "valid": 3905
+            },
+            "pools": 3099,
+            "rows": 12221
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796455800,
+              1796456700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T07:30:00Z",
+              "2026-12-05T07:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 13
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 13,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 8303,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_07.1m.jsonl.zst",
+          "sha256": "7a28ced0c580cc59c638e39972834ee67c39ac9a09f5ed0bb794695f3fa2e423",
+          "size_bytes": 2113424,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 21,
+                "no_trade": 169078,
+                "valid": 15029
+              }
+            },
+            "by_status": {
+              "missing": 21,
+              "no_trade": 169078,
+              "valid": 15029
+            },
+            "pools": 3131,
+            "rows": 184128
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796455980,
+              1796456040,
+              1796457540
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T07:33:00Z",
+              "2026-12-05T07:34:00Z",
+              "2026-12-05T07:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 21,
+              "reason:chain_timestamp_outside_archive_hour": 15,
+              "reason:same_identity_different_payload": 6
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 21,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 169078,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_07.5m.jsonl.zst",
+          "sha256": "d51b7d87e882244a64bdb158ddb57f554ac5a7b67c1a4e980489b4185166ea11",
+          "size_bytes": 897477,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 15,
+                "no_trade": 30306,
+                "valid": 6461
+              }
+            },
+            "by_status": {
+              "missing": 15,
+              "no_trade": 30306,
+              "valid": 6461
+            },
+            "pools": 3115,
+            "rows": 36782
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796455800,
+              1796457300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T07:30:00Z",
+              "2026-12-05T07:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 15
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 15,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 30306,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_07.candles.json",
+      "report_sha256": "892c28239ecdb79a2818267cdeab692f6e27b237192789402ea41e85ee6b39b5",
+      "report_size_bytes": 6752
+    },
+    "2026-12-05_08": {
+      "hour_end_epoch": 1796461200,
+      "hour_start_epoch": 1796457600,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_08.15m.jsonl.zst",
+          "sha256": "533d712cd5c1b004cd7294a6adccebfefafa24357b758c4a74e34c5123d77b1f",
+          "size_bytes": 675928,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 27,
+                "no_trade": 11337,
+                "valid": 4128
+              }
+            },
+            "by_status": {
+              "missing": 27,
+              "no_trade": 11337,
+              "valid": 4128
+            },
+            "pools": 3913,
+            "rows": 15492
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796460300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T08:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 27
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 27,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 11337,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_08.1m.jsonl.zst",
+          "sha256": "25b81a3608593cf769357819212d21a99fddfaabced83479cb463e0a5fdc6770",
+          "size_bytes": 2409876,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 36,
+                "no_trade": 217704,
+                "valid": 15510
+              }
+            },
+            "by_status": {
+              "missing": 36,
+              "no_trade": 217704,
+              "valid": 15510
+            },
+            "pools": 3940,
+            "rows": 233250
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796458320,
+              1796461140
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T08:12:00Z",
+              "2026-12-05T08:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 36,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 35,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 36,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 217704,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_08.5m.jsonl.zst",
+          "sha256": "bd62420b21cb49f47c132e6ef326f1cef4874e5dcd49ee4550e465e57e194603",
+          "size_bytes": 1045252,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 36,
+                "no_trade": 39647,
+                "valid": 6920
+              }
+            },
+            "by_status": {
+              "missing": 36,
+              "no_trade": 39647,
+              "valid": 6920
+            },
+            "pools": 3933,
+            "rows": 46603
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796458200,
+              1796460900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T08:10:00Z",
+              "2026-12-05T08:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 36
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 36,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 39647,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_08.candles.json",
+      "report_sha256": "14d1ffa0eaca839d4282f8beff6e4571b5705f5241e2082b44c65817258b6444",
+      "report_size_bytes": 6750
+    },
+    "2026-12-05_09": {
+      "hour_end_epoch": 1796464800,
+      "hour_start_epoch": 1796461200,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_09.15m.jsonl.zst",
+          "sha256": "fabb23350fb7b3bcb7b287030eaa46d6928251bb461a182a5ac794715ff04b35",
+          "size_bytes": 730783,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 5,
+                "no_trade": 14679,
+                "valid": 3570
+              }
+            },
+            "by_status": {
+              "missing": 5,
+              "no_trade": 14679,
+              "valid": 3570
+            },
+            "pools": 4597,
+            "rows": 18254
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796463000,
+              1796463900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T09:30:00Z",
+              "2026-12-05T09:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 5
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 5,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 14679,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_09.1m.jsonl.zst",
+          "sha256": "09633fb79739440c13cf2f13420b726a8f10fbc0f9eb3854f1513193ce9efc80",
+          "size_bytes": 2503056,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 10,
+                "no_trade": 259966,
+                "valid": 14430
+              }
+            },
+            "by_status": {
+              "missing": 10,
+              "no_trade": 259966,
+              "valid": 14430
+            },
+            "pools": 4624,
+            "rows": 274406
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796463360,
+              1796464740
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T09:36:00Z",
+              "2026-12-05T09:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 10,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 9,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 10,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 259966,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_09.5m.jsonl.zst",
+          "sha256": "f36fed2a26ef253c0bdf25e4295f3d79f588357ae85bfc3acb6d1773d67c6ade",
+          "size_bytes": 1090240,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 7,
+                "no_trade": 48808,
+                "valid": 6037
+              }
+            },
+            "by_status": {
+              "missing": 7,
+              "no_trade": 48808,
+              "valid": 6037
+            },
+            "pools": 4612,
+            "rows": 54852
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796463300,
+              1796464500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T09:35:00Z",
+              "2026-12-05T09:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 7
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 7,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 48808,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_09.candles.json",
+      "report_sha256": "740618a863734e456cd8bd6bc8288cf5bcc3ab53844f6b6e2132797cc8705f74",
+      "report_size_bytes": 6797
+    },
+    "2026-12-05_10": {
+      "hour_end_epoch": 1796468400,
+      "hour_start_epoch": 1796464800,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_10.15m.jsonl.zst",
+          "sha256": "8a1de9b1990e7cbeb0b279a3a695e5386bac0dcd314dcb549a5ec767bfffe297",
+          "size_bytes": 789488,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 22,
+                "no_trade": 16818,
+                "valid": 3593
+              }
+            },
+            "by_status": {
+              "missing": 22,
+              "no_trade": 16818,
+              "valid": 3593
+            },
+            "pools": 5161,
+            "rows": 20433
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796467500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T10:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 22
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 22,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 16818,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_10.1m.jsonl.zst",
+          "sha256": "1576719cfd1210d3ec2a68b84263dac05866bda2e6c1a5d64f15eeecb6556b36",
+          "size_bytes": 2673871,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 28,
+                "no_trade": 292557,
+                "valid": 14757
+              }
+            },
+            "by_status": {
+              "missing": 28,
+              "no_trade": 292557,
+              "valid": 14757
+            },
+            "pools": 5177,
+            "rows": 307342
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796465100,
+              1796467620,
+              1796468340
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T10:05:00Z",
+              "2026-12-05T10:47:00Z",
+              "2026-12-05T10:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 28,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 26,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 2
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 28,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 292557,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_10.5m.jsonl.zst",
+          "sha256": "dd8733c07a4c103ccc74007839015591b2258d256732ecc4e98442824131e009",
+          "size_bytes": 1180165,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 25,
+                "no_trade": 55168,
+                "valid": 6228
+              }
+            },
+            "by_status": {
+              "missing": 25,
+              "no_trade": 55168,
+              "valid": 6228
+            },
+            "pools": 5172,
+            "rows": 61421
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796465100,
+              1796468100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T10:05:00Z",
+              "2026-12-05T10:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 25
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 25,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 55168,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_10.candles.json",
+      "report_sha256": "a327b04e5e0c82787910c3ea43788b0dcd0b3af5bb22d0e74e8dbe84e8c778d0",
+      "report_size_bytes": 6806
+    },
+    "2026-12-05_11": {
+      "hour_end_epoch": 1796472000,
+      "hour_start_epoch": 1796468400,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_11.15m.jsonl.zst",
+          "sha256": "8d6e2fa3f645906468961bd188212d9fd0e1340e6cc4b04fd2b2fdd20208fb2c",
+          "size_bytes": 841692,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 17,
+                "no_trade": 18957,
+                "valid": 3543
+              }
+            },
+            "by_status": {
+              "missing": 17,
+              "no_trade": 18957,
+              "valid": 3543
+            },
+            "pools": 5666,
+            "rows": 22517
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796469300,
+              1796470200,
+              1796471100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T11:15:00Z",
+              "2026-12-05T11:30:00Z",
+              "2026-12-05T11:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 17
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 17,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 18957,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_11.1m.jsonl.zst",
+          "sha256": "124c678c432039e929946272dd777df0475f913ff0ea58d9e2dc785991f15aca",
+          "size_bytes": 2816375,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 22,
+                "no_trade": 324154,
+                "valid": 14244
+              }
+            },
+            "by_status": {
+              "missing": 22,
+              "no_trade": 324154,
+              "valid": 14244
+            },
+            "pools": 5684,
+            "rows": 338420
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796469720,
+              1796469840,
+              1796470680,
+              1796471940
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T11:22:00Z",
+              "2026-12-05T11:24:00Z",
+              "2026-12-05T11:38:00Z",
+              "2026-12-05T11:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 22,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 14,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 2,
+              "reason:same_signature_multiple_blocks": 6
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 22,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 324154,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_11.5m.jsonl.zst",
+          "sha256": "ed081716cfb5c9bc1fd5dde23204bb4fae9f9701b212fefbebc5e074c4d83696",
+          "size_bytes": 1238437,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 20,
+                "no_trade": 61610,
+                "valid": 6019
+              }
+            },
+            "by_status": {
+              "missing": 20,
+              "no_trade": 61610,
+              "valid": 6019
+            },
+            "pools": 5679,
+            "rows": 67649
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796469600,
+              1796470500,
+              1796471700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T11:20:00Z",
+              "2026-12-05T11:35:00Z",
+              "2026-12-05T11:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 20
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 20,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 61610,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_11.candles.json",
+      "report_sha256": "8c86e085a533366321f95d29c8d810c704491634e048160124e01ccdb50154aa",
+      "report_size_bytes": 7084
+    },
+    "2026-12-05_12": {
+      "hour_end_epoch": 1796475600,
+      "hour_start_epoch": 1796472000,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_12.15m.jsonl.zst",
+          "sha256": "aaa4c46577cf26c3ccefe2b84c30b0e5a9c6fa08e28ed4417740dc394f8515f7",
+          "size_bytes": 945637,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 4,
+                "no_trade": 20595,
+                "valid": 4280
+              }
+            },
+            "by_status": {
+              "missing": 4,
+              "no_trade": 20595,
+              "valid": 4280
+            },
+            "pools": 6253,
+            "rows": 24879
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796472900,
+              1796474700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T12:15:00Z",
+              "2026-12-05T12:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 4
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 4,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 20595,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_12.1m.jsonl.zst",
+          "sha256": "03396e8498ca56372c7699faab9c3e7fd4e48d71a92ef57e752d8588efafdc11",
+          "size_bytes": 3146321,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 6,
+                "no_trade": 357502,
+                "valid": 16298
+              }
+            },
+            "by_status": {
+              "missing": 6,
+              "no_trade": 357502,
+              "valid": 16298
+            },
+            "pools": 6275,
+            "rows": 373806
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796473440,
+              1796474640,
+              1796475180,
+              1796475540
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T12:24:00Z",
+              "2026-12-05T12:44:00Z",
+              "2026-12-05T12:53:00Z",
+              "2026-12-05T12:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 6,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 2,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1,
+              "reason:same_identity_different_payload": 1,
+              "reason:same_signature_multiple_blocks": 2
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 6,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 357502,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_12.5m.jsonl.zst",
+          "sha256": "d7ab34e76756d078aa458e1a7a26ae8b822b4fe999f7fafcb84b72cba267f53e",
+          "size_bytes": 1398037,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 4,
+                "no_trade": 67524,
+                "valid": 7195
+              }
+            },
+            "by_status": {
+              "missing": 4,
+              "no_trade": 67524,
+              "valid": 7195
+            },
+            "pools": 6271,
+            "rows": 74723
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796473200,
+              1796475300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T12:20:00Z",
+              "2026-12-05T12:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 4
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 4,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 67524,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_12.candles.json",
+      "report_sha256": "44609703d89283d91cb45ff2f08b2f7665bbb8f7607383bf244c50b879425d2c",
+      "report_size_bytes": 7014
+    },
+    "2026-12-05_13": {
+      "hour_end_epoch": 1796479200,
+      "hour_start_epoch": 1796475600,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_13.15m.jsonl.zst",
+          "sha256": "9b136ea3b3e1f56ddefa54df7a24d24bf0057f1398ffae58c8e8ba8a7e8617d6",
+          "size_bytes": 1042545,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 24,
+                "no_trade": 23296,
+                "valid": 4546
+              }
+            },
+            "by_status": {
+              "missing": 24,
+              "no_trade": 23296,
+              "valid": 4546
+            },
+            "pools": 7018,
+            "rows": 27866
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796477400,
+              1796478300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T13:30:00Z",
+              "2026-12-05T13:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 24
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 24,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 23296,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_13.1m.jsonl.zst",
+          "sha256": "8c8126e15304bc9292b8acb553e6745486ccf837be091c37b9c0c171b83c84e6",
+          "size_bytes": 3435090,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 27,
+                "no_trade": 401737,
+                "valid": 17086
+              }
+            },
+            "by_status": {
+              "missing": 27,
+              "no_trade": 401737,
+              "valid": 17086
+            },
+            "pools": 7032,
+            "rows": 418850
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796477280,
+              1796477760,
+              1796479140
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T13:28:00Z",
+              "2026-12-05T13:36:00Z",
+              "2026-12-05T13:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 27,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 14,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1,
+              "reason:same_signature_multiple_blocks": 12
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 27,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 401737,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_13.5m.jsonl.zst",
+          "sha256": "5cae90231f46ae5e3d408f393f49ea994a8751eae97538d3f0951745bc75617f",
+          "size_bytes": 1539681,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 27,
+                "no_trade": 76120,
+                "valid": 7573
+              }
+            },
+            "by_status": {
+              "missing": 27,
+              "no_trade": 76120,
+              "valid": 7573
+            },
+            "pools": 7028,
+            "rows": 83720
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796477100,
+              1796477700,
+              1796478900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T13:25:00Z",
+              "2026-12-05T13:35:00Z",
+              "2026-12-05T13:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 27
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 27,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 76120,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_13.candles.json",
+      "report_sha256": "b5807741662a18d32c8881687956e8e9ff742900217504b4ad15e5a8e8f88bcf",
+      "report_size_bytes": 6974
+    },
+    "2026-12-05_14": {
+      "hour_end_epoch": 1796482800,
+      "hour_start_epoch": 1796479200,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_14.15m.jsonl.zst",
+          "sha256": "ee3edbacd1a80d99ec644f270d3a740a23bb901cf9998a4aa814dd4daead0cb4",
+          "size_bytes": 1129191,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 40,
+                "no_trade": 26061,
+                "valid": 4568
+              }
+            },
+            "by_status": {
+              "missing": 40,
+              "no_trade": 26061,
+              "valid": 4568
+            },
+            "pools": 7708,
+            "rows": 30669
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796481000,
+              1796481900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T14:30:00Z",
+              "2026-12-05T14:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 40
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 40,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 26061,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_14.1m.jsonl.zst",
+          "sha256": "e1d3dc35daa30c5c085a45951bfd47401c98f05cd9ff501c006a82375f6c9b7a",
+          "size_bytes": 3693493,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 47,
+                "no_trade": 443458,
+                "valid": 17273
+              }
+            },
+            "by_status": {
+              "missing": 47,
+              "no_trade": 443458,
+              "valid": 17273
+            },
+            "pools": 7734,
+            "rows": 460778
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796481240,
+              1796481480,
+              1796482740
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T14:34:00Z",
+              "2026-12-05T14:38:00Z",
+              "2026-12-05T14:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 47,
+              "reason:chain_timestamp_outside_archive_hour": 6,
+              "reason:same_identity_different_payload": 2,
+              "reason:same_signature_multiple_blocks": 39
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 47,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 443458,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_14.5m.jsonl.zst",
+          "sha256": "2eb86f9c1e4b488ca974bbcf67e0098bf87ab46eebaba0bcd093bf618762219d",
+          "size_bytes": 1640419,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 44,
+                "no_trade": 84446,
+                "valid": 7624
+              }
+            },
+            "by_status": {
+              "missing": 44,
+              "no_trade": 84446,
+              "valid": 7624
+            },
+            "pools": 7727,
+            "rows": 92114
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796481300,
+              1796482500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T14:35:00Z",
+              "2026-12-05T14:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 44
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 44,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 84446,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_14.candles.json",
+      "report_sha256": "fbeba3a2f4e82bad282e0596164f0cac59a9e665a888c61dbdb43f357030e9de",
+      "report_size_bytes": 6811
+    },
+    "2026-12-05_15": {
+      "hour_end_epoch": 1796486400,
+      "hour_start_epoch": 1796482800,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_15.15m.jsonl.zst",
+          "sha256": "15fda85c2ce3e035bbd7e0d72a6062564a56ed28735b7817514b5092c7d68d1a",
+          "size_bytes": 1165766,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 17,
+                "no_trade": 28818,
+                "valid": 4261
+              }
+            },
+            "by_status": {
+              "missing": 17,
+              "no_trade": 28818,
+              "valid": 4261
+            },
+            "pools": 8310,
+            "rows": 33096
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796482800,
+              1796485500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T15:00:00Z",
+              "2026-12-05T15:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 17
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 17,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 28818,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_15.1m.jsonl.zst",
+          "sha256": "ac569c05dd5a3f24ef52bb2c9d65635943dc2f56e2a9415aaa0eb110fced1404",
+          "size_bytes": 3740528,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 20,
+                "no_trade": 480700,
+                "valid": 16451
+              }
+            },
+            "by_status": {
+              "missing": 20,
+              "no_trade": 480700,
+              "valid": 16451
+            },
+            "pools": 8338,
+            "rows": 497171
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796482800,
+              1796483940,
+              1796486340
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T15:00:00Z",
+              "2026-12-05T15:19:00Z",
+              "2026-12-05T15:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 20,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 18,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 2
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 20,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 480700,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_15.5m.jsonl.zst",
+          "sha256": "2190e050ff47a7afc02245d57018259e5985d309aa2f8f3206360e9a1e081d5c",
+          "size_bytes": 1686726,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 19,
+                "no_trade": 92241,
+                "valid": 7134
+              }
+            },
+            "by_status": {
+              "missing": 19,
+              "no_trade": 92241,
+              "valid": 7134
+            },
+            "pools": 8331,
+            "rows": 99394
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796482800,
+              1796486100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T15:00:00Z",
+              "2026-12-05T15:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 19
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 19,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 92241,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_15.candles.json",
+      "report_sha256": "ccb868a8485769b38781e9bbb37392148840884c62e262a12fa00b62fb59a3df",
+      "report_size_bytes": 6863
+    },
+    "2026-12-05_16": {
+      "hour_end_epoch": 1796490000,
+      "hour_start_epoch": 1796486400,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_16.15m.jsonl.zst",
+          "sha256": "5bde2d9f26fe454af744bc8ba8de470a0e03260e705eb7227ccceb410b4b2b0d",
+          "size_bytes": 1345387,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 17,
+                "no_trade": 29894,
+                "valid": 5917
+              }
+            },
+            "by_status": {
+              "missing": 17,
+              "no_trade": 29894,
+              "valid": 5917
+            },
+            "pools": 8999,
+            "rows": 35828
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796489100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T16:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 17
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 17,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 29894,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_16.1m.jsonl.zst",
+          "sha256": "25be3e2732722df1d85abde3b013976ed672d4548cbb76f0074255d44bf9e153",
+          "size_bytes": 4347398,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 27,
+                "no_trade": 516760,
+                "valid": 21452
+              }
+            },
+            "by_status": {
+              "missing": 27,
+              "no_trade": 516760,
+              "valid": 21452
+            },
+            "pools": 9035,
+            "rows": 538239
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796489940
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T16:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 27,
+              "reason:chain_timestamp_outside_archive_hour": 27
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 27,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 516760,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_16.5m.jsonl.zst",
+          "sha256": "90061f68187f0abd7d92657433d04acbd46733ce223e8ba518a1e863dd76948c",
+          "size_bytes": 1978937,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 25,
+                "no_trade": 97312,
+                "valid": 10264
+              }
+            },
+            "by_status": {
+              "missing": 25,
+              "no_trade": 97312,
+              "valid": 10264
+            },
+            "pools": 9029,
+            "rows": 107601
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796489700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T16:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 25
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 25,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 97312,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_16.candles.json",
+      "report_sha256": "5f69a67ebfebc7082059712c3c531fa4ff2a752537a804e04daf4588ce72fbb0",
+      "report_size_bytes": 6481
+    },
+    "2026-12-05_17": {
+      "hour_end_epoch": 1796493600,
+      "hour_start_epoch": 1796490000,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_17.15m.jsonl.zst",
+          "sha256": "5d13ee63f966a7babfef7901b99f708d8bc3239f8f214d9bf4bb991263415f58",
+          "size_bytes": 1414589,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 17,
+                "no_trade": 32159,
+                "valid": 5901
+              }
+            },
+            "by_status": {
+              "missing": 17,
+              "no_trade": 32159,
+              "valid": 5901
+            },
+            "pools": 9562,
+            "rows": 38077
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796490900,
+              1796492700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T17:15:00Z",
+              "2026-12-05T17:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 17
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 17,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 32159,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_17.1m.jsonl.zst",
+          "sha256": "a5160baf7c7cf7171d338174ee8c43e45b49969c7a01d18c5aca98625bee9b59",
+          "size_bytes": 4560770,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 30,
+                "no_trade": 550081,
+                "valid": 21941
+              }
+            },
+            "by_status": {
+              "missing": 30,
+              "no_trade": 550081,
+              "valid": 21941
+            },
+            "pools": 9602,
+            "rows": 572052
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796491740,
+              1796493240,
+              1796493540
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T17:29:00Z",
+              "2026-12-05T17:54:00Z",
+              "2026-12-05T17:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 30,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 23,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1,
+              "reason:same_signature_multiple_blocks": 6
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 30,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 550081,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_17.5m.jsonl.zst",
+          "sha256": "7cadb603fc46455a61a3f9cd7d888978f9c05d4a151d779ff0cc99c96880edcc",
+          "size_bytes": 2074136,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 26,
+                "no_trade": 104025,
+                "valid": 10301
+              }
+            },
+            "by_status": {
+              "missing": 26,
+              "no_trade": 104025,
+              "valid": 10301
+            },
+            "pools": 9595,
+            "rows": 114352
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796491500,
+              1796493300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T17:25:00Z",
+              "2026-12-05T17:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 26
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 26,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 104025,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_17.candles.json",
+      "report_sha256": "8db55410e73a048a4cb9b548ac7fb9f907ce3e004d7f78f199cec54d0382d2c5",
+      "report_size_bytes": 6923
+    },
+    "2026-12-05_18": {
+      "hour_end_epoch": 1796497200,
+      "hour_start_epoch": 1796493600,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_18.15m.jsonl.zst",
+          "sha256": "3de5bd83baff1ed2bf81f9ab78155908bf4d304d310fcd55c12c6dc779cde10e",
+          "size_bytes": 1447655,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 10,
+                "no_trade": 34332,
+                "valid": 5524
+              }
+            },
+            "by_status": {
+              "missing": 10,
+              "no_trade": 34332,
+              "valid": 5524
+            },
+            "pools": 10015,
+            "rows": 39866
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796496300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T18:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 10
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 10,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 34332,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_18.1m.jsonl.zst",
+          "sha256": "74106e87f4dda32e78632d756a467b0fd8aac0efd458d38c86f87a15394f43e9",
+          "size_bytes": 4716974,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 14,
+                "no_trade": 575272,
+                "valid": 23498
+              }
+            },
+            "by_status": {
+              "missing": 14,
+              "no_trade": 575272,
+              "valid": 23498
+            },
+            "pools": 10045,
+            "rows": 598784
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796497140
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T18:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 14,
+              "reason:chain_timestamp_outside_archive_hour": 14
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 14,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 575272,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_18.5m.jsonl.zst",
+          "sha256": "f8f8c360ca1b2ee4f5d57ce07c1485f981893c138798881ade4f639cc98cd225",
+          "size_bytes": 2144357,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 12,
+                "no_trade": 109093,
+                "valid": 10601
+              }
+            },
+            "by_status": {
+              "missing": 12,
+              "no_trade": 109093,
+              "valid": 10601
+            },
+            "pools": 10038,
+            "rows": 119706
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796496900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T18:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 12
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 12,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 109093,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_18.candles.json",
+      "report_sha256": "f08f1d215a3222f0b437e334df1fd3c2a6c22fa0a91cfce0c2de7e472795697b",
+      "report_size_bytes": 6487
+    },
+    "2026-12-05_19": {
+      "hour_end_epoch": 1796500800,
+      "hour_start_epoch": 1796497200,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_19.15m.jsonl.zst",
+          "sha256": "c075c46f0db2a5d43d1c0fc69026e6a02b354c23f427e6fdc21e94c5c3952051",
+          "size_bytes": 1508454,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 12,
+                "no_trade": 36142,
+                "valid": 5406
+              }
+            },
+            "by_status": {
+              "missing": 12,
+              "no_trade": 36142,
+              "valid": 5406
+            },
+            "pools": 10458,
+            "rows": 41560
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796499000,
+              1796499900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T19:30:00Z",
+              "2026-12-05T19:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 12
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 12,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 36142,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_19.1m.jsonl.zst",
+          "sha256": "3078bd263335e2d12454378500caa8a2eb0b7fd2488b56bd1ad6e084e70c4144",
+          "size_bytes": 4945242,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 18,
+                "no_trade": 600312,
+                "valid": 24160
+              }
+            },
+            "by_status": {
+              "missing": 18,
+              "no_trade": 600312,
+              "valid": 24160
+            },
+            "pools": 10488,
+            "rows": 624490
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796497860,
+              1796498700,
+              1796499600,
+              1796500740
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T19:11:00Z",
+              "2026-12-05T19:25:00Z",
+              "2026-12-05T19:40:00Z",
+              "2026-12-05T19:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 18,
+              "reason:ambiguous_price_reconstruction": 3,
+              "reason:chain_timestamp_outside_archive_hour": 15,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 3
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 18,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 600312,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_19.5m.jsonl.zst",
+          "sha256": "fd6bc0376bd41f8e1329fdd691a4580a67ab9d55b36952c16a32cc83be11b5f0",
+          "size_bytes": 2221500,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 15,
+                "no_trade": 114081,
+                "valid": 10745
+              }
+            },
+            "by_status": {
+              "missing": 15,
+              "no_trade": 114081,
+              "valid": 10745
+            },
+            "pools": 10483,
+            "rows": 124841
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796497800,
+              1796498700,
+              1796499600,
+              1796500500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T19:10:00Z",
+              "2026-12-05T19:25:00Z",
+              "2026-12-05T19:40:00Z",
+              "2026-12-05T19:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 15
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 15,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 114081,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_19.candles.json",
+      "report_sha256": "2b9d00f04ab6935071150cad3df05a7b0666eb768819d9ad44af018abf78d13f",
+      "report_size_bytes": 7040
+    },
+    "2026-12-05_20": {
+      "hour_end_epoch": 1796504400,
+      "hour_start_epoch": 1796500800,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_20.15m.jsonl.zst",
+          "sha256": "769de15d58282ba83aa338cdfd0bc58e874b39197b91224b1bf37ae83e09c34c",
+          "size_bytes": 1529119,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 11,
+                "no_trade": 38219,
+                "valid": 5268
+              }
+            },
+            "by_status": {
+              "missing": 11,
+              "no_trade": 38219,
+              "valid": 5268
+            },
+            "pools": 10941,
+            "rows": 43498
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796500800,
+              1796503500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T20:00:00Z",
+              "2026-12-05T20:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 11
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 11,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 38219,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_20.1m.jsonl.zst",
+          "sha256": "7f3865b02b2aed28c22e8f3d3f9e2c47ed5cfd15922c5a77fced93079f999492",
+          "size_bytes": 4897786,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 19,
+                "no_trade": 631758,
+                "valid": 21876
+              }
+            },
+            "by_status": {
+              "missing": 19,
+              "no_trade": 631758,
+              "valid": 21876
+            },
+            "pools": 10972,
+            "rows": 653653
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796501400,
+              1796504340
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T20:10:00Z",
+              "2026-12-05T20:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 19,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 18,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 19,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 631758,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_20.5m.jsonl.zst",
+          "sha256": "7bb5e86a32f1f91a0c78fab73dcc64e61e4d202f2289b08afdc7c37a4e31f4b3",
+          "size_bytes": 2232406,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 15,
+                "no_trade": 120681,
+                "valid": 9967
+              }
+            },
+            "by_status": {
+              "missing": 15,
+              "no_trade": 120681,
+              "valid": 9967
+            },
+            "pools": 10962,
+            "rows": 130663
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796501400,
+              1796504100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T20:10:00Z",
+              "2026-12-05T20:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 15
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 15,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 120681,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_20.candles.json",
+      "report_sha256": "6761cfe316ff1aea88faf8013b5158f37fd302a83b211b229623eae597d04f24",
+      "report_size_bytes": 6814
+    },
+    "2026-12-05_21": {
+      "hour_end_epoch": 1796508000,
+      "hour_start_epoch": 1796504400,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_21.15m.jsonl.zst",
+          "sha256": "3c5f68f98ea7478ae8f8a798411b149cb3e8b4618af7b66b55cc885711a5589f",
+          "size_bytes": 1571409,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 16,
+                "no_trade": 40266,
+                "valid": 5276
+              }
+            },
+            "by_status": {
+              "missing": 16,
+              "no_trade": 40266,
+              "valid": 5276
+            },
+            "pools": 11444,
+            "rows": 45558
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796504400,
+              1796507100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T21:00:00Z",
+              "2026-12-05T21:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 16
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 16,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 40266,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_21.1m.jsonl.zst",
+          "sha256": "2297ee8c89d4a87e57e12b09ebcdbd6f74cc519946d5b13626584c5ba5d8814c",
+          "size_bytes": 4969330,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 23,
+                "no_trade": 664144,
+                "valid": 20171
+              }
+            },
+            "by_status": {
+              "missing": 23,
+              "no_trade": 664144,
+              "valid": 20171
+            },
+            "pools": 11486,
+            "rows": 684338
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796504940,
+              1796507940
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T21:09:00Z",
+              "2026-12-05T21:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 23,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 21,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 2
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 23,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 664144,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_21.5m.jsonl.zst",
+          "sha256": "91f4480193ea05b5d9bbe2eb49dfeb320e41e989b7c13c31954d56a10e65b931",
+          "size_bytes": 2262965,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 19,
+                "no_trade": 127419,
+                "valid": 9369
+              }
+            },
+            "by_status": {
+              "missing": 19,
+              "no_trade": 127419,
+              "valid": 9369
+            },
+            "pools": 11477,
+            "rows": 136807
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796504700,
+              1796507700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T21:05:00Z",
+              "2026-12-05T21:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 19
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 19,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 127419,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_21.candles.json",
+      "report_sha256": "31738b8d2e3d5f9ccc6999ab764ee78622915ca4578d633ead3afb474d3b6b97",
+      "report_size_bytes": 6814
+    },
+    "2026-12-05_22": {
+      "hour_end_epoch": 1796511600,
+      "hour_start_epoch": 1796508000,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_22.15m.jsonl.zst",
+          "sha256": "231cb75b8a45f2c269115d32b1461583f54f1b2164ff74741671aa494731321b",
+          "size_bytes": 1548566,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 33,
+                "no_trade": 43045,
+                "valid": 4154
+              }
+            },
+            "by_status": {
+              "missing": 33,
+              "no_trade": 43045,
+              "valid": 4154
+            },
+            "pools": 11865,
+            "rows": 47232
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796508000,
+              1796510700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T22:00:00Z",
+              "2026-12-05T22:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 33
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 33,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 43045,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_22.1m.jsonl.zst",
+          "sha256": "2de8ba8deb9c429d7ade1c3adbb2f2956264861779a2631cc76c74857290b41c",
+          "size_bytes": 4853108,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 59,
+                "no_trade": 692844,
+                "valid": 16582
+              }
+            },
+            "by_status": {
+              "missing": 59,
+              "no_trade": 692844,
+              "valid": 16582
+            },
+            "pools": 11907,
+            "rows": 709485
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796508180,
+              1796509920,
+              1796510700,
+              1796511120,
+              1796511540
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T22:03:00Z",
+              "2026-12-05T22:32:00Z",
+              "2026-12-05T22:45:00Z",
+              "2026-12-05T22:52:00Z",
+              "2026-12-05T22:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 59,
+              "reason:chain_timestamp_outside_archive_hour": 19,
+              "reason:same_identity_different_payload": 1,
+              "reason:same_signature_multiple_blocks": 39
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 59,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 692844,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_22.5m.jsonl.zst",
+          "sha256": "0c8914bb097744516117ec1648d844eb504a17fc6b9cd89324f2a1408eec8f49",
+          "size_bytes": 2172762,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 54,
+                "no_trade": 134779,
+                "valid": 7002
+              }
+            },
+            "by_status": {
+              "missing": 54,
+              "no_trade": 134779,
+              "valid": 7002
+            },
+            "pools": 11895,
+            "rows": 141835
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796508000,
+              1796510700,
+              1796511000,
+              1796511300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T22:00:00Z",
+              "2026-12-05T22:45:00Z",
+              "2026-12-05T22:50:00Z",
+              "2026-12-05T22:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 54
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 54,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 134779,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_22.candles.json",
+      "report_sha256": "fee5854a62e73748a778880f4b5a27f5d5cfa3b08373d9c84f4047c8814c1014",
+      "report_size_bytes": 7043
+    },
+    "2026-12-05_23": {
+      "hour_end_epoch": 1796515200,
+      "hour_start_epoch": 1796511600,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_23.15m.jsonl.zst",
+          "sha256": "4b65d47cb1ab9a2e9271bfd02f65238defc8cb02e036be08fcd7e58a172b39e7",
+          "size_bytes": 1647082,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 61,
+                "no_trade": 43947,
+                "valid": 5033
+              }
+            },
+            "by_status": {
+              "missing": 61,
+              "no_trade": 43947,
+              "valid": 5033
+            },
+            "pools": 12304,
+            "rows": 49041
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796511600,
+              1796512500,
+              1796514300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T23:00:00Z",
+              "2026-12-05T23:15:00Z",
+              "2026-12-05T23:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 61
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 61,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 43947,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_23.1m.jsonl.zst",
+          "sha256": "3f6db8834ecf1f80cc35c8516af279348e808c654e7eebdd2fd910e41fbc2bc1",
+          "size_bytes": 5116182,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 90,
+                "no_trade": 717080,
+                "valid": 19233
+              }
+            },
+            "by_status": {
+              "missing": 90,
+              "no_trade": 717080,
+              "valid": 19233
+            },
+            "pools": 12330,
+            "rows": 736403
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796512200,
+              1796512500,
+              1796512620,
+              1796514420,
+              1796514600,
+              1796514960,
+              1796515140
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T23:10:00Z",
+              "2026-12-05T23:15:00Z",
+              "2026-12-05T23:17:00Z",
+              "2026-12-05T23:47:00Z",
+              "2026-12-05T23:50:00Z",
+              "2026-12-05T23:56:00Z",
+              "2026-12-05T23:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 90,
+              "reason:chain_timestamp_outside_archive_hour": 17,
+              "reason:same_signature_multiple_blocks": 73
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 90,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 717080,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-05_23.5m.jsonl.zst",
+          "sha256": "9a7111aeb7e490ab16b21902ce0988a1432599d971f9a6d45baf2f3fd6e3e7a6",
+          "size_bytes": 2341997,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 77,
+                "no_trade": 138402,
+                "valid": 8761
+              }
+            },
+            "by_status": {
+              "missing": 77,
+              "no_trade": 138402,
+              "valid": 8761
+            },
+            "pools": 12325,
+            "rows": 147240
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796512200,
+              1796512500,
+              1796514300,
+              1796514600,
+              1796514900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-05T23:10:00Z",
+              "2026-12-05T23:15:00Z",
+              "2026-12-05T23:45:00Z",
+              "2026-12-05T23:50:00Z",
+              "2026-12-05T23:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 77
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 77,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 138402,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-05_23.candles.json",
+      "report_sha256": "431f90ed1f0e04b88b4feec349fe6bd87b3956e174cf26fcfd38189d1eefdf01",
+      "report_size_bytes": 7212
+    },
+    "2026-12-06_00": {
+      "hour_end_epoch": 1796518800,
+      "hour_start_epoch": 1796515200,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_00.15m.jsonl.zst",
+          "sha256": "189f21d90b385d15dfe57a9053088c42c29dfb522b1f326736db808dd1c96789",
+          "size_bytes": 1686964,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 51,
+                "no_trade": 45691,
+                "valid": 4868
+              }
+            },
+            "by_status": {
+              "missing": 51,
+              "no_trade": 45691,
+              "valid": 4868
+            },
+            "pools": 12697,
+            "rows": 50610
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796515200,
+              1796516100,
+              1796517900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T00:00:00Z",
+              "2026-12-06T00:15:00Z",
+              "2026-12-06T00:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 51
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 51,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 45691,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_00.1m.jsonl.zst",
+          "sha256": "3a49098b4d49d957d8e5c888cfe2bfcde54fe87b1b6c32032dfb7ec7b683474a",
+          "size_bytes": 5168957,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 58,
+                "no_trade": 741617,
+                "valid": 18401
+              }
+            },
+            "by_status": {
+              "missing": 58,
+              "no_trade": 741617,
+              "valid": 18401
+            },
+            "pools": 12736,
+            "rows": 760076
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796516040,
+              1796516280,
+              1796518740
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T00:14:00Z",
+              "2026-12-06T00:18:00Z",
+              "2026-12-06T00:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 58,
+              "reason:chain_timestamp_outside_archive_hour": 12,
+              "reason:same_signature_multiple_blocks": 46
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 58,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 741617,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_00.5m.jsonl.zst",
+          "sha256": "a48a9d491541367e98a67770935fd03ee67e8302b33608d83ec8fd10e99eec2d",
+          "size_bytes": 2369048,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 56,
+                "no_trade": 143348,
+                "valid": 8556
+              }
+            },
+            "by_status": {
+              "missing": 56,
+              "no_trade": 143348,
+              "valid": 8556
+            },
+            "pools": 12725,
+            "rows": 151960
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796515800,
+              1796516100,
+              1796518500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T00:10:00Z",
+              "2026-12-06T00:15:00Z",
+              "2026-12-06T00:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 56
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 56,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 143348,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_00.candles.json",
+      "report_sha256": "e1fc1a95ba412e382d5d75999fc0148f117d2c3794c9f4a77225ee1cac25f0a7",
+      "report_size_bytes": 6876
+    },
+    "2026-12-06_01": {
+      "hour_end_epoch": 1796522400,
+      "hour_start_epoch": 1796518800,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_01.15m.jsonl.zst",
+          "sha256": "ccd64576982807a36f816e8f16a5730cd5be7d9c5a7c675ac40b5f099aa7b40d",
+          "size_bytes": 1779762,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 73,
+                "no_trade": 47347,
+                "valid": 5669
+              }
+            },
+            "by_status": {
+              "missing": 73,
+              "no_trade": 47347,
+              "valid": 5669
+            },
+            "pools": 13319,
+            "rows": 53089
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796519700,
+              1796520600,
+              1796521500
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T01:15:00Z",
+              "2026-12-06T01:30:00Z",
+              "2026-12-06T01:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 73
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 73,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 47347,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_01.1m.jsonl.zst",
+          "sha256": "c620d4d4b9bf7527d746556091df75fb8a5d6b668f9e50768a55d5dc6455482b",
+          "size_bytes": 5478664,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 97,
+                "no_trade": 777222,
+                "valid": 19868
+              }
+            },
+            "by_status": {
+              "missing": 97,
+              "no_trade": 777222,
+              "valid": 19868
+            },
+            "pools": 13341,
+            "rows": 797187
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796519760,
+              1796519880,
+              1796519940,
+              1796520180,
+              1796520660,
+              1796520780,
+              1796521440,
+              1796521680,
+              1796522340
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T01:16:00Z",
+              "2026-12-06T01:18:00Z",
+              "2026-12-06T01:19:00Z",
+              "2026-12-06T01:23:00Z",
+              "2026-12-06T01:31:00Z",
+              "2026-12-06T01:33:00Z",
+              "2026-12-06T01:44:00Z",
+              "2026-12-06T01:48:00Z",
+              "2026-12-06T01:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 97,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 9,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1,
+              "reason:same_signature_multiple_blocks": 87
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 97,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 777222,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_01.5m.jsonl.zst",
+          "sha256": "1bb0206e3e9ef100980f1b69725932f8f175fd70e965d9fb8e3035de0d8c3512",
+          "size_bytes": 2513093,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 80,
+                "no_trade": 149830,
+                "valid": 9487
+              }
+            },
+            "by_status": {
+              "missing": 80,
+              "no_trade": 149830,
+              "valid": 9487
+            },
+            "pools": 13340,
+            "rows": 159397
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796519700,
+              1796520000,
+              1796520600,
+              1796521500,
+              1796522100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T01:15:00Z",
+              "2026-12-06T01:20:00Z",
+              "2026-12-06T01:30:00Z",
+              "2026-12-06T01:45:00Z",
+              "2026-12-06T01:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 80
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 80,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 149830,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_01.candles.json",
+      "report_sha256": "7995928747fed404db9a96bc3d786128219d2bafd79dc286cbdeb038a1bda2cd",
+      "report_size_bytes": 7484
+    },
+    "2026-12-06_02": {
+      "hour_end_epoch": 1796526000,
+      "hour_start_epoch": 1796522400,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_02.15m.jsonl.zst",
+          "sha256": "c0cf139fec679ea99470fc9382bc16aabea3d9e9c6677affd90c340f0b6af852",
+          "size_bytes": 1821538,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 22,
+                "no_trade": 48917,
+                "valid": 5595
+              }
+            },
+            "by_status": {
+              "missing": 22,
+              "no_trade": 48917,
+              "valid": 5595
+            },
+            "pools": 13680,
+            "rows": 54534
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796522400,
+              1796524200,
+              1796525100
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T02:00:00Z",
+              "2026-12-06T02:30:00Z",
+              "2026-12-06T02:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 22
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 22,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 48917,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_02.1m.jsonl.zst",
+          "sha256": "5ac80379ccfffa1c3fd574695a8daff09149061894510d7437aead358b58fbfa",
+          "size_bytes": 5615399,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 36,
+                "no_trade": 798816,
+                "valid": 20043
+              }
+            },
+            "by_status": {
+              "missing": 36,
+              "no_trade": 798816,
+              "valid": 20043
+            },
+            "pools": 13706,
+            "rows": 818895
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796522940,
+              1796524740,
+              1796524860,
+              1796525040,
+              1796525580,
+              1796525700,
+              1796525940
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T02:09:00Z",
+              "2026-12-06T02:39:00Z",
+              "2026-12-06T02:41:00Z",
+              "2026-12-06T02:44:00Z",
+              "2026-12-06T02:53:00Z",
+              "2026-12-06T02:55:00Z",
+              "2026-12-06T02:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 36,
+              "reason:ambiguous_price_reconstruction": 4,
+              "reason:chain_timestamp_outside_archive_hour": 22,
+              "reason:invalid_breakdown_amount": 4,
+              "reason:invalid_breakdown_user_quote_amount": 4,
+              "reason:same_signature_multiple_blocks": 10
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 36,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 798816,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_02.5m.jsonl.zst",
+          "sha256": "8c33952a0c99f0f0f15d957fa8a8c51922b7933ccdf8e8f0f2f8369a5b448b52",
+          "size_bytes": 2571299,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 29,
+                "no_trade": 154277,
+                "valid": 9424
+              }
+            },
+            "by_status": {
+              "missing": 29,
+              "no_trade": 154277,
+              "valid": 9424
+            },
+            "pools": 13698,
+            "rows": 163730
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796522700,
+              1796524500,
+              1796525400,
+              1796525700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T02:05:00Z",
+              "2026-12-06T02:35:00Z",
+              "2026-12-06T02:50:00Z",
+              "2026-12-06T02:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 29
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 29,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 154277,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_02.candles.json",
+      "report_sha256": "955bd65265ffdb5eba6fb1ccc00075efc7f654ee6e8f62dcbd400ffddbff9503",
+      "report_size_bytes": 7317
+    },
+    "2026-12-06_03": {
+      "hour_end_epoch": 1796529600,
+      "hour_start_epoch": 1796526000,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_03.15m.jsonl.zst",
+          "sha256": "55f82dcdf5540cccbe03cdf7bead4aa9769a83ea10945ff9d60686ad1596f5c3",
+          "size_bytes": 1855118,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 18,
+                "no_trade": 51522,
+                "valid": 5145
+              }
+            },
+            "by_status": {
+              "missing": 18,
+              "no_trade": 51522,
+              "valid": 5145
+            },
+            "pools": 14222,
+            "rows": 56685
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796528700
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T03:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 18
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 18,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 51522,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_03.1m.jsonl.zst",
+          "sha256": "42ea60a429d83b4204b7c078ea56b116045e4037d429b85b5a6ea67e21c5626d",
+          "size_bytes": 5700998,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 25,
+                "no_trade": 831742,
+                "valid": 19513
+              }
+            },
+            "by_status": {
+              "missing": 25,
+              "no_trade": 831742,
+              "valid": 19513
+            },
+            "pools": 14262,
+            "rows": 851280
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796528640,
+              1796529540
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T03:44:00Z",
+              "2026-12-06T03:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 25,
+              "reason:ambiguous_price_reconstruction": 1,
+              "reason:chain_timestamp_outside_archive_hour": 24,
+              "reason:invalid_breakdown_amount": 1,
+              "reason:invalid_breakdown_user_quote_amount": 1
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 25,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 831742,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_03.5m.jsonl.zst",
+          "sha256": "8bbe5003c0428cff38bc03dd29a8c19a4e7a1223e50580398d1078def5ab8ccb",
+          "size_bytes": 2611201,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 22,
+                "no_trade": 161198,
+                "valid": 8980
+              }
+            },
+            "by_status": {
+              "missing": 22,
+              "no_trade": 161198,
+              "valid": 8980
+            },
+            "pools": 14252,
+            "rows": 170200
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796529300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T03:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 22
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 22,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 161198,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_03.candles.json",
+      "report_sha256": "f099f95946f7d5c5a4ccae41a0824a241d0079465fa7cab724ccc2719a2ece1e",
+      "report_size_bytes": 6702
+    },
+    "2026-12-06_04": {
+      "hour_end_epoch": 1796533200,
+      "hour_start_epoch": 1796529600,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_04.15m.jsonl.zst",
+          "sha256": "d8ca8f1fa22d44c0e83c6fdf32d5e5bb6e2298904f5ab56bc45da1a98f61cf76",
+          "size_bytes": 1795244,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "missing": 11,
+                "no_trade": 54003,
+                "valid": 3779
+              }
+            },
+            "by_status": {
+              "missing": 11,
+              "no_trade": 54003,
+              "valid": 3779
+            },
+            "pools": 14483,
+            "rows": 57793
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796529600,
+              1796532300
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T04:00:00Z",
+              "2026-12-06T04:45:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 11
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 11,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 54003,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_04.1m.jsonl.zst",
+          "sha256": "3a67a92e373f7010c77982aac2d285a5a685f49ce5f4d33955f70fd580268284",
+          "size_bytes": 5467657,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "missing": 12,
+                "no_trade": 851890,
+                "valid": 15569
+              }
+            },
+            "by_status": {
+              "missing": 12,
+              "no_trade": 851890,
+              "valid": 15569
+            },
+            "pools": 14499,
+            "rows": 867471
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796529720,
+              1796530140,
+              1796533140
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T04:02:00Z",
+              "2026-12-06T04:09:00Z",
+              "2026-12-06T04:59:00Z"
+            ],
+            "missing_reason_counts": {
+              "quarantined_or_invalid_trade_event": 12,
+              "reason:ambiguous_price_reconstruction": 2,
+              "reason:chain_timestamp_outside_archive_hour": 10,
+              "reason:invalid_breakdown_amount": 2,
+              "reason:invalid_breakdown_user_quote_amount": 2
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 12,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 851890,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_04.5m.jsonl.zst",
+          "sha256": "00b04d509b6f5587f8ebc49bef8fb5bac2482eeaeecc4673c51e621444f342ad",
+          "size_bytes": 2474470,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "missing": 11,
+                "no_trade": 167022,
+                "valid": 6426
+              }
+            },
+            "by_status": {
+              "missing": 11,
+              "no_trade": 167022,
+              "valid": 6426
+            },
+            "pools": 14495,
+            "rows": 173459
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [
+              1796529600,
+              1796529900,
+              1796532900
+            ],
+            "missing_bucket_start_utc": [
+              "2026-12-06T04:00:00Z",
+              "2026-12-06T04:05:00Z",
+              "2026-12-06T04:55:00Z"
+            ],
+            "missing_reason_counts": {
+              "constituent_minute_missing": 11
+            },
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 11,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 167022,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_04.candles.json",
+      "report_sha256": "043e5088817f94c8cbb2f1387d02d8066806267dc7b2c04482c8a56907b4cb32",
+      "report_size_bytes": 6926
+    },
+    "2026-12-06_05": {
+      "hour_end_epoch": 1796536800,
+      "hour_start_epoch": 1796533200,
+      "intervals": {
+        "15m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_05.15m.jsonl.zst",
+          "sha256": "fc97bae6e96b6eb5c8176c376b42e274896b069f8eb4264641cba3879893e711",
+          "size_bytes": 1847076,
+          "summary": {
+            "by_interval_status": {
+              "15m": {
+                "no_trade": 55343,
+                "valid": 3773
+              }
+            },
+            "by_status": {
+              "no_trade": 55343,
+              "valid": 3773
+            },
+            "pools": 14829,
+            "rows": 59116
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [],
+            "missing_bucket_start_utc": [],
+            "missing_reason_counts": {},
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 0,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 55343,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "1m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_05.1m.jsonl.zst",
+          "sha256": "6ab9ecc79034aa54ff65ae9babe24d8618a49cc73252e4ef3c36ea41875d3ee9",
+          "size_bytes": 5522598,
+          "summary": {
+            "by_interval_status": {
+              "1m": {
+                "no_trade": 872524,
+                "valid": 15093
+              }
+            },
+            "by_status": {
+              "no_trade": 872524,
+              "valid": 15093
+            },
+            "pools": 14856,
+            "rows": 887617
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [],
+            "missing_bucket_start_utc": [],
+            "missing_reason_counts": {},
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 0,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 872524,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        },
+        "5m": {
+          "path": "data/candles/stage1_v1_2/2026-12-06_05.5m.jsonl.zst",
+          "sha256": "4b14f75f8e4ff3e5b8743d71c93421519d401347552964084e30a398f3ea0cec",
+          "size_bytes": 2516518,
+          "summary": {
+            "by_interval_status": {
+              "5m": {
+                "no_trade": 171160,
+                "valid": 6314
+              }
+            },
+            "by_status": {
+              "no_trade": 171160,
+              "valid": 6314
+            },
+            "pools": 14845,
+            "rows": 177474
+          },
+          "validation": {
+            "all_buckets_utc_aligned": true,
+            "all_statuses_allowed": true,
+            "missing_bucket_start_epochs": [],
+            "missing_bucket_start_utc": [],
+            "missing_reason_counts": {},
+            "missing_resets_carry_and_ema_window": true,
+            "missing_row_count": 0,
+            "missing_values_not_fabricated": true,
+            "no_trade_carries_previous_valid_close": true,
+            "no_trade_row_count": 171160,
+            "no_trade_zero_volume": true,
+            "valid_ohlc_finite_and_consistent": true
+          }
+        }
+      },
+      "report_path": "data/reports/stage1_v1_2/2026-12-06_05.candles.json",
+      "report_sha256": "1a1eb262b207f4daeb28b188cf9164ac321050b063ca944bd596b76f9432fa51",
+      "report_size_bytes": 5885
+    }
+  },
+  "phase": {
+    "continuous_carry_across_hours": true,
+    "covered_hour_starts": [
+      1796450400,
+      1796454000,
+      1796457600,
+      1796461200,
+      1796464800,
+      1796468400,
+      1796472000,
+      1796475600,
+      1796479200,
+      1796482800,
+      1796486400,
+      1796490000,
+      1796493600,
+      1796497200,
+      1796500800,
+      1796504400,
+      1796508000,
+      1796511600,
+      1796515200,
+      1796518800,
+      1796522400,
+      1796526000,
+      1796529600,
+      1796533200
+    ],
+    "hour_count": 24,
+    "hour_end": "2026-12-06_05",
+    "hour_start": "2026-12-05_06",
+    "max_workers": 6,
+    "window_end_epoch": 1796536800,
+    "window_start_epoch": 1796450400
+  },
+  "pipeline": "stage1_v1_2",
+  "policy": {
+    "base_interval": "1m",
+    "cross_hour_canonical_dedup": true,
+    "derived_intervals": [
+      "5m",
+      "15m"
+    ],
+    "duplicate_swap_identity_fails_closed": true,
+    "first_observed_policy": "first_observed_hour through phase end for observed pools",
+    "market_event_clock": "chain_timestamp",
+    "phase_continuous_carry": true,
+    "phase_pool_universe": "valid migration/createPool records plus observed PumpSwap pools",
+    "unlocalized_quarantine_policy": "explicit unlocalized_quarantine_event coverage; never localTimestamp"
+  },
+  "schema_version": "stage1_candles_phase_v1_2",
+  "validation": {
+    "all_hour_reports_present": true,
+    "all_interval_validations_passed": true,
+    "continuous_carry_across_hours": true,
+    "hour_count": 24,
+    "hour_partitioned_output": true
+  }
+}

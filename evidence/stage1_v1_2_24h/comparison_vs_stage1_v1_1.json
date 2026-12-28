@@ -1,0 +1,1959 @@
+{
+  "aggregate": {
+    "15m": {
+      "new": {
+        "by_status": {
+          "missing": 553,
+          "no_trade": 774189,
+          "valid": 111638
+        },
+        "rows": 886380
+      },
+      "old": {
+        "by_status": {
+          "missing": 364,
+          "no_trade": 113333,
+          "valid": 114411
+        },
+        "rows": 228108
+      },
+      "row_delta": 658272
+    },
+    "1m": {
+      "new": {
+        "by_status": {
+          "missing": 767,
+          "no_trade": 12881549,
+          "valid": 433456
+        },
+        "rows": 13315772
+      },
+      "old": {
+        "by_status": {
+          "missing": 404,
+          "no_trade": 2987386,
+          "valid": 433830
+        },
+        "rows": 3421620
+      },
+      "row_delta": 9894152
+    },
+    "5m": {
+      "new": {
+        "by_status": {
+          "missing": 677,
+          "no_trade": 2467461,
+          "valid": 193877
+        },
+        "rows": 2662015
+      },
+      "old": {
+        "by_status": {
+          "missing": 383,
+          "no_trade": 487552,
+          "valid": 196389
+        },
+        "rows": 684324
+      },
+      "row_delta": 1977691
+    }
+  },
+  "by_hour": {
+    "2026-12-05_06": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 32,
+            "no_trade": 4498,
+            "valid": 3936
+          },
+          "new_pools": 2152,
+          "new_rows": 8466,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 30,
+            "no_trade": 4620,
+            "valid": 4022
+          },
+          "old_pools": 2168,
+          "old_rows": 8672,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": -16,
+          "row_delta": -206
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 42,
+            "no_trade": 112631,
+            "valid": 14978
+          },
+          "new_pools": 2168,
+          "new_rows": 127651,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 31,
+            "no_trade": 115058,
+            "valid": 14991
+          },
+          "old_pools": 2168,
+          "old_rows": 130080,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 0,
+          "row_delta": -2429
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 39,
+            "no_trade": 18964,
+            "valid": 6489
+          },
+          "new_pools": 2163,
+          "new_rows": 25492,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 30,
+            "no_trade": 19415,
+            "valid": 6571
+          },
+          "old_pools": 2168,
+          "old_rows": 26016,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": -5,
+          "row_delta": -524
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 109,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_06.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_06.candles.json"
+    },
+    "2026-12-05_07": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 13,
+            "no_trade": 8303,
+            "valid": 3905
+          },
+          "new_pools": 3099,
+          "new_rows": 12221,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 5,
+            "no_trade": 4645,
+            "valid": 4022
+          },
+          "old_pools": 2168,
+          "old_rows": 8672,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 931,
+          "row_delta": 3549
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 21,
+            "no_trade": 169078,
+            "valid": 15029
+          },
+          "new_pools": 3131,
+          "new_rows": 184128,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 115028,
+            "valid": 15044
+          },
+          "old_pools": 2168,
+          "old_rows": 130080,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 963,
+          "row_delta": 54048
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 15,
+            "no_trade": 30306,
+            "valid": 6461
+          },
+          "new_pools": 3115,
+          "new_rows": 36782,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 5,
+            "no_trade": 19449,
+            "valid": 6562
+          },
+          "old_pools": 2168,
+          "old_rows": 26016,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 947,
+          "row_delta": 10766
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 148,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_07.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_07.candles.json"
+    },
+    "2026-12-05_08": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 27,
+            "no_trade": 11337,
+            "valid": 4128
+          },
+          "new_pools": 3913,
+          "new_rows": 15492,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 4936,
+            "valid": 4259
+          },
+          "old_pools": 2299,
+          "old_rows": 9196,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 1614,
+          "row_delta": 6296
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 36,
+            "no_trade": 217704,
+            "valid": 15510
+          },
+          "new_pools": 3940,
+          "new_rows": 233250,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 122395,
+            "valid": 15544
+          },
+          "old_pools": 2299,
+          "old_rows": 137940,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 1641,
+          "row_delta": 95310
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 36,
+            "no_trade": 39647,
+            "valid": 6920
+          },
+          "new_pools": 3933,
+          "new_rows": 46603,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 20537,
+            "valid": 7050
+          },
+          "old_pools": 2299,
+          "old_rows": 27588,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 1634,
+          "row_delta": 19015
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 130,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_08.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_08.candles.json"
+    },
+    "2026-12-05_09": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 5,
+            "no_trade": 14679,
+            "valid": 3570
+          },
+          "new_pools": 4597,
+          "new_rows": 18254,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 4377,
+            "valid": 3658
+          },
+          "old_pools": 2009,
+          "old_rows": 8036,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 2588,
+          "row_delta": 10218
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 10,
+            "no_trade": 259966,
+            "valid": 14430
+          },
+          "new_pools": 4624,
+          "new_rows": 274406,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 106100,
+            "valid": 14439
+          },
+          "old_pools": 2009,
+          "old_rows": 120540,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 2615,
+          "row_delta": 153866
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 7,
+            "no_trade": 48808,
+            "valid": 6037
+          },
+          "new_pools": 4612,
+          "new_rows": 54852,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 18005,
+            "valid": 6102
+          },
+          "old_pools": 2009,
+          "old_rows": 24108,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 2603,
+          "row_delta": 30744
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 107,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_09.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_09.candles.json"
+    },
+    "2026-12-05_10": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 22,
+            "no_trade": 16818,
+            "valid": 3593
+          },
+          "new_pools": 5161,
+          "new_rows": 20433,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 4182,
+            "valid": 3720
+          },
+          "old_pools": 1976,
+          "old_rows": 7904,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3185,
+          "row_delta": 12529
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 28,
+            "no_trade": 292557,
+            "valid": 14757
+          },
+          "new_pools": 5177,
+          "new_rows": 307342,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 103779,
+            "valid": 14779
+          },
+          "old_pools": 1976,
+          "old_rows": 118560,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3201,
+          "row_delta": 188782
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 25,
+            "no_trade": 55168,
+            "valid": 6228
+          },
+          "new_pools": 5172,
+          "new_rows": 61421,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 17368,
+            "valid": 6342
+          },
+          "old_pools": 1976,
+          "old_rows": 23712,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3196,
+          "row_delta": 37709
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 139,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_10.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_10.candles.json"
+    },
+    "2026-12-05_11": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 17,
+            "no_trade": 18957,
+            "valid": 3543
+          },
+          "new_pools": 5666,
+          "new_rows": 22517,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 4127,
+            "valid": 3633
+          },
+          "old_pools": 1942,
+          "old_rows": 7768,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3724,
+          "row_delta": 14749
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 22,
+            "no_trade": 324154,
+            "valid": 14244
+          },
+          "new_pools": 5684,
+          "new_rows": 338420,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 102254,
+            "valid": 14258
+          },
+          "old_pools": 1942,
+          "old_rows": 116520,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3742,
+          "row_delta": 221900
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 20,
+            "no_trade": 61610,
+            "valid": 6019
+          },
+          "new_pools": 5679,
+          "new_rows": 67649,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 17195,
+            "valid": 6101
+          },
+          "old_pools": 1942,
+          "old_rows": 23304,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 3737,
+          "row_delta": 44345
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 109,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_11.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_11.candles.json"
+    },
+    "2026-12-05_12": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 4,
+            "no_trade": 20595,
+            "valid": 4280
+          },
+          "new_pools": 6253,
+          "new_rows": 24879,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 4,
+            "no_trade": 4639,
+            "valid": 4361
+          },
+          "old_pools": 2251,
+          "old_rows": 9004,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4002,
+          "row_delta": 15875
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 6,
+            "no_trade": 357502,
+            "valid": 16298
+          },
+          "new_pools": 6275,
+          "new_rows": 373806,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 4,
+            "no_trade": 118756,
+            "valid": 16300
+          },
+          "old_pools": 2251,
+          "old_rows": 135060,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4024,
+          "row_delta": 238746
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 4,
+            "no_trade": 67524,
+            "valid": 7195
+          },
+          "new_pools": 6271,
+          "new_rows": 74723,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 4,
+            "no_trade": 19740,
+            "valid": 7268
+          },
+          "old_pools": 2251,
+          "old_rows": 27012,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4020,
+          "row_delta": 47711
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 110,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_12.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_12.candles.json"
+    },
+    "2026-12-05_13": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 24,
+            "no_trade": 23296,
+            "valid": 4546
+          },
+          "new_pools": 7018,
+          "new_rows": 27866,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 13,
+            "no_trade": 5601,
+            "valid": 4662
+          },
+          "old_pools": 2569,
+          "old_rows": 10276,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4449,
+          "row_delta": 17590
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 27,
+            "no_trade": 401737,
+            "valid": 17086
+          },
+          "new_pools": 7032,
+          "new_rows": 418850,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 13,
+            "no_trade": 137027,
+            "valid": 17100
+          },
+          "old_pools": 2569,
+          "old_rows": 154140,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4463,
+          "row_delta": 264710
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 27,
+            "no_trade": 76120,
+            "valid": 7573
+          },
+          "new_pools": 7028,
+          "new_rows": 83720,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 13,
+            "no_trade": 23136,
+            "valid": 7679
+          },
+          "old_pools": 2569,
+          "old_rows": 30828,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 4459,
+          "row_delta": 52892
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 133,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_13.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_13.candles.json"
+    },
+    "2026-12-05_14": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 40,
+            "no_trade": 26061,
+            "valid": 4568
+          },
+          "new_pools": 7708,
+          "new_rows": 30669,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 41,
+            "no_trade": 5336,
+            "valid": 4659
+          },
+          "old_pools": 2509,
+          "old_rows": 10036,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 5199,
+          "row_delta": 20633
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 47,
+            "no_trade": 443458,
+            "valid": 17273
+          },
+          "new_pools": 7734,
+          "new_rows": 460778,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 43,
+            "no_trade": 133218,
+            "valid": 17279
+          },
+          "old_pools": 2509,
+          "old_rows": 150540,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 5225,
+          "row_delta": 310238
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 44,
+            "no_trade": 84446,
+            "valid": 7624
+          },
+          "new_pools": 7727,
+          "new_rows": 92114,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 43,
+            "no_trade": 22362,
+            "valid": 7703
+          },
+          "old_pools": 2509,
+          "old_rows": 30108,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 5218,
+          "row_delta": 62006
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 124,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_14.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_14.candles.json"
+    },
+    "2026-12-05_15": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 17,
+            "no_trade": 28818,
+            "valid": 4261
+          },
+          "new_pools": 8310,
+          "new_rows": 33096,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 4979,
+            "valid": 4359
+          },
+          "old_pools": 2335,
+          "old_rows": 9340,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 5975,
+          "row_delta": 23756
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 20,
+            "no_trade": 480700,
+            "valid": 16451
+          },
+          "new_pools": 8338,
+          "new_rows": 497171,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 123629,
+            "valid": 16469
+          },
+          "old_pools": 2335,
+          "old_rows": 140100,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6003,
+          "row_delta": 357071
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 19,
+            "no_trade": 92241,
+            "valid": 7134
+          },
+          "new_pools": 8331,
+          "new_rows": 99394,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 20795,
+            "valid": 7223
+          },
+          "old_pools": 2335,
+          "old_rows": 28020,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 5996,
+          "row_delta": 71374
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 130,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_15.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_15.candles.json"
+    },
+    "2026-12-05_16": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 17,
+            "no_trade": 29894,
+            "valid": 5917
+          },
+          "new_pools": 8999,
+          "new_rows": 35828,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 5295,
+            "valid": 6037
+          },
+          "old_pools": 2833,
+          "old_rows": 11332,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6166,
+          "row_delta": 24496
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 27,
+            "no_trade": 516760,
+            "valid": 21452
+          },
+          "new_pools": 9035,
+          "new_rows": 538239,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 148501,
+            "valid": 21479
+          },
+          "old_pools": 2833,
+          "old_rows": 169980,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6202,
+          "row_delta": 368259
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 25,
+            "no_trade": 97312,
+            "valid": 10264
+          },
+          "new_pools": 9029,
+          "new_rows": 107601,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 23620,
+            "valid": 10376
+          },
+          "old_pools": 2833,
+          "old_rows": 33996,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6196,
+          "row_delta": 73605
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 143,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_16.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_16.candles.json"
+    },
+    "2026-12-05_17": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 17,
+            "no_trade": 32159,
+            "valid": 5901
+          },
+          "new_pools": 9562,
+          "new_rows": 38077,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 5169,
+            "valid": 6031
+          },
+          "old_pools": 2802,
+          "old_rows": 11208,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6760,
+          "row_delta": 26869
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 30,
+            "no_trade": 550081,
+            "valid": 21941
+          },
+          "new_pools": 9602,
+          "new_rows": 572052,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 146150,
+            "valid": 21962
+          },
+          "old_pools": 2802,
+          "old_rows": 168120,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6800,
+          "row_delta": 403932
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 26,
+            "no_trade": 104025,
+            "valid": 10301
+          },
+          "new_pools": 9595,
+          "new_rows": 114352,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 8,
+            "no_trade": 23191,
+            "valid": 10425
+          },
+          "old_pools": 2802,
+          "old_rows": 33624,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 6793,
+          "row_delta": 80728
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 164,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_17.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_17.candles.json"
+    },
+    "2026-12-05_18": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 10,
+            "no_trade": 34332,
+            "valid": 5524
+          },
+          "new_pools": 10015,
+          "new_rows": 39866,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 4368,
+            "valid": 5640
+          },
+          "old_pools": 2502,
+          "old_rows": 10008,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 7513,
+          "row_delta": 29858
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 14,
+            "no_trade": 575272,
+            "valid": 23498
+          },
+          "new_pools": 10045,
+          "new_rows": 598784,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 126608,
+            "valid": 23512
+          },
+          "old_pools": 2502,
+          "old_rows": 150120,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 7543,
+          "row_delta": 448664
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 12,
+            "no_trade": 109093,
+            "valid": 10601
+          },
+          "new_pools": 10038,
+          "new_rows": 119706,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 19318,
+            "valid": 10706
+          },
+          "old_pools": 2502,
+          "old_rows": 30024,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 7536,
+          "row_delta": 89682
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 163,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_18.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_18.candles.json"
+    },
+    "2026-12-05_19": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 12,
+            "no_trade": 36142,
+            "valid": 5406
+          },
+          "new_pools": 10458,
+          "new_rows": 41560,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 3,
+            "no_trade": 4163,
+            "valid": 5554
+          },
+          "old_pools": 2430,
+          "old_rows": 9720,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8028,
+          "row_delta": 31840
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 18,
+            "no_trade": 600312,
+            "valid": 24160
+          },
+          "new_pools": 10488,
+          "new_rows": 624490,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 3,
+            "no_trade": 121622,
+            "valid": 24175
+          },
+          "old_pools": 2430,
+          "old_rows": 145800,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8058,
+          "row_delta": 478690
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 15,
+            "no_trade": 114081,
+            "valid": 10745
+          },
+          "new_pools": 10483,
+          "new_rows": 124841,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 3,
+            "no_trade": 18285,
+            "valid": 10872
+          },
+          "old_pools": 2430,
+          "old_rows": 29160,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8053,
+          "row_delta": 95681
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 192,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_19.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_19.candles.json"
+    },
+    "2026-12-05_20": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 11,
+            "no_trade": 38219,
+            "valid": 5268
+          },
+          "new_pools": 10941,
+          "new_rows": 43498,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 4347,
+            "valid": 5424
+          },
+          "old_pools": 2443,
+          "old_rows": 9772,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8498,
+          "row_delta": 33726
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 19,
+            "no_trade": 631758,
+            "valid": 21876
+          },
+          "new_pools": 10972,
+          "new_rows": 653653,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 124686,
+            "valid": 21893
+          },
+          "old_pools": 2443,
+          "old_rows": 146580,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8529,
+          "row_delta": 507073
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 15,
+            "no_trade": 120681,
+            "valid": 9967
+          },
+          "new_pools": 10962,
+          "new_rows": 130663,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 19204,
+            "valid": 10111
+          },
+          "old_pools": 2443,
+          "old_rows": 29316,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8519,
+          "row_delta": 101347
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 195,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_20.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_20.candles.json"
+    },
+    "2026-12-05_21": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 16,
+            "no_trade": 40266,
+            "valid": 5276
+          },
+          "new_pools": 11444,
+          "new_rows": 45558,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 4741,
+            "valid": 5421
+          },
+          "old_pools": 2541,
+          "old_rows": 10164,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8903,
+          "row_delta": 35394
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 23,
+            "no_trade": 664144,
+            "valid": 20171
+          },
+          "new_pools": 11486,
+          "new_rows": 684338,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 132266,
+            "valid": 20192
+          },
+          "old_pools": 2541,
+          "old_rows": 152460,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8945,
+          "row_delta": 531878
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 19,
+            "no_trade": 127419,
+            "valid": 9369
+          },
+          "new_pools": 11477,
+          "new_rows": 136807,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 20992,
+            "valid": 9498
+          },
+          "old_pools": 2541,
+          "old_rows": 30492,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 8936,
+          "row_delta": 106315
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 182,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_21.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_21.candles.json"
+    },
+    "2026-12-05_22": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 33,
+            "no_trade": 43045,
+            "valid": 4154
+          },
+          "new_pools": 11865,
+          "new_rows": 47232,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 37,
+            "no_trade": 4866,
+            "valid": 4293
+          },
+          "old_pools": 2299,
+          "old_rows": 9196,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9566,
+          "row_delta": 38036
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 59,
+            "no_trade": 692844,
+            "valid": 16582
+          },
+          "new_pools": 11907,
+          "new_rows": 709485,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 43,
+            "no_trade": 121296,
+            "valid": 16601
+          },
+          "old_pools": 2299,
+          "old_rows": 137940,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9608,
+          "row_delta": 571545
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 54,
+            "no_trade": 134779,
+            "valid": 7002
+          },
+          "new_pools": 11895,
+          "new_rows": 141835,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 43,
+            "no_trade": 20409,
+            "valid": 7136
+          },
+          "old_pools": 2299,
+          "old_rows": 27588,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9596,
+          "row_delta": 114247
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 197,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_22.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_22.candles.json"
+    },
+    "2026-12-05_23": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 61,
+            "no_trade": 43947,
+            "valid": 5033
+          },
+          "new_pools": 12304,
+          "new_rows": 49041,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 59,
+            "no_trade": 4623,
+            "valid": 5138
+          },
+          "old_pools": 2455,
+          "old_rows": 9820,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9849,
+          "row_delta": 39221
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 90,
+            "no_trade": 717080,
+            "valid": 19233
+          },
+          "new_pools": 12330,
+          "new_rows": 736403,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 73,
+            "no_trade": 127978,
+            "valid": 19249
+          },
+          "old_pools": 2455,
+          "old_rows": 147300,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9875,
+          "row_delta": 589103
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 77,
+            "no_trade": 138402,
+            "valid": 8761
+          },
+          "new_pools": 12325,
+          "new_rows": 147240,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 68,
+            "no_trade": 20537,
+            "valid": 8855
+          },
+          "old_pools": 2455,
+          "old_rows": 29460,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 9870,
+          "row_delta": 117780
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 148,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-05_23.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-05_23.candles.json"
+    },
+    "2026-12-06_00": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 51,
+            "no_trade": 45691,
+            "valid": 4868
+          },
+          "new_pools": 12697,
+          "new_rows": 50610,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 48,
+            "no_trade": 4161,
+            "valid": 4987
+          },
+          "old_pools": 2299,
+          "old_rows": 9196,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10398,
+          "row_delta": 41414
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 58,
+            "no_trade": 741617,
+            "valid": 18401
+          },
+          "new_pools": 12736,
+          "new_rows": 760076,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 48,
+            "no_trade": 119479,
+            "valid": 18413
+          },
+          "old_pools": 2299,
+          "old_rows": 137940,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10437,
+          "row_delta": 622136
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 56,
+            "no_trade": 143348,
+            "valid": 8556
+          },
+          "new_pools": 12725,
+          "new_rows": 151960,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 48,
+            "no_trade": 18870,
+            "valid": 8670
+          },
+          "old_pools": 2299,
+          "old_rows": 27588,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10426,
+          "row_delta": 124372
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 151,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_00.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_00.candles.json"
+    },
+    "2026-12-06_01": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 73,
+            "no_trade": 47347,
+            "valid": 5669
+          },
+          "new_pools": 13319,
+          "new_rows": 53089,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 82,
+            "no_trade": 5362,
+            "valid": 5760
+          },
+          "old_pools": 2801,
+          "old_rows": 11204,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10518,
+          "row_delta": 41885
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 97,
+            "no_trade": 777222,
+            "valid": 19868
+          },
+          "new_pools": 13341,
+          "new_rows": 797187,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 96,
+            "no_trade": 148087,
+            "valid": 19877
+          },
+          "old_pools": 2801,
+          "old_rows": 168060,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10540,
+          "row_delta": 629127
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 80,
+            "no_trade": 149830,
+            "valid": 9487
+          },
+          "new_pools": 13340,
+          "new_rows": 159397,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 84,
+            "no_trade": 23969,
+            "valid": 9559
+          },
+          "old_pools": 2801,
+          "old_rows": 33612,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 10539,
+          "row_delta": 125785
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 141,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_01.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_01.candles.json"
+    },
+    "2026-12-06_02": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 22,
+            "no_trade": 48917,
+            "valid": 5595
+          },
+          "new_pools": 13680,
+          "new_rows": 54534,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 14,
+            "no_trade": 4984,
+            "valid": 5722
+          },
+          "old_pools": 2680,
+          "old_rows": 10720,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11000,
+          "row_delta": 43814
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 36,
+            "no_trade": 798816,
+            "valid": 20043
+          },
+          "new_pools": 13706,
+          "new_rows": 818895,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 14,
+            "no_trade": 140721,
+            "valid": 20065
+          },
+          "old_pools": 2680,
+          "old_rows": 160800,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11026,
+          "row_delta": 658095
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 29,
+            "no_trade": 154277,
+            "valid": 9424
+          },
+          "new_pools": 13698,
+          "new_rows": 163730,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 14,
+            "no_trade": 22605,
+            "valid": 9541
+          },
+          "old_pools": 2680,
+          "old_rows": 32160,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11018,
+          "row_delta": 131570
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 165,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_02.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_02.candles.json"
+    },
+    "2026-12-06_03": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 18,
+            "no_trade": 51522,
+            "valid": 5145
+          },
+          "new_pools": 14222,
+          "new_rows": 56685,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 4901,
+            "valid": 5290
+          },
+          "old_pools": 2548,
+          "old_rows": 10192,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11674,
+          "row_delta": 46493
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 25,
+            "no_trade": 831742,
+            "valid": 19513
+          },
+          "new_pools": 14262,
+          "new_rows": 851280,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 133342,
+            "valid": 19537
+          },
+          "old_pools": 2548,
+          "old_rows": 152880,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11714,
+          "row_delta": 698400
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 22,
+            "no_trade": 161198,
+            "valid": 8980
+          },
+          "new_pools": 14252,
+          "new_rows": 170200,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 1,
+            "no_trade": 21461,
+            "valid": 9114
+          },
+          "old_pools": 2548,
+          "old_rows": 30576,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 11704,
+          "row_delta": 139624
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 172,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_03.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_03.candles.json"
+    },
+    "2026-12-06_04": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 11,
+            "no_trade": 54003,
+            "valid": 3779
+          },
+          "new_pools": 14483,
+          "new_rows": 57793,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 4174,
+            "valid": 3868
+          },
+          "old_pools": 2011,
+          "old_rows": 8044,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12472,
+          "row_delta": 49749
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 12,
+            "no_trade": 851890,
+            "valid": 15569
+          },
+          "new_pools": 14499,
+          "new_rows": 867471,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 105079,
+            "valid": 15579
+          },
+          "old_pools": 2011,
+          "old_rows": 120660,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12488,
+          "row_delta": 746811
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "missing": 11,
+            "no_trade": 167022,
+            "valid": 6426
+          },
+          "new_pools": 14495,
+          "new_rows": 173459,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "missing": 2,
+            "no_trade": 17622,
+            "valid": 6508
+          },
+          "old_pools": 2011,
+          "old_rows": 24132,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12484,
+          "row_delta": 149327
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 116,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_04.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_04.candles.json"
+    },
+    "2026-12-06_05": {
+      "intervals": {
+        "15m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "no_trade": 55343,
+            "valid": 3773
+          },
+          "new_pools": 14829,
+          "new_rows": 59116,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 4737,
+            "valid": 3891
+          },
+          "old_pools": 2157,
+          "old_rows": 8628,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12672,
+          "row_delta": 50488
+        },
+        "1m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "no_trade": 872524,
+            "valid": 15093
+          },
+          "new_pools": 14856,
+          "new_rows": 887617,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 114327,
+            "valid": 15093
+          },
+          "old_pools": 2157,
+          "old_rows": 129420,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12699,
+          "row_delta": 758197
+        },
+        "5m": {
+          "artifact_changed": true,
+          "new_by_status": {
+            "no_trade": 171160,
+            "valid": 6314
+          },
+          "new_pools": 14845,
+          "new_rows": 177474,
+          "new_schema_version": "stage1_candles_v1_2",
+          "old_by_status": {
+            "no_trade": 19467,
+            "valid": 6417
+          },
+          "old_pools": 2157,
+          "old_rows": 25884,
+          "old_schema_version": "stage1_candles_v1_1",
+          "pool_delta": 12688,
+          "row_delta": 151590
+        }
+      },
+      "new_data_quality": {
+        "eligible_pool_creation_records": 153,
+        "pool_universe_size": 14857,
+        "pools_with_creation_boundary": 2898,
+        "pools_with_first_observed_hour": 14857,
+        "unlocalized_affected_pool_hours": [],
+        "unlocalized_quarantine_event_count": 0,
+        "unlocalized_quarantine_examples": []
+      },
+      "new_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_2/2026-12-06_05.candles.json",
+      "old_report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_24h/data/reports/stage1_v1_1/2026-12-06_05.candles.json"
+    }
+  },
+  "changed_artifacts": 72,
+  "expected_reasons_for_differences": [
+    "Phase-level continuous candles use the complete phase pool universe instead of independent per-hour pools.",
+    "Pools first observed in an earlier hour retain continuous coverage through phase end (including no_trade/missing caches).",
+    "Carry-forward state and missing/unlocalized resets persist across hour boundaries, so boundary-minute candles can change status.",
+    "Schema versions/policies are updated from stage1_candles_v1_1 to stage1_candles_v1_2 and candle report hashes therefore differ."
+  ],
+  "hours": [
+    "2026-12-05_06",
+    "2026-12-05_07",
+    "2026-12-05_08",
+    "2026-12-05_09",
+    "2026-12-05_10",
+    "2026-12-05_11",
+    "2026-12-05_12",
+    "2026-12-05_13",
+    "2026-12-05_14",
+    "2026-12-05_15",
+    "2026-12-05_16",
+    "2026-12-05_17",
+    "2026-12-05_18",
+    "2026-12-05_19",
+    "2026-12-05_20",
+    "2026-12-05_21",
+    "2026-12-05_22",
+    "2026-12-05_23",
+    "2026-12-06_00",
+    "2026-12-06_01",
+    "2026-12-06_02",
+    "2026-12-06_03",
+    "2026-12-06_04",
+    "2026-12-06_05"
+  ],
+  "new_version": "stage1_v1_2",
+  "old_version": "stage1_v1_1",
+  "schema_version": "stage1_phase_candle_comparison_v1_2"
+}
