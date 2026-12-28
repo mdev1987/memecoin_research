@@ -405,12 +405,19 @@ per-hour report (unchanged by the candle/coverage revision).
   `data/raw/shrine/{hour}.jsonl.zst` path for the record's hour; absolute paths
   and `..` traversal components are rejected while the configured
   `data/raw/shrine` symlink to external HDD storage remains allowed. A phase
-  manifest's declared requested window (`requested_start_hour`,
-  `requested_hour_count`, optional `requested_end_hour`) must be internally
-  consistent and contain every recorded archive hour; records outside the
-  declared window are rejected. Materialization metadata hours must likewise
-  belong to its declared request window (and match the manifest window), with
-  any `end_hour`/`requested_end_hour` recomputed and checked from start/count.
+  manifest's declared requested window is mandatory:
+  `requested_start_hour` and positive integer `requested_hour_count` must be
+  present, optional `requested_end_hour` is recomputed and checked, and every
+  recorded archive hour must lie inside that window. Every phase manifest must
+  declare `schema_version = "stage1_phase_manifest_v1"`; missing/unsupported
+  schema versions (including legacy manifests) fail closed and are not counted.
+  Materialization metadata must declare
+  `schema_version = "stage1_materialization_phase_v1_2"` and its own required
+  request window (`start_hour`/`requested_start_hour` and
+  `hour_count`/`requested_hour_count`; optional end aliases validated). Metadata
+  hours must belong to that request window, match the referenced manifest's
+  window, and be backed by verified archive records; `phase_manifest_path` must
+  be a traversal-safe root-relative path matching the referenced manifest.
   Corrupt, unreadable, inconsistent, or conflicting manifests/metadata fail
   closed with an explicit validation error. The accounting report distinguishes
   `completed_phases`, `incomplete_phases`, `failed_phases`, and

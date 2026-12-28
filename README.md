@@ -57,16 +57,17 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   materialized progressively in 24-hour increments. The materializer enforces
   one contiguous historical research window (no gaps) as well as the 240
   unique-hour cap, reconstructs verified hours from both completed and
-  interrupted phase manifests with fail-closed integrity checks, validates
-  declared phase request windows, rejects path traversal while supporting the
-  configured `data/raw/shrine` HDD symlink, and checks metadata start/end-hour
-  and window consistency. Revised
+  interrupted phase manifests with fail-closed integrity checks, requires
+  explicit manifest/metadata schema versions and mandatory requested-window
+  fields, validates declared phase request windows, rejects path traversal
+  while supporting the configured `data/raw/shrine` HDD symlink, and checks
+  metadata start/end-hour and window consistency. Revised
   `stage1_v1_2` 24-hour revalidation (14,857-pool phase universe, 13,315,772 1m
   rows, all interval validations passed, 174/174 revised artifacts verified,
   contiguous 24/240 cap `within_cap=true`, deterministic repeat) and reviewed
   materializer corrections are recorded in `docs/STAGE1_PLAN.md`; a compact
-  evidence bundle is at `evidence/stage1_v1_2_24h/` (updated with the hardened
-  manifest validation and 77-test verification). 48-hour validation remains
+  evidence bundle is at `evidence/stage1_v1_2_24h/` (updated with mandatory
+  schema/request-window validation and 82-test verification). 48-hour validation remains
   blocked pending approval of the corrected 24-hour evidence, then 72-hour and
   daily expansion to 240 hours and final Stage 1 audit. All 556 remaining
   reachable Shrine hours are not downloaded.

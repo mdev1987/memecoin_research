@@ -374,6 +374,7 @@ def _seed_phase_record(
             }
         )
     manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": scope,
         "requested_start_hour": hours[0],
@@ -654,7 +655,13 @@ def test_corrupt_or_incomplete_phase_manifest_fails_closed(tmp_path):
     with pytest.raises(ValueError, match="invalid phase manifest"):
         module.load_materialized_phase_hours(tmp_path)
     (manifest_dir / "manifest_corrupt.json").write_text(
-        json.dumps({"version": 1, "archives": [{"provider": "shrine_replay"}]})
+        json.dumps(
+            {
+                "schema_version": "stage1_phase_manifest_v1",
+                "version": 1,
+                "archives": [{"provider": "shrine_replay"}],
+            }
+        )
     )
     with pytest.raises(ValueError, match="invalid hour|no status|invalid hour in"):
         module.load_materialized_phase_hours(tmp_path)
@@ -662,6 +669,7 @@ def test_corrupt_or_incomplete_phase_manifest_fails_closed(tmp_path):
     (manifest_dir / "manifest_corrupt.json").write_text(
         json.dumps(
             {
+                "schema_version": "stage1_phase_manifest_v1",
                 "version": 1,
                 "scope": "research",
                 "archives": [
@@ -687,6 +695,7 @@ def test_failed_and_partial_archive_records_are_not_counted(tmp_path):
     manifest_dir.mkdir(parents=True, exist_ok=True)
     rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
     manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -763,6 +772,7 @@ def test_manifest_rejects_verified_archive_outside_requested_window(tmp_path):
     manifest_dir = tmp_path / "data/metadata/phase_manifests"
     manifest_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -793,6 +803,7 @@ def test_metadata_rejects_hour_outside_declared_requested_window(tmp_path):
     manifest_dir.mkdir(parents=True, exist_ok=True)
     materialization_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -841,6 +852,7 @@ def test_manifest_rejects_archive_path_traversal_but_allows_shrine_symlink(tmp_p
     manifest_dir = root / "data/metadata/phase_manifests"
     manifest_dir.mkdir(parents=True, exist_ok=True)
     traversal_manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -877,6 +889,7 @@ def test_manifest_rejects_archive_path_traversal_but_allows_shrine_symlink(tmp_p
     symlink_manifest_dir = symlink_root / "data/metadata/phase_manifests"
     symlink_manifest_dir.mkdir(parents=True, exist_ok=True)
     valid_manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -909,6 +922,7 @@ def test_manifest_and_metadata_reject_inconsistent_requested_end_hour(tmp_path):
     manifest_dir = tmp_path / "data/metadata/phase_manifests"
     manifest_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -949,6 +963,7 @@ def test_manifest_and_metadata_reject_inconsistent_requested_end_hour(tmp_path):
     meta_manifest_dir.mkdir(parents=True, exist_ok=True)
     meta_materialization_dir.mkdir(parents=True, exist_ok=True)
     valid_manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
         "version": 1,
         "scope": "research",
         "requested_start_hour": "2026-12-05_06",
@@ -979,6 +994,176 @@ def test_manifest_and_metadata_reject_inconsistent_requested_end_hour(tmp_path):
     (meta_materialization_dir / "phase_meta.json").write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match="inconsistent end hour"):
         module.load_materialized_phase_hours(metadata_root)
+
+
+def test_manifest_rejects_missing_requested_start_hour(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
+        "version": 1,
+        "scope": "research",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_missing_start.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="missing required requested_start_hour"):
+        module.load_materialized_phase_hours(tmp_path)
+    with pytest.raises(ValueError, match="missing required requested_start_hour"):
+        module.build_materialization_accounting_report(
+            tmp_path, _consecutive("2026-12-05_06", 1)
+        )
+
+
+def test_manifest_rejects_missing_requested_hour_count(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_missing_count.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="missing or invalid requested_hour_count"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_manifest_missing_all_request_window_fields_is_rejected(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
+        "version": 1,
+        "scope": "research",
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_no_window.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="missing required requested_start_hour"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_metadata_rejects_missing_required_request_window(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    materialization_dir = tmp_path / "data/metadata/materialization"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    materialization_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "schema_version": "stage1_phase_manifest_v1",
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_meta_window.json").write_text(json.dumps(manifest))
+    metadata = {
+        "schema_version": "stage1_materialization_phase_v1_2",
+        "scope": "research",
+        "phase_manifest_path": "data/metadata/phase_manifests/manifest_meta_window.json",
+        "hours": [{"hour": "2026-12-05_06", "status": "downloaded", "path": rel}],
+    }
+    metadata_path = materialization_dir / "phase_meta_window.json"
+    metadata_path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="missing required start_hour"):
+        module.load_materialized_phase_hours(tmp_path)
+    # A start hour without a count is also insufficient.
+    metadata["start_hour"] = "2026-12-05_06"
+    metadata_path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="missing required hour_count"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_manifest_and_metadata_require_explicit_schema_versions(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_legacy.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="schema_version"):
+        module.load_materialized_phase_hours(tmp_path)
+    manifest["schema_version"] = "stage1_phase_manifest_v1"
+    (manifest_dir / "manifest_legacy.json").write_text(json.dumps(manifest))
+    materialization_dir = tmp_path / "data/metadata/materialization"
+    materialization_dir.mkdir(parents=True, exist_ok=True)
+    metadata = {
+        "scope": "research",
+        "phase_manifest_path": "data/metadata/phase_manifests/manifest_legacy.json",
+        "start_hour": "2026-12-05_06",
+        "hour_count": 1,
+        "hours": [{"hour": "2026-12-05_06", "status": "downloaded", "path": rel}],
+    }
+    (materialization_dir / "phase_legacy.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="schema_version"):
+        module.load_materialized_phase_hours(tmp_path)
 
 
 def test_cross_hour_canonical_duplicate_is_deduplicated_before_candles(tmp_path):

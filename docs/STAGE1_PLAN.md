@@ -12,10 +12,14 @@ confirmed the candle pipeline and identified two materializer P1 issues
 were corrected in `de1b03d` and revalidated. Follow-up review of `c02f50c`
 confirmed the P1 corrections/evidence bundle and identified P2 manifest
 hardening (declared-window archive/member validation, traversal-safe logical
-archive paths with symlink support, and metadata end-hour consistency); all P2
-checks are now corrected and revalidated against the existing 24-hour dataset.
-Progressive 48-hour then 72-hour validation and daily expansion to the 240-hour
-maximum remain blocked pending approval of this corrected evidence.**
+archive paths with symlink support, and metadata end-hour consistency); these
+were corrected in `c153e65`. Review of `757542b` confirmed those corrections
+and identified the final manifest-schema gap (request-window fields and schema
+versions were optional); schema versions and request-window fields are now
+mandatory and fail closed, and the existing 24-hour dataset was revalidated
+without re-download or candle regeneration. Progressive 48-hour then 72-hour
+validation and daily expansion to the 240-hour maximum remain blocked pending
+approval of this corrected evidence.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -47,7 +51,7 @@ separately at `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
 | Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/stage1_v1_1/<hour>.reconciliation.json` | Generated for corrected sample hours without merging providers |
 | Baseline comparison evidence | `scripts/compare_stage1_baseline.py`, `data/reports/stage1_v1_1/comparison_vs_stage1_v1.json` | Generated; verifies all 29 frozen baseline hashes and explains normalized/candle/migration differences |
 | Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all with versioned outputs |
-| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases; enforces one contiguous historical research window and cumulative 240 unique-hour cap; reconstructs verified hours from completed and incomplete phase manifests; validates declared request windows, logical archive paths (traversal-safe, HDD symlink supported), metadata end-hour consistency, and archive integrity; fail-closed corrupt/conflicting evidence; diagnostic scopes tracked separately |
+| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases; enforces one contiguous historical research window and cumulative 240 unique-hour cap; reconstructs verified hours from completed and incomplete phase manifests; requires explicit manifest/metadata schema versions and mandatory requested-window fields; validates request-window membership, logical archive paths (traversal-safe, HDD symlink supported), metadata end-hour/window consistency, and archive integrity; fail-closed corrupt/conflicting/legacy evidence; diagnostic scopes tracked separately |
 | Phase candle comparison | `scripts/compare_phase_candle_versions.py` | Compares pre-review `stage1_v1_1` and revised `stage1_v1_2` phase candle reports deterministically |
 | Automated tests | `tests/`, `tests/data/test_stage1_contract.py`, `tests/data/test_phase_candles_and_materialization.py` | Corrected contract, phase continuity, unlocalized quarantine, ghost-pool prevention, cumulative cap, and version comparison regression suite |
 
@@ -510,13 +514,62 @@ normalization and candle summaries, quarantine/migration/reconciliation
 reports, determinism and complete artifact hash inventory, baseline
 verification, test/lint summaries).
 
-**Revised 24-hour Go/No-Go decision after manifest hardening:** PASS for the
-corrected contiguous-window/recovery and manifest-validation contract and
-existing 24-hour revalidation (24/24 archives, 174/174 artifacts, 29/29
-baseline artifacts, contiguous 24/240 hours, deterministic repeat verified).
-Recommendation: **Go** for 48-hour expansion after this corrected evidence is
-reviewed and approved; no 48-hour archives have been materialized and 48-hour
-expansion remains blocked until that approval.
+### Final schema-hardening review corrections (P2)
+
+Independent review of `757542b` confirmed the manifest-validation hardening,
+archive traversal protection, HDD symlink support, evidence bundle integrity,
+and the 24-hour dataset, while identifying one remaining fail-closed gap:
+manifests could omit all request-window fields and metadata could omit its
+independent request window. The following corrections close that gap:
+
+1. **Mandatory Phase request window:** `_evaluate_manifest` now requires
+   `requested_start_hour` and positive integer `requested_hour_count` for every
+   phase manifest. `requested_end_hour` remains optional but, when present, must
+   equal the recomputed final hour. All verified and failed archive hours must
+   lie inside that mandatory declared window; non-conforming manifests are
+   rejected and their archives are not counted.
+2. **Explicit schema versions:** `_evaluate_manifest` requires
+   `schema_version = "stage1_phase_manifest_v1"` (newly materialized manifests
+   record it), and `_evaluate_metadata` requires
+   `schema_version = "stage1_materialization_phase_v1_2"`. Legacy manifests
+   without an explicit schema version fail closed rather than being silently
+   interpreted. The existing 24-hour phase manifest was migrated by adding the
+   explicit manifest `schema_version`; its existing request range was already
+   present and was revalidated against all 24 verified archive files (no
+   download or candle regeneration).
+3. **Mandatory independent metadata request window:** `_evaluate_metadata`
+   requires start/count fields (`start_hour`/`requested_start_hour`,
+   `hour_count`/`requested_hour_count`); supplied aliases and optional
+   `end_hour`/`requested_end_hour` must agree. Metadata hours must belong to
+   that request window, match the referenced manifest's requested window, and
+   be supported by verified archive records. `phase_manifest_path` must be a
+   traversal-safe root-relative path matching the referenced manifest.
+
+Five regression tests cover missing `requested_start_hour`, missing
+`requested_hour_count`, missing all request-window fields with a valid
+otherwise-valid archive, metadata missing its required request window (both
+start/count and start-without-count), and missing/unsupported manifest or
+metadata `schema_version`. The complete suite has **82 passed** tests and
+`ruff check .` plus `compileall` pass.
+
+The existing 24-hour dataset was revalidated with the schema-hardened
+materializer (no re-download, no candle regeneration): 24/24 archives verified,
+`cumulative_research_hours=24`, window `2026-12-05_06`–`2026-12-06_05`
+(contiguous span 24), `within_hour_limit=true`,
+`research_window_contiguous=true`, `within_cap=true`, one completed phase, zero
+incomplete/failed phases, zero failed archives, 174/174 revised artifacts,
+29/29 frozen baseline artifacts, and frozen `data/metadata/manifest.json`
+byte-identical. The evidence bundle at `evidence/stage1_v1_2_24h/` is refreshed
+with the migrated manifest/metadata, accounting report, 82-test verification,
+and reviewed/correction commit metadata.
+
+**Revised 24-hour Go/No-Go decision after final schema hardening:** PASS for the
+complete contiguous-window/recovery, manifest-validation, and schema-window
+contract and existing 24-hour revalidation (24/24 archives, 174/174 artifacts,
+29/29 baseline artifacts, contiguous 24/240 hours, deterministic repeat
+verified). Recommendation: **Go** for 48-hour expansion after this corrected
+evidence is reviewed and approved; no 48-hour archives have been materialized
+and 48-hour expansion remains blocked until that approval.
 
 ### 10-day sample-size feasibility gate
 
@@ -620,6 +673,7 @@ Stage 1 acceptance evidence:
 - [x] Revised phase-continuous 24-hour revalidation (`stage1_v1_2`: 24/24 archives and 174/174 revised artifacts verified; 14,857-pool phase universe; all candle validations passed; cumulative research cap 24/240; comparison vs `stage1_v1_1` explained; determinism repeat matched).
 - [x] Independent-review materializer corrections: contiguous research-window enforcement, interrupted-phase recovery/accounting, fail-closed manifest integrity, regression tests; revalidated existing 24 hours (`within_hour_limit=true`, `research_window_contiguous=true`, `within_cap=true`, completed phase, zero failed archives); compact evidence bundle at `evidence/stage1_v1_2_24h/`.
 - [x] Follow-up manifest hardening: requested-window archive validation, traversal-safe logical `data/raw/shrine/{hour}.jsonl.zst` paths preserving HDD symlink support, metadata request-window/end-hour consistency, manifest-vs-metadata window cross-checks; 4 additional regression tests; 77 tests pass; existing 24-hour accounting revalidated.
+- [x] Final schema hardening: explicit manifest/metadata schema versions, mandatory `requested_start_hour`/`requested_hour_count` on manifests, mandatory independent metadata request window, fail-closed legacy rejection; 5 additional regression tests; 82 tests pass; existing 24-hour accounting and evidence bundle revalidated without re-download or candle regeneration.
 - [ ] Progressive 48-hour and 72-hour validation (blocked until corrected 24-hour evidence review approval).
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
