@@ -44,13 +44,24 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   candles, coverage/missing-interval reporting, quarantine reports, and a
   deterministic summary. The frozen baseline comparison is documented in
   `docs/STAGE1_PLAN.md`.
+- **Revised phase-continuous candle/coverage contract (`stage1_v1_2`)** is
+  implemented while the pre-review `stage1_v1_1` candles/reports and
+  normalized/audit artifacts remain preserved. Revisions add phase-level
+  continuous candles over the complete phase pool universe, first-observed-hour
+  coverage through phase end, creation boundaries, cross-hour canonical/swap
+  deduplication, carry/EMA persistence across hour boundaries, generalized
+  unlocalized-quarantine coverage (`unlocalized_quarantine_event`, never
+  `localTimestamp`), ghost-WSOL-pool prevention, a deterministic phase report,
+  and cumulative research-hour validation recorded in separate phase manifests.
 - **Historical scope is capped at 10 consecutive days (240 hours)** and is
   materialized progressively in 24-hour increments: Stage 1.1 corrections ->
-  **Phase 1 24-hour formal validation PASSED** on `2026-12-05_06`–`2026-12-06_05`
-  (24/24 archives verified, 173/173 phase artifacts verified, deterministic
-  repeat hash match, all candle validation checks passed) -> 48-hour validation
-  -> 72-hour validation -> daily 24-hour expansion -> maximum 240 hours -> final
-  Stage 1 audit. All 556 remaining reachable Shrine hours are not downloaded.
+  pre-review Phase 1 24-hour validation (retained) -> revised `stage1_v1_2`
+  24-hour revalidation (14,857-pool phase universe, 13,315,772 1m rows, all
+  interval validations passed, 174/174 revised artifacts verified, cumulative
+  research-hour cap 24/240 within cap; deterministic repeat and Go/No-Go in
+  `docs/STAGE1_PLAN.md`) -> 48-hour validation -> 72-hour validation -> daily
+  24-hour expansion -> maximum 240 hours -> final Stage 1 audit. All 556
+  remaining reachable Shrine hours are not downloaded.
   Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
   `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable
@@ -63,8 +74,8 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   result is classified as `insufficient evidence`. A 10-day Test period
   (~2 days) also carries an explicit market-regime coverage limitation.
 - Stage 2 onward is not implemented and remains blocked until Stage 1 reports,
-  progressive 24/48/72-hour validation, the 240-hour maximum, and the final
-  Stage 1 audit are reviewed/approved.
+  the revised 24-hour review approval, progressive 48/72-hour validation, the
+  240-hour maximum, and the final Stage 1 audit are reviewed/approved.
 - Cost fields that require Stage 1/4 calibration remain `null`; all strategy
   configs remain draft and disabled.
 
@@ -100,14 +111,24 @@ uv run python scripts/materialize_stage1.py --start-hour 2026-12-05_00 --hours 2
 - `data/normalized/stage1_v1_1/<hour>.jsonl.zst` — corrected row-level
   normalized Shrine events with raw references, individual swaps, reserves,
   prices, dispositions, quarantine reasons, and normalization/trade views.
-- `data/candles/stage1_v1_1/<hour>.{1m,5m,15m}.jsonl.zst` — validated UTC
-  candles with `valid` / `no_trade` / `missing` status, carry/EMA semantics,
-  canonical swap ordering, and missing propagation; 5m/15m derived only from
-  1m.
-- `data/reports/stage1_v1_1/<hour>.{normalize,migrations,reconciliation,candles}.json`
-  and consolidated `manifest_verification.json`, `coverage.json`,
-  `quarantine.json`, `duplicates_reorg.json`, `stage1_summary.json`, and the
-  baseline comparison evidence.
+- `data/candles/stage1_v1_1/<hour>.{1m,5m,15m}.jsonl.zst` — preserved
+  pre-review validated candles.
+- `data/candles/stage1_v1_2/<hour>.{1m,5m,15m}.jsonl.zst` — revised
+  phase-continuous UTC candles with `valid` / `no_trade` / `missing` status,
+  creation/first-observed coverage, carry/EMA persistence across hours,
+  missing propagation, and 5m/15m derived only from 1m.
+- `data/reports/stage1_v1_1/<hour>.{normalize,migrations,reconciliation}.json`
+  plus preserved pre-review candles, consolidated `quarantine.json`,
+  `duplicates_reorg.json`, baseline comparison evidence, and sample
+  `stage1_summary.json`.
+- `data/reports/stage1_v1_2/<hour>.candles.json`, `coverage.json`,
+  `manifest_verification.json`, `stage1_summary.json`, phase report
+  `phase_candles_<start>_<end>_<count>h.json`, and phase-candle comparison
+  evidence.
+- `data/metadata/phase_manifests/` and `data/metadata/materialization/` —
+  separate phase provenance with cumulative unique research-hour validation
+  (240-hour cap) and separate diagnostic-scope tracking; frozen
+  `data/metadata/manifest.json` remains byte-identical.
 
 ## Layout
 
@@ -134,7 +155,7 @@ experiments/             Local experiment records
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections implemented; Phase 1 24-hour validation passed; 48/72-hour -> 240-hour phases pending |
+| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections and revised phase-continuous candles implemented; revised 24-hour validation passed pending review; 48/72-hour -> 240-hour phases blocked |
 | 2 | Token survival analysis | Not started (blocked by Stage 1 approval and 10-day feasibility gate) |
 | 3 | Strategy implementations and Random Entry baseline | Blocked by Stage 1 |
 | 4 | Reserve-based execution simulation and latency testing | Not started |

@@ -13,15 +13,20 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import shutil
 import sys
+import tempfile
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from memecoin_research.data.candles import (
+    CANDLE_SCHEMA_VERSION,
     derive_candles,
-    generate_1m_candles,
+    generate_phase_candles,
+    hour_label_for_start,
     summarize_candles,
     write_candles,
 )
@@ -46,14 +51,21 @@ from memecoin_research.data.validate import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-PIPELINE = "stage1_v1_1"
-PIPELINE_VERSION = "stage1_v1_1"
+NORMALIZATION_PIPELINE = "stage1_v1_1"
+PIPELINE = os.environ.get("STAGE1_PIPELINE_VERSION", "stage1_v1_2")
+PIPELINE_VERSION = PIPELINE
 WSOL = "So11111111111111111111111111111111111111112"
 ALLOWED_CANDLE_STATUSES = frozenset({"valid", "no_trade", "missing"})
 BASELINE_REPORTS_REL = "data/reports"
+# Normalization/migration/reconciliation/audit artifacts keep the Stage 1.1
+# normalization contract version (unchanged, preserved separately).
 CORRECTED_REPORTS_REL = "data/reports/stage1_v1_1"
 CORRECTED_NORMALIZED_REL = "data/normalized/stage1_v1_1"
-CORRECTED_CANDLES_REL = "data/candles/stage1_v1_1"
+# Revised continuity/candle/coverage/summary artifacts are versioned separately
+# so prior corrected artifacts are never overwritten.
+REVISED_REPORTS_REL = f"data/reports/{PIPELINE_VERSION}"
+CORRECTED_CANDLES_REL = f"data/candles/{PIPELINE_VERSION}"
+VERSION_SUFFIX = PIPELINE_VERSION.removeprefix("stage1_")
 
 
 def _raw_shrine(root: Path, hour: str) -> Path:
@@ -69,11 +81,21 @@ def _normalized_path(root: Path, hour: str) -> Path:
 
 
 def _report_path(root: Path, hour: str, kind: str) -> Path:
-    return root / CORRECTED_REPORTS_REL / f"{hour}.{kind}.json"
+    base = (
+        CORRECTED_REPORTS_REL
+        if kind in ("normalize", "migrations", "reconciliation")
+        else REVISED_REPORTS_REL
+    )
+    return root / base / f"{hour}.{kind}.json"
 
 
 def _aggregate_report_path(root: Path, name: str) -> Path:
-    return root / CORRECTED_REPORTS_REL / name
+    base = (
+        CORRECTED_REPORTS_REL
+        if name in ("quarantine.json", "duplicates_reorg.json")
+        else REVISED_REPORTS_REL
+    )
+    return root / base / name
 
 
 def _candle_path(root: Path, hour: str, interval: str) -> Path:
@@ -160,7 +182,7 @@ def _write_manifest_verification(root: Path) -> tuple[dict[str, Any], bool]:
             )
         archives.append(record)
     report = {
-        "schema_version": "stage1_manifest_verification_v1_1",
+        "schema_version": f"stage1_manifest_verification_{VERSION_SUFFIX}",
         "pipeline": PIPELINE,
         "manifest": _file_identity(root, manifest_path),
         "all_verified": all_verified,
@@ -214,10 +236,16 @@ def cmd_verify(root: Path) -> int:
         failed = [item for item in report["archives"] if item["status"] != "verified"]
         print(f"manifest verification failed: {failed}", file=sys.stderr)
         return 1
-    for label, reports_dir in (
+    verification_targets = [
         ("baseline", root / BASELINE_REPORTS_REL),
         ("corrected", root / CORRECTED_REPORTS_REL),
-    ):
+    ]
+    revised_reports = root / REVISED_REPORTS_REL
+    if revised_reports != root / CORRECTED_REPORTS_REL and (
+        revised_reports / "stage1_summary.json"
+    ).exists():
+        verification_targets.append(("revised", revised_reports))
+    for label, reports_dir in verification_targets:
         artifacts = _verify_summary_artifacts(root, reports_dir=reports_dir)
         if artifacts:
             failed_artifacts = [
@@ -242,7 +270,7 @@ def run_normalize_hour(root: Path, hour: str) -> dict[str, Any]:
     if not raw_path.exists():
         raise FileNotFoundError(f"missing Shrine raw archive: {raw_path}")
     report = normalize_shrine_hour(raw_path, hour, output_path=normalized_path)
-    report["pipeline"] = PIPELINE
+    report["pipeline"] = NORMALIZATION_PIPELINE
     save_json_atomic(_report_path(root, hour, "normalize"), report)
     print(
         f"normalize {hour} lines={report['raw_archive']['lines']} "
@@ -264,7 +292,7 @@ def run_migrations_hour(root: Path, hour: str) -> dict[str, Any]:
     candidates = collect_candidates(normalized_path)
     report = analyze_migration_decisions(candidates)
     report["hour"] = hour
-    report["pipeline"] = PIPELINE
+    report["pipeline"] = NORMALIZATION_PIPELINE
     save_json_atomic(_report_path(root, hour, "migrations"), report)
     print(
         f"migrations {hour} migrations={candidates['counts']['canonical_unique_migrations']} "
@@ -306,7 +334,7 @@ def run_reconcile_hour(
         hour,
         shrine_migration_decisions=migration_report,
     )
-    report["pipeline"] = PIPELINE
+    report["pipeline"] = NORMALIZATION_PIPELINE
     save_json_atomic(_report_path(root, hour, "reconciliation"), report)
     print(
         f"reconcile {hour} "
@@ -338,6 +366,7 @@ def _validate_candles(
     missing_buckets: set[int] = set()
     missing_rows = 0
     no_trade_rows = 0
+    missing_reason_counts: Counter[str] = Counter()
     ordered = sorted(
         candles,
         key=lambda candle: (
@@ -442,6 +471,11 @@ def _validate_candles(
             missing_rows += 1
             missing_buckets.add(bucket)
             previous_close[pool] = None
+            missing_reason = candle.get("missing_reason")
+            if missing_reason:
+                missing_reason_counts[str(missing_reason)] += 1
+            for reason in candle.get("missing_reasons") or []:
+                missing_reason_counts[f"reason:{reason}"] += 1
             for field in (
                 "open",
                 "high",
@@ -465,6 +499,7 @@ def _validate_candles(
         "missing_resets_carry_and_ema_window": True,
         "missing_row_count": missing_rows,
         "no_trade_row_count": no_trade_rows,
+        "missing_reason_counts": dict(sorted(missing_reason_counts.items())),
         "missing_bucket_start_epochs": sorted(missing_buckets),
         "missing_bucket_start_utc": [
             datetime.fromtimestamp(bucket, tz=UTC)
@@ -475,19 +510,20 @@ def _validate_candles(
     }
 
 
-def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
-    normalized_path = _normalized_path(root, hour)
-    if not normalized_path.exists():
-        raise FileNotFoundError(f"missing normalized Shrine artifact: {normalized_path}")
-    spec = parse_hour_label(hour)
-    window_start = spec.start_epoch
-    window_end = spec.start_epoch + 3600
-    candles_1m = generate_1m_candles(
-        [normalized_path],
-        window_start_epoch=window_start,
-        window_end_epoch=window_end,
-        covered_hour_starts=[spec.start_epoch],
-    )
+def _write_candle_hour_report(
+    root: Path,
+    hour_start: int,
+    candles_1m: list[dict[str, Any]],
+    data_quality: dict[str, Any],
+    *,
+    covered_hour_starts: list[int],
+    phase_start: int,
+    phase_end: int,
+    normalized_path: Path | None,
+) -> dict[str, Any]:
+    hour = hour_label_for_start(hour_start)
+    window_start = hour_start
+    window_end = hour_start + 3600
     candles_5m = derive_candles(candles_1m, factor=5)
     candles_15m = derive_candles(candles_1m, factor=15)
     interval_rows = {
@@ -511,14 +547,28 @@ def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
             "validation": validation,
             "derived_from": "1m" if interval != "1m" else None,
         }
+    input_normalized = (
+        _file_identity(root, normalized_path)
+        if normalized_path is not None and normalized_path.exists()
+        else None
+    )
     report = {
-        "schema_version": "stage1_candles_v1_1",
+        "schema_version": CANDLE_SCHEMA_VERSION,
         "pipeline": PIPELINE,
         "hour": hour,
         "hour_start_epoch": window_start,
         "hour_end_epoch": window_end,
-        "covered_hour_starts": [spec.start_epoch],
-        "input_normalized": _file_identity(root, normalized_path),
+        "covered_hour_starts": covered_hour_starts,
+        "hour_covered": hour_start in set(covered_hour_starts),
+        "phase": {
+            "window_start_epoch": phase_start,
+            "window_end_epoch": phase_end,
+            "continuous_carry_across_hours": True,
+            "hour_partitioned_output": True,
+            "covered_hour_count": len(set(covered_hour_starts)),
+            "pool_universe_scope": "phase",
+        },
+        "input_normalized": input_normalized,
         "policy": {
             "base_interval": "1m",
             "derived_intervals": ["5m", "15m"],
@@ -532,7 +582,22 @@ def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
                 "null OHLC/volume, invalidates carry/EMA window, propagates to 5m/15m"
             ),
             "derived_only_from_validated_1m": True,
+            "phase_continuous_carry": True,
+            "phase_pool_universe": (
+                "valid migration/createPool records plus observed PumpSwap pools"
+            ),
+            "creation_boundary_policy": (
+                "no candles before creation timestamp/eligible minute"
+            ),
+            "first_observed_policy": (
+                "no synthetic coverage before a pool is first observed in the phase"
+            ),
+            "unlocalized_quarantine_policy": (
+                "mark affected pool archive hour missing as "
+                "unlocalized_quarantine_event; never use localTimestamp"
+            ),
         },
+        "data_quality": data_quality,
         "intervals": intervals_report,
     }
     save_json_atomic(_report_path(root, hour, "candles"), report)
@@ -544,9 +609,287 @@ def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
     return report
 
 
-def cmd_candles(root: Path, hours: list[str]) -> int:
-    for hour in hours:
-        run_candles_hour(root, hour)
+def _contiguous_hour_groups(hours: list[str]) -> list[list[str]]:
+    ordered = sorted(
+        {parse_hour_label(hour).label for hour in hours},
+        key=lambda item: parse_hour_label(item).start_epoch,
+    )
+    groups: list[list[str]] = []
+    current: list[str] = []
+    previous_start: int | None = None
+    for hour in ordered:
+        start = parse_hour_label(hour).start_epoch
+        if previous_start is not None and start != previous_start + 3600:
+            groups.append(current)
+            current = []
+        current.append(hour)
+        previous_start = start
+    if current:
+        groups.append(current)
+    return groups
+
+
+def _default_candle_jobs() -> int:
+    configured = os.environ.get("STAGE1_CANDLE_JOBS")
+    if configured:
+        try:
+            return max(1, int(configured))
+        except ValueError:
+            pass
+    return max(1, min(4, os.cpu_count() or 1))
+
+
+def _phase_candle_report_path(
+    root: Path, specs: list[Any]
+) -> Path:
+    start = specs[0].label
+    end = specs[-1].label
+    count = len(specs)
+    return (
+        root
+        / REVISED_REPORTS_REL
+        / f"phase_candles_{start}_{end}_{count}h.json"
+    )
+
+
+def _write_phase_candle_report(
+    root: Path,
+    specs: list[Any],
+    *,
+    phase: dict[str, Any],
+    diagnostics: dict[str, Any],
+    hour_reports: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Persist a deterministic phase-level manifest for continuous candles."""
+    interval_totals: dict[str, Any] = {}
+    hours: dict[str, Any] = {}
+    intervals = ("1m", "5m", "15m")
+    for spec in specs:
+        report = hour_reports.get(spec.label)
+        if report is None:
+            raise RuntimeError(
+                f"missing phase hour candle report for {spec.label}"
+            )
+        report_path = _report_path(root, spec.label, "candles")
+        report_digest = digest_archive(report_path)
+        hour_intervals: dict[str, Any] = {}
+        for interval in intervals:
+            data = report["intervals"][interval]
+            path = Path(data["path"])
+            hour_intervals[interval] = {
+                "path": _relative(root, path),
+                "size_bytes": data["size_bytes"],
+                "sha256": data["sha256"],
+                "summary": data["summary"],
+                "validation": data["validation"],
+            }
+            totals = interval_totals.setdefault(
+                interval,
+                {
+                    "rows": 0,
+                    "by_status": Counter(),
+                    "missing_row_count": 0,
+                    "missing_reason_counts": Counter(),
+                    "all_validations_passed": True,
+                },
+            )
+            summary = data["summary"]
+            totals["rows"] += int(summary.get("rows", 0))
+            totals["by_status"].update(summary.get("by_status", {}))
+            validation = data["validation"]
+            totals["missing_row_count"] += int(
+                validation.get("missing_row_count", 0)
+            )
+            totals["missing_reason_counts"].update(
+                validation.get("missing_reason_counts", {})
+            )
+            for value in validation.values():
+                if isinstance(value, bool) and not value:
+                    totals["all_validations_passed"] = False
+        hours[spec.label] = {
+            "hour_start_epoch": spec.start_epoch,
+            "hour_end_epoch": spec.start_epoch + 3600,
+            "report_path": _relative(root, report_path),
+            "report_size_bytes": report_digest.size_bytes,
+            "report_sha256": report_digest.sha256,
+            "intervals": hour_intervals,
+        }
+    aggregate = {
+        interval: {
+            "rows": data["rows"],
+            "by_status": dict(sorted(data["by_status"].items())),
+            "missing_row_count": data["missing_row_count"],
+            "missing_reason_counts": dict(
+                sorted(data["missing_reason_counts"].items())
+            ),
+            "all_validations_passed": data["all_validations_passed"],
+        }
+        for interval, data in interval_totals.items()
+    }
+    report = {
+        "schema_version": f"stage1_candles_phase_{VERSION_SUFFIX}",
+        "pipeline": PIPELINE,
+        "phase": phase,
+        "policy": {
+            "market_event_clock": "chain_timestamp",
+            "base_interval": "1m",
+            "derived_intervals": ["5m", "15m"],
+            "phase_continuous_carry": True,
+            "phase_pool_universe": (
+                "valid migration/createPool records plus observed PumpSwap pools"
+            ),
+            "first_observed_policy": (
+                "first_observed_hour through phase end for observed pools"
+            ),
+            "unlocalized_quarantine_policy": (
+                "explicit unlocalized_quarantine_event coverage; never localTimestamp"
+            ),
+            "cross_hour_canonical_dedup": True,
+            "duplicate_swap_identity_fails_closed": True,
+        },
+        "validation": {
+            "hour_count": len(specs),
+            "all_hour_reports_present": all(
+                spec.label in hour_reports for spec in specs
+            ),
+            "all_interval_validations_passed": all(
+                data["all_validations_passed"]
+                for data in aggregate.values()
+            ),
+            "continuous_carry_across_hours": True,
+            "hour_partitioned_output": True,
+        },
+        "diagnostics": diagnostics,
+        "aggregate": aggregate,
+        "hours": hours,
+    }
+    path = _phase_candle_report_path(root, specs)
+    save_json_atomic(path, report)
+    return report
+
+
+def run_candles_phase(
+    root: Path,
+    hours: list[str],
+    *,
+    max_workers: int | None = None,
+    staging_dir: Path | None = None,
+) -> dict[str, Any]:
+    specs = sorted(
+        {parse_hour_label(hour).label: parse_hour_label(hour) for hour in hours}.values(),
+        key=lambda spec: spec.start_epoch,
+    )
+    if not specs:
+        raise ValueError("at least one normalized hour is required for candle generation")
+    normalized_paths: list[Path] = []
+    path_by_hour: dict[int, Path] = {}
+    for spec in specs:
+        normalized_path = _normalized_path(root, spec.label)
+        if not normalized_path.exists():
+            raise FileNotFoundError(
+                f"missing normalized Shrine artifact: {normalized_path}"
+            )
+        normalized_paths.append(normalized_path)
+        path_by_hour[spec.start_epoch] = normalized_path
+    covered_hour_starts = [spec.start_epoch for spec in specs]
+    phase_start = specs[0].start_epoch
+    phase_end = specs[-1].start_epoch + 3600
+    workers = _default_candle_jobs() if max_workers is None else max(1, max_workers)
+
+    owns_staging_dir = staging_dir is None
+    staging_path: Path
+    if owns_staging_dir:
+        staging_root = root / ".stage1_tmp"
+        staging_root.mkdir(parents=True, exist_ok=True)
+        staging_path = Path(tempfile.mkdtemp(prefix="candles-", dir=staging_root))
+    else:
+        staging_path = Path(staging_dir)
+        staging_path.mkdir(parents=True, exist_ok=True)
+
+    hour_reports: dict[str, dict[str, Any]] = {}
+
+    def on_hour(
+        hour_start: int,
+        hour_candles: list[dict[str, Any]],
+        hour_data_quality: dict[str, Any],
+    ) -> None:
+        report = _write_candle_hour_report(
+            root,
+            hour_start,
+            hour_candles,
+            hour_data_quality,
+            covered_hour_starts=covered_hour_starts,
+            phase_start=phase_start,
+            phase_end=phase_end,
+            normalized_path=path_by_hour.get(hour_start),
+        )
+        hour_reports[report["hour"]] = report
+
+    try:
+        diagnostics = generate_phase_candles(
+            normalized_paths,
+            window_start_epoch=phase_start,
+            window_end_epoch=phase_end,
+            covered_hour_starts=covered_hour_starts,
+            staging_dir=staging_path,
+            max_workers=workers,
+            on_hour=on_hour,
+        )
+    finally:
+        if owns_staging_dir:
+            shutil.rmtree(staging_path, ignore_errors=True)
+            try:
+                (root / ".stage1_tmp").rmdir()
+            except OSError:
+                pass
+    phase = {
+        "window_start_epoch": phase_start,
+        "window_end_epoch": phase_end,
+        "hour_start": specs[0].label,
+        "hour_end": specs[-1].label,
+        "hour_count": len(specs),
+        "covered_hour_starts": covered_hour_starts,
+        "continuous_carry_across_hours": True,
+        "max_workers": workers,
+    }
+    phase_report = _write_phase_candle_report(
+        root,
+        specs,
+        phase=phase,
+        diagnostics=diagnostics,
+        hour_reports=hour_reports,
+    )
+    phase_report_path = _phase_candle_report_path(root, specs)
+    return {
+        "pipeline": PIPELINE,
+        "phase": phase,
+        "phase_report_path": str(phase_report_path),
+        "phase_report": phase_report,
+        "reports": hour_reports,
+        "diagnostics": diagnostics,
+    }
+
+
+def run_candles_hour(root: Path, hour: str) -> dict[str, Any]:
+    label = parse_hour_label(hour).label
+    result = run_candles_phase(root, [label], max_workers=1)
+    return result["reports"][label]
+
+
+def cmd_candles(
+    root: Path,
+    hours: list[str],
+    *,
+    max_workers: int | None = None,
+) -> int:
+    ordered = sorted(
+        {parse_hour_label(hour).label for hour in hours},
+        key=lambda item: parse_hour_label(item).start_epoch,
+    )
+    if not ordered:
+        return 0
+    for group in _contiguous_hour_groups(ordered):
+        run_candles_phase(root, group, max_workers=max_workers)
     return 0
 
 
@@ -603,7 +946,7 @@ def build_quarantine_report(root: Path, hours: list[str]) -> dict[str, Any]:
         }
     report = {
         "schema_version": "stage1_quarantine_report_v1_1",
-        "pipeline": PIPELINE,
+        "pipeline": NORMALIZATION_PIPELINE,
         "policy": {
             "preserve_quarantined_rows": True,
             "row_level_audit_location": (
@@ -713,7 +1056,7 @@ def build_duplicates_reorg_report(root: Path, hours: list[str]) -> dict[str, Any
         hour_reports[hour] = hour_data
     report = {
         "schema_version": "stage1_duplicates_reorg_report_v1_1",
-        "pipeline": PIPELINE,
+        "pipeline": NORMALIZATION_PIPELINE,
         "policy": {
             "canonical_identity": (
                 "blake2b-128 digest of sorted event payload excluding only "
@@ -768,14 +1111,22 @@ def build_coverage_report(
         candle_missing_intervals[hour] = {
             interval: {
                 "missing_row_count": data["validation"]["missing_row_count"],
+                "missing_reason_counts": data["validation"].get(
+                    "missing_reason_counts", {}
+                ),
                 "missing_bucket_start_utc": data["validation"][
                     "missing_bucket_start_utc"
                 ],
             }
             for interval, data in candle_report["intervals"].items()
         }
+        candle_missing_intervals[hour]["unlocalized_quarantine_event_count"] = (
+            candle_report.get("data_quality", {}).get(
+                "unlocalized_quarantine_event_count", 0
+            )
+        )
     report = {
-        "schema_version": "stage1_coverage_report_v1_1",
+        "schema_version": f"stage1_coverage_report_{VERSION_SUFFIX}",
         "pipeline": PIPELINE,
         "evidence": {
             "index": _file_identity(root, index_path),
@@ -988,6 +1339,13 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
         if not path.exists():
             raise FileNotFoundError(f"required Stage 1 report missing: {path}")
         required_artifacts.append(path)
+    revised_reports_dir = root / REVISED_REPORTS_REL
+    phase_candle_reports = (
+        sorted(revised_reports_dir.glob("phase_candles_*.json"))
+        if revised_reports_dir.exists()
+        else []
+    )
+    required_artifacts.extend(phase_candle_reports)
     coverage_report = _load_json(coverage_path)
     materialization = coverage_report["materialization"]
     reconciliation_hours = [
@@ -1015,7 +1373,7 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
         materialization["reachable_hours_not_materialized_count"] == 0
     )
     report = {
-        "schema_version": "stage1_summary_v1_1",
+        "schema_version": f"stage1_summary_{VERSION_SUFFIX}",
         "pipeline": PIPELINE,
         "stage": "stage1_data_foundation",
         "status": (
@@ -1075,6 +1433,7 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
             ),
             "full_reachable_history_materialized": full_history_materialized,
             "corrected_contract_v1_1": True,
+            "revised_phase_candles_v1_2": True,
             "baseline_v1_preserved_separately": True,
             "initial_history_cap_consecutive_hours": 240,
         },
@@ -1109,6 +1468,9 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
                 "instead of forcing exact equality."
             ),
         ],
+        "phase_candle_reports": [
+            _relative(root, path) for path in phase_candle_reports
+        ],
         "artifacts": artifacts,
     }
     save_json_atomic(_aggregate_report_path(root, "stage1_summary.json"), report)
@@ -1119,7 +1481,9 @@ def cmd_summary(root: Path, hours: list[str]) -> int:
     return 0
 
 
-def cmd_all(root: Path, hours: list[str]) -> int:
+def cmd_all(
+    root: Path, hours: list[str], *, candle_jobs: int | None = None
+) -> int:
     manifest_report, all_verified = _write_manifest_verification(root)
     if not all_verified:
         failed = [
@@ -1130,7 +1494,7 @@ def cmd_all(root: Path, hours: list[str]) -> int:
     cmd_normalize(root, hours)
     cmd_migrations(root, hours)
     cmd_reconcile(root, hours)
-    cmd_candles(root, hours)
+    cmd_candles(root, hours, max_workers=candle_jobs)
     cmd_audit(root, hours)
     cmd_coverage(root, hours)
     return cmd_summary(root, hours)
@@ -1165,6 +1529,13 @@ def build_parser() -> argparse.ArgumentParser:
             help="UTC archive hour label(s), e.g. 2026-12-05_12",
         )
         subparser.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
+        if name in ("candles", "all"):
+            subparser.add_argument(
+                "--candle-jobs",
+                type=int,
+                default=None,
+                help="bounded worker count for phase-level candle staging",
+            )
     return parser
 
 
@@ -1177,7 +1548,7 @@ def main(argv: list[str] | None = None) -> int:
         hours = resolve_hours(args.hours, discover_raw_shrine_hours(root))
         if not hours:
             raise SystemExit("no Shrine raw archive hours discovered under data/raw/shrine")
-        return cmd_all(root, hours)
+        return cmd_all(root, hours, candle_jobs=args.candle_jobs)
     if args.command == "normalize":
         hours = resolve_hours(args.hours, discover_raw_shrine_hours(root))
         return cmd_normalize(root, hours)
@@ -1189,7 +1560,7 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_reconcile(root, hours)
     if args.command == "candles":
         hours = resolve_hours(args.hours, discover_normalized_hours(root))
-        return cmd_candles(root, hours)
+        return cmd_candles(root, hours, max_workers=args.candle_jobs)
     if args.command == "audit":
         hours = resolve_hours(args.hours, discover_normalized_hours(root))
         return cmd_audit(root, hours)

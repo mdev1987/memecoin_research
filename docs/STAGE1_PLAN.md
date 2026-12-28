@@ -1,12 +1,14 @@
 # Stage 1 — Data Foundation Plan
 
-Document version: **1.1 (Stage 1.1 contract corrections and 10-day plan)**
-Revision date: **2026-12-27**
-Status: **Stage 1.1 corrected contract implemented and sample-verified; corrected
-reports regenerated under versioned `stage1_v1_1` paths; Phase 1 24-hour formal
-validation passed on 24 consecutive hours (`2026-12-05_06`–`2026-12-06_05`);
-48-hour then 72-hour validation and daily expansion to the 240-hour maximum
-remain next.**
+Document version: **1.2 (Stage 1.1 contract corrections, revised
+phase-continuous candles, and 10-day plan)**
+Revision date: **2026-12-28**
+Status: **Stage 1.1 corrected contract implemented and sample-verified; revised
+phase-continuous candle/coverage contract implemented under versioned
+`stage1_v1_2` paths while `stage1_v1_1` outputs remain preserved; revised
+24-hour validation results and Go/No-Go recorded below. Progressive 48-hour
+then 72-hour validation and daily expansion to the 240-hour maximum remain
+blocked pending approval of the revised 24-hour evidence.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -15,9 +17,12 @@ is archived unchanged at `docs/archive/PROJECT_PLAN_v1_approved.md`.
 
 The frozen Stage 1 `stage1_v1` baseline (commit `b3d97b9`, 29 artifacts) remains
 preserved at `data/baseline/stage1_v1/` and at the original `data/reports/`,
-`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1 outputs are
-written to `data/reports/stage1_v1_1/`,
-`data/normalized/stage1_v1_1/`, and `data/candles/stage1_v1_1/`.
+`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1
+normalization/migration/reconciliation/quarantine outputs are written to
+`data/reports/stage1_v1_1/` and `data/normalized/stage1_v1_1/`; pre-review
+candles remain preserved at `data/candles/stage1_v1_1/`. Revised
+phase-continuous candles, coverage, and summary outputs are versioned
+separately at `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
 
 ## 1. Deliverables
 
@@ -28,15 +33,16 @@ written to `data/reports/stage1_v1_1/`,
 | Normalization pipeline | `src/memecoin_research/data/normalize.py` | Implemented; per-breakdown swaps, actual/virtual reserve records, raw fees/amounts, pool/trader prices, corrected reorg/conflict quarantine |
 | Archive validation + manifest | `src/memecoin_research/data/validate.py`, `data/metadata/manifest.json` | Implemented; existing raw archives verify |
 | Migration/createPool/BUY analysis | `src/memecoin_research/data/migrations.py` | Implemented; canonical/non-quarantined/valid-identity/reserve candidates; ambiguous joins fail closed; no inferred opening reserves |
-| Validated 1m/5m/15m candle generator | `src/memecoin_research/data/candles.py` | Implemented; canonical swap ordering, `valid`/`no_trade`/`missing`, carry/EMA semantics, quarantine->missing propagation to 5m/15m |
-| Coverage and missing-data report | `src/memecoin_research/data/coverage.py`, `data/reports/stage1_v1_1/coverage.json` | Implemented; saved availability evidence + progressive materialization gaps |
-| Duplicate/reorg report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/duplicates_reorg.json` | Generated for corrected sample hours |
-| Quarantine report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/quarantine.json` | Generated for corrected sample hours |
+| Validated 1m/5m/15m candle generator | `src/memecoin_research/data/candles.py` | Implemented; phase-level continuous pool universe, creation/first-observed boundaries, cross-hour canonical/swap dedup, carry/EMA across hours, generalized unlocalized quarantine coverage, quarantine->missing propagation to 5m/15m |
+| Coverage and missing-data report | `src/memecoin_research/data/coverage.py`, `data/reports/stage1_v1_2/coverage.json` | Implemented; saved availability evidence + progressive materialization gaps; pre-review copy remains at `stage1_v1_1` |
+| Duplicate/reorg report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/duplicates_reorg.json` | Generated for corrected sample hours (normalization inputs unchanged) |
+| Quarantine report | `scripts/run_stage1.py`, `data/reports/stage1_v1_1/quarantine.json` | Generated for corrected sample hours (normalization inputs unchanged) |
 | Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/stage1_v1_1/<hour>.reconciliation.json` | Generated for corrected sample hours without merging providers |
 | Baseline comparison evidence | `scripts/compare_stage1_baseline.py`, `data/reports/stage1_v1_1/comparison_vs_stage1_v1.json` | Generated; verifies all 29 frozen baseline hashes and explains normalized/candle/migration differences |
 | Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all with versioned outputs |
-| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases up to the 240-hour cap |
-| Automated tests | `tests/`, `tests/data/test_stage1_contract.py` | Corrected contract regression suite plus updated existing tests |
+| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases up to the 240-hour unique research-hour cap; cumulative validation recorded per phase manifest; diagnostic scopes tracked separately and excluded from research count |
+| Phase candle comparison | `scripts/compare_phase_candle_versions.py` | Compares pre-review `stage1_v1_1` and revised `stage1_v1_2` phase candle reports deterministically |
+| Automated tests | `tests/`, `tests/data/test_stage1_contract.py`, `tests/data/test_phase_candles_and_materialization.py` | Corrected contract, phase continuity, unlocalized quarantine, ghost-pool prevention, cumulative cap, and version comparison regression suite |
 
 ## 2. Commands
 
@@ -57,6 +63,18 @@ uv run python scripts/materialize_stage1.py --start-hour 2026-12-05_00 --hours 2
 
 # compare corrected reports with frozen stage1_v1 baseline
 uv run python scripts/compare_stage1_baseline.py --hours 2026-12-05_12 2026-12-20_12
+
+# reprocess an existing materialized phase into revised stage1_v1_2 candles/reports
+uv run python scripts/run_stage1.py candles --root experiments/stage1_phase_24h --candle-jobs 6
+uv run python scripts/run_stage1.py coverage --root experiments/stage1_phase_24h
+uv run python scripts/run_stage1.py summary --root experiments/stage1_phase_24h
+uv run python scripts/run_stage1.py verify --root experiments/stage1_phase_24h
+
+# compare preserved stage1_v1_1 and revised stage1_v1_2 phase candle reports
+uv run python scripts/compare_phase_candle_versions.py \
+  --root experiments/stage1_phase_24h \
+  --old-version stage1_v1_1 --new-version stage1_v1_2 \
+  --output experiments/stage1_phase_24h/data/reports/stage1_v1_2/comparison_vs_stage1_v1_1.json
 ```
 
 ## 3. Sample verification evidence
@@ -205,8 +223,10 @@ and materialization metadata is
 `data/metadata/materialization/phase_2026-12-05_06_24h.json`; the frozen source
 manifest and all 29 baseline artifacts remain unchanged.
 
-Phase 1 validation evidence (`experiments/stage1_phase_24h/`, key reports copied
-to `data/reports/stage1_v1_1/phase_24h/`):
+### Pre-review Phase 1 validation (`stage1_v1_1`; preserved)
+
+Pre-review validation evidence (`experiments/stage1_phase_24h/`, key reports
+copied to `data/reports/stage1_v1_1/phase_24h/`):
 
 - **Archive integrity (A):** 24/24 raw archives downloaded and verified against
   phase manifest SHA-256/sizes; incomplete partial archive was discarded and
@@ -272,9 +292,117 @@ to `data/reports/stage1_v1_1/phase_24h/`):
   baseline artifacts remain untouched; corrected outputs remain versioned under
   `stage1_v1_1` (phase artifacts) and sample corrected reports remain verified.
 
-**Phase 1 Go/No-Go decision:** PASS for all Stage 1.1 24-hour acceptance checks
-(A–F). Proceed next to the 48-hour phase, then 72 hours, only after reviewing
-this evidence; do not weaken criteria or download the entire archive.
+**Pre-review Phase 1 Go/No-Go decision:** PASS for all Stage 1.1 24-hour
+acceptance checks (A–F). This pre-review PASS applies only to the pre-review
+artifacts; final Stage 1 acceptance and 48-hour expansion remain withheld until
+the review corrections and revised `stage1_v1_2` 24-hour revalidation below are
+reviewed. Do not weaken criteria or download the entire archive.
+
+### Stage 1.1 review corrections and revised 24-hour revalidation (`stage1_v1_2`)
+
+Review corrections implemented after pre-review Phase 1:
+
+- **Generalized unlocalized quarantine coverage:** quarantined PumpSwap-lane
+  events (trades, `createPool`/`migrate`, and other PumpSwap actions) with a
+  valid Pool/Mint but missing/invalid chain timestamp are recorded as explicit
+  `unlocalized_quarantine_event` coverage for that pool's provenance hour
+  (`source_hour`) through the phase, never using `localTimestamp`. Unknown or
+  invalid quote-mint events are deferred and resolved only after complete
+  phase metadata establishes whether the pool is a WSOL pool; valid non-WSOL
+  and unknown-quote events never create ghost WSOL pools. Resolution also
+  records the event's observed hour so unlocalized/invalid coverage is not
+  silently dropped by first-observed-hour filtering.
+- **Phase-continuous candles:** `generate_phase_candles` builds the Pool
+  universe from the complete phase (valid migration/createPool records plus
+  observed PumpSwap WSOL pools), applies creation boundaries, emits complete
+  hourly coverage from each pool's first-observed hour through phase end, and
+  keeps carry/EMA state continuous across hour boundaries with no per-hour
+  reset. Cross-hour canonical ids and accepted breakdown swap identities are
+  deduplicated across the whole phase; duplicate swap identities fail closed
+  and mark every affected `(pool, minute)` missing. 5m/15m remain derived only
+  from validated 1m and missing propagates across hour boundaries.
+- **Phase report and validation:** `scripts/run_stage1.py` writes a
+  deterministic `phase_candles_<start>_<end>_<count>h.json` with per-hour report
+  identities, interval aggregate totals/missing reasons, diagnostics, and
+  validation flags; summary/verify include the phase report. `stage1_v1_1`
+  candle/coverage/summary outputs remain preserved; revised outputs are under
+  `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
+- **Cumulative research-hour cap metadata:** separate research phase manifests
+  and materialization records now record `materialization_validation` /
+  `cumulative_validation` (unique-hour counting across phases, overlap not
+  double counted, 240-hour cap, contiguous window span). Diagnostic scopes use
+  separate `diagnostic_manifests`/`diagnostic_materialization` and never count
+  toward the research cap. The frozen `data/metadata/manifest.json` remains
+  byte-identical (`sha256
+  e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134`).
+
+Revised 24-hour processing reused the already-verified 24 Shrine archives and
+the preserved `stage1_v1_1` normalized artifacts (no re-download; normalization,
+migrations, reconciliation, quarantine, and duplicate/reorg counts unchanged).
+Revised evidence is in `experiments/stage1_phase_24h/data/reports/stage1_v1_2/`
+and `data/candles/stage1_v1_2/` with compact copy under
+`data/reports/stage1_v1_2/phase_24h/`:
+
+- **Integrity:** 24/24 phase raw archives verified; preserved corrected summary
+  artifacts 173/173 verified; revised `stage1_v1_2` summary artifacts 174/174
+  verified (including phase report); frozen baseline 29/29 remains verified and
+  `data/metadata/manifest.json` is byte-identical.
+- **Phase universe and continuity:** 14,857 pools in the phase candle universe
+  (3,521 eligible pool-creation records, 2,898 pools with creation boundary,
+  14,857 pools with first-observed hour); every hour report present and all
+  interval validation checks passed; continuous carry across all 24 hours.
+- **Revised candle totals:**
+  - 1m: 13,315,772 rows — 433,456 valid, 12,881,549 no_trade, 767 missing.
+    Missing-reason occurrences: 767 `quarantined_or_invalid_trade_event`, 383
+    `chain_timestamp_outside_archive_hour`, 347
+    `same_signature_multiple_blocks`, 27 `ambiguous_price_reconstruction`, 27
+    `invalid_breakdown_user_quote_amount`, 25 `invalid_breakdown_amount`, 10
+    `same_identity_different_payload` (a missing minute may carry multiple
+    reasons).
+  - 5m: 2,662,015 rows — 193,877 valid, 2,467,461 no_trade, 677 missing (all
+    `constituent_minute_missing`).
+  - 15m: 886,380 rows — 111,638 valid, 774,189 no_trade, 553 missing (all
+    `constituent_minute_missing`).
+  - Real 24-hour data has 0 unlocalized quarantined events with valid
+    Pool/Mint and missing/invalid timestamp; generalized unlocalized coverage
+    and ghost-pool prevention are exercised by dedicated regression tests.
+- **Comparison vs preserved `stage1_v1_1`** (`comparison_vs_stage1_v1_1.json`):
+  72/72 candle artifacts changed as expected. Row growth reflects phase-level
+  universe coverage through phase end instead of independent per-hour pools:
+  1m 3,421,620 -> 13,315,772 (+9,894,152), 5m 684,324 -> 2,662,015
+  (+1,977,691), 15m 228,108 -> 886,380 (+658,272). Pre-review valid 1m rows that
+  became missing are due to cross-hour quarantined events
+  (`chain_timestamp_outside_archive_hour`) now invalidating the affected chain
+  minute in the phase (e.g. 13 in `2026-12-05_06`), and creation boundaries now
+  suppress pre-creation candles; derived partial creation buckets are not
+  fabricated. All differences are explained by the revised contract.
+- **Regression tests:** `uv run pytest -q` and `uv run ruff check .` pass;
+  tests cover generalized unlocalized quarantine (including non-trade actions
+  and cross-hour deferred resolution), ghost-WSOL-pool prevention, phase
+  continuous no-trade/carry/missing/creation boundaries, cross-hour canonical
+  duplicate deduplication, duplicate-swap-identity fail-closed coverage,
+  derived 5m/15m continuity/missing propagation, cumulative 240-hour cap /
+  diagnostic scope separation, phase report versioning, and version comparison.
+- **Cumulative cap validation:** the 24-hour research phase manifest records
+  `cumulative_research_hours=24`, window `2026-12-05_06`–`2026-12-06_05`
+  contiguous span 24, `max_initial_hours=240`, `within_cap=True`; repeated
+  materialization does not double count and diagnostic samples are tracked
+  separately. Frozen source manifest excluded from counting.
+- **Determinism:** the revised 24-hour phase candle/coverage/summary pipeline was
+  rerun on the same 24 materialized hours and compared bit-for-bit against the
+  pre-repeat snapshot: 101 revised `stage1_v1_2` files (72 candle artifacts and
+  29 reports) matched exactly with zero changed files, and all preserved
+  `stage1_v1_1` candle/report files were unchanged. The repeat evidence is
+  `determinism_v1_2.json`. Frozen baseline verification: 29/29 baseline
+  artifacts match their recorded SHA-256/size, and the frozen
+  `data/metadata/manifest.json` remains byte-identical.
+
+**Revised 24-hour Go/No-Go decision:** PASS for the corrected Stage 1.1
+contract and revised `stage1_v1_2` 24-hour revalidation (integrity, phase
+continuity, unlocalized coverage, cumulative cap, preserved baseline, and
+deterministic repeat all verified). Recommendation: **Go** for 48-hour
+expansion only after this revised evidence is reviewed/approved; no 48-hour
+archives are materialized until that approval.
 
 ### 10-day sample-size feasibility gate
 
@@ -374,17 +502,19 @@ Stage 1 acceptance evidence:
 - [x] Reconciliation covers selected sample hours and separates snapshot
       conventions from unexplained mismatches.
 - [x] Full test suite (`uv run pytest`) and lint (`uv run ruff check .`) pass.
-- [x] Progressive 24-hour materialization validation (Phase 1 PASS; 24/24 archives verified, 173/173 artifacts verified, determinism matched).
-- [ ] Progressive 48-hour and 72-hour validation.
+- [x] Progressive 24-hour materialization validation (pre-review Phase 1 PASS preserved: 24/24 archives verified, 173/173 pre-review artifacts verified, determinism matched).
+- [x] Revised phase-continuous 24-hour revalidation (`stage1_v1_2`: 24/24 archives and 174/174 revised artifacts verified; 14,857-pool phase universe; all candle validations passed; cumulative research cap 24/240; comparison vs `stage1_v1_1` explained; determinism repeat matched; revised Go/No-Go PASS pending review approval).
+- [ ] Progressive 48-hour and 72-hour validation (blocked until revised 24-hour review approval).
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
 ## 7. Explicit stop condition
 
-Do not proceed to Stage 2 until Stage 1.1 corrections, the compiled progressive
-24-hour validation (Phase 1 PASS), subsequent 48/72-hour and daily validations
-through the 240-hour maximum (or the recorded feasibility gate outcome), and the
-final Stage 1 audit are complete and approved. Stage 2/3 strategy code remains unimplemented
-and all strategy configs remain disabled/draft. No strategy implementation,
-optimization, paper deployment, VPS changes, or live-trading modifications are
-authorized during the data-foundation phase.
+Do not proceed to Stage 2 until Stage 1.1 corrections, the revised
+phase-continuous 24-hour validation review approval, subsequent 48/72-hour and
+daily validations through the 240-hour maximum (or the recorded feasibility gate
+outcome), and the final Stage 1 audit are complete and approved. Stage 2/3
+strategy code remains unimplemented and all strategy configs remain
+disabled/draft. No strategy implementation, optimization, paper deployment, VPS
+changes, or live-trading modifications are authorized during the
+data-foundation phase.

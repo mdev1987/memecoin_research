@@ -1,30 +1,46 @@
-# Data Contract — Stage 1 (`stage1_v1_1`)
+# Data Contract — Stage 1 (`stage1_v1_1` normalization, `stage1_v1_2` phase candles)
 
-Document version: **1.1 (Stage 1.1 contract corrections)**
-Revision date: **2026-12-27**
-Status: **corrected contract implemented; corrected reports regenerated and
-Phase 1 24-hour formal validation passed on `2026-12-05_06`–`2026-12-06_05`.
-Progressive 48/72-hour and daily expansion to the maximum 10-day (240-hour)
-window remains pending.**
+Document version: **1.2 (Stage 1.1 contract corrections + phase-continuous
+candle/coverage revision)**
+Revision date: **2026-12-28**
+Status: **Stage 1.1 normalization contract preserved at `stage1_v1_1`;
+phase-continuous candle, coverage, unlocalized-quarantine, and cumulative-cap
+metadata contract implemented at `stage1_v1_2`; revised 24-hour validation
+results recorded in `docs/STAGE1_PLAN.md`. Progressive 48/72-hour and daily
+expansion to the maximum 10-day (240-hour) window remains blocked until that
+revised 24-hour Go/No-Go review is approved.**
 
 The frozen `stage1_v1` baseline and its reports/artifacts remain unchanged at
 `data/baseline/stage1_v1/` and the original `data/reports/`,
-`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1 outputs are
-written to versioned locations:
+`data/normalized/`, and `data/candles/` paths. Corrected Stage 1.1
+normalization/migration/reconciliation/quarantine outputs remain preserved at
+versioned `stage1_v1_1` paths. Revised continuous phase candle, coverage, and
+summary outputs are written to new versioned locations without overwriting
+`stage1_v1_1`:
 
-- `data/normalized/stage1_v1_1/`
-- `data/candles/stage1_v1_1/`
-- `data/reports/stage1_v1_1/`
+- `data/normalized/stage1_v1_1/` (preserved normalization contract)
+- `data/candles/stage1_v1_1/` (preserved per-hour pre-review outputs)
+- `data/reports/stage1_v1_1/` (preserved normalized/migration/reconciliation/
+  quarantine/audit outputs and pre-review candles)
+- `data/candles/stage1_v1_2/` (phase-continuous candles)
+- `data/reports/stage1_v1_2/` (revised candle/coverage/summary/phase reports)
 
 Schema version identifiers:
 
 - Normalized Shrine rows and normalize reports: `stage1_v1_1`
-- Candle rows: `stage1_candles_v1_1`
+- Candle rows: `stage1_candles_v1_2`
+- Candle hour/phase reports: `stage1_candles_v1_2`,
+  `stage1_candles_phase_v1_2`
 - Migration reports: `stage1_migrations_v1_1`
 - Reconciliation reports: `stage1_reconciliation_v1_1`
-- Manifest verification: `stage1_manifest_verification_v1_1`
-- Duplicate/reorg, quarantine, coverage, summary, audit reports:
-  `stage1_*_v1_1`
+- Quarantine and duplicate/reorg reports: `stage1_*_v1_1` (preserved;
+  normalization inputs are unchanged)
+- Manifest verification: `stage1_manifest_verification_v1_2`
+- Coverage and summary reports: `stage1_coverage_report_v1_2`,
+  `stage1_summary_v1_2`
+- Phase materialization manifest/metadata: `stage1_materialization_phase_v1_2`
+  plus per-manifest `materialization_validation` and
+  `cumulative_validation`
 
 ## 1. Sources, provenance, and versioning
 
@@ -38,7 +54,9 @@ Schema version identifiers:
   hour label, URL/request identity, retrieval timestamp, local path, byte size,
   and SHA-256. `uv run python scripts/run_stage1.py verify` re-checks all
   manifest hashes/sizes and writes
-  `data/reports/stage1_v1_1/manifest_verification.json`.
+  `data/reports/stage1_v1_2/manifest_verification.json` (the frozen sample
+  manifest under `data/metadata/manifest.json` is never rewritten by phase
+  materialization; phase provenance lives in separate phase/scope manifests).
 - Normalized rows retain `provider`, `source_hour`, `source_line`,
   `source_archive_sha256`, and `raw_payload_ref` (`archive_sha256`, `hour`,
   `line`) pointing to the exact immutable raw line. Selected raw fields are
@@ -225,8 +243,17 @@ Dispositions:
   `scope_excluded` with `raydium_auxiliary_action`; live-only trades carry
   `raydium_live_only_trade` and never enter PumpSwap candles.
 - Valid non-WSOL PumpSwap trades are `scope_excluded` and never enter WSOL
-  candles. Invalid/quarantined PumpSwap trade events with an identifiable
-  `(mint, pool, minute)` make that minute `missing`.
+  candles and never create ghost WSOL pools. Invalid/quarantined PumpSwap
+  trade events with an identifiable `(mint, pool, minute)` make that minute
+  `missing`. Quarantined events with an empty/invalid quote mint are resolved
+  after complete phase metadata is known: they invalidate an already-known or
+  later-proven WSOL pool but never create a WSOL pool themselves.
+- Quarantined PumpSwap-lane events with a valid Pool/Mint and missing/invalid
+  chain timestamp (including non-trade actions) become explicit
+  `unlocalized_quarantine_event` coverage for that pool's provenance
+  (`source_hour`) hour through the phase; `localTimestamp` is never used as a
+  market clock. Such rows are deferred until WSOL pool status is established,
+  so unlocalized coverage is neither lost nor turned into a ghost pool.
 - Every exclusion retains source row reference and machine-readable reason
   code. `data/reports/stage1_v1_1/quarantine.json` aggregates dispositions,
   reasons, warnings, and representative examples;
@@ -244,7 +271,7 @@ notional. Duplicate rows are excluded. Ordering uses the canonical order key
 `block -> txIndex -> ixIndex -> innerIndex -> breakdown_index`; archive line and
 `localTimestamp` never affect bucket assignment or trade order.
 
-1-minute candle fields include `schema_version=stage1_candles_v1_1`,
+1-minute candle fields include `schema_version=stage1_candles_v1_2`,
 `provider=shrine`, `interval=1m`, `interval_seconds=60`,
 `bucket_start_epoch`, `bucket_start_utc`, `pool`, `mint`, `quote_mint`,
 `status`, `open`, `high`, `low`, `close`, `volume_sol`, `buy_volume_sol`,
@@ -258,10 +285,37 @@ Status semantics:
   quarantined/invalid trade event affecting the minute. OHLC carries the
   previous valid close (or null before any valid close), volumes are `0.0`,
   `trade_count=0`, and EMA state holds (no update).
-- `missing`: hour not verified covered, or a quarantined/invalid trade event
-  affects that `(mint, pool, minute)`. OHLC, volumes, and trade count are
-  `null`; the carry/EMA window is invalidated. Missing is never merged with or
-  replaced by `no_trade`, and states are never fabricated.
+- `missing`: hour not verified covered, a quarantined/invalid trade event
+  affects that `(mint, pool, minute)`, or the pool has
+  `unlocalized_quarantine_event` coverage in that archive hour. OHLC, volumes,
+  and trade count are `null`; the carry/EMA window is invalidated. Missing is
+  never merged with or replaced by `no_trade`, and states are never fabricated.
+
+Phase-level continuity rules:
+
+- Candle generation over a contiguous phase builds the Pool universe from the
+  complete phase: valid `migration`/`createPool` records plus observed PumpSwap
+  WSOL pools (accepted or quarantined events). Creation boundaries never emit
+  candles before creation; a non-minute-aligned creation minute emits only if
+  an actual valid swap exists in it.
+- A pool observed in the phase is emitted from its first-observed archive hour
+  (`source_hour`) through phase end, with complete hourly coverage for each
+  existing Pool. Pools first observed later are not backfilled before that
+  hour. Carry-forward close/EMA state persists across hour boundaries (no
+  per-hour state reset); missing/unlocalized coverage resets carry/EMA state.
+- Canonical row identity and accepted breakdown swap identity
+  (`signature + ixIndex + innerIndex + breakdown_index`) are deduplicated across
+  the entire phase, not only within one hour. Duplicate swap identities across
+  hours fail closed and make the affected `(pool, minute)` `missing` in every
+  affected occurrence.
+- Per-hour output artifacts are a partition of the continuous phase output.
+  Phase report `phase_candles_<start>_<end>_<count>h.json` records per-hour
+  report identities, aggregate interval status counts/missing reasons,
+  phase-candle diagnostics (pool universe, creation/first-observed boundaries,
+  unlocalized coverage), and validation that all hour reports/intervals passed.
+- `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/` are regenerated
+  from the unchanged `stage1_v1_1` normalized rows; pre-review
+  `stage1_v1_1` candle artifacts/reports remain preserved for comparison.
 
 Derived 5m/15m candles are produced only from validated 1m rows, aligned to UTC
 multiples of 300s/900s, and include `derived_from=1m`,
@@ -304,7 +358,7 @@ agreement is never presented as field-level parity.
 
 Reconciliation never merges rows and never claims parity outside the sampled
 hours. `data/reports/stage1_v1_1/<hour>.reconciliation.json` stores the
-per-hour report.
+per-hour report (unchanged by the candle/coverage revision).
 
 ## 10. Coverage, progressive materialization, and determinism
 
@@ -318,9 +372,30 @@ per-hour report.
   download all 556 remaining reachable hours. Previously verified archives are
   reused; expansion stops on validation failure. All hours outside the
   selected/materialized window remain explicit `missing`, never fabricated.
-- Progressive phases: Stage 1.1 contract corrections, then 24-hour
+- Progressive phases: Stage 1.1 contract corrections and revised
+  phase-continuous candle contract, then 24-hour
   materialization/integrity/pipeline validation, then 48 -> 72 -> daily
   validation to 240 hours, then final Stage 1 audit.
+- **Cumulative research-hour cap:** research phases are recorded under
+  `data/metadata/phase_manifests/` and `data/metadata/materialization/`
+  (`phase_<start>_<count>h.json`). The cap counts unique Shrine archive hours
+  across all research phases; overlapping or repeated phases never double
+  count. Exceeding 240 unique hours fails before downloading or modifying
+  state. Each research phase manifest records `materialization_validation`
+  (`requested_hours`, `existing_research_hours`,
+  `overlapping_research_hours`, `new_research_hours`,
+  `cumulative_research_hours`, contiguous window span/flag,
+  `max_initial_hours`, `within_cap`), and the phase materialization record
+  records the same under `cumulative_validation`. Validation is preserved on
+  reruns of an existing phase manifest.
+- **Diagnostic scopes:** reconciliation/analysis samples outside the approved
+  research window are materialized with `scope=diagnostic` into separate
+  `data/metadata/diagnostic_manifests/` and
+  `data/metadata/diagnostic_materialization/`; they are marked
+  `diagnostic_samples_not_counted` and never increase the research hour count.
+- The frozen source manifest `data/metadata/manifest.json` remains
+  byte-identical; phase manifests are separate files and never copy/mutate the
+  frozen manifest.
 - **10-day sample-size feasibility gate:** do not weaken minimum sample
   requirements. At or before 240 hours, check Stage 2 population targets
   (>=300 valid tokens, >=200 with sufficient warm-up) and later unchanged
@@ -353,8 +428,13 @@ per-hour report.
 - [x] Produced corrected versioned reports for materialized sample hours and
       compared against frozen `stage1_v1`.
 - [x] Updated dedicated `tests/data/test_stage1_contract.py` and existing tests.
-- [x] Progressive 24-hour materialization validation (Phase 1 PASS: 24/24
-      archives and 173/173 artifacts verified; deterministic repeat matched).
+- [x] Revised phase-continuous candle contract implemented with generalized
+      unlocalized quarantine coverage, ghost-pool prevention, cross-hour
+      canonical/swap dedup, carry/EMA persistence, phase report, and cumulative
+      research-hour cap metadata.
+- [x] Progressive 24-hour materialization validation (pre-review Phase 1 PASS
+      retained; revised `stage1_v1_2` 24-hour validation recorded in
+      `docs/STAGE1_PLAN.md` with Go/No-Go).
 - [ ] 48-hour and 72-hour validation, then daily 24-hour expansion to the
-      240-hour maximum.
+      240-hour maximum (blocked until revised 24-hour review approval).
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.

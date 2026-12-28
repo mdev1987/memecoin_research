@@ -30,9 +30,17 @@ def _load_pipeline_module():
     return module
 
 
+def _report_path(root: Path, name: str) -> Path:
+    # Revised candle/coverage/summary artifacts are versioned separately from
+    # the preserved normalization/migration/quarantine reports.
+    if name.endswith(".candles.json") or name == "coverage.json":
+        return root / "data/reports/stage1_v1_2" / name
+    return root / "data/reports/stage1_v1_1" / name
+
+
 def _report_hashes(root: Path, names: list[str]) -> dict[str, str]:
     return {
-        name: hashlib.sha256((root / "data/reports/stage1_v1_1" / name).read_bytes()).hexdigest()
+        name: hashlib.sha256(_report_path(root, name).read_bytes()).hexdigest()
         for name in names
     }
 
@@ -180,7 +188,7 @@ def test_stage1_pipeline_artifacts_and_reports_are_deterministic(tmp_path):
         "coverage.json",
     ]
     first_hashes = _report_hashes(tmp_path, names)
-    candles_dir = tmp_path / "data/candles/stage1_v1_1"
+    candles_dir = tmp_path / "data/candles/stage1_v1_2"
     candle_hashes = {
         path.name: hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(candles_dir.glob("*.zst"))
@@ -205,9 +213,11 @@ def test_stage1_pipeline_artifacts_and_reports_are_deterministic(tmp_path):
     assert quarantine["aggregate"]["by_quarantine_reason"][
         "protocol_quarantined_from_pumpswap_lane"
     ] == 1
+    assert quarantine["pipeline"] == "stage1_v1_1"
     coverage = pipeline._load_json(
-        tmp_path / "data/reports/stage1_v1_1/coverage.json"
+        tmp_path / "data/reports/stage1_v1_2/coverage.json"
     )
+    assert coverage["pipeline"] == "stage1_v1_2"
     assert coverage["materialization"]["materialized_hours"] == [hour]
     assert coverage["materialization"]["reachable_hours_not_materialized_count"] == 557
 
