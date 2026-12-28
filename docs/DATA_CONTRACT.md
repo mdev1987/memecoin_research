@@ -395,15 +395,26 @@ per-hour report (unchanged by the candle/coverage revision).
   records the same under `cumulative_validation`. `within_cap` requires both
   `within_hour_limit` and `research_window_contiguous`. Validation is
   preserved on reruns of an existing phase manifest.
-- **Interrupted-phase recovery:** cumulative accounting reconstructs hours
-  from **all authoritative phase manifests**, including incomplete phases
-  whose final `phase_*.json` materialization metadata was never written.
-  Verified archive records are checked against their local files (path,
-  size, SHA-256) before counting; failed/partial/invalid records are excluded
-  from the count but retained in the accounting report. Corrupt, unreadable,
-  inconsistent, or conflicting manifests/metadata fail closed with an explicit
-  validation error. The accounting report distinguishes `completed_phases`,
-  `incomplete_phases`, `failed_phases`, and `failed_archives`.
+- **Interrupted-phase recovery and manifest-window hardening:** cumulative
+  accounting reconstructs hours from **all authoritative phase manifests**,
+  including incomplete phases whose final `phase_*.json` materialization
+  metadata was never written. Verified archive records are checked against
+  their local files (path, size, SHA-256) before counting; failed/partial/
+  invalid records are excluded from the count but retained in the accounting
+  report. Archive paths must be exactly the logical
+  `data/raw/shrine/{hour}.jsonl.zst` path for the record's hour; absolute paths
+  and `..` traversal components are rejected while the configured
+  `data/raw/shrine` symlink to external HDD storage remains allowed. A phase
+  manifest's declared requested window (`requested_start_hour`,
+  `requested_hour_count`, optional `requested_end_hour`) must be internally
+  consistent and contain every recorded archive hour; records outside the
+  declared window are rejected. Materialization metadata hours must likewise
+  belong to its declared request window (and match the manifest window), with
+  any `end_hour`/`requested_end_hour` recomputed and checked from start/count.
+  Corrupt, unreadable, inconsistent, or conflicting manifests/metadata fail
+  closed with an explicit validation error. The accounting report distinguishes
+  `completed_phases`, `incomplete_phases`, `failed_phases`, and
+  `failed_archives`.
 - **Diagnostic scopes:** reconciliation/analysis samples outside the approved
   research window are materialized with `scope=diagnostic` into separate
   `data/metadata/diagnostic_manifests/` and

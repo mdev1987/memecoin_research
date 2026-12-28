@@ -116,9 +116,17 @@ def _verify_manifest_archive(
     size_bytes = entry.get("size_bytes")
     if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes < 0:
         raise ValueError(f"verified archive {hour} in {context} has invalid size_bytes")
-    if Path(rel_path).is_absolute():
+    logical_path = Path(rel_path)
+    if logical_path.is_absolute() or ".." in logical_path.parts:
         raise ValueError(
-            f"verified archive {hour} in {context} must use a root-relative path"
+            f"verified archive {hour} in {context} has invalid archive path "
+            f"(absolute/traversal not allowed): {rel_path!r}"
+        )
+    expected_rel_path = f"data/raw/shrine/{hour}.jsonl.zst"
+    if rel_path != expected_rel_path:
+        raise ValueError(
+            f"verified archive {hour} in {context} has invalid archive path "
+            f"{rel_path!r}; expected {expected_rel_path!r}"
         )
     archive_path = root / rel_path
     if not archive_path.is_file():
@@ -224,8 +232,17 @@ def _evaluate_manifest(
     requested_hours: set[str] | None = None
     requested_start = payload.get("requested_start_hour")
     requested_count = payload.get("requested_hour_count")
-    if requested_start is not None or requested_count is not None:
-        if not isinstance(requested_start, str) or not isinstance(requested_count, int):
+    requested_end = payload.get("requested_end_hour")
+    if (
+        requested_start is not None
+        or requested_count is not None
+        or requested_end is not None
+    ):
+        if (
+            not isinstance(requested_start, str)
+            or isinstance(requested_count, bool)
+            or not isinstance(requested_count, int)
+        ):
             raise ValueError(
                 f"invalid requested window metadata in phase manifest {manifest_path}"
             )
@@ -233,10 +250,36 @@ def _evaluate_manifest(
             raise ValueError(
                 f"invalid requested_hour_count in phase manifest {manifest_path}"
             )
-        requested_hours = _consecutive_set(
-            _normalized_hour(requested_start, context=str(manifest_path)),
-            requested_count,
+        normalized_requested_start = _normalized_hour(
+            requested_start, context=str(manifest_path)
         )
+        consecutive_requested = _consecutive_hours(
+            normalized_requested_start, requested_count
+        )
+        requested_hours = set(consecutive_requested)
+        if requested_end is not None:
+            if not isinstance(requested_end, str):
+                raise ValueError(
+                    f"invalid requested_end_hour in phase manifest {manifest_path}"
+                )
+            normalized_requested_end = _normalized_hour(
+                requested_end, context=str(manifest_path)
+            )
+            if normalized_requested_end != consecutive_requested[-1]:
+                raise ValueError(
+                    f"inconsistent requested_end_hour {normalized_requested_end!r} "
+                    f"in phase manifest {manifest_path}; expected "
+                    f"{consecutive_requested[-1]!r}"
+                )
+        outside = sorted(
+            (set(verified) | {item["hour"] for item in failed_archives})
+            - requested_hours
+        )
+        if outside:
+            raise ValueError(
+                f"phase manifest {manifest_path} records archive hours outside "
+                f"declared requested window: {outside}"
+            )
     return {
         "file": manifest_path.name,
         "path": manifest_path.relative_to(root).as_posix(),
@@ -312,21 +355,58 @@ def _evaluate_metadata(
                 }
             )
     expected_hours: set[str] | None = None
-    start_hour = payload.get("start_hour")
-    hour_count = payload.get("hour_count")
-    if start_hour is not None or hour_count is not None:
-        if not isinstance(start_hour, str) or not isinstance(hour_count, int):
+    start_fields = [payload.get("start_hour"), payload.get("requested_start_hour")]
+    count_fields = [payload.get("hour_count"), payload.get("requested_hour_count")]
+    end_fields = [payload.get("end_hour"), payload.get("requested_end_hour")]
+    if any(value is not None for value in start_fields + count_fields + end_fields):
+        starts = [value for value in start_fields if value is not None]
+        counts = [value for value in count_fields if value is not None]
+        ends = [value for value in end_fields if value is not None]
+        if not starts or not counts:
             raise ValueError(
                 f"invalid phase window in materialization metadata {metadata_path}"
             )
+        if any(not isinstance(value, str) for value in starts) or any(
+            isinstance(value, bool) or not isinstance(value, int) for value in counts
+        ):
+            raise ValueError(
+                f"invalid phase window in materialization metadata {metadata_path}"
+            )
+        normalized_starts = {
+            _normalized_hour(value, context=str(metadata_path)) for value in starts
+        }
+        if len(normalized_starts) != 1 or len(set(counts)) != 1:
+            raise ValueError(
+                f"inconsistent phase window fields in materialization metadata "
+                f"{metadata_path}"
+            )
+        normalized_start = next(iter(normalized_starts))
+        hour_count = counts[0]
         if hour_count <= 0:
             raise ValueError(
                 f"invalid hour_count in materialization metadata {metadata_path}"
             )
-        expected_hours = _consecutive_set(
-            _normalized_hour(start_hour, context=str(metadata_path)),
-            hour_count,
-        )
+        consecutive_expected = _consecutive_hours(normalized_start, hour_count)
+        expected_hours = set(consecutive_expected)
+        for end_value in ends:
+            if not isinstance(end_value, str):
+                raise ValueError(
+                    f"invalid end hour in materialization metadata {metadata_path}"
+                )
+            normalized_end = _normalized_hour(end_value, context=str(metadata_path))
+            if normalized_end != consecutive_expected[-1]:
+                raise ValueError(
+                    f"inconsistent end hour {normalized_end!r} in materialization "
+                    f"metadata {metadata_path}; expected {consecutive_expected[-1]!r}"
+                )
+    all_metadata_hours = listed_hours | {item["hour"] for item in failed_hours}
+    if expected_hours is not None:
+        outside = sorted(all_metadata_hours - expected_hours)
+        if outside:
+            raise ValueError(
+                f"phase materialization metadata {metadata_path} contains hours "
+                f"outside declared requested window: {outside}"
+            )
     return {
         "file": metadata_path.name,
         "path": metadata_path.relative_to(root).as_posix(),
@@ -394,6 +474,9 @@ def collect_materialization_evidence(
         manifest = manifests[metadata["phase_manifest_file"]]
         manifest_verified = set(manifest["verified_hours"])
         metadata_hours = set(metadata["listed_hours"])
+        metadata_all_hours = metadata_hours | {
+            item["hour"] for item in metadata["failed_hours"]
+        }
         if not metadata_hours.issubset(manifest_verified):
             missing = sorted(metadata_hours - manifest_verified)
             raise ValueError(
@@ -406,6 +489,19 @@ def collect_materialization_evidence(
             raise ValueError(
                 f"phase materialization metadata {metadata['file']} window does "
                 f"not match phase manifest {manifest['file']} requested window"
+            )
+        if expected and not metadata_all_hours.issubset(expected):
+            outside = sorted(metadata_all_hours - expected)
+            raise ValueError(
+                f"phase materialization metadata {metadata['file']} contains hours "
+                f"outside declared requested window: {outside}"
+            )
+        if requested and not metadata_all_hours.issubset(requested):
+            outside = sorted(metadata_all_hours - requested)
+            raise ValueError(
+                f"phase materialization metadata {metadata['file']} contains hours "
+                f"outside phase manifest {manifest['file']} declared requested "
+                f"window: {outside}"
             )
         combined_expected = expected or requested or metadata_hours
         if combined_expected and not combined_expected.issubset(manifest_verified):

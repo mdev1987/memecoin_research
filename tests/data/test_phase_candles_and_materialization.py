@@ -757,6 +757,230 @@ def test_overlapping_and_repeated_phase_manifests_count_unique_hours(tmp_path):
     assert validation["overlapping_research_hours"] == _consecutive("2026-12-05_06", 6)
 
 
+def test_manifest_rejects_verified_archive_outside_requested_window(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_07")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_07",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_outside.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="outside declared requested window"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_metadata_rejects_hour_outside_declared_requested_window(tmp_path):
+    module = _load_script("materialize_stage1")
+    rel, sha256, size_bytes = _write_seed_archive(tmp_path, "2026-12-05_06")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    materialization_dir = tmp_path / "data/metadata/materialization"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    materialization_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": sha256,
+                "size_bytes": size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_scope.json").write_text(json.dumps(manifest))
+    metadata = {
+        "schema_version": "stage1_materialization_phase_v1_2",
+        "scope": "research",
+        "phase_manifest_path": "data/metadata/phase_manifests/manifest_scope.json",
+        "start_hour": "2026-12-05_06",
+        "end_hour": "2026-12-05_06",
+        "hour_count": 1,
+        "hours": [
+            {"hour": "2026-12-05_06", "status": "downloaded", "path": rel},
+            {
+                "hour": "2026-12-05_07",
+                "status": "downloaded",
+                "path": "data/raw/shrine/2026-12-05_07.jsonl.zst",
+            },
+        ],
+    }
+    (materialization_dir / "phase_scope.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="outside declared requested window"):
+        module.load_materialized_phase_hours(tmp_path)
+
+
+def test_manifest_rejects_archive_path_traversal_but_allows_shrine_symlink(tmp_path):
+    module = _load_script("materialize_stage1")
+    root = tmp_path / "root"
+    outside = tmp_path / "outside-test-archive"
+    outside.write_bytes(b"outside archive bytes")
+    digest = digest_archive(outside)
+    manifest_dir = root / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    traversal_manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": "../outside-test-archive",
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": digest.sha256,
+                "size_bytes": digest.size_bytes,
+            }
+        ],
+    }
+    (manifest_dir / "manifest_traversal.json").write_text(
+        json.dumps(traversal_manifest)
+    )
+    with pytest.raises(ValueError, match="invalid archive path"):
+        module.load_materialized_phase_hours(root)
+
+    # Legitimate configured symlink to external HDD storage remains supported.
+    symlink_root = tmp_path / "symlink_root"
+    external_hdd = tmp_path / "external_hdd"
+    external_hdd.mkdir()
+    external_archive = external_hdd / "2026-12-05_06.jsonl.zst"
+    external_archive.write_bytes(b"external hdd archive bytes")
+    external_digest = digest_archive(external_archive)
+    (symlink_root / "data/raw").mkdir(parents=True)
+    shrine_link = symlink_root / "data/raw/shrine"
+    shrine_link.symlink_to(external_hdd, target_is_directory=True)
+    symlink_manifest_dir = symlink_root / "data/metadata/phase_manifests"
+    symlink_manifest_dir.mkdir(parents=True, exist_ok=True)
+    valid_manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": "data/raw/shrine/2026-12-05_06.jsonl.zst",
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": external_digest.sha256,
+                "size_bytes": external_digest.size_bytes,
+            }
+        ],
+    }
+    (symlink_manifest_dir / "manifest_symlink.json").write_text(
+        json.dumps(valid_manifest)
+    )
+    hours = module.load_materialized_phase_hours(symlink_root)
+    assert hours == {"manifest_symlink.json": {"2026-12-05_06"}}
+    assert shrine_link.is_symlink()
+
+
+def test_manifest_and_metadata_reject_inconsistent_requested_end_hour(tmp_path):
+    module = _load_script("materialize_stage1")
+    first_rel, first_sha, first_size = _write_seed_archive(tmp_path, "2026-12-05_06")
+    second_rel, second_sha, second_size = _write_seed_archive(tmp_path, "2026-12-05_07")
+    manifest_dir = tmp_path / "data/metadata/phase_manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_08",
+        "requested_hour_count": 2,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": first_rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": first_sha,
+                "size_bytes": first_size,
+            },
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_07",
+                "path": second_rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": second_sha,
+                "size_bytes": second_size,
+            },
+        ],
+    }
+    (manifest_dir / "manifest_bad_end.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="inconsistent requested_end_hour"):
+        module.load_materialized_phase_hours(tmp_path)
+
+    # Metadata with an inconsistent requested/end hour is rejected as well.
+    metadata_root = tmp_path / "metadata_root"
+    meta_rel, meta_sha, meta_size = _write_seed_archive(
+        metadata_root, "2026-12-05_06"
+    )
+    meta_manifest_dir = metadata_root / "data/metadata/phase_manifests"
+    meta_materialization_dir = metadata_root / "data/metadata/materialization"
+    meta_manifest_dir.mkdir(parents=True, exist_ok=True)
+    meta_materialization_dir.mkdir(parents=True, exist_ok=True)
+    valid_manifest = {
+        "version": 1,
+        "scope": "research",
+        "requested_start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_06",
+        "requested_hour_count": 1,
+        "archives": [
+            {
+                "provider": "shrine_replay",
+                "hour": "2026-12-05_06",
+                "path": meta_rel,
+                "status": "verified",
+                "source": "downloaded",
+                "sha256": meta_sha,
+                "size_bytes": meta_size,
+            }
+        ],
+    }
+    (meta_manifest_dir / "manifest_meta.json").write_text(json.dumps(valid_manifest))
+    metadata = {
+        "schema_version": "stage1_materialization_phase_v1_2",
+        "scope": "research",
+        "phase_manifest_path": "data/metadata/phase_manifests/manifest_meta.json",
+        "start_hour": "2026-12-05_06",
+        "requested_end_hour": "2026-12-05_07",
+        "hour_count": 1,
+        "hours": [{"hour": "2026-12-05_06", "status": "downloaded", "path": meta_rel}],
+    }
+    (meta_materialization_dir / "phase_meta.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="inconsistent end hour"):
+        module.load_materialized_phase_hours(metadata_root)
+
+
 def test_cross_hour_canonical_duplicate_is_deduplicated_before_candles(tmp_path):
     pool = address("dedup-hour-pool")
     mint = address("dedup-hour-mint")

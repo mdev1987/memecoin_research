@@ -9,9 +9,13 @@ phase-continuous candle/coverage contract implemented under versioned
 24-hour validation results recorded below. Independent review of `94cdcf9`
 confirmed the candle pipeline and identified two materializer P1 issues
 (contiguous research-window enforcement and interrupted-phase recovery); both
-are corrected and revalidated against the existing 24-hour dataset. Progressive
-48-hour then 72-hour validation and daily expansion to the 240-hour maximum
-remain blocked pending approval of this corrected evidence.**
+were corrected in `de1b03d` and revalidated. Follow-up review of `c02f50c`
+confirmed the P1 corrections/evidence bundle and identified P2 manifest
+hardening (declared-window archive/member validation, traversal-safe logical
+archive paths with symlink support, and metadata end-hour consistency); all P2
+checks are now corrected and revalidated against the existing 24-hour dataset.
+Progressive 48-hour then 72-hour validation and daily expansion to the 240-hour
+maximum remain blocked pending approval of this corrected evidence.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -43,7 +47,7 @@ separately at `data/candles/stage1_v1_2/` and `data/reports/stage1_v1_2/`.
 | Source reconciliation report | `src/memecoin_research/data/reconcile.py`, `data/reports/stage1_v1_1/<hour>.reconciliation.json` | Generated for corrected sample hours without merging providers |
 | Baseline comparison evidence | `scripts/compare_stage1_baseline.py`, `data/reports/stage1_v1_1/comparison_vs_stage1_v1.json` | Generated; verifies all 29 frozen baseline hashes and explains normalized/candle/migration differences |
 | Reproducible Stage 1 CLI | `scripts/run_stage1.py` | Implemented: verify/normalize/migrations/reconcile/candles/audit/coverage/summary/all with versioned outputs |
-| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases; enforces one contiguous historical research window and cumulative 240 unique-hour cap; reconstructs verified hours from completed and incomplete phase manifests; fail-closed corrupt/conflicting evidence; diagnostic scopes tracked separately |
+| Progressive materialization | `scripts/materialize_stage1.py`, `data/metadata/phase_manifests/`, `data/metadata/materialization/` | Implemented for 24/48/72-hour and daily 24-hour phases; enforces one contiguous historical research window and cumulative 240 unique-hour cap; reconstructs verified hours from completed and incomplete phase manifests; validates declared request windows, logical archive paths (traversal-safe, HDD symlink supported), metadata end-hour consistency, and archive integrity; fail-closed corrupt/conflicting evidence; diagnostic scopes tracked separately |
 | Phase candle comparison | `scripts/compare_phase_candle_versions.py` | Compares pre-review `stage1_v1_1` and revised `stage1_v1_2` phase candle reports deterministically |
 | Automated tests | `tests/`, `tests/data/test_stage1_contract.py`, `tests/data/test_phase_candles_and_materialization.py` | Corrected contract, phase continuity, unlocalized quarantine, ghost-pool prevention, cumulative cap, and version comparison regression suite |
 
@@ -460,19 +464,59 @@ candle outputs were not regenerated (unchanged) and 174/174 revised artifacts
 plus 29/29 frozen baseline artifacts remain verified. The final test suite has
 **73 passed** tests and `ruff check .` passes.
 
-A compact, separately shareable evidence bundle for independent audit is
-tracked at `evidence/stage1_v1_2_24h/` (reviewed commit, phase identity, UTC
-window, contract versions, archive/artifact verification, normalization and
-candle summaries, quarantine/migration/reconciliation reports, determinism and
-complete artifact hash inventory, baseline verification, test/lint summaries).
+### Follow-up review manifest hardening (P2 corrections)
 
-**Revised 24-hour Go/No-Go decision after materializer corrections:** PASS for
-the corrected contiguous-window/recovery contract and existing 24-hour
-revalidation (24/24 archives, 174/174 artifacts, 29/29 baseline artifacts,
-contiguous 24/240 hours, deterministic repeat verified). Recommendation:
-**Go** for 48-hour expansion after this corrected evidence is reviewed and
-approved; no 48-hour archives have been materialized and 48-hour expansion
-remains blocked until that approval.
+Independent review of `c02f50c` confirmed both P1 corrections and verified all
+20 files in the evidence bundle; it recommended manifest-validation hardening
+before historical expansion:
+
+1. **Declared request-window enforcement:** `_evaluate_manifest` now validates
+   `requested_start_hour` + `requested_hour_count`, recomputes and checks
+   `requested_end_hour` if present, and rejects any recorded archive hour
+   (verified or failed) outside the declared requested window.
+2. **Traversal-safe logical archive paths with symlink support:**
+   `_verify_manifest_archive` rejects absolute paths and `..` components, and
+   requires the exact logical path `data/raw/shrine/{hour}.jsonl.zst` matching
+   the record's hour. No resolved-physical-path containment check is applied, so
+   the approved `data/raw/shrine` symlink to `/mnt/HDD/Shrine_Replay_ZST/`
+   remains supported.
+3. **Metadata request-window/end-hour consistency:** `_evaluate_metadata`
+   validates start/count/end (aliases `requested_start_hour`,
+   `requested_hour_count`, `end_hour`, `requested_end_hour`), rejects
+   inconsistent end hours, and requires every metadata hour to lie inside the
+   declared request window; `collect_materialization_evidence` additionally
+   cross-checks metadata hours against the referenced manifest's requested
+   window and verified hours.
+
+Four additional regression tests cover: verified archive outside the declared
+window; metadata hour outside the declared window; path traversal rejection
+with legitimate `data/raw/shrine` symlink acceptance; inconsistent
+manifest/metadata end hour rejection. The complete test suite has **77
+passed** tests and `ruff check .` plus `compileall` pass.
+
+The existing 24-hour dataset was revalidated with the hardened materializer
+(no archive re-download): phase manifest requested window recorded as
+`2026-12-05_06`–`2026-12-06_05` (24 hours), all 24 archive files verified,
+accounting remains `cumulative_research_hours=24`, `within_hour_limit=true`,
+`research_window_contiguous=true`, `within_cap=true`, one completed phase, zero
+incomplete/failed phases, zero failed archives, 174/174 revised artifacts,
+29/29 frozen baseline artifacts, and frozen manifest byte-identical. Candle
+outputs were not regenerated.
+
+A compact, separately shareable evidence bundle for independent audit is
+tracked at `evidence/stage1_v1_2_24h/` (reviewed/correction commits, phase
+identity, UTC window, contract versions, archive/artifact verification,
+normalization and candle summaries, quarantine/migration/reconciliation
+reports, determinism and complete artifact hash inventory, baseline
+verification, test/lint summaries).
+
+**Revised 24-hour Go/No-Go decision after manifest hardening:** PASS for the
+corrected contiguous-window/recovery and manifest-validation contract and
+existing 24-hour revalidation (24/24 archives, 174/174 artifacts, 29/29
+baseline artifacts, contiguous 24/240 hours, deterministic repeat verified).
+Recommendation: **Go** for 48-hour expansion after this corrected evidence is
+reviewed and approved; no 48-hour archives have been materialized and 48-hour
+expansion remains blocked until that approval.
 
 ### 10-day sample-size feasibility gate
 
@@ -574,7 +618,8 @@ Stage 1 acceptance evidence:
 - [x] Full test suite (`uv run pytest`) and lint (`uv run ruff check .`) pass.
 - [x] Progressive 24-hour materialization validation (pre-review Phase 1 PASS preserved: 24/24 archives verified, 173/173 pre-review artifacts verified, determinism matched).
 - [x] Revised phase-continuous 24-hour revalidation (`stage1_v1_2`: 24/24 archives and 174/174 revised artifacts verified; 14,857-pool phase universe; all candle validations passed; cumulative research cap 24/240; comparison vs `stage1_v1_1` explained; determinism repeat matched).
-- [x] Independent-review materializer corrections: contiguous research-window enforcement, interrupted-phase recovery/accounting, fail-closed manifest integrity, regression tests; revalidated existing 24 hours (`within_hour_limit=true`, `research_window_contiguous=true`, `within_cap=true`, completed phase, zero failed archives); 73 tests pass; compact evidence bundle at `evidence/stage1_v1_2_24h/`.
+- [x] Independent-review materializer corrections: contiguous research-window enforcement, interrupted-phase recovery/accounting, fail-closed manifest integrity, regression tests; revalidated existing 24 hours (`within_hour_limit=true`, `research_window_contiguous=true`, `within_cap=true`, completed phase, zero failed archives); compact evidence bundle at `evidence/stage1_v1_2_24h/`.
+- [x] Follow-up manifest hardening: requested-window archive validation, traversal-safe logical `data/raw/shrine/{hour}.jsonl.zst` paths preserving HDD symlink support, metadata request-window/end-hour consistency, manifest-vs-metadata window cross-checks; 4 additional regression tests; 77 tests pass; existing 24-hour accounting revalidated.
 - [ ] Progressive 48-hour and 72-hour validation (blocked until corrected 24-hour evidence review approval).
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
