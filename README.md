@@ -46,9 +46,13 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   `docs/STAGE1_PLAN.md`.
 - **Historical scope is capped at 10 consecutive days (240 hours)** and is
   materialized progressively in 24-hour increments: Stage 1.1 corrections ->
-  24-hour validation -> 48-hour validation -> 72-hour validation -> daily
-  24-hour expansion -> maximum 240 hours -> final Stage 1 audit. All 556
-  remaining reachable Shrine hours are not downloaded. The saved coverage
+  **Phase 1 24-hour formal validation PASSED** on `2026-12-05_06`–`2026-12-06_05`
+  (24/24 archives verified, 173/173 phase artifacts verified, deterministic
+  repeat hash match, all candle validation checks passed) -> 48-hour validation
+  -> 72-hour validation -> daily 24-hour expansion -> maximum 240 hours -> final
+  Stage 1 audit. All 556 remaining reachable Shrine hours are not downloaded.
+  Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
+  `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable
   contiguous hours (`2026-12-03_16`–`2026-12-26_21`; 1,914 non-200) as source
   availability evidence; hours outside the selected materialized window remain
@@ -130,7 +134,7 @@ experiments/             Local experiment records
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections implemented; sample verification and progressive 24/48/72-hour -> 240-hour validation pending |
+| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections implemented; Phase 1 24-hour validation passed; 48/72-hour -> 240-hour phases pending |
 | 2 | Token survival analysis | Not started (blocked by Stage 1 approval and 10-day feasibility gate) |
 | 3 | Strategy implementations and Random Entry baseline | Blocked by Stage 1 |
 | 4 | Reserve-based execution simulation and latency testing | Not started |

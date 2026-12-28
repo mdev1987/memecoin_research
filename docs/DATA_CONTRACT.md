@@ -2,9 +2,10 @@
 
 Document version: **1.1 (Stage 1.1 contract corrections)**
 Revision date: **2026-12-27**
-Status: **corrected contract implemented; corrected reports regenerated on the
-materialized sample hours. Progressive 24/48/72-hour and maximum 10-day
-(240-hour) validation remains pending.**
+Status: **corrected contract implemented; corrected reports regenerated and
+Phase 1 24-hour formal validation passed on `2026-12-05_06`–`2026-12-06_05`.
+Progressive 48/72-hour and daily expansion to the maximum 10-day (240-hour)
+window remains pending.**
 
 The frozen `stage1_v1` baseline and its reports/artifacts remain unchanged at
 `data/baseline/stage1_v1/` and the original `data/reports/`,
@@ -352,6 +353,8 @@ per-hour report.
 - [x] Produced corrected versioned reports for materialized sample hours and
       compared against frozen `stage1_v1`.
 - [x] Updated dedicated `tests/data/test_stage1_contract.py` and existing tests.
-- [ ] Progressive 24-hour materialization validation, then 48 and 72 hours,
-      then daily 24-hour expansion to the 240-hour maximum.
+- [x] Progressive 24-hour materialization validation (Phase 1 PASS: 24/24
+      archives and 173/173 artifacts verified; deterministic repeat matched).
+- [ ] 48-hour and 72-hour validation, then daily 24-hour expansion to the
+      240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.

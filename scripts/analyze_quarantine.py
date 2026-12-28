@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -357,8 +358,24 @@ def _analyze_hour(root: Path, hour: str) -> dict[str, Any]:
     }
 
 
-def build_report(root: Path, hours: list[str]) -> dict[str, Any]:
-    per_hour = {hour: _analyze_hour(root, hour) for hour in sorted(set(hours))}
+def _analyze_hour_args(args: tuple[str, str]) -> tuple[str, dict[str, Any]]:
+    root_text, hour = args
+    return hour, _analyze_hour(Path(root_text), hour)
+
+
+def build_report(root: Path, hours: list[str], *, jobs: int = 1) -> dict[str, Any]:
+    ordered_hours = sorted(set(hours))
+    if jobs > 1 and len(ordered_hours) > 1:
+        with ProcessPoolExecutor(max_workers=min(jobs, len(ordered_hours))) as pool:
+            results = list(
+                pool.map(
+                    _analyze_hour_args,
+                    [(str(root), hour) for hour in ordered_hours],
+                )
+            )
+        per_hour = {hour: data for hour, data in results}
+    else:
+        per_hour = {hour: _analyze_hour(root, hour) for hour in ordered_hours}
     aggregate_reasons: Counter[str] = Counter()
     aggregate_quarantined: Counter[str] = Counter()
     aggregate_categories: Counter[str] = Counter()
@@ -498,14 +515,17 @@ def build_report(root: Path, hours: list[str]) -> dict[str, Any]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hours", nargs="+", required=True)
+    parser.add_argument("--root", default=str(ROOT))
+    parser.add_argument("--jobs", type=int, default=1)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    report = build_report(ROOT, list(args.hours))
+    root = Path(args.root).resolve()
+    report = build_report(root, list(args.hours), jobs=args.jobs)
     save_json_atomic(
-        ROOT / CORR_REPORTS / "quarantine_analysis.json", report
+        root / CORR_REPORTS / "quarantine_analysis.json", report
     )
     print(
         f"quarantine analysis hours={len(report['hours'])} "

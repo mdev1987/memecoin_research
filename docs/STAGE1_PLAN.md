@@ -3,9 +3,10 @@
 Document version: **1.1 (Stage 1.1 contract corrections and 10-day plan)**
 Revision date: **2026-12-27**
 Status: **Stage 1.1 corrected contract implemented and sample-verified; corrected
-reports regenerated under versioned `stage1_v1_1` paths; progressive 24-hour
-validation is next, followed by 48/72-hour validation and daily expansion to the
-240-hour maximum.**
+reports regenerated under versioned `stage1_v1_1` paths; Phase 1 24-hour formal
+validation passed on 24 consecutive hours (`2026-12-05_06`–`2026-12-06_05`);
+48-hour then 72-hour validation and daily expansion to the 240-hour maximum
+remain next.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -193,14 +194,87 @@ Execution sequence:
    sample-size feasibility gate. Do not download all 556 remaining reachable
    hours.
 
-Phase 1 (24-hour real-data materialization) is pending: the download mirror's
-observed sustained throughput in this environment was about 0.6 MB/s aggregate,
-which makes the ~7.5 GB / 24-hour phase a multi-hour transfer. No partial
-archives or manifest changes were retained; the existing baseline manifest and
-all 29 frozen hashes remain intact. `scripts/materialize_stage1.py` is ready to
-resume the 24-hour phase with bounded concurrency, reuse of already verified
-archives, and a separate phase manifest without modifying the frozen source
-manifest.
+Phase 1 (24-hour real-data materialization and formal validation) completed on
+the smallest reachable contiguous 24-hour window selected from saved coverage
+evidence: `2026-12-05_06`–`2026-12-06_05` (24 Shrine archives, 6,322,221,323
+bytes). Raw archives are preserved under `/mnt/HDD/Shrine_Replay_ZST/` with
+worktree symlinks (`data/raw/shrine` and `Shrine_Replay_ZST`); PumpAPI archives
+are under `/mnt/HDD/PumpAPI_Replay_Zst/` with matching worktree symlinks. The
+phase manifest is `data/metadata/phase_manifests/manifest_2026-12-05_06_24h.json`
+and materialization metadata is
+`data/metadata/materialization/phase_2026-12-05_06_24h.json`; the frozen source
+manifest and all 29 baseline artifacts remain unchanged.
+
+Phase 1 validation evidence (`experiments/stage1_phase_24h/`, key reports copied
+to `data/reports/stage1_v1_1/phase_24h/`):
+
+- **Archive integrity (A):** 24/24 raw archives downloaded and verified against
+  phase manifest SHA-256/sizes; incomplete partial archive was discarded and
+  re-fetched; `verify --root experiments/stage1_phase_24h` verified 24 archives
+  and all 173 phase summary artifacts with 0 failures. Frozen baseline manifest
+  remains byte-identical and baseline 29/29 hashes verify.
+- **Normalization and determinism (B):** 24/24 hours normalized; totals:
+  12,023,481 accepted research trades, 5,097,358 quarantined,
+  4,754,039 scope-excluded, 69,532 reference actions, 25,930 canonical
+  duplicates. Preserved 13,389,100 valid breakdown swaps across 1,350,310
+  multi-swap parent rows; 339,070 `same_identity_different_payload` conflict rows;
+  2,012 reorg-related rows (1,006 retained, 1,006 superseded/quarantined).
+  Independent repeat processing of `2026-12-05_12` in the phase root reproduced
+  the exact sample normalized SHA-256
+  `c025142fd143efd5ad365c97a021d0f93fc2550b479bf666b831db0a12f771ea` and identical
+  1m/5m/15m candle hashes; canonical ordering and raw field preservation are
+  covered by contract tests.
+- **Candle integrity (C):** 24/24 hours produced 1m/5m/15m artifacts; all
+  contract validation flags passed on every artifact. 1m totals:
+  433,830 valid, 2,987,386 no_trade, 404 missing; derived 5m: 196,389 valid,
+  487,552 no_trade, 383 missing; 15m: 114,411 valid, 113,333 no_trade, 364
+  missing. Quarantined/invalid trade events invalidate affected minutes;
+  `no_trade` carries previous valid close with zero volume/EMA hold; `missing`
+  resets carry/EMA window and propagates to derived intervals.
+- **Quarantine analysis (D):** detailed parent-event/breakdown-level 24-hour
+  analysis at
+  `experiments/stage1_phase_24h/data/reports/stage1_v1_1/quarantine_analysis.json`
+  (copied to `data/reports/stage1_v1_1/phase_24h/quarantine_analysis.json`).
+  Across 21,944,410 canonical-unique rows, 5,097,358 rows (23.2285%) were
+  quarantined. 98.0082% of quarantined rows are protocol-lane exclusions
+  (4,995,831: ORCA/METEORA/METEORA_DBC and outside-lane rows).
+  `same_identity_different_payload` affects 339,070 rows (6.6519% of quarantined);
+  `canonical_duplicate` retains 25,930 rows; `same_signature_multiple_blocks`
+  affects 1,006 rows; `chain_timestamp_outside_archive_hour` 521;
+  `raydium_auxiliary_action` 355; `ambiguous_price_reconstruction` 52;
+  `invalid_breakdown_user_quote_amount` 52; `invalid_breakdown_amount` 25.
+  Canonical PumpSwap WSOL trades total 12,026,624: accepted 12,023,481
+  (99.9739%), quarantined 3,143 (0.0261%) — primarily identity conflicts
+  (2,066), reorg superseded rows (566), out-of-hour timestamps (521), and rare
+  invalid/ambiguous breakdowns; 512,338 non-WSOL rows are scope-excluded rather
+  than quarantined. Breakdown-level totals: 13,389,100 valid entries; 0 invalid
+  entries in accepted parents; 114 invalid entries in quarantined parents;
+  3,196 valid breakdown entries in quarantined parents remain preserved for
+  audit but are excluded from candles; the remaining invalid entries belong to
+  scope-excluded non-WSOL parents. Validation rules were not weakened.
+- **Migration reconstruction and reconciliation (E):** 750 migrations, 2,772
+  valid `createPool` candidates (148 invalid-reserve and 4 canonical-duplicate
+  createPools excluded), 7,930,779 BUY candidates (9,733 canonical duplicates
+  and 299,875 quarantined/invalid rows excluded); 126 migrations have no reliable
+  `createPool` enrichment; 34 migrations have same-transaction ambiguous BUY
+  ordering; 63 complete-gate acceptances; opening reserves never inferred from
+  later transactions. Reconciliation on `2026-12-05_12` (the PumpAPI hour
+  available inside the window) reports 420,065 normalized WSOL events compared,
+  420,064 near / 1 mismatch / 1 excluded invalid breakdown, 0 migration decision
+  mismatches; the separate sample hours also remain 0 decision mismatches. The
+  five reconciliation layers (decision agreement, field-level, numerical,
+  reserve/liquidity, missing/unavailable fields) remain separate. Only one
+  PumpAPI archive lies inside this 24-hour window; broader PumpAPI field
+  reconciliation remains limited to materialized comparison hours.
+- **Reproducibility and baseline protection (F):** phase summary/artifact
+  verification passed 173/173; determinism repeat matched exact hashes; 47
+  automated tests and lint pass; original `stage1_v1` outputs and all 29 frozen
+  baseline artifacts remain untouched; corrected outputs remain versioned under
+  `stage1_v1_1` (phase artifacts) and sample corrected reports remain verified.
+
+**Phase 1 Go/No-Go decision:** PASS for all Stage 1.1 24-hour acceptance checks
+(A–F). Proceed next to the 48-hour phase, then 72 hours, only after reviewing
+this evidence; do not weaken criteria or download the entire archive.
 
 ### 10-day sample-size feasibility gate
 
@@ -300,17 +374,17 @@ Stage 1 acceptance evidence:
 - [x] Reconciliation covers selected sample hours and separates snapshot
       conventions from unexplained mismatches.
 - [x] Full test suite (`uv run pytest`) and lint (`uv run ruff check .`) pass.
-- [ ] Progressive 24-hour materialization validation.
+- [x] Progressive 24-hour materialization validation (Phase 1 PASS; 24/24 archives verified, 173/173 artifacts verified, determinism matched).
 - [ ] Progressive 48-hour and 72-hour validation.
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
 ## 7. Explicit stop condition
 
-Do not proceed to Stage 2 until Stage 1.1 corrections, the progressive 24-hour
-validation, subsequent 48/72-hour and daily validations through the 240-hour
-maximum (or the recorded feasibility gate outcome), and the final Stage 1
-audit are complete and approved. Stage 2/3 strategy code remains unimplemented
+Do not proceed to Stage 2 until Stage 1.1 corrections, the compiled progressive
+24-hour validation (Phase 1 PASS), subsequent 48/72-hour and daily validations
+through the 240-hour maximum (or the recorded feasibility gate outcome), and the
+final Stage 1 audit are complete and approved. Stage 2/3 strategy code remains unimplemented
 and all strategy configs remain disabled/draft. No strategy implementation,
 optimization, paper deployment, VPS changes, or live-trading modifications are
 authorized during the data-foundation phase.
