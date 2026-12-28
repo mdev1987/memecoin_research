@@ -23,7 +23,7 @@
       "referenced_by": [
         "phase_2026-12-05_06_24h.json"
       ],
-      "requested_hours_count": null,
+      "requested_hours_count": 24,
       "status": "completed",
       "verified_hours": [
         "2026-12-05_06",

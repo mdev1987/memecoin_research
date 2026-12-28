@@ -10,7 +10,7 @@
   "baseline_artifacts_verified": 29,
   "branch": "main",
   "candle_version": "stage1_v1_2",
-  "correction_commit": "de1b03d",
+  "correction_commit": "c153e65",
   "cumulative_validation": {
     "cumulative_research_hours": 24,
     "diagnostic_samples_not_counted": false,
@@ -72,12 +72,12 @@
   "phase_id": "2026-12-05_06_24h",
   "phase_root": "experiments/stage1_phase_24h",
   "requested_hours": 24,
-  "reviewed_commit": "94cdcf9",
+  "reviewed_commit": "c02f50c",
   "schema_version": "stage1_evidence_bundle_v1_2",
   "successfully_materialized_hours": 24,
   "test_summary": {
     "compileall_returncode": 0,
-    "pytest_output": "73 passed in 4.02s",
+    "pytest_output": "77 passed in 5.05s",
     "pytest_returncode": 0,
     "ruff_returncode": 0
   },

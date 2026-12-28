@@ -1,14 +1,14 @@
 {
-  "correction_commit": "de1b03d",
+  "correction_commit": "c153e65",
   "file_count": 20,
   "files": {
     "README.md": {
-      "sha256": "730505aa7fae55bc3be550a84fb2a2dcf4b170860778525b0d12100f04d15d84",
-      "size_bytes": 1745
+      "sha256": "abdc9e1c42339bd7c76f61f9f040b89875dae44cfe2b9f3a0a6930f601c5e8ef",
+      "size_bytes": 1757
     },
     "accounting_report.json": {
-      "sha256": "e00b1d4d1af747be1489b9ebbb3bc33b2e13015b4aae05a0487c6133ccd9922d",
-      "size_bytes": 3419
+      "sha256": "90eba77ca257254fe547fc9056d034f6e6890d8682bb19d1e0e755a266cda5c1",
+      "size_bytes": 3417
     },
     "archive_manifest_verification.json": {
       "sha256": "f59e65abb2bbe69d228ccb61b0a224503f7e83d64475a50d47fde99dcc3c074a",
@@ -23,7 +23,7 @@
       "size_bytes": 10552
     },
     "bundle_metadata.json": {
-      "sha256": "fda59c6aa1b5a260e80485cb2efbabe45fcf05e41be708535da77ba423f03aed",
+      "sha256": "c51b0a17cc8de46a0f77f5716d8c53daf5e86941dffedecc6b0c2efbd65ff3fb",
       "size_bytes": 2312
     },
     "candle_validation_phase_24h.json": {
@@ -59,8 +59,8 @@
       "size_bytes": 2814
     },
     "phase_manifest.json": {
-      "sha256": "b64b5f0896ae0af9eb97572fa05368e0b84720d09ec577fef1cd44ef8424c91e",
-      "size_bytes": 16163
+      "sha256": "5352762b2dc0c9c72f3ccdeede1d0a4c4c71ba08d7d0dc89800b3f7a7c94f8b4",
+      "size_bytes": 16277
     },
     "quarantine_analysis.json": {
       "sha256": "7828d91cacd01ac82f61d0167c44307ef50288233ecbd1a245dc6aa1dd9141c1",
@@ -79,11 +79,11 @@
       "size_bytes": 13032
     },
     "test_and_lint_summary.json": {
-      "sha256": "245222c936df80e814ccd3c7f2306830f05449ee2a7a819275060eaf706bc4bc",
+      "sha256": "bbe776cd2f91b89149244acc681a99d6c679f7c72312bd42c639d8b774552b45",
       "size_bytes": 653
     }
   },
   "phase_id": "2026-12-05_06_24h",
-  "reviewed_commit": "94cdcf9",
+  "reviewed_commit": "c02f50c",
   "schema_version": "stage1_evidence_bundle_manifest_v1_2"
 }

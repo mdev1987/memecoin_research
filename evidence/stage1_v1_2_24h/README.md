@@ -1,7 +1,7 @@
 # Stage 1.1 / `stage1_v1_2` 24-hour Evidence Bundle
 
-- **Reviewed commit:** `94cdcf9`
-- **Correction commit:** `de1b03d` (contiguous-window enforcement and interrupted-phase recovery)
+- **Reviewed commit:** `c02f50c`
+- **Correction commit:** `c153e65` (manifest requested-window, archive-path, and metadata end-hour hardening)
 - **Phase ID:** `2026-12-05_06_24h`
 - **Historical UTC window:** `2026-12-05_06`–`2026-12-06_05` (24 consecutive hours)
 - **Requested / successfully materialized hours:** 24 / 24

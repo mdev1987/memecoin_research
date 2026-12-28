@@ -388,6 +388,9 @@
     "within_cap": true,
     "within_hour_limit": true
   },
+  "requested_end_hour": "2026-12-06_05",
+  "requested_hour_count": 24,
+  "requested_start_hour": "2026-12-05_06",
   "scope": "research",
   "version": 1
 }
