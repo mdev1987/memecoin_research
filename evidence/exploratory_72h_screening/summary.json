@@ -1,0 +1,1134 @@
+{
+  "config_schema_version": "exploratory_72h_screening_v1",
+  "config_status": "exploratory_not_frozen",
+  "data_quality_gate": {
+    "archive_manifest_all_verified": true,
+    "archives_verified": 72,
+    "migration_reports": 72,
+    "normalized_hours": 72,
+    "phase_report": "data/reports/stage1_v1_2/phase_candles_2026-12-05_06_2026-12-08_05_72h.json",
+    "phase_validation": {
+      "all_hour_reports_present": true,
+      "all_interval_validations_passed": true,
+      "continuous_carry_across_hours": true,
+      "hour_count": 72,
+      "hour_partitioned_output": true
+    }
+  },
+  "dataset_window": {
+    "end_hour": "2026-12-08_05",
+    "end_ts": 1796709600,
+    "hours": 72,
+    "start_hour": "2026-12-05_06",
+    "start_ts": 1796450400
+  },
+  "exploratory_feasibility": {
+    "checks": {
+      "final_test_token_clusters": false,
+      "final_test_trades": false,
+      "valid_tokens": true,
+      "validation_signals_per_strategy": false,
+      "warmup_tokens": true
+    },
+    "classification": "insufficient_evidence_for_formal_acceptance",
+    "minimums": {
+      "min_final_test_token_clusters": 30,
+      "min_final_test_trades": 200,
+      "min_valid_tokens": 300,
+      "min_validation_signals_per_strategy": 200,
+      "min_warmup_tokens": 200
+    },
+    "note": "72-hour exploratory screening only; not formal Validation or final Test evidence. Minimum thresholds are unchanged and formal results require the full Stage 1 dataset and 10-day feasibility gate."
+  },
+  "limitations": [
+    "72-hour window is far below the 240-hour maximum and lies in early Train-equivalent time only.",
+    "Initial Survival Analysis is an eligibility check, not the formal 10-day Stage 2 gate.",
+    "Exploratory screening does not touch final Validation/Test and cannot prove strategy performance.",
+    "Minimum thresholds remain unchanged; formal acceptance requires full Stage 1 and 10-day feasibility.",
+    "Reserve-based execution uses actual pre-trade reserves and explicit conservative fee/slippage assumptions.",
+    "Unresolvable/failed exits are conservatively written off to zero remaining value."
+  ],
+  "market_cache_metadata": {
+    "candle_rows": {
+      "1m": 4608432,
+      "5m": 920851
+    },
+    "database": "experiments/stage1_phase_72h/analysis/exploratory_72h/market.sqlite",
+    "extracted_swap_events": 15255350,
+    "hours_count": 72,
+    "loaded_swaps": 15255350,
+    "migrations_count": 2165,
+    "migrations_missing_timestamp": 0,
+    "pool_count": 2165,
+    "root": "experiments/stage1_phase_72h",
+    "schema_version": "exploratory_72h_market_cache_v1"
+  },
+  "pipeline": "stage1_v1_2",
+  "random_entry_results": {
+    "breakout_retest": {
+      "10s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.00857915944019892,
+          "mean": -0.008320008016425342,
+          "median": -0.0074823085479745755,
+          "min": -0.02440525399896461,
+          "p05": -0.015672989293098377,
+          "p95": -0.00259485479066921,
+          "positive_fraction": 0.006
+        },
+        "matched_trade_count": 92,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.8697708387812249,
+          "mean": 0.3085156279954506,
+          "median": 0.2718534264452881,
+          "min": 0.05445106408857292,
+          "p05": 0.12545463703107806,
+          "p95": 0.5730486292753856,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.1551800389260283,
+          "mean": -0.051876230267192326,
+          "median": -0.0500971934339947,
+          "min": -0.16776925215943492,
+          "p05": -0.09930861256369063,
+          "p95": -0.009638493342455128,
+          "positive_fraction": 0.027
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.2573747832059676,
+          "mean": -0.29588792405690445,
+          "median": -0.26632056748606064,
+          "min": -0.8697708387812223,
+          "p05": -0.565476782866142,
+          "p95": -0.08794620470502369,
+          "positive_fraction": 0.006
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.462,
+        "strategy_expectancy_sol": -0.007956870949583913,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.36363636363636365,
+          "mean": 0.14164325756161156,
+          "median": 0.13793103448275862,
+          "min": 0.0,
+          "p05": 0.05555555555555555,
+          "p95": 0.24324324324324326,
+          "positive_fraction": 0.997
+        }
+      },
+      "2s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.0018882117275569065,
+          "mean": -0.00828845546541361,
+          "median": -0.007435665584646894,
+          "min": -0.023555285782798543,
+          "p05": -0.016506070075229338,
+          "p95": -0.002804038316494031,
+          "positive_fraction": 0.003
+        },
+        "matched_trade_count": 96,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.8930864432601542,
+          "mean": 0.32231188893202606,
+          "median": 0.28793057824120183,
+          "min": 0.06044571587452907,
+          "p05": 0.13220680682269936,
+          "p95": 0.6121494235116138,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.07740033661918057,
+          "mean": -0.05162649186746797,
+          "median": -0.04882728441951609,
+          "min": -0.1502156061192209,
+          "p05": -0.10229957527276598,
+          "p95": -0.010288499586633837,
+          "positive_fraction": 0.018
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.05664635182670719,
+          "mean": -0.3091615982747912,
+          "median": -0.2783261606316112,
+          "min": -0.8930864432601536,
+          "p05": -0.6116331172102819,
+          "p95": -0.1073887825974027,
+          "positive_fraction": 0.003
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.489,
+        "strategy_expectancy_sol": -0.007588186560784693,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.36666666666666664,
+          "mean": 0.14250206032329407,
+          "median": 0.13953488372093023,
+          "min": 0.0,
+          "p05": 0.05555555555555555,
+          "p95": 0.23809523809523808,
+          "positive_fraction": 0.997
+        }
+      },
+      "5s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.0010191831994998783,
+          "mean": -0.00829296326634918,
+          "median": -0.0073759474505168884,
+          "min": -0.024996175692866635,
+          "p05": -0.016156152517401184,
+          "p95": -0.0030307234403650412,
+          "positive_fraction": 0.001
+        },
+        "matched_trade_count": 98,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.9915560111027908,
+          "mean": 0.3266620890444382,
+          "median": 0.2918704405919472,
+          "min": 0.06280557173512413,
+          "p05": 0.13159770035159113,
+          "p95": 0.6289807913475478,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.035782362931789144,
+          "mean": -0.05284132336195909,
+          "median": -0.05053788050909529,
+          "min": -0.15599268953002945,
+          "p05": -0.1020284554215152,
+          "p95": -0.01195812916069717,
+          "positive_fraction": 0.015
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.0377097783814955,
+          "mean": -0.3136223586938155,
+          "median": -0.2769700697055502,
+          "min": -0.9498546763289321,
+          "p05": -0.6257177853095655,
+          "p95": -0.11150508314532287,
+          "positive_fraction": 0.001
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.464,
+        "strategy_expectancy_sol": -0.00784623317487104,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.3333333333333333,
+          "mean": 0.14255713856356667,
+          "median": 0.13953488372093023,
+          "min": 0.0,
+          "p05": 0.05555555555555555,
+          "p95": 0.23684210526315788,
+          "positive_fraction": 0.998
+        }
+      }
+    },
+    "trend_pullback": {
+      "10s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.004162433431004147,
+          "mean": -0.008229220594537665,
+          "median": -0.007973113184009659,
+          "min": -0.022835549004323483,
+          "p05": -0.013679359680294864,
+          "p95": -0.0038661549978639288,
+          "positive_fraction": 0.002
+        },
+        "matched_trade_count": 186,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 1.1726299041709556,
+          "mean": 0.5561681498012498,
+          "median": 0.5448356058387054,
+          "min": 0.10415855149119224,
+          "p05": 0.27682203383753823,
+          "p95": 0.8998513988032837,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.08470581950937212,
+          "mean": -0.051701510703475735,
+          "median": -0.05105438414406965,
+          "min": -0.1321047706378294,
+          "p05": -0.08590814407272535,
+          "p95": -0.0195991439246946,
+          "positive_fraction": 0.006
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.2455835724292447,
+          "mean": -0.5417927511784916,
+          "median": -0.5288809307514354,
+          "min": -1.1726299041709571,
+          "p05": -0.8985914588191514,
+          "p95": -0.25102838224232643,
+          "positive_fraction": 0.002
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.81,
+        "strategy_expectancy_sol": -0.005410641360362333,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.3076923076923077,
+          "mean": 0.14219398477915088,
+          "median": 0.140625,
+          "min": 0.02631578947368421,
+          "p05": 0.075,
+          "p95": 0.21666666666666667,
+          "positive_fraction": 1.0
+        }
+      },
+      "2s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": -0.0017585530091094276,
+          "mean": -0.008179173041363978,
+          "median": -0.007853096920813707,
+          "min": -0.021215829656191443,
+          "p05": -0.013853427365441573,
+          "p95": -0.0038918443912010605,
+          "positive_fraction": 0.0
+        },
+        "matched_trade_count": 184,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 1.194603144966278,
+          "mean": 0.548331702744751,
+          "median": 0.5274615402957572,
+          "min": 0.13510127409661088,
+          "p05": 0.2595388357808357,
+          "p95": 0.9142633318216387,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.012456101453863055,
+          "mean": -0.0516062124972447,
+          "median": -0.05017403829675694,
+          "min": -0.13298469897308335,
+          "p05": -0.08941351720826042,
+          "p95": -0.020683772329178545,
+          "positive_fraction": 0.007
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": -0.10455313859274257,
+          "mean": -0.5347133796446359,
+          "median": -0.5156890158411795,
+          "min": -1.1946031449662766,
+          "p05": -0.9056679486148842,
+          "p95": -0.24385858872299238,
+          "positive_fraction": 0.0
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.808,
+        "strategy_expectancy_sol": -0.00548682883272733,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.29577464788732394,
+          "mean": 0.1438013176107974,
+          "median": 0.140625,
+          "min": 0.03076923076923077,
+          "p05": 0.078125,
+          "p95": 0.21875,
+          "positive_fraction": 1.0
+        }
+      },
+      "5s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": -0.0005812288712890384,
+          "mean": -0.008290902115487806,
+          "median": -0.00808747152234308,
+          "min": -0.020538681107529294,
+          "p05": -0.013598163782169718,
+          "p95": -0.003974777791892673,
+          "positive_fraction": 0.0
+        },
+        "matched_trade_count": 184,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 1.203624768478491,
+          "mean": 0.553862833888908,
+          "median": 0.5364535606485878,
+          "min": 0.111946071070399,
+          "p05": 0.2704482701424471,
+          "p95": 0.9104483463647899,
+          "positive_fraction": 1.0
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.02991682716265368,
+          "mean": -0.05250031194471135,
+          "median": -0.052022684406051276,
+          "min": -0.13189544122631033,
+          "p05": -0.08878902309360907,
+          "p95": -0.02025626794990068,
+          "positive_fraction": 0.005
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": -0.03661741889120942,
+          "mean": -0.5388429293646041,
+          "median": -0.5225049140065059,
+          "min": -1.2036247684784747,
+          "p05": -0.8962315057682747,
+          "p95": -0.248079024431047,
+          "positive_fraction": 0.0
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.812,
+        "strategy_expectancy_sol": -0.005474686539718616,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 0.28169014084507044,
+          "mean": 0.1439327362787633,
+          "median": 0.14285714285714285,
+          "min": 0.030303030303030304,
+          "p05": 0.07352941176470588,
+          "p95": 0.21875,
+          "positive_fraction": 1.0
+        }
+      }
+    },
+    "volume_momentum": {
+      "10s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.08947072582680209,
+          "mean": -0.008088085266059293,
+          "median": -0.005382929425516312,
+          "min": -0.2001,
+          "p05": -0.027323874905145432,
+          "p95": 0.005706356233570865,
+          "positive_fraction": 0.119
+        },
+        "matched_trade_count": 6,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.26533591109524224,
+          "mean": 0.0245600264555136,
+          "median": 0.012052075215286173,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.09217367033224555,
+          "positive_fraction": 0.927
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 1.0557038003611685,
+          "mean": -0.04972112674485075,
+          "median": -0.027730804177879927,
+          "min": -1.0005,
+          "p05": -0.242471208269153,
+          "p95": 0.059867607031495684,
+          "positive_fraction": 0.135
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.09063307141591742,
+          "mean": -0.020939767063693424,
+          "median": -0.011717666681037813,
+          "min": -0.2653359110952425,
+          "p05": -0.08046368768858099,
+          "p95": 0.014577032803875274,
+          "positive_fraction": 0.119
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.046,
+        "strategy_expectancy_sol": -0.033078622768745215,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 1.0,
+          "mean": 0.1438,
+          "median": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.5,
+          "positive_fraction": 0.311
+        }
+      },
+      "2s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.06284289016220418,
+          "mean": -0.007444084762395394,
+          "median": -0.005393909413931173,
+          "min": -0.2001,
+          "p05": -0.024840000665488506,
+          "p95": 0.006078867927822263,
+          "positive_fraction": 0.112
+        },
+        "matched_trade_count": 6,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.38287885642849595,
+          "mean": 0.02373932390280116,
+          "median": 0.011998182624349596,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.0808550525322218,
+          "positive_fraction": 0.934
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.8704612793660097,
+          "mean": -0.04511503274966855,
+          "median": -0.028321725045953212,
+          "min": -1.0005,
+          "p05": -0.23624671693581706,
+          "p95": 0.05551143652857669,
+          "positive_fraction": 0.128
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.12568578032440836,
+          "mean": -0.019981603974548345,
+          "median": -0.011589423999527159,
+          "min": -0.3828788564284949,
+          "p05": -0.07365259798906118,
+          "p95": 0.012391219159133913,
+          "positive_fraction": 0.112
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.044,
+        "strategy_expectancy_sol": -0.03289804274340981,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 1.0,
+          "mean": 0.13278333333333334,
+          "median": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.5,
+          "positive_fraction": 0.299
+        }
+      },
+      "5s": {
+        "eligible_pool_minutes": 257940,
+        "expectancy_sol_distribution": {
+          "count": 1000,
+          "max": 0.05089144937097503,
+          "mean": -0.007231957634017372,
+          "median": -0.005474928444027188,
+          "min": -0.2001,
+          "p05": -0.022572465560563557,
+          "p95": 0.0059389781825669235,
+          "positive_fraction": 0.126
+        },
+        "matched_trade_count": 6,
+        "max_drawdown_sol_distribution": {
+          "count": 1000,
+          "max": 0.3162684756410368,
+          "mean": 0.02109096106727899,
+          "median": 0.012055356318438015,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.05730318172374638,
+          "positive_fraction": 0.911
+        },
+        "mean_return_distribution": {
+          "count": 1000,
+          "max": 0.585929188101801,
+          "mean": -0.046939771253788586,
+          "median": -0.02871613723829405,
+          "min": -1.0005,
+          "p05": -0.20906908298490973,
+          "p95": 0.05640900652494747,
+          "positive_fraction": 0.141
+        },
+        "pnl_sol_distribution": {
+          "count": 1000,
+          "max": 0.0883208016161501,
+          "mean": -0.017933432454118853,
+          "median": -0.011638958506955193,
+          "min": -0.3162684756410372,
+          "p05": -0.05729070726654137,
+          "p95": 0.013457708601347174,
+          "positive_fraction": 0.126
+        },
+        "seed_base": 20261229,
+        "seeds": 1000,
+        "status": "completed",
+        "strategy_expectancy_percentile_vs_random": 0.028,
+        "strategy_expectancy_sol": -0.03291359692261254,
+        "win_rate_distribution": {
+          "count": 1000,
+          "max": 1.0,
+          "mean": 0.14558333333333334,
+          "median": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "p95": 0.6666666666666666,
+          "positive_fraction": 0.298
+        }
+      }
+    }
+  },
+  "schema_version": "exploratory_72h_evidence_summary_v1",
+  "signal_counts": {
+    "breakout_retest": 415,
+    "trend_pullback": 11148,
+    "volume_momentum": 36
+  },
+  "status": "exploratory_only_not_formal_validation_or_test",
+  "strategy_metrics": {
+    "breakout_retest": {
+      "10s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": 0.00021413520542325028,
+          "ci_low": -0.017747676557625693,
+          "clusters": 46,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.007956870949583913,
+          "trades": 92
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.04759796914076321,
+          "ci_low": -0.09274532598741314,
+          "clusters": 46,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.02388357719947112,
+          "trades": 92
+        },
+        "metrics": {
+          "accepted_trades": 92,
+          "average_holding_seconds": 1384.358695652174,
+          "avg_entry_price_deterioration_fraction": -0.06905045095292567,
+          "completed_trades": 91,
+          "delay_seconds": 10.0,
+          "exit_reason_counts": {
+            "emergency_liquidity_exit": 1,
+            "missing_data_exit": 2,
+            "stop_loss": 75,
+            "time_exit": 14
+          },
+          "final_realized_equity_sol": 9.26796787263828,
+          "gross_loss_sol": 1.1857986145946067,
+          "gross_profit_sol": 0.6538664872328868,
+          "max_drawdown_fraction": 0.0906868126157045,
+          "max_drawdown_sol": 0.906868126157045,
+          "mean_return_fraction": -0.02388357719947112,
+          "net_expectancy_sol": -0.007956870949583913,
+          "net_pnl_sol": -0.73203212736172,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 50,
+          "profit_factor": 0.5514144469264931,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 323,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 82,
+            "insufficient_liquidity": 3,
+            "invalidated_during_delay": 185,
+            "max_open_positions": 53
+          },
+          "signals_total": 415,
+          "unresolved_trades": 1,
+          "win_rate": 0.32967032967032966
+        }
+      },
+      "2s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": 0.00019827424814331492,
+          "ci_low": -0.017079299498517785,
+          "clusters": 48,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.007588186560784693,
+          "trades": 96
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.052213513759727354,
+          "ci_low": -0.09348052395604838,
+          "clusters": 48,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.023708359446885156,
+          "trades": 96
+        },
+        "metrics": {
+          "accepted_trades": 96,
+          "average_holding_seconds": 1420.5833333333333,
+          "avg_entry_price_deterioration_fraction": -0.06989861502559604,
+          "completed_trades": 94,
+          "delay_seconds": 2.0,
+          "exit_reason_counts": {
+            "emergency_liquidity_exit": 1,
+            "missing_data_exit": 2,
+            "stop_loss": 76,
+            "time_exit": 17
+          },
+          "final_realized_equity_sol": 9.27153409016467,
+          "gross_loss_sol": 1.1720046292976782,
+          "gross_profit_sol": 0.6789044599214834,
+          "max_drawdown_fraction": 0.080146267845873,
+          "max_drawdown_sol": 0.8018978144418814,
+          "mean_return_fraction": -0.023708359446885156,
+          "net_expectancy_sol": -0.007588186560784693,
+          "net_pnl_sol": -0.7284659098353305,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 49,
+          "profit_factor": 0.5792677289408965,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 319,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 75,
+            "insufficient_liquidity": 3,
+            "invalidated_during_delay": 181,
+            "max_open_positions": 60
+          },
+          "signals_total": 415,
+          "unresolved_trades": 2,
+          "win_rate": 0.35106382978723405
+        }
+      },
+      "5s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": -0.0002043326954727601,
+          "ci_low": -0.017281944625271613,
+          "clusters": 47,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.00784623317487104,
+          "trades": 98
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.048555848385515916,
+          "ci_low": -0.09892294641529854,
+          "clusters": 47,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.025143896790520783,
+          "trades": 98
+        },
+        "metrics": {
+          "accepted_trades": 98,
+          "average_holding_seconds": 1397.530612244898,
+          "avg_entry_price_deterioration_fraction": -0.06583142835044029,
+          "completed_trades": 97,
+          "delay_seconds": 5.0,
+          "exit_reason_counts": {
+            "emergency_liquidity_exit": 1,
+            "missing_data_exit": 2,
+            "stop_loss": 80,
+            "time_exit": 15
+          },
+          "final_realized_equity_sol": 9.231069148862638,
+          "gross_loss_sol": 1.2350638223532946,
+          "gross_profit_sol": 0.6662329712159326,
+          "max_drawdown_fraction": 0.09004851191366044,
+          "max_drawdown_sol": 0.9004851191366043,
+          "mean_return_fraction": -0.025143896790520783,
+          "net_expectancy_sol": -0.00784623317487104,
+          "net_pnl_sol": -0.768930851137362,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 51,
+          "profit_factor": 0.5394320189433532,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 317,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 81,
+            "insufficient_liquidity": 3,
+            "invalidated_during_delay": 178,
+            "max_open_positions": 55
+          },
+          "signals_total": 415,
+          "unresolved_trades": 1,
+          "win_rate": 0.31958762886597936
+        }
+      }
+    },
+    "trend_pullback": {
+      "10s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": -0.0039149357625222585,
+          "ci_low": -0.006669832565393518,
+          "clusters": 24,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.005410641360362333,
+          "trades": 186
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": -0.020188872157877444,
+          "ci_low": -0.034921196611391064,
+          "clusters": 24,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.02770547824953226,
+          "trades": 186
+        },
+        "metrics": {
+          "accepted_trades": 186,
+          "average_holding_seconds": 979.3010752688172,
+          "avg_entry_price_deterioration_fraction": 0.004727888777955033,
+          "completed_trades": 186,
+          "delay_seconds": 10.0,
+          "exit_reason_counts": {
+            "missing_data_exit": 1,
+            "stop_loss": 159,
+            "time_exit": 26
+          },
+          "final_realized_equity_sol": 8.993620706972607,
+          "gross_loss_sol": 1.0985745886679077,
+          "gross_profit_sol": 0.09219529564051372,
+          "max_drawdown_fraction": 0.10063792930273951,
+          "max_drawdown_sol": 1.0063792930273951,
+          "mean_return_fraction": -0.02770547824953226,
+          "net_expectancy_sol": -0.005410641360362333,
+          "net_pnl_sol": -1.0063792930273938,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 8,
+          "profit_factor": 0.08392265449386231,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 10962,
+          "rejection_reason_counts": {
+            "drawdown_limit": 8861,
+            "entry_no_swap_within_wait": 6,
+            "invalidated_during_delay": 12,
+            "max_open_positions": 2083
+          },
+          "signals_total": 11148,
+          "unresolved_trades": 0,
+          "win_rate": 0.021505376344086023
+        }
+      },
+      "2s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": -0.00378204822676828,
+          "ci_low": -0.006821341665441149,
+          "clusters": 23,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.00548682883272733,
+          "trades": 184
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": -0.019820236653690804,
+          "ci_low": -0.035925167632082186,
+          "clusters": 23,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.0281325985670104,
+          "trades": 184
+        },
+        "metrics": {
+          "accepted_trades": 184,
+          "average_holding_seconds": 993.8967391304348,
+          "avg_entry_price_deterioration_fraction": 0.004587064044474158,
+          "completed_trades": 184,
+          "delay_seconds": 2.0,
+          "exit_reason_counts": {
+            "missing_data_exit": 1,
+            "stop_loss": 157,
+            "time_exit": 26
+          },
+          "final_realized_equity_sol": 8.990423494778172,
+          "gross_loss_sol": 1.094364407839028,
+          "gross_profit_sol": 0.08478790261719944,
+          "max_drawdown_fraction": 0.10095765052218209,
+          "max_drawdown_sol": 1.0095765052218209,
+          "mean_return_fraction": -0.0281325985670104,
+          "net_expectancy_sol": -0.00548682883272733,
+          "net_pnl_sol": -1.0095765052218286,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 7,
+          "profit_factor": 0.07747684592979841,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 10964,
+          "rejection_reason_counts": {
+            "drawdown_limit": 8849,
+            "entry_no_swap_within_wait": 4,
+            "invalidated_during_delay": 14,
+            "max_open_positions": 2097
+          },
+          "signals_total": 11148,
+          "unresolved_trades": 0,
+          "win_rate": 0.02717391304347826
+        }
+      },
+      "5s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": -0.003741708922505751,
+          "ci_low": -0.006820788155171679,
+          "clusters": 23,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.005474686539718616,
+          "trades": 184
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": -0.0195698390699395,
+          "ci_low": -0.035661049153269196,
+          "clusters": 23,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.028064502353979368,
+          "trades": 184
+        },
+        "metrics": {
+          "accepted_trades": 184,
+          "average_holding_seconds": 994.3423913043479,
+          "avg_entry_price_deterioration_fraction": 0.004715433214404377,
+          "completed_trades": 184,
+          "delay_seconds": 5.0,
+          "exit_reason_counts": {
+            "missing_data_exit": 1,
+            "stop_loss": 157,
+            "time_exit": 26
+          },
+          "final_realized_equity_sol": 8.992657676691774,
+          "gross_loss_sol": 1.0931263842268546,
+          "gross_profit_sol": 0.08578406091862938,
+          "max_drawdown_fraction": 0.1007342323308226,
+          "max_drawdown_sol": 1.007342323308226,
+          "mean_return_fraction": -0.028064502353979368,
+          "net_expectancy_sol": -0.005474686539718616,
+          "net_pnl_sol": -1.0073423233082253,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 7,
+          "profit_factor": 0.07847588545701661,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 10964,
+          "rejection_reason_counts": {
+            "drawdown_limit": 8849,
+            "entry_no_swap_within_wait": 4,
+            "invalidated_during_delay": 14,
+            "max_open_positions": 2097
+          },
+          "signals_total": 11148,
+          "unresolved_trades": 0,
+          "win_rate": 0.021739130434782608
+        }
+      }
+    },
+    "volume_momentum": {
+      "10s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": 0.0012967394876222686,
+          "ci_low": -0.12002748308086328,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.033078622768745215,
+          "trades": 6
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.006483697438111343,
+          "ci_low": -0.6001374154043162,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.16539311384372607,
+          "trades": 6
+        },
+        "metrics": {
+          "accepted_trades": 6,
+          "average_holding_seconds": 3051.0,
+          "avg_entry_price_deterioration_fraction": 0.008259830686194439,
+          "completed_trades": 6,
+          "delay_seconds": 10.0,
+          "exit_reason_counts": {
+            "stop_loss": 1,
+            "time_exit": 5
+          },
+          "final_realized_equity_sol": 9.801528263387528,
+          "gross_loss_sol": 0.20304395462639396,
+          "gross_profit_sol": 0.004572218013922647,
+          "max_drawdown_fraction": 0.02023747441969235,
+          "max_drawdown_sol": 0.20237474419692347,
+          "mean_return_fraction": -0.16539311384372607,
+          "net_expectancy_sol": -0.033078622768745215,
+          "net_pnl_sol": -0.1984717366124713,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 0,
+          "profit_factor": 0.02251836565307076,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 30,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 9,
+            "invalidated_during_delay": 9,
+            "max_open_positions": 12
+          },
+          "signals_total": 36,
+          "unresolved_trades": 0,
+          "win_rate": 0.5
+        }
+      },
+      "2s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": 0.0014399025157736482,
+          "ci_low": -0.12002455931422418,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.03289804274340981,
+          "trades": 6
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.007199512578868242,
+          "ci_low": -0.6001227965711209,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.16449021371704906,
+          "trades": 6
+        },
+        "metrics": {
+          "accepted_trades": 6,
+          "average_holding_seconds": 3041.8333333333335,
+          "avg_entry_price_deterioration_fraction": 0.007268406542252063,
+          "completed_trades": 6,
+          "delay_seconds": 2.0,
+          "exit_reason_counts": {
+            "stop_loss": 1,
+            "time_exit": 5
+          },
+          "final_realized_equity_sol": 9.802611743539542,
+          "gross_loss_sol": 0.2019222413225166,
+          "gross_profit_sol": 0.004533984862057739,
+          "max_drawdown_fraction": 0.0201253030870177,
+          "max_drawdown_sol": 0.20125303087017699,
+          "mean_return_fraction": -0.16449021371704906,
+          "net_expectancy_sol": -0.03289804274340981,
+          "net_pnl_sol": -0.19738825646045885,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 0,
+          "profit_factor": 0.02245411318912568,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 30,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 8,
+            "invalidated_during_delay": 10,
+            "max_open_positions": 12
+          },
+          "signals_total": 36,
+          "unresolved_trades": 0,
+          "win_rate": 0.5
+        }
+      },
+      "5s": {
+        "cluster_bootstrap_pnl_sol": {
+          "ci_high": 0.0014270526394184761,
+          "ci_low": -0.12002667496840073,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.03291359692261254,
+          "trades": 6
+        },
+        "cluster_bootstrap_return_fraction": {
+          "ci_high": 0.007135263197092381,
+          "ci_low": -0.6001333748420036,
+          "clusters": 4,
+          "confidence": 0.95,
+          "iterations": 2000,
+          "mean": -0.16456798461306266,
+          "trades": 6
+        },
+        "metrics": {
+          "accepted_trades": 6,
+          "average_holding_seconds": 3046.6666666666665,
+          "avg_entry_price_deterioration_fraction": 0.007312061545907282,
+          "completed_trades": 6,
+          "delay_seconds": 5.0,
+          "exit_reason_counts": {
+            "stop_loss": 1,
+            "time_exit": 5
+          },
+          "final_realized_equity_sol": 9.802518418464325,
+          "gross_loss_sol": 0.20201549112127826,
+          "gross_profit_sol": 0.0045339095856030305,
+          "max_drawdown_fraction": 0.020134628095674855,
+          "max_drawdown_sol": 0.20134628095674856,
+          "mean_return_fraction": -0.16456798461306266,
+          "net_expectancy_sol": -0.03291359692261254,
+          "net_pnl_sol": -0.19748158153567522,
+          "partial_fill_entries": 0,
+          "partial_take_profits": 0,
+          "profit_factor": 0.022443375804685875,
+          "profit_factor_infinite": false,
+          "rejected_or_canceled_signals": 30,
+          "rejection_reason_counts": {
+            "entry_no_swap_within_wait": 8,
+            "invalidated_during_delay": 10,
+            "max_open_positions": 12
+          },
+          "signals_total": 36,
+          "unresolved_trades": 0,
+          "win_rate": 0.5
+        }
+      }
+    }
+  },
+  "survival_summary": {
+    "per_horizon": {
+      "240m": {
+        "alive": 165,
+        "dead": 1471,
+        "right_censored": 100,
+        "unknown": 429
+      },
+      "30m": {
+        "alive": 470,
+        "dead": 1058,
+        "right_censored": 11,
+        "unknown": 626
+      },
+      "60m": {
+        "alive": 337,
+        "dead": 1325,
+        "right_censored": 18,
+        "unknown": 485
+      }
+    },
+    "stage2_minimums": {
+      "min_valid_tokens": 300,
+      "min_warmup_tokens": 200,
+      "passed": true
+    },
+    "token_count": 2165,
+    "valid_tokens": 1733,
+    "warmup_sufficient_tokens": 2136
+  }
+}

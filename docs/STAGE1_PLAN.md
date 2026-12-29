@@ -1,17 +1,19 @@
 # Stage 1 — Data Foundation Plan
 
-Document version: **1.4 (Stage 1.1 72-hour validation, exploratory screening
-scaffold, and revised progressive plan)**
+Document version: **1.5 (Stage 1.1 72-hour validation, exploratory screening
+results, and revised progressive plan)**
 Revision date: **2026-12-29**
 Status: **Stage 1.1 corrected contract and revised phase-continuous
 `stage1_v1_2` candles validated on 24, 48, and 72 consecutive hours; the
 72-hour data-quality gate passed with an evidence bundle at
 `evidence/stage1_v1_2_72h/` (72/240 contiguous hours). Under the revised
 progressive plan, initial Token Survival Analysis eligibility and exploratory
-strategy/Random Entry screening are implemented for the early 72-hour
+strategy/Random Entry screening were completed for the early 72-hour
 Train-equivalent window (2s/5s/10s delays, identical costs/sizing/risk/exit
-rules, failed/partial-order handling); these results are exploratory only and
-are not formal Stage 2/3 or Validation/Test evidence. Formal Stage 2/3
+rules, failed/partial-order handling). All three strategy baselines had
+negative net expectancy after costs and none is promoted; classification is
+**insufficient evidence for formal acceptance**. These results are exploratory
+only and are not formal Stage 2/3 or Validation/Test evidence. Formal Stage 2/3
 implementation, optimization, paper/live deployment, final Validation/Test
 use, and daily expansion beyond 72h remain gated by the full Stage 1 dataset
 and 10-day feasibility gate, and minimum sample thresholds are never
@@ -731,6 +733,78 @@ phase candles, comparison, determinism, baseline protection, tests/lint).
 screening under the revised progressive plan. This is not approval for formal
 Stage 2/3 optimization, Validation/Test, or paper/live deployment.
 
+### Exploratory 72-hour screening results (2026-12-29)
+
+This screening uses only the early 72-hour Train-equivalent window
+(`2026-12-05_06`–`2026-12-08_05`) and does not touch final Validation/Test.
+Explicit exploratory assumptions are in `config/exploratory_72h.yaml`
+(`exploratory_72h_screening_v1`, `exploratory_not_frozen`), not formal frozen
+strategy parameters. Evidence bundle: `evidence/exploratory_72h_screening/`,
+compact copy `data/reports/stage1_v1_2/phase_72h_exploratory/`.
+
+**Initial Survival Analysis eligibility (exploratory, not final Stage 2 gate):**
+2,165 migrated tokens analyzed; 1,733 valid tokens (at least one evaluable
+horizon; `>=300` target passed) and 2,136 warm-up-sufficient tokens (`>=21`
+completed 5m bars after migration; `>=200` target passed). Horizon
+classifications (alive/dead/unknown/right-censored): 30m
+470/1,058/626/11; 60m 337/1,325/485/18; 240m 165/1,471/429/100. These
+population targets pass at 72h, but the formal 10-day Stage 2 gate remains
+pending.
+
+**Exploratory backtest framework:** actual pre-trade reserves from accepted
+PumpSwap WSOL swaps (`15,255,350` swap events for 2,165 migrated pools;
+`4,608,432` 1m and `920,851` 5m candle rows), constant-product reserve-based
+execution, 1.25% buy and sell fees, 0.25% slippage per side, 0.0001 SOL
+priority fee (0 tip), 1% max pool share (partial-fill cap), 2% max entry chase,
+60s max entry wait, 300s max exit wait; shared exits: 50% partial at +2R,
+5m ATR(14) x 2 trailing stop, 60-minute time exit, emergency liquidity exit
+below 10 SOL; failed entries cancel, unresolved exits conservatively written
+off; portfolio: 10 SOL initial capital, max 2 open positions, max 0.2 SOL
+order, 0.25% risk per trade, 10% / 1 SOL drawdown limit; delays 2s/5s/10s.
+Reserve-based execution and shared exits were applied identically to strategies
+and Random Entry.
+
+**Signals and strategy results:** signals generated: Trend Following + Pullback
+11,148; Breakout + Retest 415; Volume + Momentum 36.
+
+| Strategy | Delay | Trades | Net expectancy SOL | Mean return | Win rate | Profit factor | Max DD SOL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Trend Following + Pullback | 2s | 184 | -0.005487 | -2.81% | 2.72% | 0.0775 | 1.0096 |
+| Trend Following + Pullback | 5s | 184 | -0.005475 | -2.81% | 2.17% | 0.0785 | 1.0073 |
+| Trend Following + Pullback | 10s | 186 | -0.005411 | -2.77% | 2.15% | 0.0839 | 1.0064 |
+| Breakout + Retest | 2s | 96 | -0.007588 | -2.37% | 35.11% | 0.5793 | 0.8019 |
+| Breakout + Retest | 5s | 98 | -0.007846 | -2.51% | 31.96% | 0.5394 | 0.9005 |
+| Breakout + Retest | 10s | 92 | -0.007957 | -2.39% | 32.97% | 0.5514 | 0.9069 |
+| Volume + Momentum | 2s | 6 | -0.032898 | -16.45% | 50.00% | 0.0225 | 0.2013 |
+| Volume + Momentum | 5s | 6 | -0.032914 | -16.46% | 50.00% | 0.0224 | 0.2013 |
+| Volume + Momentum | 10s | 6 | -0.033079 | -16.54% | 50.00% | 0.0225 | 0.2024 |
+
+All three strategies had negative net expectancy after realistic costs at every
+delay; none shows positive evidence or acceptable profitability. Trend
+Pullback hit the 10% drawdown limit (many signals rejected by drawdown /
+max-open-position constraints). Breakout Retest had `1–2` unresolved exits and
+`49–51` partial take-profits; Volume Momentum had only 6 trades / 4 token
+clusters, insufficient for inference. Trend Pullback trades cluster in 23–24
+tokens, Breakout in 46–48 tokens, Volume Momentum in 4 tokens.
+
+**Random Entry comparison (1,000 reproducible seeds per strategy/delay;**
+257,940 eligible pool-minutes): Random Entry had negative mean expectancy in
+every benchmark (range -0.00723 to -0.00832 SOL/trade). Trend Pullback was less
+negative than random (percentile ~0.808–0.812) but still unprofitable;
+Breakout Retest was statistically indistinguishable from random
+(percentile 0.462–0.489); Volume Momentum was worse than random
+(percentile 0.028–0.046). No strategy demonstrated a positive edge or a
+robust advantage over Random Entry.
+
+**Exploratory 72-hour Go/No-Go decision:** **No promotion / insufficient
+evidence for formal acceptance.** The 72-hour data-quality gate remains PASS,
+and the initial Survival Analysis population minimums are met, but none of the
+three strategy baselines is viable after costs; thresholds were not weakened
+and no formal Validation/Test was consumed. Next progressive gate is 120-hour
+robustness validation only after an explicit decision; do not proceed
+automatically to formal Stage 2/3, optimization, paper/live trading, or final
+Test.
+
 ### 10-day sample-size feasibility gate
 
 Minimum sample requirements are preserved; reducing history never weakens them.
@@ -837,7 +911,8 @@ Stage 1 acceptance evidence:
 - [x] Progressive 48-hour data-quality validation (`stage1_v1_2`: 48/48 archives, 48/48 candle reports, 23,842-pool phase universe, 342/342 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_48h/`; 48h Go/No-Go PASS).
 - [x] 72-hour raw materialization (72/240 contiguous hours, 3 completed 24-hour phase manifests, within cap/hour limit, zero incomplete/failed phases or archives).
 - [x] Progressive 72-hour data-quality validation (`stage1_v1_2`: 72/72 archives, 72/72 candle reports, 31,917-pool phase universe, 510/510 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_72h/`; 72h Go/No-Go PASS).
-- [ ] Initial survival eligibility and exploratory 72-hour screening (implemented under the revised progressive plan; exploratory only, not formal Stage 2/3 or Validation/Test); then daily 24-hour expansion to the 240-hour maximum.
+- [x] Initial survival eligibility and exploratory 72-hour screening completed under the revised progressive plan: 2,165 tokens (1,733 valid, 2,136 warm-up); all three strategy baselines negative net expectancy after costs across 2s/5s/10s; Random Entry benchmark (1,000 seeds) negative in all cases; no strategy promoted; classification **insufficient evidence for formal acceptance**; evidence `evidence/exploratory_72h_screening/`; exploratory only, not formal Stage 2/3 or Validation/Test.
+- [ ] Next robustness gate (120h) and subsequent daily expansion to the 240-hour maximum (explicit decision required; no automatic expansion).
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
@@ -854,4 +929,6 @@ data-quality checks pass (now passed), uses the preserved early-window
 Train-equivalent data, does not consume final Validation/Test, and cannot be
 represented as formal acceptance proof. All formal strategy configs remain
 draft and disabled; explicit exploratory assumptions live separately in
-`config/exploratory_72h.yaml`.
+`config/exploratory_72h.yaml`. The completed 72-hour exploratory screening
+produced no promotable strategy; 120h robustness validation and further
+expansion require an explicit decision.

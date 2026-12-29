@@ -1,6 +1,6 @@
 # Data Contract — Stage 1 (`stage1_v1_1` normalization, `stage1_v1_2` phase candles)
 
-Document version: **1.2.2 (72-hour validation and revised progressive plan)**
+Document version: **1.2.3 (72-hour validation and exploratory screening results)**
 Revision date: **2026-12-29**
 Status: **Stage 1.1 normalization contract preserved at `stage1_v1_1`;
 phase-continuous candle, coverage, unlocalized-quarantine, and cumulative-cap
@@ -8,9 +8,11 @@ metadata contract implemented at `stage1_v1_2`; 24-hour, 48-hour, and 72-hour
 validation results recorded in `docs/STAGE1_PLAN.md`. The 72-hour data-quality
 gate passed with evidence at `evidence/stage1_v1_2_72h/` (72/240 contiguous).
 Under the revised progressive plan, initial survival eligibility and
-exploratory strategy/Random Entry screening are implemented for the early
-72-hour Train-equivalent window; they are not formal Stage 2/3 or final
-Validation/Test evidence. Formal Stage 2/3 work, Validation/Test use, and daily
+exploratory strategy/Random Entry screening were completed for the early
+72-hour Train-equivalent window; all three strategy baselines had negative net
+expectancy after costs and none was promoted. Evidence:
+`evidence/exploratory_72h_screening/`. These results are not formal Stage 2/3
+or final Validation/Test evidence; formal work, Validation/Test use, and daily
 expansion to the 240-hour maximum remain gated by the full Stage 1 dataset and
 10-day feasibility gate.**
 
@@ -486,8 +488,11 @@ per-hour report (unchanged by the candle/coverage revision).
       reports, 31,917-pool phase universe, 510/510 revised artifacts verified,
       29/29 baseline preserved, deterministic repeat matched; evidence
       `evidence/stage1_v1_2_72h/`).
-- [ ] Initial survival eligibility and exploratory screening on the 72-hour
-      early Train-equivalent window (implemented; exploratory only, not formal
-      Stage 2/3 or final Validation/Test); then daily 24-hour expansion to the
-      240-hour maximum.
+- [x] Initial survival eligibility and exploratory screening on the 72-hour
+      early Train-equivalent window (2,165 tokens, 1,733 valid, 2,136 warm-up;
+      all three strategy baselines negative net expectancy; Random Entry
+      benchmark complete; exploratory only, not formal Stage 2/3 or final
+      Validation/Test; evidence `evidence/exploratory_72h_screening/`).
+- [ ] Daily 24-hour expansion to the 240-hour maximum (next robustness gate
+      120h requires an explicit decision; no automatic expansion).
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.

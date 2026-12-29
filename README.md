@@ -10,10 +10,11 @@ memecoin strategies:
 The project starts with **Stage 1 (Data Foundation)**. The 24-hour, 48-hour,
 and 72-hour data-quality gates have passed. Under the revised progressive plan,
 initial survival eligibility and exploratory strategy/Random Entry screening
-are implemented for the 72-hour early Train-equivalent window; results are
-exploratory, not proof. Formal Stage 2/3 optimization and final Validation/Test
-remain gated until the full Stage 1 dataset and 10-day sample-size feasibility
-gate are approved.
+are complete for the 72-hour early Train-equivalent window; all three strategy
+baselines had negative net expectancy after costs and none is promoted.
+Results are exploratory, not proof. Formal Stage 2/3 optimization and final
+Validation/Test remain gated until the full Stage 1 dataset and 10-day
+sample-size feasibility gate are approved.
 
 ## Hard boundaries
 
@@ -92,8 +93,25 @@ gate are approved.
   72-hour `stage1_v1_1` comparison explained, deterministic repeat matched,
   96 tests + Ruff + compileall passed. Evidence bundle:
   `evidence/stage1_v1_2_72h/` (compact copy at
-  `data/reports/stage1_v1_2/phase_72h/`). All 556 remaining reachable Shrine
-  hours are not downloaded.
+  `data/reports/stage1_v1_2/phase_72h/`).
+- **Exploratory 72-hour screening completed (early Train-equivalent window):**
+  Initial Survival Analysis: 2,165 migrated tokens, 1,733 valid tokens
+  (>=300 target passed), 2,136 warm-up-sufficient tokens (>=200 target passed);
+  alive at 30m/60m/240m = 470/337/165. Strategy screening with actual-reserve
+  execution, identical 10 SOL portfolio / 2 open positions / 0.2 SOL max order /
+  0.25% risk / 10% drawdown rules, 2s/5s/10s delays, fees/slippage, partial
+  fills and failed-exit handling: all three strategies had negative net
+  expectancy (Trend Pullback -0.00541 to -0.00549 SOL/trade, 184–186 trades;
+  Breakout Retest -0.00759 to -0.00796 SOL, 92–98 trades; Volume Momentum
+  -0.0329 to -0.0331 SOL, 6 trades). Random Entry (1,000 seeds per
+  strategy/delay; 257,940 eligible pool-minutes) had negative mean expectancy
+  in every benchmark; Trend Pullback was less negative than random
+  (percentile ~0.81) but still unprofitable, Breakout Retest was ~random
+  (0.46–0.49), and Volume Momentum was worse (0.03–0.05). Classification:
+  **insufficient evidence for formal acceptance; no strategy promoted**.
+  Evidence bundle: `evidence/exploratory_72h_screening/` (compact copy at
+  `data/reports/stage1_v1_2/phase_72h_exploratory/`). All 556 remaining
+  reachable Shrine hours are not downloaded.
   Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
   `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable
@@ -147,6 +165,10 @@ uv run python scripts/run_stage1.py all --hours 2026-12-05_12 2026-12-20_12
 
 # materialize a progressive phase (example: first 24 consecutive hours)
 uv run python scripts/materialize_stage1.py --start-hour 2026-12-05_00 --hours 24
+
+# prepare compact exploratory market cache and run 72h exploratory screening
+uv run python scripts/prepare_exploratory_72h.py --root experiments/stage1_phase_72h --jobs 6
+uv run python scripts/run_exploratory_72h.py --root experiments/stage1_phase_72h --config config/exploratory_72h.yaml
 ```
 
 ## Key artifacts
@@ -205,10 +227,10 @@ experiments/             Local experiment records
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | Data foundation, validation, candles, coverage, reconciliation | 24h, 48h, and 72h data-quality validation passed with evidence bundles (72/240 contiguous); 96h-240h pending |
-| 2 | Token survival analysis | Initial 72h eligibility implemented after 72h data-quality gate; formal Stage 2 blocked by full Stage 1 / 10-day feasibility gate |
-| 3 | Strategy implementations and Random Entry baseline | Exploratory 72h screening implemented (3 strategies + Random Entry, costs, 2s/5s/10s delays, failed/partial handling); formal implementation/optimization blocked; formal configs remain draft |
-| 4 | Reserve-based execution simulation and latency testing | Exploratory reserve-based execution using actual pre-trade reserves and configured costs implemented; formal Stage 4 pending |
-| 5 | Risk management | Exploratory screening enforces plan sizing, max open positions, max order, min liquidity, drawdown limits; formal Stage 5 pending |
+| 2 | Token survival analysis | Initial 72h eligibility completed (2,165 tokens, 1,733 valid, 2,136 warm-up); formal Stage 2 blocked by full Stage 1 / 10-day feasibility gate |
+| 3 | Strategy implementations and Random Entry baseline | Exploratory 72h screening completed (all three strategies negative net expectancy; Random Entry benchmark complete; no promotion); formal implementation/optimization blocked; formal configs remain draft |
+| 4 | Reserve-based execution simulation and latency testing | Exploratory reserve-based execution using actual pre-trade reserves and configured costs tested at 2s/5s/10s; formal Stage 4 pending |
+| 5 | Risk management | Exploratory screening enforced plan sizing, max open positions, max order, min liquidity, drawdown limits; formal Stage 5 pending |
 | 6 | Chronological validation and strategy freeze | Not started; final 10-day 60/20/20 split preserved |
 | 7 | Frozen out-of-sample test | Not started; final Test untouched |
 | 8 | Paper forward test | Not started |

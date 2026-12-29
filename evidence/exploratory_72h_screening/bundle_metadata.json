@@ -1,0 +1,81 @@
+{
+  "archive_count": 72,
+  "classification": "insufficient_evidence_for_formal_acceptance",
+  "config_schema_version": "exploratory_72h_screening_v1",
+  "dataset_window": {
+    "end_hour": "2026-12-08_05",
+    "end_ts": 1796709600,
+    "hours": 72,
+    "start_hour": "2026-12-05_06",
+    "start_ts": 1796450400
+  },
+  "limitations": [
+    "72-hour window is far below the 240-hour maximum and lies in early Train-equivalent time only.",
+    "Initial Survival Analysis is an eligibility check, not the formal 10-day Stage 2 gate.",
+    "Exploratory screening does not touch final Validation/Test and cannot prove strategy performance.",
+    "Minimum thresholds remain unchanged; formal acceptance requires full Stage 1 and 10-day feasibility.",
+    "Reserve-based execution uses actual pre-trade reserves and explicit conservative fee/slippage assumptions.",
+    "Unresolvable/failed exits are conservatively written off to zero remaining value."
+  ],
+  "reviewed_commit": "90aa435",
+  "schema_version": "exploratory_72h_evidence_bundle_v1",
+  "seeds_per_benchmark": {
+    "breakout_retest": {
+      "10s": 1000,
+      "2s": 1000,
+      "5s": 1000
+    },
+    "trend_pullback": {
+      "10s": 1000,
+      "2s": 1000,
+      "5s": 1000
+    },
+    "volume_momentum": {
+      "10s": 1000,
+      "2s": 1000,
+      "5s": 1000
+    }
+  },
+  "signal_counts": {
+    "breakout_retest": 415,
+    "trend_pullback": 11148,
+    "volume_momentum": 36
+  },
+  "status": "exploratory_only_not_formal_validation_or_test",
+  "survival_summary": {
+    "per_horizon": {
+      "240m": {
+        "alive": 165,
+        "dead": 1471,
+        "right_censored": 100,
+        "unknown": 429
+      },
+      "30m": {
+        "alive": 470,
+        "dead": 1058,
+        "right_censored": 11,
+        "unknown": 626
+      },
+      "60m": {
+        "alive": 337,
+        "dead": 1325,
+        "right_censored": 18,
+        "unknown": 485
+      }
+    },
+    "stage2_minimums": {
+      "min_valid_tokens": 300,
+      "min_warmup_tokens": 200,
+      "passed": true
+    },
+    "token_count": 2165,
+    "valid_tokens": 1733,
+    "warmup_sufficient_tokens": 2136
+  },
+  "test_summary": {
+    "compileall_returncode": 0,
+    "pytest_output": "96 passed in 4.26s",
+    "pytest_returncode": 0,
+    "ruff_returncode": 0
+  }
+}

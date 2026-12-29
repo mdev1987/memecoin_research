@@ -1,0 +1,15 @@
+{
+  "candle_rows": {
+    "1m": 4608432,
+    "5m": 920851
+  },
+  "database": "experiments/stage1_phase_72h/analysis/exploratory_72h/market.sqlite",
+  "extracted_swap_events": 15255350,
+  "hours_count": 72,
+  "loaded_swaps": 15255350,
+  "migrations_count": 2165,
+  "migrations_missing_timestamp": 0,
+  "pool_count": 2165,
+  "root": "experiments/stage1_phase_72h",
+  "schema_version": "exploratory_72h_market_cache_v1"
+}
