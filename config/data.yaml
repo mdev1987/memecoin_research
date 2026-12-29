@@ -1,5 +1,5 @@
 project: memecoin_research
-status: stage_1_1_48h_validated_72h_raw_materialized_data_pipeline_pending
+status: stage_1_1_72h_validated_exploratory_screening_pending
 
 sources:
   primary:

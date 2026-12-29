@@ -1,0 +1,244 @@
+{
+  "all_verified": true,
+  "artifact_count": 29,
+  "artifacts": [
+    {
+      "actual_sha256": "03b0a50dedf55e654eea43856c6688a6230176edd5fdb45d94ba0783fc72f65a",
+      "actual_size_bytes": 3565,
+      "expected_sha256": "03b0a50dedf55e654eea43856c6688a6230176edd5fdb45d94ba0783fc72f65a",
+      "expected_size_bytes": 3565,
+      "path": "data/reports/2026-12-05_12.candles.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "401fbec7b1a78b7a0738850fcff807eb2eff9586a04871b08af1271a5b126e4b",
+      "actual_size_bytes": 80797,
+      "expected_sha256": "401fbec7b1a78b7a0738850fcff807eb2eff9586a04871b08af1271a5b126e4b",
+      "expected_size_bytes": 80797,
+      "path": "data/reports/2026-12-05_12.migrations.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "607af750452936ea161f6bb73b392a6745757c8132f0ce89fa45beebfdebc157",
+      "actual_size_bytes": 13933,
+      "expected_sha256": "607af750452936ea161f6bb73b392a6745757c8132f0ce89fa45beebfdebc157",
+      "expected_size_bytes": 13933,
+      "path": "data/reports/2026-12-05_12.normalize.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "a575faf7db4dbb59f59a053c6cf0b472dc181cbe28a1554cc231980e2374fa83",
+      "actual_size_bytes": 16151,
+      "expected_sha256": "a575faf7db4dbb59f59a053c6cf0b472dc181cbe28a1554cc231980e2374fa83",
+      "expected_size_bytes": 16151,
+      "path": "data/reports/2026-12-05_12.reconciliation.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "39b5f73475336ddd175a476dc09e1e43ebb50ac58efcfa0acfffd306c14fd484",
+      "actual_size_bytes": 3565,
+      "expected_sha256": "39b5f73475336ddd175a476dc09e1e43ebb50ac58efcfa0acfffd306c14fd484",
+      "expected_size_bytes": 3565,
+      "path": "data/reports/2026-12-20_12.candles.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "5b9766f4fc34cd0cd1b22bd4ac64754337acda8882986caf05684a5c5755458d",
+      "actual_size_bytes": 192442,
+      "expected_sha256": "5b9766f4fc34cd0cd1b22bd4ac64754337acda8882986caf05684a5c5755458d",
+      "expected_size_bytes": 192442,
+      "path": "data/reports/2026-12-20_12.migrations.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "060eee73861dc0afd99aaf52cb3089ce67e7ce36dfa66507504408474a7dfd92",
+      "actual_size_bytes": 13526,
+      "expected_sha256": "060eee73861dc0afd99aaf52cb3089ce67e7ce36dfa66507504408474a7dfd92",
+      "expected_size_bytes": 13526,
+      "path": "data/reports/2026-12-20_12.normalize.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "46371c7a1dc0ecf4c1397b1c598a4585ba84cf942fd99ac029fee7a8d94af995",
+      "actual_size_bytes": 15834,
+      "expected_sha256": "46371c7a1dc0ecf4c1397b1c598a4585ba84cf942fd99ac029fee7a8d94af995",
+      "expected_size_bytes": 15834,
+      "path": "data/reports/2026-12-20_12.reconciliation.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "20e651e5f986cdd066ec8c222e02a5b54d0a6ad0905b424ffa822f775173c9cd",
+      "actual_size_bytes": 52247,
+      "expected_sha256": "20e651e5f986cdd066ec8c222e02a5b54d0a6ad0905b424ffa822f775173c9cd",
+      "expected_size_bytes": 52247,
+      "path": "data/reports/coverage.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "dd3c6194e9d0bd14d8e99f1888dd0f9b77ad5176e16ee65726ed10d156af2fa0",
+      "actual_size_bytes": 5576,
+      "expected_sha256": "dd3c6194e9d0bd14d8e99f1888dd0f9b77ad5176e16ee65726ed10d156af2fa0",
+      "expected_size_bytes": 5576,
+      "path": "data/reports/duplicates_reorg.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "ab6718f0b05ddef23d1e2d7db7a227ebaf65a289d763f3b2f893ed13c260c5e1",
+      "actual_size_bytes": 2081,
+      "expected_sha256": "ab6718f0b05ddef23d1e2d7db7a227ebaf65a289d763f3b2f893ed13c260c5e1",
+      "expected_size_bytes": 2081,
+      "path": "data/reports/manifest_verification.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "aa312068269aea482564aff9c1620e5c018b335908759d0819edefdec2e3c42e",
+      "actual_size_bytes": 17758,
+      "expected_sha256": "aa312068269aea482564aff9c1620e5c018b335908759d0819edefdec2e3c42e",
+      "expected_size_bytes": 17758,
+      "path": "data/reports/quarantine.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "7412f118c0e2176c72cef47c486c4ff5dde85d2edb0232971732f229c26c717f",
+      "actual_size_bytes": 19645,
+      "expected_sha256": "7412f118c0e2176c72cef47c486c4ff5dde85d2edb0232971732f229c26c717f",
+      "expected_size_bytes": 19645,
+      "path": "data/reports/stage1_summary.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "fff0052fa617b75b2be0aedca6b716eb73f1dd4c5ce684e5175a8ffc097e9733",
+      "actual_size_bytes": 132826,
+      "expected_sha256": "fff0052fa617b75b2be0aedca6b716eb73f1dd4c5ce684e5175a8ffc097e9733",
+      "expected_size_bytes": 132826,
+      "path": "data/metadata/coverage/availability.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "fbadb6f9df2f7ca4ad250338a57999c368fe062efa8798ac590cf2c1f94887e2",
+      "actual_size_bytes": 1657,
+      "expected_sha256": "fbadb6f9df2f7ca4ad250338a57999c368fe062efa8798ac590cf2c1f94887e2",
+      "expected_size_bytes": 1657,
+      "path": "data/metadata/coverage/coverage_summary.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "2ec8a039c454e7ba0ac9e39a8efdb5018ea1e8a4bede836aff3815aa89ffa93a",
+      "actual_size_bytes": 52109,
+      "expected_sha256": "2ec8a039c454e7ba0ac9e39a8efdb5018ea1e8a4bede836aff3815aa89ffa93a",
+      "expected_size_bytes": 52109,
+      "path": "data/metadata/coverage/index.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134",
+      "actual_size_bytes": 2899,
+      "expected_sha256": "e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134",
+      "expected_size_bytes": 2899,
+      "path": "data/metadata/manifest.json",
+      "verified": true
+    },
+    {
+      "actual_sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "actual_size_bytes": 545187738,
+      "expected_sha256": "3f021d067e50fc143dba6d0d5edb280e8322fe5564d33c99242e6a60030626da",
+      "expected_size_bytes": 545187738,
+      "path": "data/raw/pumpapi/2026-12-05_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c",
+      "actual_size_bytes": 450750761,
+      "expected_sha256": "7c4dd335406c4a37ffda2d9939be76ce72f628c1b8288a1ba6c3be3d219dbc4c",
+      "expected_size_bytes": 450750761,
+      "path": "data/raw/pumpapi/2026-12-20_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+      "actual_size_bytes": 230342254,
+      "expected_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+      "expected_size_bytes": 230342254,
+      "path": "data/raw/shrine/2026-12-05_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+      "actual_size_bytes": 267336592,
+      "expected_sha256": "a7cc0ad632f65a08fb678ccbdf4c077aab6add77397525644b5a07a926ea1fc4",
+      "expected_size_bytes": 267336592,
+      "path": "data/raw/shrine/2026-12-20_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+      "actual_size_bytes": 270907808,
+      "expected_sha256": "2d23b1ce526fe01480891d93f238256a9d5b1c9b28317bdc150698b7816f087b",
+      "expected_size_bytes": 270907808,
+      "path": "data/normalized/2026-12-05_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78",
+      "actual_size_bytes": 307200780,
+      "expected_sha256": "2734a0a8d7102e1636ed66abab4ce72716daa03b2c35a34bfab0835f94688c78",
+      "expected_size_bytes": 307200780,
+      "path": "data/normalized/2026-12-20_12.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "725c2f82bead9deb6377003fa47648238cda668fb4f679709e09404809500e09",
+      "actual_size_bytes": 463469,
+      "expected_sha256": "725c2f82bead9deb6377003fa47648238cda668fb4f679709e09404809500e09",
+      "expected_size_bytes": 463469,
+      "path": "data/candles/2026-12-05_12.15m.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "77ef858ec903fde6d8e11086b8a472a21fc73eb5aab13e8ccca7ba3e3b3f51ba",
+      "actual_size_bytes": 1561029,
+      "expected_sha256": "77ef858ec903fde6d8e11086b8a472a21fc73eb5aab13e8ccca7ba3e3b3f51ba",
+      "expected_size_bytes": 1561029,
+      "path": "data/candles/2026-12-05_12.1m.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "de27c20a05c6257182ceb8b3e57470d98f11477573014d282d5c2713f0574669",
+      "actual_size_bytes": 721717,
+      "expected_sha256": "de27c20a05c6257182ceb8b3e57470d98f11477573014d282d5c2713f0574669",
+      "expected_size_bytes": 721717,
+      "path": "data/candles/2026-12-05_12.5m.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "78c782b2a4d79a52781ae6efbd1659522b3b9d8c684c5a4ae8a0f15c1e38c99f",
+      "actual_size_bytes": 463328,
+      "expected_sha256": "78c782b2a4d79a52781ae6efbd1659522b3b9d8c684c5a4ae8a0f15c1e38c99f",
+      "expected_size_bytes": 463328,
+      "path": "data/candles/2026-12-20_12.15m.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "824cdbb1ba5b95ea2178e4788af056cf3444750a70671718d73ad89dc860341b",
+      "actual_size_bytes": 1613346,
+      "expected_sha256": "824cdbb1ba5b95ea2178e4788af056cf3444750a70671718d73ad89dc860341b",
+      "expected_size_bytes": 1613346,
+      "path": "data/candles/2026-12-20_12.1m.jsonl.zst",
+      "verified": true
+    },
+    {
+      "actual_sha256": "2b60deed74664290d753e3badda32ac1f5da2c56232b9e42df03d9c848460e7d",
+      "actual_size_bytes": 729299,
+      "expected_sha256": "2b60deed74664290d753e3badda32ac1f5da2c56232b9e42df03d9c848460e7d",
+      "expected_size_bytes": 729299,
+      "path": "data/candles/2026-12-20_12.5m.jsonl.zst",
+      "verified": true
+    }
+  ],
+  "frozen_manifest_byte_identical": true,
+  "frozen_manifest_expected_sha256": "e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134",
+  "frozen_manifest_path": "data/metadata/manifest.json",
+  "frozen_manifest_sha256": "e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134",
+  "schema_version": "stage1_baseline_verification_v1_1",
+  "verified_count": 29
+}

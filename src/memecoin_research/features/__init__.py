@@ -1,1 +1,1 @@
-"""Stage 3+ feature modules. Not implemented during Stage 1."""
+"""Deterministic completed-candle feature calculations (Stage 3 exploratory)."""

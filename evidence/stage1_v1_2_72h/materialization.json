@@ -1,0 +1,207 @@
+{
+  "cumulative_validation": {
+    "cumulative_research_hours": 72,
+    "diagnostic_samples_not_counted": false,
+    "existing_research_hours": 48,
+    "materialization_evidence": {
+      "completed_phases": [
+        "manifest_2026-12-05_06_24h.json",
+        "manifest_2026-12-06_06_24h.json"
+      ],
+      "failed_archives": [],
+      "failed_phases": [],
+      "incomplete_phases": [],
+      "materialization_metadata_count": 2,
+      "phase_manifest_count": 2
+    },
+    "max_initial_hours": 240,
+    "new_research_hours": 24,
+    "overlapping_research_hours": [],
+    "requested_hours": 24,
+    "research_window_contiguous": true,
+    "research_window_end": "2026-12-08_05",
+    "research_window_span_hours": 72,
+    "research_window_start": "2026-12-05_06",
+    "scope": "research",
+    "within_cap": true,
+    "within_hour_limit": true
+  },
+  "end_hour": "2026-12-08_05",
+  "hour_count": 24,
+  "hours": [
+    {
+      "hour": "2026-12-07_06",
+      "path": "data/raw/shrine/2026-12-07_06.jsonl.zst",
+      "sha256": "484a5efceaf9b048674b42cbcdac7e5250a041154a18d9ec8576728b0537eb0d",
+      "size_bytes": 251455375,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_07",
+      "path": "data/raw/shrine/2026-12-07_07.jsonl.zst",
+      "sha256": "5d1e04a29c641432861cde50b363ed1bcb6d431962ec7228a5bc7980ba5bb239",
+      "size_bytes": 261450213,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_08",
+      "path": "data/raw/shrine/2026-12-07_08.jsonl.zst",
+      "sha256": "fe44df5dd7811bb0782d923c1228269bec6ef6f1c3c8bd5b7c531229f852965f",
+      "size_bytes": 272463971,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_09",
+      "path": "data/raw/shrine/2026-12-07_09.jsonl.zst",
+      "sha256": "a6b46b7c679239f84ad1ec22e30ad05e92ac4187f8328663b1aae8cef0b37ab6",
+      "size_bytes": 281359241,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_10",
+      "path": "data/raw/shrine/2026-12-07_10.jsonl.zst",
+      "sha256": "170489983ad284eb851e51fe519696f5bc4afa7252eb95d70ea53784ac7aeca4",
+      "size_bytes": 229038753,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_11",
+      "path": "data/raw/shrine/2026-12-07_11.jsonl.zst",
+      "sha256": "b4760e63970663a7160eb25f0a09745f30f9bd275cb7e76118bd1afd32f5aee3",
+      "size_bytes": 221163319,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_12",
+      "path": "data/raw/shrine/2026-12-07_12.jsonl.zst",
+      "sha256": "e1eed7321571f7416108585e2691145002e3ef6b6463e16577dca64a9d791a60",
+      "size_bytes": 260195360,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_13",
+      "path": "data/raw/shrine/2026-12-07_13.jsonl.zst",
+      "sha256": "f39e312beaf0fb83d0f8f8073ca141d9117df2fd86d4166dd37cda002e88e64a",
+      "size_bytes": 298129674,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_14",
+      "path": "data/raw/shrine/2026-12-07_14.jsonl.zst",
+      "sha256": "cef575d3c0e2b033bc966ebe9d8954c5491e230c720495b9c9b0740a386c98dd",
+      "size_bytes": 342228633,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_15",
+      "path": "data/raw/shrine/2026-12-07_15.jsonl.zst",
+      "sha256": "d36d43eae445e5e24ecd30f491fbdb24ed8aaea7515ffa879107290284b310b1",
+      "size_bytes": 336871434,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_16",
+      "path": "data/raw/shrine/2026-12-07_16.jsonl.zst",
+      "sha256": "992e53d551fe95ff1ac0b6b8b10dcd412913252cc86a2b4c4aa2baed8e2fb0b4",
+      "size_bytes": 323903423,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_17",
+      "path": "data/raw/shrine/2026-12-07_17.jsonl.zst",
+      "sha256": "e12f5331d6587675462b86d364a62d1f01ee5feaedca5701831eb2fa5eb61d4d",
+      "size_bytes": 338890855,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_18",
+      "path": "data/raw/shrine/2026-12-07_18.jsonl.zst",
+      "sha256": "37b65c663dd0ac0290af17d575c36f5f22f3809088b8fc924953f491fd44e510",
+      "size_bytes": 359135106,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_19",
+      "path": "data/raw/shrine/2026-12-07_19.jsonl.zst",
+      "sha256": "36d6ba20bd9ed693a63ed24b2deb335be33c111bf0223523905112cf770e59ef",
+      "size_bytes": 326463943,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_20",
+      "path": "data/raw/shrine/2026-12-07_20.jsonl.zst",
+      "sha256": "99b9118a939c59d6fe2cf3e2c749709d9ed3affb33247dc9c2974ee1f4c7137e",
+      "size_bytes": 333884693,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_21",
+      "path": "data/raw/shrine/2026-12-07_21.jsonl.zst",
+      "sha256": "b2405df7c6acad5e5503b8a80acb1a66f6a487214f3d82d8ed4eb0f1a42a6619",
+      "size_bytes": 308337926,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_22",
+      "path": "data/raw/shrine/2026-12-07_22.jsonl.zst",
+      "sha256": "28248ff336b7978ed482104cf8c0130262a49575d636f4a3abeeaa109625447f",
+      "size_bytes": 312837451,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-07_23",
+      "path": "data/raw/shrine/2026-12-07_23.jsonl.zst",
+      "sha256": "d47bd6a54cb93eaba04ea78425531e588d10047b290a03868dc30bafec8d10a8",
+      "size_bytes": 310736562,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_00",
+      "path": "data/raw/shrine/2026-12-08_00.jsonl.zst",
+      "sha256": "396c022adc9ab760c496f2ab1512dd9d7440085ccda349d39dea0c5a817e271a",
+      "size_bytes": 308486611,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_01",
+      "path": "data/raw/shrine/2026-12-08_01.jsonl.zst",
+      "sha256": "21301d16de9da414ed87b8f7aca17c26970de26c36170fcb4a346e3a8a8e0fd6",
+      "size_bytes": 310162555,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_02",
+      "path": "data/raw/shrine/2026-12-08_02.jsonl.zst",
+      "sha256": "baf72dea4e155e4e0d6ee4c2bf554acbe3f6d5e8c4b6bf1747fbda90d2525e11",
+      "size_bytes": 295304694,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_03",
+      "path": "data/raw/shrine/2026-12-08_03.jsonl.zst",
+      "sha256": "508849c1e18b3c572ddc1b20528706d59e4f7b80183de212ccd6831390712b3e",
+      "size_bytes": 274706692,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_04",
+      "path": "data/raw/shrine/2026-12-08_04.jsonl.zst",
+      "sha256": "151e23eeca0c5de4578d513e702f23a52be25c7fe4d24c4c32e08bc97f7ee7b1",
+      "size_bytes": 259949846,
+      "status": "downloaded"
+    },
+    {
+      "hour": "2026-12-08_05",
+      "path": "data/raw/shrine/2026-12-08_05.jsonl.zst",
+      "sha256": "0cb2741168dd2fbbec3deaa41990f19f1b9c844a3cdb11b06c9cc7b5622b67a3",
+      "size_bytes": 258983627,
+      "status": "downloaded"
+    }
+  ],
+  "max_initial_hours": 240,
+  "phase_manifest_path": "data/metadata/phase_manifests/manifest_2026-12-07_06_24h.json",
+  "schema_version": "stage1_materialization_phase_v1_2",
+  "scope": "research",
+  "start_hour": "2026-12-07_06",
+  "total_bytes": 7076139957
+}

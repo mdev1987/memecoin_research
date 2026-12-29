@@ -1,1 +1,1 @@
-"""Stage 2 token survival analysis. Not implemented during Stage 1."""
+"""Stage 2 token survival analysis (initial 72-hour eligibility check)."""

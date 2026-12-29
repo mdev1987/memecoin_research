@@ -1,0 +1,766 @@
+{
+  "artifact_count": 510,
+  "hours_count": 72,
+  "limitations": [
+    "Pipeline acceptance evidence covers the verified materialized sample hours only.",
+    "The saved Shrine coverage snapshot reports 558 directly reachable contiguous hours; active historical scope is capped at 10 consecutive days (240 hours, ~75 GB estimated). All 556 remaining reachable hours are not downloaded.",
+    "Reachable hours outside the progressive 24/48/72-hour and daily expansion window remain explicit missing data and are never filled or synthesized.",
+    "A maximum 10-day dataset has an approximately two-day final Test period; passing acceptance criteria does not establish long-term profitability across all market regimes.",
+    "Actual and virtual reserve snapshots are preserved independently; virtual reserves are never substituted for actual execution reserves.",
+    "Reserve comparisons preserve source snapshot conventions instead of forcing exact equality."
+  ],
+  "manifest_verification": {
+    "all_verified": true,
+    "archives": [
+      {
+        "actual_sha256": "56308d966977fbbbd94f7bd0b7f4eb82e90e1ab45bc980aa331ed7765b23daaf",
+        "actual_size_bytes": 223154066,
+        "expected_sha256": "56308d966977fbbbd94f7bd0b7f4eb82e90e1ab45bc980aa331ed7765b23daaf",
+        "expected_size_bytes": 223154066,
+        "hour": "2026-12-05_06",
+        "path": "data/raw/shrine/2026-12-05_06.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "fa363166172eb1f4c2bc3a42ddf9370bc0c364341a4628932a835a2045b3a446",
+        "actual_size_bytes": 241839189,
+        "expected_sha256": "fa363166172eb1f4c2bc3a42ddf9370bc0c364341a4628932a835a2045b3a446",
+        "expected_size_bytes": 241839189,
+        "hour": "2026-12-05_07",
+        "path": "data/raw/shrine/2026-12-05_07.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "099f3612f8d53245d05af08cb6c39a1b262bb50a887d8ee3c1d08608fb9a6c3a",
+        "actual_size_bytes": 220091547,
+        "expected_sha256": "099f3612f8d53245d05af08cb6c39a1b262bb50a887d8ee3c1d08608fb9a6c3a",
+        "expected_size_bytes": 220091547,
+        "hour": "2026-12-05_08",
+        "path": "data/raw/shrine/2026-12-05_08.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "01741749081975c0c29feef4e5e43c646a1a0d4af07f07e3989e1dcbe5016f32",
+        "actual_size_bytes": 220477752,
+        "expected_sha256": "01741749081975c0c29feef4e5e43c646a1a0d4af07f07e3989e1dcbe5016f32",
+        "expected_size_bytes": 220477752,
+        "hour": "2026-12-05_09",
+        "path": "data/raw/shrine/2026-12-05_09.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "745df639cfbf437943281c1272b658c814d3ae2e1b56311d2ddcf587825b6baa",
+        "actual_size_bytes": 230796526,
+        "expected_sha256": "745df639cfbf437943281c1272b658c814d3ae2e1b56311d2ddcf587825b6baa",
+        "expected_size_bytes": 230796526,
+        "hour": "2026-12-05_10",
+        "path": "data/raw/shrine/2026-12-05_10.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e6810fa3695f71b7a42e664341a3402c543cb67e5a4fe430aaeb1394e2ae3ef3",
+        "actual_size_bytes": 200833557,
+        "expected_sha256": "e6810fa3695f71b7a42e664341a3402c543cb67e5a4fe430aaeb1394e2ae3ef3",
+        "expected_size_bytes": 200833557,
+        "hour": "2026-12-05_11",
+        "path": "data/raw/shrine/2026-12-05_11.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+        "actual_size_bytes": 230342254,
+        "expected_sha256": "22cf3d36be13141134d7fd7f622fe5fd2f204a647ef0598a46e16dea388f7f09",
+        "expected_size_bytes": 230342254,
+        "hour": "2026-12-05_12",
+        "path": "data/raw/shrine/2026-12-05_12.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "7f3cf2f4f3c3d52c599e322cf2690eeab4a93e901d23995a1fed6babed50b24d",
+        "actual_size_bytes": 261024409,
+        "expected_sha256": "7f3cf2f4f3c3d52c599e322cf2690eeab4a93e901d23995a1fed6babed50b24d",
+        "expected_size_bytes": 261024409,
+        "hour": "2026-12-05_13",
+        "path": "data/raw/shrine/2026-12-05_13.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "54317d6c575294476cf0e200a9eeedba8fce9bf7dd931d2f96e541a917965550",
+        "actual_size_bytes": 273493694,
+        "expected_sha256": "54317d6c575294476cf0e200a9eeedba8fce9bf7dd931d2f96e541a917965550",
+        "expected_size_bytes": 273493694,
+        "hour": "2026-12-05_14",
+        "path": "data/raw/shrine/2026-12-05_14.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "71bc6c4dc56a473dda2c2c7e810a5e752235291b2b623af92eab31f375fcc78f",
+        "actual_size_bytes": 272135937,
+        "expected_sha256": "71bc6c4dc56a473dda2c2c7e810a5e752235291b2b623af92eab31f375fcc78f",
+        "expected_size_bytes": 272135937,
+        "hour": "2026-12-05_15",
+        "path": "data/raw/shrine/2026-12-05_15.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e75be5a7dae79e963c790cc2ef1518936eb7ec54957992831614896f2dd3169d",
+        "actual_size_bytes": 283020484,
+        "expected_sha256": "e75be5a7dae79e963c790cc2ef1518936eb7ec54957992831614896f2dd3169d",
+        "expected_size_bytes": 283020484,
+        "hour": "2026-12-05_16",
+        "path": "data/raw/shrine/2026-12-05_16.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "d890e9fe56559c2a0e51f0824e6c2afc1552281554a6f1f955b6a6681db12e80",
+        "actual_size_bytes": 305777575,
+        "expected_sha256": "d890e9fe56559c2a0e51f0824e6c2afc1552281554a6f1f955b6a6681db12e80",
+        "expected_size_bytes": 305777575,
+        "hour": "2026-12-05_17",
+        "path": "data/raw/shrine/2026-12-05_17.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "71af76073862dc699d72817d17ef09472bd8dcb296fe446c434d3095ac084c36",
+        "actual_size_bytes": 307762451,
+        "expected_sha256": "71af76073862dc699d72817d17ef09472bd8dcb296fe446c434d3095ac084c36",
+        "expected_size_bytes": 307762451,
+        "hour": "2026-12-05_18",
+        "path": "data/raw/shrine/2026-12-05_18.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "72ea810dcce6cd14742f6083036005564e7c0fce102bce05e3c33e9729e370c4",
+        "actual_size_bytes": 318906878,
+        "expected_sha256": "72ea810dcce6cd14742f6083036005564e7c0fce102bce05e3c33e9729e370c4",
+        "expected_size_bytes": 318906878,
+        "hour": "2026-12-05_19",
+        "path": "data/raw/shrine/2026-12-05_19.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "5dedcd8f2be0bb4e3bf2f96ea656dd14e9a0e8cd8c2279ca92cc5713235128ad",
+        "actual_size_bytes": 312340616,
+        "expected_sha256": "5dedcd8f2be0bb4e3bf2f96ea656dd14e9a0e8cd8c2279ca92cc5713235128ad",
+        "expected_size_bytes": 312340616,
+        "hour": "2026-12-05_20",
+        "path": "data/raw/shrine/2026-12-05_20.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "d81ab50f94c040910e577c123cebfb06dbb729c0331986034406492145233eb2",
+        "actual_size_bytes": 312863133,
+        "expected_sha256": "d81ab50f94c040910e577c123cebfb06dbb729c0331986034406492145233eb2",
+        "expected_size_bytes": 312863133,
+        "hour": "2026-12-05_21",
+        "path": "data/raw/shrine/2026-12-05_21.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "83ed8e932142b3c99bd69bd0dacbc7ec5d4d5dc1bb7cc5207fb76e6b94235fc8",
+        "actual_size_bytes": 302713897,
+        "expected_sha256": "83ed8e932142b3c99bd69bd0dacbc7ec5d4d5dc1bb7cc5207fb76e6b94235fc8",
+        "expected_size_bytes": 302713897,
+        "hour": "2026-12-05_22",
+        "path": "data/raw/shrine/2026-12-05_22.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "aa8982c972dea761d6324eebb4ed447dab56530d4a3b87969c1b87a8489f247e",
+        "actual_size_bytes": 276110730,
+        "expected_sha256": "aa8982c972dea761d6324eebb4ed447dab56530d4a3b87969c1b87a8489f247e",
+        "expected_size_bytes": 276110730,
+        "hour": "2026-12-05_23",
+        "path": "data/raw/shrine/2026-12-05_23.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e4523212063f7eb338cbdbeb415f3db657469575579d603febc30c108b0d94e1",
+        "actual_size_bytes": 246740939,
+        "expected_sha256": "e4523212063f7eb338cbdbeb415f3db657469575579d603febc30c108b0d94e1",
+        "expected_size_bytes": 246740939,
+        "hour": "2026-12-06_00",
+        "path": "data/raw/shrine/2026-12-06_00.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "143d9f91e63773991d58f6654c95fae80b5a78355b1483b95330702af183fa20",
+        "actual_size_bytes": 249042089,
+        "expected_sha256": "143d9f91e63773991d58f6654c95fae80b5a78355b1483b95330702af183fa20",
+        "expected_size_bytes": 249042089,
+        "hour": "2026-12-06_01",
+        "path": "data/raw/shrine/2026-12-06_01.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "0a0b5d9c0796ff91d24bfb7e3d3c9d9d4c6a3da29590b45926e66131bee8f807",
+        "actual_size_bytes": 255092054,
+        "expected_sha256": "0a0b5d9c0796ff91d24bfb7e3d3c9d9d4c6a3da29590b45926e66131bee8f807",
+        "expected_size_bytes": 255092054,
+        "hour": "2026-12-06_02",
+        "path": "data/raw/shrine/2026-12-06_02.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "27f7c6db9b4f4a0ee98716350bd8617e3753feda1bd50de0ea22f9daa7aca10f",
+        "actual_size_bytes": 271659322,
+        "expected_sha256": "27f7c6db9b4f4a0ee98716350bd8617e3753feda1bd50de0ea22f9daa7aca10f",
+        "expected_size_bytes": 271659322,
+        "hour": "2026-12-06_03",
+        "path": "data/raw/shrine/2026-12-06_03.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "a808c9b7a3a3ddd052b63947dc9aa0f703f3e34316d8cabdc410d8b84cfe4543",
+        "actual_size_bytes": 257998326,
+        "expected_sha256": "a808c9b7a3a3ddd052b63947dc9aa0f703f3e34316d8cabdc410d8b84cfe4543",
+        "expected_size_bytes": 257998326,
+        "hour": "2026-12-06_04",
+        "path": "data/raw/shrine/2026-12-06_04.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "c81d7d36ab5d3292502a381d8a97d92befafbb300a451ec4f3991b450bec2f9e",
+        "actual_size_bytes": 248003898,
+        "expected_sha256": "c81d7d36ab5d3292502a381d8a97d92befafbb300a451ec4f3991b450bec2f9e",
+        "expected_size_bytes": 248003898,
+        "hour": "2026-12-06_05",
+        "path": "data/raw/shrine/2026-12-06_05.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e45e2436c662f65d8508515f17edc7878ff31d5379d24fcce7368cbef9dfd6dc",
+        "actual_size_bytes": 264774871,
+        "expected_sha256": "e45e2436c662f65d8508515f17edc7878ff31d5379d24fcce7368cbef9dfd6dc",
+        "expected_size_bytes": 264774871,
+        "hour": "2026-12-06_06",
+        "path": "data/raw/shrine/2026-12-06_06.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "2664327a8633a5fc5ecba75729b3f32cec0075f9d03276b0b26faca7af890fef",
+        "actual_size_bytes": 265430704,
+        "expected_sha256": "2664327a8633a5fc5ecba75729b3f32cec0075f9d03276b0b26faca7af890fef",
+        "expected_size_bytes": 265430704,
+        "hour": "2026-12-06_07",
+        "path": "data/raw/shrine/2026-12-06_07.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "5e04f6ce6ce84c6f82c2c9b3dec9fb4c3dd632e1e38db893276721af703afde8",
+        "actual_size_bytes": 271538064,
+        "expected_sha256": "5e04f6ce6ce84c6f82c2c9b3dec9fb4c3dd632e1e38db893276721af703afde8",
+        "expected_size_bytes": 271538064,
+        "hour": "2026-12-06_08",
+        "path": "data/raw/shrine/2026-12-06_08.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "673ec04a56b49fa8958ef6a1f3ee7d0fba12724ac03256ff264b3fcfb2bb193e",
+        "actual_size_bytes": 281484193,
+        "expected_sha256": "673ec04a56b49fa8958ef6a1f3ee7d0fba12724ac03256ff264b3fcfb2bb193e",
+        "expected_size_bytes": 281484193,
+        "hour": "2026-12-06_09",
+        "path": "data/raw/shrine/2026-12-06_09.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "456d733bd7204c80cabc1385349f8fc84b63f26c4f6caa528d0cdd24834b6124",
+        "actual_size_bytes": 245221412,
+        "expected_sha256": "456d733bd7204c80cabc1385349f8fc84b63f26c4f6caa528d0cdd24834b6124",
+        "expected_size_bytes": 245221412,
+        "hour": "2026-12-06_10",
+        "path": "data/raw/shrine/2026-12-06_10.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "454fb8f5e8a3df7da9ac075902e28e649f22f74480075a9a7ff5f61cb5821c31",
+        "actual_size_bytes": 206208155,
+        "expected_sha256": "454fb8f5e8a3df7da9ac075902e28e649f22f74480075a9a7ff5f61cb5821c31",
+        "expected_size_bytes": 206208155,
+        "hour": "2026-12-06_11",
+        "path": "data/raw/shrine/2026-12-06_11.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "704452fc49a446ec4fae8b1d45184442d7ccec4a0adbcb5d3cfd86e25b0175e2",
+        "actual_size_bytes": 242969393,
+        "expected_sha256": "704452fc49a446ec4fae8b1d45184442d7ccec4a0adbcb5d3cfd86e25b0175e2",
+        "expected_size_bytes": 242969393,
+        "hour": "2026-12-06_12",
+        "path": "data/raw/shrine/2026-12-06_12.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "8a6f7d52a556dfe2463cc2d61a0b396a049cf0bfbc93396d8a7899aba405770f",
+        "actual_size_bytes": 304064086,
+        "expected_sha256": "8a6f7d52a556dfe2463cc2d61a0b396a049cf0bfbc93396d8a7899aba405770f",
+        "expected_size_bytes": 304064086,
+        "hour": "2026-12-06_13",
+        "path": "data/raw/shrine/2026-12-06_13.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "18a3e3755f56bc874ef422010b2c4530e05ed265039a91e44722d6326fecafdf",
+        "actual_size_bytes": 326924603,
+        "expected_sha256": "18a3e3755f56bc874ef422010b2c4530e05ed265039a91e44722d6326fecafdf",
+        "expected_size_bytes": 326924603,
+        "hour": "2026-12-06_14",
+        "path": "data/raw/shrine/2026-12-06_14.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "ba2c753260c3595a8a1eb6e1bd5fa91ee511ea944dbf1a413fb327fc0325b740",
+        "actual_size_bytes": 324383869,
+        "expected_sha256": "ba2c753260c3595a8a1eb6e1bd5fa91ee511ea944dbf1a413fb327fc0325b740",
+        "expected_size_bytes": 324383869,
+        "hour": "2026-12-06_15",
+        "path": "data/raw/shrine/2026-12-06_15.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "359af7dd537be283b657d727b5ca1a298e31743592e4e93bf90f2eef681303c5",
+        "actual_size_bytes": 349502831,
+        "expected_sha256": "359af7dd537be283b657d727b5ca1a298e31743592e4e93bf90f2eef681303c5",
+        "expected_size_bytes": 349502831,
+        "hour": "2026-12-06_16",
+        "path": "data/raw/shrine/2026-12-06_16.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "fea7571485f70b88adb1f1ba85b8476b57ab2fc8813218da84aa58f6967c55d9",
+        "actual_size_bytes": 322340857,
+        "expected_sha256": "fea7571485f70b88adb1f1ba85b8476b57ab2fc8813218da84aa58f6967c55d9",
+        "expected_size_bytes": 322340857,
+        "hour": "2026-12-06_17",
+        "path": "data/raw/shrine/2026-12-06_17.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "7a6e289ad78d17ac681cb62b4e302ef06294e6919197023834b64a11051e5075",
+        "actual_size_bytes": 323935756,
+        "expected_sha256": "7a6e289ad78d17ac681cb62b4e302ef06294e6919197023834b64a11051e5075",
+        "expected_size_bytes": 323935756,
+        "hour": "2026-12-06_18",
+        "path": "data/raw/shrine/2026-12-06_18.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "d5623b456cc02597625b853c7914b69c26ea6dbdf27877d38c7f0630018fcab7",
+        "actual_size_bytes": 344094291,
+        "expected_sha256": "d5623b456cc02597625b853c7914b69c26ea6dbdf27877d38c7f0630018fcab7",
+        "expected_size_bytes": 344094291,
+        "hour": "2026-12-06_19",
+        "path": "data/raw/shrine/2026-12-06_19.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "ef19f08aaa00c891e356b515117dde4772c45c7a8f27e8709227673b57234981",
+        "actual_size_bytes": 331690226,
+        "expected_sha256": "ef19f08aaa00c891e356b515117dde4772c45c7a8f27e8709227673b57234981",
+        "expected_size_bytes": 331690226,
+        "hour": "2026-12-06_20",
+        "path": "data/raw/shrine/2026-12-06_20.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "258babec5ab3630a939c7468119a463cdf25996368aa14d11bfe2117f4c3a22c",
+        "actual_size_bytes": 309764612,
+        "expected_sha256": "258babec5ab3630a939c7468119a463cdf25996368aa14d11bfe2117f4c3a22c",
+        "expected_size_bytes": 309764612,
+        "hour": "2026-12-06_21",
+        "path": "data/raw/shrine/2026-12-06_21.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "4961c7bc785ae0479781ddf5bf96557c30fb0f569cee78326b813b6479aa17de",
+        "actual_size_bytes": 345665649,
+        "expected_sha256": "4961c7bc785ae0479781ddf5bf96557c30fb0f569cee78326b813b6479aa17de",
+        "expected_size_bytes": 345665649,
+        "hour": "2026-12-06_22",
+        "path": "data/raw/shrine/2026-12-06_22.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "88cae8887c5b4bda8c3f7ff4810e068ff1e5dba25c3dac16ac68adc1d106529d",
+        "actual_size_bytes": 319177253,
+        "expected_sha256": "88cae8887c5b4bda8c3f7ff4810e068ff1e5dba25c3dac16ac68adc1d106529d",
+        "expected_size_bytes": 319177253,
+        "hour": "2026-12-06_23",
+        "path": "data/raw/shrine/2026-12-06_23.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "3d107bed65fe332396f3fc5c62598393e4038808cc6ddaba5b3bec03d0de75cd",
+        "actual_size_bytes": 318188585,
+        "expected_sha256": "3d107bed65fe332396f3fc5c62598393e4038808cc6ddaba5b3bec03d0de75cd",
+        "expected_size_bytes": 318188585,
+        "hour": "2026-12-07_00",
+        "path": "data/raw/shrine/2026-12-07_00.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "bcd35a443060b9480478084e6fa8a93e63865e7d81378f4e20c37c9286bdab45",
+        "actual_size_bytes": 340923310,
+        "expected_sha256": "bcd35a443060b9480478084e6fa8a93e63865e7d81378f4e20c37c9286bdab45",
+        "expected_size_bytes": 340923310,
+        "hour": "2026-12-07_01",
+        "path": "data/raw/shrine/2026-12-07_01.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "7a242ba8ee51bf9e4d400c6e02a8fce15430274fabfaf6008cc4f6e0b1308019",
+        "actual_size_bytes": 312239580,
+        "expected_sha256": "7a242ba8ee51bf9e4d400c6e02a8fce15430274fabfaf6008cc4f6e0b1308019",
+        "expected_size_bytes": 312239580,
+        "hour": "2026-12-07_02",
+        "path": "data/raw/shrine/2026-12-07_02.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "357defc5ae659c14beb500e89f722b7140f35ea4d7ccd7e6313aafd949dc74b5",
+        "actual_size_bytes": 298967598,
+        "expected_sha256": "357defc5ae659c14beb500e89f722b7140f35ea4d7ccd7e6313aafd949dc74b5",
+        "expected_size_bytes": 298967598,
+        "hour": "2026-12-07_03",
+        "path": "data/raw/shrine/2026-12-07_03.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "5aca65f923b4044a2b321364dd0a88ebafef88ddaae6bfc4a6c64faabdfbb061",
+        "actual_size_bytes": 280707157,
+        "expected_sha256": "5aca65f923b4044a2b321364dd0a88ebafef88ddaae6bfc4a6c64faabdfbb061",
+        "expected_size_bytes": 280707157,
+        "hour": "2026-12-07_04",
+        "path": "data/raw/shrine/2026-12-07_04.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "bb65f2ea0dcc21c6dcc44bb9e501e0ed093eb3234853a6223fd267b1640664fb",
+        "actual_size_bytes": 270404264,
+        "expected_sha256": "bb65f2ea0dcc21c6dcc44bb9e501e0ed093eb3234853a6223fd267b1640664fb",
+        "expected_size_bytes": 270404264,
+        "hour": "2026-12-07_05",
+        "path": "data/raw/shrine/2026-12-07_05.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "484a5efceaf9b048674b42cbcdac7e5250a041154a18d9ec8576728b0537eb0d",
+        "actual_size_bytes": 251455375,
+        "expected_sha256": "484a5efceaf9b048674b42cbcdac7e5250a041154a18d9ec8576728b0537eb0d",
+        "expected_size_bytes": 251455375,
+        "hour": "2026-12-07_06",
+        "path": "data/raw/shrine/2026-12-07_06.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "5d1e04a29c641432861cde50b363ed1bcb6d431962ec7228a5bc7980ba5bb239",
+        "actual_size_bytes": 261450213,
+        "expected_sha256": "5d1e04a29c641432861cde50b363ed1bcb6d431962ec7228a5bc7980ba5bb239",
+        "expected_size_bytes": 261450213,
+        "hour": "2026-12-07_07",
+        "path": "data/raw/shrine/2026-12-07_07.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "fe44df5dd7811bb0782d923c1228269bec6ef6f1c3c8bd5b7c531229f852965f",
+        "actual_size_bytes": 272463971,
+        "expected_sha256": "fe44df5dd7811bb0782d923c1228269bec6ef6f1c3c8bd5b7c531229f852965f",
+        "expected_size_bytes": 272463971,
+        "hour": "2026-12-07_08",
+        "path": "data/raw/shrine/2026-12-07_08.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "a6b46b7c679239f84ad1ec22e30ad05e92ac4187f8328663b1aae8cef0b37ab6",
+        "actual_size_bytes": 281359241,
+        "expected_sha256": "a6b46b7c679239f84ad1ec22e30ad05e92ac4187f8328663b1aae8cef0b37ab6",
+        "expected_size_bytes": 281359241,
+        "hour": "2026-12-07_09",
+        "path": "data/raw/shrine/2026-12-07_09.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "170489983ad284eb851e51fe519696f5bc4afa7252eb95d70ea53784ac7aeca4",
+        "actual_size_bytes": 229038753,
+        "expected_sha256": "170489983ad284eb851e51fe519696f5bc4afa7252eb95d70ea53784ac7aeca4",
+        "expected_size_bytes": 229038753,
+        "hour": "2026-12-07_10",
+        "path": "data/raw/shrine/2026-12-07_10.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "b4760e63970663a7160eb25f0a09745f30f9bd275cb7e76118bd1afd32f5aee3",
+        "actual_size_bytes": 221163319,
+        "expected_sha256": "b4760e63970663a7160eb25f0a09745f30f9bd275cb7e76118bd1afd32f5aee3",
+        "expected_size_bytes": 221163319,
+        "hour": "2026-12-07_11",
+        "path": "data/raw/shrine/2026-12-07_11.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e1eed7321571f7416108585e2691145002e3ef6b6463e16577dca64a9d791a60",
+        "actual_size_bytes": 260195360,
+        "expected_sha256": "e1eed7321571f7416108585e2691145002e3ef6b6463e16577dca64a9d791a60",
+        "expected_size_bytes": 260195360,
+        "hour": "2026-12-07_12",
+        "path": "data/raw/shrine/2026-12-07_12.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "f39e312beaf0fb83d0f8f8073ca141d9117df2fd86d4166dd37cda002e88e64a",
+        "actual_size_bytes": 298129674,
+        "expected_sha256": "f39e312beaf0fb83d0f8f8073ca141d9117df2fd86d4166dd37cda002e88e64a",
+        "expected_size_bytes": 298129674,
+        "hour": "2026-12-07_13",
+        "path": "data/raw/shrine/2026-12-07_13.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "cef575d3c0e2b033bc966ebe9d8954c5491e230c720495b9c9b0740a386c98dd",
+        "actual_size_bytes": 342228633,
+        "expected_sha256": "cef575d3c0e2b033bc966ebe9d8954c5491e230c720495b9c9b0740a386c98dd",
+        "expected_size_bytes": 342228633,
+        "hour": "2026-12-07_14",
+        "path": "data/raw/shrine/2026-12-07_14.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "d36d43eae445e5e24ecd30f491fbdb24ed8aaea7515ffa879107290284b310b1",
+        "actual_size_bytes": 336871434,
+        "expected_sha256": "d36d43eae445e5e24ecd30f491fbdb24ed8aaea7515ffa879107290284b310b1",
+        "expected_size_bytes": 336871434,
+        "hour": "2026-12-07_15",
+        "path": "data/raw/shrine/2026-12-07_15.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "992e53d551fe95ff1ac0b6b8b10dcd412913252cc86a2b4c4aa2baed8e2fb0b4",
+        "actual_size_bytes": 323903423,
+        "expected_sha256": "992e53d551fe95ff1ac0b6b8b10dcd412913252cc86a2b4c4aa2baed8e2fb0b4",
+        "expected_size_bytes": 323903423,
+        "hour": "2026-12-07_16",
+        "path": "data/raw/shrine/2026-12-07_16.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "e12f5331d6587675462b86d364a62d1f01ee5feaedca5701831eb2fa5eb61d4d",
+        "actual_size_bytes": 338890855,
+        "expected_sha256": "e12f5331d6587675462b86d364a62d1f01ee5feaedca5701831eb2fa5eb61d4d",
+        "expected_size_bytes": 338890855,
+        "hour": "2026-12-07_17",
+        "path": "data/raw/shrine/2026-12-07_17.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "37b65c663dd0ac0290af17d575c36f5f22f3809088b8fc924953f491fd44e510",
+        "actual_size_bytes": 359135106,
+        "expected_sha256": "37b65c663dd0ac0290af17d575c36f5f22f3809088b8fc924953f491fd44e510",
+        "expected_size_bytes": 359135106,
+        "hour": "2026-12-07_18",
+        "path": "data/raw/shrine/2026-12-07_18.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "36d6ba20bd9ed693a63ed24b2deb335be33c111bf0223523905112cf770e59ef",
+        "actual_size_bytes": 326463943,
+        "expected_sha256": "36d6ba20bd9ed693a63ed24b2deb335be33c111bf0223523905112cf770e59ef",
+        "expected_size_bytes": 326463943,
+        "hour": "2026-12-07_19",
+        "path": "data/raw/shrine/2026-12-07_19.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "99b9118a939c59d6fe2cf3e2c749709d9ed3affb33247dc9c2974ee1f4c7137e",
+        "actual_size_bytes": 333884693,
+        "expected_sha256": "99b9118a939c59d6fe2cf3e2c749709d9ed3affb33247dc9c2974ee1f4c7137e",
+        "expected_size_bytes": 333884693,
+        "hour": "2026-12-07_20",
+        "path": "data/raw/shrine/2026-12-07_20.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "b2405df7c6acad5e5503b8a80acb1a66f6a487214f3d82d8ed4eb0f1a42a6619",
+        "actual_size_bytes": 308337926,
+        "expected_sha256": "b2405df7c6acad5e5503b8a80acb1a66f6a487214f3d82d8ed4eb0f1a42a6619",
+        "expected_size_bytes": 308337926,
+        "hour": "2026-12-07_21",
+        "path": "data/raw/shrine/2026-12-07_21.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "28248ff336b7978ed482104cf8c0130262a49575d636f4a3abeeaa109625447f",
+        "actual_size_bytes": 312837451,
+        "expected_sha256": "28248ff336b7978ed482104cf8c0130262a49575d636f4a3abeeaa109625447f",
+        "expected_size_bytes": 312837451,
+        "hour": "2026-12-07_22",
+        "path": "data/raw/shrine/2026-12-07_22.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "d47bd6a54cb93eaba04ea78425531e588d10047b290a03868dc30bafec8d10a8",
+        "actual_size_bytes": 310736562,
+        "expected_sha256": "d47bd6a54cb93eaba04ea78425531e588d10047b290a03868dc30bafec8d10a8",
+        "expected_size_bytes": 310736562,
+        "hour": "2026-12-07_23",
+        "path": "data/raw/shrine/2026-12-07_23.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "396c022adc9ab760c496f2ab1512dd9d7440085ccda349d39dea0c5a817e271a",
+        "actual_size_bytes": 308486611,
+        "expected_sha256": "396c022adc9ab760c496f2ab1512dd9d7440085ccda349d39dea0c5a817e271a",
+        "expected_size_bytes": 308486611,
+        "hour": "2026-12-08_00",
+        "path": "data/raw/shrine/2026-12-08_00.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "21301d16de9da414ed87b8f7aca17c26970de26c36170fcb4a346e3a8a8e0fd6",
+        "actual_size_bytes": 310162555,
+        "expected_sha256": "21301d16de9da414ed87b8f7aca17c26970de26c36170fcb4a346e3a8a8e0fd6",
+        "expected_size_bytes": 310162555,
+        "hour": "2026-12-08_01",
+        "path": "data/raw/shrine/2026-12-08_01.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "baf72dea4e155e4e0d6ee4c2bf554acbe3f6d5e8c4b6bf1747fbda90d2525e11",
+        "actual_size_bytes": 295304694,
+        "expected_sha256": "baf72dea4e155e4e0d6ee4c2bf554acbe3f6d5e8c4b6bf1747fbda90d2525e11",
+        "expected_size_bytes": 295304694,
+        "hour": "2026-12-08_02",
+        "path": "data/raw/shrine/2026-12-08_02.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "508849c1e18b3c572ddc1b20528706d59e4f7b80183de212ccd6831390712b3e",
+        "actual_size_bytes": 274706692,
+        "expected_sha256": "508849c1e18b3c572ddc1b20528706d59e4f7b80183de212ccd6831390712b3e",
+        "expected_size_bytes": 274706692,
+        "hour": "2026-12-08_03",
+        "path": "data/raw/shrine/2026-12-08_03.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "151e23eeca0c5de4578d513e702f23a52be25c7fe4d24c4c32e08bc97f7ee7b1",
+        "actual_size_bytes": 259949846,
+        "expected_sha256": "151e23eeca0c5de4578d513e702f23a52be25c7fe4d24c4c32e08bc97f7ee7b1",
+        "expected_size_bytes": 259949846,
+        "hour": "2026-12-08_04",
+        "path": "data/raw/shrine/2026-12-08_04.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      },
+      {
+        "actual_sha256": "0cb2741168dd2fbbec3deaa41990f19f1b9c844a3cdb11b06c9cc7b5622b67a3",
+        "actual_size_bytes": 258983627,
+        "expected_sha256": "0cb2741168dd2fbbec3deaa41990f19f1b9c844a3cdb11b06c9cc7b5622b67a3",
+        "expected_size_bytes": 258983627,
+        "hour": "2026-12-08_05",
+        "path": "data/raw/shrine/2026-12-08_05.jsonl.zst",
+        "provider": "shrine_replay",
+        "status": "verified"
+      }
+    ],
+    "manifest_sha256": "9f05dc2f57147d9adf03834175b8c056c1c199ffd41ee2d5ec48eae17bd70268",
+    "report": "/home/mdev/Programming/memecoin_research/experiments/stage1_phase_72h/data/reports/stage1_v1_2/manifest_verification.json"
+  },
+  "phase_candle_reports": [
+    "data/reports/stage1_v1_2/phase_candles_2026-12-05_06_2026-12-08_05_72h.json"
+  ],
+  "pipeline": "stage1_v1_2",
+  "providers": {
+    "comparison": "pumpapi_reconciliation_only",
+    "merged": false,
+    "primary": "shrine_replay"
+  },
+  "schema_version": "stage1_summary_v1_2",
+  "stage": "stage1_data_foundation",
+  "stage1_checks": {
+    "baseline_v1_preserved_separately": true,
+    "candle_artifacts_present_and_hashed": true,
+    "corrected_contract_v1_1": true,
+    "coverage_missing_hours_report_present": true,
+    "duplicates_reorg_report_present": true,
+    "full_reachable_history_materialized": false,
+    "initial_history_cap_consecutive_hours": 240,
+    "normalized_artifacts_verified_against_reports": true,
+    "quarantine_report_present": true,
+    "raw_archives_hash_and_size_verified": true,
+    "reconciliation_decision_mismatches_zero": true,
+    "reconciliation_present_for_selected_hours": true,
+    "revised_phase_candles_v1_2": true
+  },
+  "status": "stage1_1_sample_verified_progressive_10day_validation_pending"
+}

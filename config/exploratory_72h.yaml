@@ -1,0 +1,91 @@
+schema_version: exploratory_72h_screening_v1
+status: exploratory_not_frozen
+purpose: >
+  Exploratory 72-hour screening only. Parameters are predetermined baseline
+  assumptions for an early Train-equivalent window, not frozen Stage 3
+  strategy parameters and not proof for formal Validation or final Test.
+window:
+  start_hour: "2026-12-05_06"
+  end_hour: "2026-12-08_05"
+  hours: 72
+universe:
+  quote_mint: "So11111111111111111111111111111111111111112"
+  require_migration: true
+  min_pool_wsol_sol: 10.0
+  volume_window_minutes: 30
+  min_window_volume_sol: 1.0
+  warmup_5m_candles: 21
+  max_signal_wait_before_end_seconds: 3900
+survival:
+  horizons_minutes: [30, 60, 240]
+  min_pool_wsol_sol: 10.0
+  volume_window_minutes: 30
+  min_window_volume_sol: 1.0
+execution:
+  entry_delays_seconds: [2, 5, 10]
+  exit_delays_seconds: [2, 5, 10]
+  max_entry_wait_seconds: 60
+  max_exit_wait_seconds: 300
+  max_entry_chase_fraction: 0.02
+  buy_fee_fraction: 0.0125
+  sell_fee_fraction: 0.0125
+  slippage_fraction: 0.0025
+  priority_fee_sol: 0.0001
+  tip_sol: 0.0
+  max_pool_share_fraction: 0.01
+  failed_order_policy: "entry_cancel_no_fill; exit_unresolved_conservative_writeoff"
+  partial_fill_policy: "cap_to_max_pool_share_and_record_partial"
+  require_actual_reserves: true
+  allow_virtual_reserves: false
+risk:
+  initial_capital_sol: 10.0
+  max_open_positions: 2
+  max_order_size_sol: 0.2
+  max_risk_per_trade_fraction: 0.0025
+  max_portfolio_drawdown_fraction: 0.10
+  max_portfolio_drawdown_sol: 1.0
+  min_pool_wsol_sol: 10.0
+  fixed_round_trip_cost_sol: 0.0002
+  variable_round_trip_cost_fraction: 0.03
+exits:
+  partial_take_profit_r: 2.0
+  partial_take_profit_fraction: 0.5
+  trailing_stop_timeframe: 5m
+  trailing_stop_period: 14
+  trailing_stop_multiplier: 2.0
+  time_exit_minutes: 60
+  emergency_liquidity_min_sol: 10.0
+strategies:
+  trend_pullback:
+    signal_cooldown_seconds: 300
+    ema_fast: 9
+    ema_mid: 21
+    pullback_tolerance_fraction: 0.02
+    stop_buffer_fraction: 0.02
+    excessive_extension_fraction: 0.05
+  breakout_retest:
+    signal_cooldown_seconds: 300
+    resistance_lookback_5m: 12
+    max_retest_wait_minutes: 15
+    retest_tolerance_fraction: 0.015
+    min_breakout_buffer_fraction: 0.01
+    min_volume_confirmation_multiple: 1.5
+    volume_lookback_5m: 20
+    stop_buffer_fraction: 0.02
+    invalidation_tolerance_fraction: 0.02
+  volume_momentum:
+    signal_cooldown_seconds: 300
+    ema_fast: 9
+    ema_mid: 21
+    volume_median_lookback: 20
+    volume_multiple_threshold: 2.0
+    volume_confirmation_consecutive_candles: 2
+    buying_pressure_persistence_candles: 2
+    roc_lookback_5m: 3
+    min_roc_fraction: 0.01
+    excessive_extension_fraction: 0.05
+    stop_buffer_fraction: 0.02
+random_entry:
+  seeds: 1000
+  matched_trade_counts: true
+  entry_grid_interval: 1m

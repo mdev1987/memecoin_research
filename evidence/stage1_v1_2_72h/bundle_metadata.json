@@ -1,0 +1,71 @@
+{
+  "accounting_status": {
+    "completed_phases": [
+      "manifest_2026-12-05_06_24h.json",
+      "manifest_2026-12-06_06_24h.json",
+      "manifest_2026-12-07_06_24h.json"
+    ],
+    "failed_archives": [],
+    "failed_phases": [],
+    "incomplete_phases": []
+  },
+  "baseline_artifacts_verified": 29,
+  "branch": "main",
+  "candle_version": "stage1_v1_2",
+  "correction_commit": null,
+  "cumulative_validation": {
+    "cumulative_research_hours": 72,
+    "diagnostic_samples_not_counted": false,
+    "existing_research_hours": 48,
+    "materialization_evidence": {
+      "completed_phases": [
+        "manifest_2026-12-05_06_24h.json",
+        "manifest_2026-12-06_06_24h.json"
+      ],
+      "failed_archives": [],
+      "failed_phases": [],
+      "incomplete_phases": [],
+      "materialization_metadata_count": 2,
+      "phase_manifest_count": 2
+    },
+    "max_initial_hours": 240,
+    "new_research_hours": 24,
+    "overlapping_research_hours": [],
+    "requested_hours": 24,
+    "research_window_contiguous": true,
+    "research_window_end": "2026-12-08_05",
+    "research_window_span_hours": 72,
+    "research_window_start": "2026-12-05_06",
+    "scope": "research",
+    "within_cap": true,
+    "within_hour_limit": true
+  },
+  "data_contract_version": "1.2",
+  "historical_window_utc": {
+    "end_hour": "2026-12-08_05",
+    "span_hours": 72,
+    "start_hour": "2026-12-05_06"
+  },
+  "manifest_request_window": {
+    "requested_end_hour": "2026-12-08_05",
+    "requested_hour_count": 24,
+    "requested_start_hour": "2026-12-07_06"
+  },
+  "manifest_schema_version": "stage1_phase_manifest_v1",
+  "metadata_schema_version": "stage1_materialization_phase_v1_2",
+  "normalization_version": "stage1_v1_1",
+  "phase_id": "2026-12-05_06_72h",
+  "phase_root": "experiments/stage1_phase_72h",
+  "requested_hours": 72,
+  "reviewed_commit": "f3dd85f",
+  "schema_version": "stage1_evidence_bundle_v1_2",
+  "successfully_materialized_hours": 72,
+  "test_summary": {
+    "compileall_returncode": 0,
+    "pytest_output": "96 passed in 9.91s",
+    "pytest_returncode": 0,
+    "ruff_returncode": 0
+  },
+  "verified_archives": 72,
+  "verified_artifacts": 510
+}

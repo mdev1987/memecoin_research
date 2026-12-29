@@ -1,0 +1,89 @@
+{
+  "correction_commit": null,
+  "file_count": 20,
+  "files": {
+    "README.md": {
+      "sha256": "f6556ff3034ded5826c932c330fe89ac391294d87f0c3e78ab6355fb70baa582",
+      "size_bytes": 3181
+    },
+    "accounting_report.json": {
+      "sha256": "0eccb2b92c099158baed830e3fc878f1f2b67b4fae2cdce4bd3e14086f9a28e4",
+      "size_bytes": 9510
+    },
+    "archive_manifest_verification.json": {
+      "sha256": "7d8cb5542f59076fdf7bb743c275cef4356d7b915351047da847e1680117e817",
+      "size_bytes": 31025
+    },
+    "artifact_hashes.json": {
+      "sha256": "6a3d2f67ea39c9bae7bc5cfb45c8330f265dfbef2c1fb96c3585f35322e8401a",
+      "size_bytes": 87845
+    },
+    "baseline_verification.json": {
+      "sha256": "d16aa84bb5bc43cb0f2823fac1821300c777fab4300db076ae3ce75e59cfb7d0",
+      "size_bytes": 10552
+    },
+    "bundle_metadata.json": {
+      "sha256": "18e7995c8c5d8363c7a3ef779ce13f6adca86729262fb4cbcb9a8f6c69067773",
+      "size_bytes": 2155
+    },
+    "candle_validation_phase_72h.json": {
+      "sha256": "27b6a967381707aa0392a161dbf464b7db74dbe42de919dbfd45a2689d5ec600",
+      "size_bytes": 357899
+    },
+    "comparison_vs_stage1_v1_1.json": {
+      "sha256": "4c7855677b1afdb90ba1e69633e12fe7e5c692430e0ed5a801eded1b22c4216f",
+      "size_bytes": 183638
+    },
+    "coverage.json": {
+      "sha256": "374093482cdb9c18a574d3f53b37fdd88b7b4293c780b1293d998d116d104660",
+      "size_bytes": 131419
+    },
+    "determinism_v1_2.json": {
+      "sha256": "6e588c63f8f884fb1c87e68a1f57ea9571524e3f964ce8a02f4c4e7d90a4c96d",
+      "size_bytes": 37705
+    },
+    "duplicates_reorg_summary.json": {
+      "sha256": "e083fe06d8a35e46bfb50fd7913db980718ecc44ad798e2fca770654536f5c75",
+      "size_bytes": 1309
+    },
+    "materialization.json": {
+      "sha256": "960d5d185acfb76c151584f7cba710764924505cee5cf58c80185930a39d502c",
+      "size_bytes": 7059
+    },
+    "migrations_summary.json": {
+      "sha256": "8f06117a2ec49bcb37d5c7ce6965042cd8e83b2278bcac245927c05bf86f9301",
+      "size_bytes": 185142
+    },
+    "normalization_summary.json": {
+      "sha256": "76dec5e8082dd7cd65bffa15889659a8e89c23a464a6212af71f4fd6d752b60f",
+      "size_bytes": 5762
+    },
+    "phase_manifest.json": {
+      "sha256": "d98ce7f57cd35a283c352db70e3a33d77971c7be53d31177e38d387ecaeede4f",
+      "size_bytes": 15838
+    },
+    "quarantine_analysis.json": {
+      "sha256": "cf615240aa813d5e85cf6ae4f8bb59f597176867e96cb96e4e44bfacb098d56f",
+      "size_bytes": 1617516
+    },
+    "quarantine_summary.json": {
+      "sha256": "bbe801580c6ae933669c2e6a89e5a7df284fc39b012e72be83eae3420b958854",
+      "size_bytes": 1333
+    },
+    "reconciliation_2026-12-05_12.json": {
+      "sha256": "6a778867c754935e699ad09d2f738b4a38b89774cc61c11b33ee1cb19ae07012",
+      "size_bytes": 18199
+    },
+    "summary.json": {
+      "sha256": "f7dfc88a0ff1c05267c88b0562d5d8d828462ca3016f7f9e7201c99e135ea1d4",
+      "size_bytes": 34392
+    },
+    "test_and_lint_summary.json": {
+      "sha256": "32e76861ecf3000ffbea19f591a39422ba01ff55c8a5d2f1900b1c0fe8500c67",
+      "size_bytes": 657
+    }
+  },
+  "phase_id": "2026-12-05_06_72h",
+  "reviewed_commit": "f3dd85f",
+  "schema_version": "stage1_evidence_bundle_manifest_v1_2"
+}

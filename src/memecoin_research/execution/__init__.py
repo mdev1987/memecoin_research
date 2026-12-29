@@ -1,1 +1,1 @@
-"""Stage 4 reserve-based execution simulation. Not implemented during Stage 1."""
+"""Reserve-based execution simulation for exploratory screening."""
