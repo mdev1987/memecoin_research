@@ -1,0 +1,26 @@
+{
+  "aggregate": {
+    "canonical_duplicate_extra_rows": 27612,
+    "canonical_duplicate_groups": 26614,
+    "conflict_quarantined_rows": 687887,
+    "raw_exact_duplicate_rows": 2950,
+    "reorg_candidate_rows": 2672,
+    "reorg_quarantined_rows": 1336,
+    "reorg_related_rows": 2672,
+    "reorg_retained_rows": 1336,
+    "same_identity_conflict_quarantined_rows": 687887,
+    "same_identity_different_payload_conflict_groups": 297143,
+    "same_identity_different_payload_rows": 687887,
+    "same_signature_multiple_block_tx_signatures": 1176,
+    "same_signature_multiple_tx_position_signatures": 0
+  },
+  "hours_count": 48,
+  "pipeline": "stage1_v1_1",
+  "policy": {
+    "canonical_dedup_before_candidates": true,
+    "canonical_identity": "blake2b-128 digest of sorted event payload excluding only localTimestamp, pub, recv, pubUs, recvUs",
+    "conflict_policy": "same signature at a later block retains the later block and quarantines superseded earlier-block rows as reorg-related; same signature/same pool/same block conflicting content and same instruction identity with different payload quarantine all conflicting rows; distinct valid instruction identities remain independent swaps",
+    "signature_alone_is_not_identity": true
+  },
+  "schema_version": "stage1_duplicates_reorg_report_v1_1"
+}

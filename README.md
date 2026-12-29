@@ -7,8 +7,12 @@ memecoin strategies:
 2. Breakout + Retest
 3. Volume + Momentum
 
-The project starts with **Stage 1 (Data Foundation)**. Strategy implementation
-and parameter optimization are intentionally out of scope until Stage 1 passes.
+The project starts with **Stage 1 (Data Foundation)**. The 48-hour data-quality
+gate has passed and 72-hour raw data is fully materialized; the 72-hour data
+pipeline runs next, followed by initial survival eligibility and exploratory
+strategy/Random Entry screening under the revised progressive plan. Formal
+Stage 2/3 optimization and final Validation/Test remain gated until the full
+Stage 1 dataset and 10-day sample-size feasibility gate are approved.
 
 ## Hard boundaries
 
@@ -67,26 +71,53 @@ and parameter optimization are intentionally out of scope until Stage 1 passes.
   contiguous 24/240 cap `within_cap=true`, deterministic repeat) and reviewed
   materializer corrections are recorded in `docs/STAGE1_PLAN.md`; a compact
   evidence bundle is at `evidence/stage1_v1_2_24h/` (updated with mandatory
-  schema/request-window validation and 82-test verification). 48-hour validation remains
-  blocked pending approval of the corrected 24-hour evidence, then 72-hour and
-  daily expansion to 240 hours and final Stage 1 audit. All 556 remaining
-  reachable Shrine hours are not downloaded.
+  schema/request-window validation and 82-test verification).
+- **48-hour data-quality gate passed (`2026-12-05_06`–`2026-12-07_05`):**
+  48/48 raw archives verified, cumulative research hours `48/240`
+  (`research_window_contiguous=true`, `within_hour_limit=true`,
+  `within_cap=true`, zero incomplete/failed phases or failed archives),
+  23,842-pool phase universe, 48/48 `stage1_v1_2` candle reports passed with
+  phase-continuous carry, 342/342 revised artifacts verified, 29/29 frozen
+  baseline artifacts preserved, 48-hour `stage1_v1_1` comparison explained,
+  deterministic repeat matched, and 82 tests + Ruff + compileall passed.
+  Evidence bundle: `evidence/stage1_v1_2_48h/` (compact copy at
+  `data/reports/stage1_v1_2/phase_48h/`). 72-hour raw archives
+  (`2026-12-07_06`–`2026-12-08_05`) are downloaded and verified with cumulative
+  `72/240` hours; 72-hour normalization/candles/data-quality validation are the
+  next gate. All 556 remaining reachable Shrine hours are not downloaded.
   Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
   `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable
   contiguous hours (`2026-12-03_16`–`2026-12-26_21`; 1,914 non-200) as source
   availability evidence; hours outside the selected materialized window remain
   explicit `missing`, never fabricated.
+- **Revised progressive plan:** 48h = data-quality gate; 72h = data-quality
+  checks, initial Token Survival Analysis eligibility, then exploratory
+  screening of Trend Following + Pullback, Breakout + Retest, Volume + Momentum,
+  and Random Entry under identical universe/costs/sizing/risk/exit rules,
+  2s/5s/10s execution delays, failed/partial-order handling, and comparison
+  against Random Entry; 120h = robustness check; 168h = extended validation;
+  240h maximum = formal evaluation if necessary. 72h screening is exploratory,
+  not proof. The final 10-day split
+  remains 60% Train (Days 1–6), 20% Validation (Days 7–8), 20% final Test
+  (Days 9–10), preserving Validation/Test from premature use.
 - **10-day sample-size feasibility gate:** minimum sample requirements are not
   reduced. If the maximum 10-day dataset cannot support the Stage 2
   population targets or the unchanged Validation/Final Test minimums, the
   result is classified as `insufficient evidence`. A 10-day Test period
   (~2 days) also carries an explicit market-regime coverage limitation.
-- Stage 2 onward is not implemented and remains blocked until Stage 1 reports,
-  the revised 24-hour review approval, progressive 48/72-hour validation, the
-  240-hour maximum, and the final Stage 1 audit are reviewed/approved.
-- Cost fields that require Stage 1/4 calibration remain `null`; all strategy
-  configs remain draft and disabled.
+- Formal Stage 2/3 implementation, optimization, paper/live testing, and VPS
+  deployment remain blocked until the full Stage 1 dataset and 10-day
+  feasibility gate are complete/approved. The newer user-authorized progressive
+  plan permits initial survival eligibility and exploratory screening only
+  after the 72-hour data-quality checks pass; results do not replace formal
+  Validation/Test and never weaken minimum sample thresholds (`>=300` valid
+  tokens, `>=200` with sufficient warm-up, `>=200` Validation signals per
+  strategy, `>=200` completed final Test trades, `>=30` independent final Test
+  token clusters; otherwise **insufficient evidence**).
+- Cost fields that require Stage 1/4 calibration remain `null`; all formal
+  strategy configs remain draft and disabled until exploratory/frozen settings
+  are documented separately.
 
 ## Quick start
 
@@ -164,13 +195,13 @@ experiments/             Local experiment records
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1 | Data foundation, validation, candles, coverage, reconciliation | Stage 1.1 corrections and revised phase-continuous candles implemented; revised 24-hour validation passed pending review; 48/72-hour -> 240-hour phases blocked |
-| 2 | Token survival analysis | Not started (blocked by Stage 1 approval and 10-day feasibility gate) |
-| 3 | Strategy implementations and Random Entry baseline | Blocked by Stage 1 |
-| 4 | Reserve-based execution simulation and latency testing | Not started |
-| 5 | Risk management | Not started |
-| 6 | Chronological validation and strategy freeze | Not started |
-| 7 | Frozen out-of-sample test | Not started |
+| 1 | Data foundation, validation, candles, coverage, reconciliation | 24h and 48h data-quality validation passed with evidence bundles; 72h raw materialized (72/240 contiguous), 72h data-quality pipeline next; 96h-240h pending |
+| 2 | Token survival analysis | Initial eligibility to run on 72h after data-quality gate; formal Stage 2 blocked by full Stage 1 / 10-day feasibility gate |
+| 3 | Strategy implementations and Random Entry baseline | Exploratory 72h screening authorized after 72h data-quality gate; formal implementation/optimization blocked; formal configs remain draft |
+| 4 | Reserve-based execution simulation and latency testing | Exploratory screening includes identical costs, 2s/5s/10s delays, failed/partial-order handling; formal Stage 4 pending |
+| 5 | Risk management | Formal Stage 5 pending; exploratory screening uses plan sizing/risk constraints |
+| 6 | Chronological validation and strategy freeze | Not started; final 10-day 60/20/20 split preserved |
+| 7 | Frozen out-of-sample test | Not started; final Test untouched |
 | 8 | Paper forward test | Not started |
 
 See `docs/PROJECT_PLAN.md` (Revision 2, 2026-12-27, maximum 10 consecutive

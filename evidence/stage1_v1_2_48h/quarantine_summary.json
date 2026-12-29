@@ -1,0 +1,39 @@
+{
+  "aggregate": {
+    "by_quarantine_reason": {
+      "ambiguous_price_reconstruction": 273,
+      "canonical_duplicate": 27612,
+      "chain_timestamp_outside_archive_hour": 1315,
+      "invalid_breakdown_amount": 54,
+      "invalid_breakdown_user_quote_amount": 273,
+      "outside_pumpswap_research_lane": 8747577,
+      "protocol_quarantined_from_pumpswap_lane": 9034085,
+      "raydium_auxiliary_action": 678,
+      "same_identity_different_payload": 687887,
+      "same_signature_multiple_blocks": 1336,
+      "unsupported_non_wsol_quote": 1298299
+    },
+    "by_warning": {
+      "price_invalid_pool_amounts": 54,
+      "price_invalid_trader_amounts": 219,
+      "price_not_computed": 1298299,
+      "top_level_action_differs_from_normalized": 12603,
+      "zero_net_token": 1919
+    },
+    "dispositions": {
+      "accepted_research_trade": 26862545,
+      "canonical_duplicate": 27612,
+      "quarantined": 9531210,
+      "reference_action": 137682,
+      "scope_excluded": 9747595
+    }
+  },
+  "hours_count": 48,
+  "pipeline": "stage1_v1_1",
+  "policy": {
+    "preserve_quarantined_rows": true,
+    "row_level_audit_location": "normalized JSONL.zst files retain disposition and quarantine_reasons per row",
+    "suspicious_rows_excluded_from_candles": true
+  },
+  "schema_version": "stage1_quarantine_report_v1_1"
+}

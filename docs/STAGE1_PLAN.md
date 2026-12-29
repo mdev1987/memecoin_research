@@ -1,25 +1,21 @@
 # Stage 1 — Data Foundation Plan
 
-Document version: **1.2 (Stage 1.1 contract corrections, revised
-phase-continuous candles, and 10-day plan)**
-Revision date: **2026-12-28**
-Status: **Stage 1.1 corrected contract implemented and sample-verified; revised
-phase-continuous candle/coverage contract implemented under versioned
-`stage1_v1_2` paths while `stage1_v1_1` outputs remain preserved; revised
-24-hour validation results recorded below. Independent review of `94cdcf9`
-confirmed the candle pipeline and identified two materializer P1 issues
-(contiguous research-window enforcement and interrupted-phase recovery); both
-were corrected in `de1b03d` and revalidated. Follow-up review of `c02f50c`
-confirmed the P1 corrections/evidence bundle and identified P2 manifest
-hardening (declared-window archive/member validation, traversal-safe logical
-archive paths with symlink support, and metadata end-hour consistency); these
-were corrected in `c153e65`. Review of `757542b` confirmed those corrections
-and identified the final manifest-schema gap (request-window fields and schema
-versions were optional); schema versions and request-window fields are now
-mandatory and fail closed, and the existing 24-hour dataset was revalidated
-without re-download or candle regeneration. Progressive 48-hour then 72-hour
-validation and daily expansion to the 240-hour maximum remain blocked pending
-approval of this corrected evidence.**
+Document version: **1.3 (Stage 1.1 48-hour validation, revised progressive
+plan, and 72-hour expansion)**
+Revision date: **2026-12-29**
+Status: **Stage 1.1 corrected contract and revised phase-continuous
+`stage1_v1_2` candles validated on 24 hours and 48 consecutive hours; the
+48-hour data-quality gate passed with an evidence bundle at
+`evidence/stage1_v1_2_48h/`. The 72-hour raw phase (`2026-12-07_06`–`2026-12-08_05`)
+is downloaded and verified (72/240 contiguous hours) and awaits the 72-hour
+data-quality pipeline. Under the revised progressive plan, 72-hour
+data-quality validation is followed by initial Token Survival Analysis
+eligibility and exploratory strategy/Random Entry screening (2s/5s/10s delays,
+identical costs/sizing/risk/exit rules, failed/partial-order handling); these
+results are exploratory only. Formal Stage 2/3 implementation, optimization,
+paper/live deployment, Validation/Test use, and daily expansion beyond 72h
+remain gated by the full Stage 1 dataset and 10-day feasibility gate, and
+minimum sample thresholds are never weakened.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -571,6 +567,101 @@ verified). Recommendation: **Go** for 48-hour expansion after this corrected
 evidence is reviewed and approved; no 48-hour archives have been materialized
 and 48-hour expansion remains blocked until that approval.
 
+### Progressive 48-hour validation (`stage1_v1_2`, data-quality gate)
+
+The 48-hour phase (`experiments/stage1_phase_48h/`,
+`2026-12-05_06`–`2026-12-07_05`) was materialized by adding the 24 archives
+`2026-12-06_06`–`2026-12-07_05` (24 new verified archives + 24 reused verified
+archives; no re-download of existing hours). Evidence bundle:
+`evidence/stage1_v1_2_48h/`, compact copy
+`data/reports/stage1_v1_2/phase_48h/`.
+
+- **Archive integrity and cumulative accounting:** 48/48 raw Shrine archives
+  verified against the combined manifest (24+24 across two completed phase
+  manifests `manifest_2026-12-05_06_24h.json` and
+  `manifest_2026-12-06_06_24h.json`); cumulative
+  `cumulative_research_hours=48`, `research_window_span_hours=48`,
+  `research_window_contiguous=true`, `within_hour_limit=true`,
+  `within_cap=true`, `max_initial_hours=240`; zero incomplete/failed phases and
+  zero failed archives. Accounting was reconstructed from the 48-hour root
+  metadata (not repo-root metadata) to avoid the separate 72-hour placeholder.
+- **Normalization and migrations:** 48/48 hours normalized (24 reused hours
+  matched the preserved 24-hour normalized archives byte-for-byte). Totals:
+  46,306,644 raw lines; 26,862,545 accepted research trades; 9,531,210
+  quarantined; 9,747,595 scope-excluded; 137,682 reference actions; 27,612
+  canonical duplicates. Canonical-unique rows 46,279,032; PumpSwap WSOL
+  accepted rate 99.9839% (quarantined 4,313/26,866,858 = 0.0161%). Migration
+  reconstruction: 1,436 migrations, 5,981 canonical-unique createPool
+  candidates (294 invalid-reserve and 1 quarantined createPool rows excluded),
+  17,525,635 canonical-unique BUY candidates; 1,201 exact-one createPool
+  matches, 235 missing createPool enrichment, 135 complete-gate acceptances.
+  Reconciliation for the only PumpAPI archive in the window
+  (`2026-12-05_12`) reports 420,065 normalized WSOL events compared, 420,064
+  near / 1 mismatch / 1 excluded invalid breakdown, `decision_mismatches=0`.
+- **Quarantine analysis (48h):** 9,531,210 rows quarantined (20.5951% of
+  46,279,032 canonical-unique rows). 9,332,930 quarantined rows (97.9197% of
+  quarantined) are protocol-lane exclusions; `same_identity_different_payload`
+  affects 687,887 rows (1.4864% of canonical-unique); `canonical_duplicate`
+  retains 27,612; `same_signature_multiple_blocks` 1,336;
+  `chain_timestamp_outside_archive_hour` 1,315; `raydium_auxiliary_action` 678;
+  `ambiguous_price_reconstruction` 273; `invalid_breakdown_user_quote_amount`
+  273; `invalid_breakdown_amount` 54. Rules were not weakened.
+- **Phase-continuous candles:** 48/48 hour reports and all interval validations
+  passed (`all_hour_reports_present=true`,
+  `all_interval_validations_passed=true`,
+  `continuous_carry_across_hours=true`, `hour_partitioned_output=true`).
+  23,842-pool phase universe; 7,411 eligible pool creation records; 6,213 pools
+  with creation boundaries; 23,842 pools with first-observed hour; 0
+  unlocalized quarantine events. 1m: 41,030,200 rows (868,840 valid,
+  40,159,951 no_trade, 1,409 missing); 5m: 8,203,615 rows (384,656 valid,
+  7,817,719 no_trade, 1,240 missing); 15m: 2,732,474 rows (221,351 valid,
+  2,510,127 no_trade, 996 missing).
+- **Comparison vs `stage1_v1_1`:** all 144 changed per-hour candle artifacts
+  are explained by the revised phase-continuous contract (complete phase pool
+  universe, continuous coverage from first-observed hour, cross-hour
+  carry/missing resets, and `stage1_candles_v1_2` schema). Old 48h
+  `stage1_v1_1` rows vs new: 1m 6,863,700 -> 41,030,200 (+34,166,500);
+  5m 1,372,740 -> 8,203,615 (+6,830,875); 15m 457,580 -> 2,732,474
+  (+2,274,894).
+- **Verification and determinism:** `summary` verified 342/342 revised
+  artifacts; `verify` verified 48/48 archived manifests and 342/342 summary
+  artifacts with 0 failures; frozen baseline 29/29 artifacts match and frozen
+  `data/metadata/manifest.json` remains byte-identical. Independent repeat of
+  the 48-hour phase candles/coverage/comparison/summary/verify produced 197
+  revised `stage1_v1_2` files (144 candle artifacts + 53 reports) with zero
+  changed files, while all 292 preserved `stage1_v1_1` files were unchanged;
+  evidence `determinism_v1_2.json`. Full test suite **82 passed**, Ruff clean,
+  compileall passed.
+
+**48-hour data-quality Go/No-Go decision:** PASS for all 48-hour data-quality
+checks (contiguous 48/240, archives, normalization/migrations, quarantine,
+phase candles, comparison, determinism, baseline protection, tests/lint).
+**Go** for 72-hour data-quality work. This decision does not authorize formal
+Stage 2/3 optimization, Validation/Test, or paper/live deployment; under the
+revised progressive plan, 72-hour data-quality validation is followed by
+initial Survival Analysis eligibility and explicitly exploratory screening.
+
+### Revised progressive plan and 72-hour gate (2026-12-29)
+
+- 48h: data-quality gate only.
+- 72h: data-quality checks, initial Token Survival Analysis eligibility, then
+  exploratory screening of Trend Following + Pullback, Breakout + Retest,
+  Volume + Momentum, and Random Entry with identical eligible universe, costs,
+  sizing, risk, exit rules, execution delays 2s/5s/10s, failed/partial-order
+  handling, and comparison against Random Entry (at least 1,000 reproducible
+  random seeds where feasible). Screening is exploratory, not proof.
+- 120h: robustness check; 168h: extended validation; 240h maximum: formal
+  evaluation if necessary.
+- Final 10-day chronological split remains 60% Train (Days 1–6), 20%
+  Validation (Days 7–8), 20% final Test (Days 9–10), preserving Validation and
+  final Test from premature use. The 72-hour window lies in the first three
+  days (early Train-equivalent window), so exploratory screening does not touch
+  final Validation/Test partitions.
+- Minimum sample thresholds are unchanged: `>=300` valid tokens, `>=200` tokens
+  with sufficient warm-up, `>=200` Validation signals per strategy, `>=200`
+  completed final Test trades, `>=30` independent final Test token clusters;
+  otherwise report **insufficient evidence** without weakening thresholds.
+
 ### 10-day sample-size feasibility gate
 
 Minimum sample requirements are preserved; reducing history never weakens them.
@@ -674,17 +765,21 @@ Stage 1 acceptance evidence:
 - [x] Independent-review materializer corrections: contiguous research-window enforcement, interrupted-phase recovery/accounting, fail-closed manifest integrity, regression tests; revalidated existing 24 hours (`within_hour_limit=true`, `research_window_contiguous=true`, `within_cap=true`, completed phase, zero failed archives); compact evidence bundle at `evidence/stage1_v1_2_24h/`.
 - [x] Follow-up manifest hardening: requested-window archive validation, traversal-safe logical `data/raw/shrine/{hour}.jsonl.zst` paths preserving HDD symlink support, metadata request-window/end-hour consistency, manifest-vs-metadata window cross-checks; 4 additional regression tests; 77 tests pass; existing 24-hour accounting revalidated.
 - [x] Final schema hardening: explicit manifest/metadata schema versions, mandatory `requested_start_hour`/`requested_hour_count` on manifests, mandatory independent metadata request window, fail-closed legacy rejection; 5 additional regression tests; 82 tests pass; existing 24-hour accounting and evidence bundle revalidated without re-download or candle regeneration.
-- [ ] Progressive 48-hour and 72-hour validation (blocked until corrected 24-hour evidence review approval).
+- [x] Progressive 48-hour data-quality validation (`stage1_v1_2`: 48/48 archives, 48/48 candle reports, 23,842-pool phase universe, 342/342 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_48h/`; 48h Go/No-Go PASS).
+- [x] 72-hour raw materialization (72/240 contiguous hours, 3 completed 24-hour phase manifests, within cap/hour limit, zero incomplete/failed phases or archives).
+- [ ] Progressive 72-hour data-quality validation, initial survival eligibility, and exploratory screening; then daily 24-hour expansion to the 240-hour maximum.
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
 ## 7. Explicit stop condition
 
-Do not proceed to Stage 2 until Stage 1.1 corrections, approval of the
-corrected phase-continuous / contiguity / recovery 24-hour validation evidence,
-subsequent 48/72-hour and daily validations through the 240-hour maximum (or
-the recorded feasibility gate outcome), and the final Stage 1 audit are
-complete and approved. Stage 2/3 strategy code remains unimplemented and all
-strategy configs remain disabled/draft. No strategy implementation,
-optimization, paper deployment, VPS changes, or live-trading modifications are
-authorized during the data-foundation phase.
+Formal Stage 2/3 strategy development, optimization, Stage 4 reserve-based
+execution work beyond the exploratory screening scope, paper deployment, VPS
+changes, and live-trading modifications remain blocked until Stage 1.1
+corrections, progressive 48/72-hour and daily validations through the 240-hour
+maximum (or the recorded feasibility gate outcome), and the final Stage 1 audit
+are complete and approved. The 72-hour exploratory screening explicitly
+requested for the revised progressive plan is permitted only after the 72-hour
+data-quality checks pass, uses the preserved early-window Train-equivalent
+data, does not consume final Validation/Test, and cannot be represented as
+formal acceptance proof. All formal strategy configs remain draft and disabled.

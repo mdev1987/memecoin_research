@@ -1,14 +1,17 @@
 # Data Contract — Stage 1 (`stage1_v1_1` normalization, `stage1_v1_2` phase candles)
 
-Document version: **1.2 (Stage 1.1 contract corrections + phase-continuous
-candle/coverage revision)**
-Revision date: **2026-12-28**
+Document version: **1.2.1 (48-hour validation and revised progressive plan)**
+Revision date: **2026-12-29**
 Status: **Stage 1.1 normalization contract preserved at `stage1_v1_1`;
 phase-continuous candle, coverage, unlocalized-quarantine, and cumulative-cap
-metadata contract implemented at `stage1_v1_2`; revised 24-hour validation
-results recorded in `docs/STAGE1_PLAN.md`. Progressive 48/72-hour and daily
-expansion to the maximum 10-day (240-hour) window remains blocked until that
-revised 24-hour Go/No-Go review is approved.**
+metadata contract implemented at `stage1_v1_2`; 24-hour and 48-hour validation
+results recorded in `docs/STAGE1_PLAN.md`. The 48-hour data-quality gate passed
+with evidence at `evidence/stage1_v1_2_48h/`; 72-hour raw archives are
+materialized/verified (72/240 contiguous) and await the 72-hour data-quality
+pipeline. Under the revised progressive plan, 72-hour data-quality validation
+is followed by initial survival eligibility and exploratory screening only;
+formal Stage 2/3 work, Validation/Test use, and daily expansion to the 240-hour
+maximum remain gated by the full Stage 1 dataset and 10-day feasibility gate.**
 
 The frozen `stage1_v1` baseline and its reports/artifacts remain unchanged at
 `data/baseline/stage1_v1/` and the original `data/reports/`,
@@ -373,9 +376,11 @@ per-hour report (unchanged by the candle/coverage revision).
   reused; expansion stops on validation failure. All hours outside the
   selected/materialized window remain explicit `missing`, never fabricated.
 - Progressive phases: Stage 1.1 contract corrections and revised
-  phase-continuous candle contract, then 24-hour
-  materialization/integrity/pipeline validation, then 48 -> 72 -> daily
-  validation to 240 hours, then final Stage 1 audit.
+  phase-continuous candle contract, then 24-hour and 48-hour
+  materialization/integrity/pipeline validation (24h and 48h passed), then
+  72-hour data-quality validation, initial survival eligibility, and
+  exploratory screening (not proof, early Train-equivalent window only), then
+  daily validation to 240 hours, then final Stage 1 audit.
 - **Cumulative research-hour cap and contiguous window:** research phases are
   recorded under `data/metadata/phase_manifests/` and
   `data/metadata/materialization/` (`phase_<start>_<count>h.json`). The cap
@@ -469,6 +474,14 @@ per-hour report (unchanged by the candle/coverage revision).
 - [x] Progressive 24-hour materialization validation (pre-review Phase 1 PASS
       retained; revised `stage1_v1_2` 24-hour validation recorded in
       `docs/STAGE1_PLAN.md` with Go/No-Go).
-- [ ] 48-hour and 72-hour validation, then daily 24-hour expansion to the
-      240-hour maximum (blocked until revised 24-hour review approval).
+- [x] 48-hour data-quality validation (`stage1_v1_2`, 48/48 archives, 48/48
+      candle reports, 342/342 revised artifacts verified, 29/29 baseline
+      preserved, deterministic repeat matched; evidence
+      `evidence/stage1_v1_2_48h/`).
+- [x] 72-hour raw materialization (72/240 contiguous verified hours; 3
+      completed 24-hour phase manifests; zero incomplete/failed phases or
+      archives).
+- [ ] 72-hour data-quality validation, initial survival eligibility, and
+      exploratory screening; then daily 24-hour expansion to the 240-hour
+      maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
