@@ -3,7 +3,7 @@
   "classification": "insufficient_evidence_for_formal_acceptance",
   "comparison_vs_v2_location": "comparison_vs_v2.json",
   "config_schema_version": "exploratory_72h_screening_v3",
-  "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "current_repository_head": "50a28a3bad175c5687747e31813ff3ddf420167a",
   "dataset_window": {
     "end_hour": "2026-12-08_05",
     "end_ts": 1796709600,
@@ -73,7 +73,9 @@
     "independent_entry_and_exit_delays": true
   },
   "eligibility_pool_minutes": 227989,
-  "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "evidence_bundle_build_base_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "evidence_bundle_update_commit": "6560410359bd716bfe40932b9b70449a2a23b20b",
+  "evidence_generation_commit": "d736841a72407e837208ec665f8498f279dbd134",
   "limitations": [
     "72-hour window is far below the 240-hour maximum and lies in early Train-equivalent time only.",
     "Initial Survival Analysis is an eligibility check, not the formal 10-day Stage 2 gate.",
@@ -119,10 +121,20 @@
   },
   "pipeline": "stage1_v1_2",
   "provenance": {
-    "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
-    "current_repository_worktree_clean_at_generation": true,
-    "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "current_repository_head": "50a28a3bad175c5687747e31813ff3ddf420167a",
+    "current_repository_head_role": "reviewed repository snapshot observed when this provenance correction bundle was refreshed; corrected bundle committed separately",
+    "current_repository_worktree_clean_at_refresh": true,
+    "evidence_bundle_build_base_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "evidence_bundle_build_base_commit_role": "clean repository base used to assemble the original V3 evidence bundle; screening code identical to screening_code_commit",
+    "evidence_bundle_build_worktree_clean": true,
+    "evidence_bundle_update_commit": "6560410359bd716bfe40932b9b70449a2a23b20b",
+    "evidence_bundle_update_commit_role": "Git commit that refreshed/added the V3 evidence bundle in repository history",
+    "evidence_generation_commit": "d736841a72407e837208ec665f8498f279dbd134",
+    "evidence_generation_commit_role": "clean implementation and repository state that produced the V3 exploratory report/results; matches the original report provenance",
     "evidence_generation_worktree_clean": true,
+    "original_report_provenance_note": "exploratory_72h_report.json retains its original d736841 provenance unchanged; corrections are recorded only in bundle-level metadata/summary/manifest/README",
+    "original_report_provenance_preserved": true,
+    "provenance_schema_version": "stage1_experiment_provenance_v1",
     "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134",
     "screening_code_worktree_clean_at_screening": true
   },

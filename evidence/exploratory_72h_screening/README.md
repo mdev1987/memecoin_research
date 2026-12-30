@@ -1,8 +1,11 @@
 # Exploratory 72-hour Screening Evidence (Stage 1 / early Train-equivalent window)
 
-- **Screening code commit:** `d736841a72407e837208ec665f8498f279dbd134` (clean worktree when screening ran; exact implementation that produced these results)
-- **Evidence generation commit:** `2a388487296bc71e6d299f0533aad81d0108d997` (clean repository base from which this bundle was generated)
-- **Current repository HEAD at evidence generation:** `2a388487296bc71e6d299f0533aad81d0108d997`; generated bundle committed in the subsequent evidence commit
+- **Screening code commit:** `d736841a72407e837208ec665f8498f279dbd134` (clean worktree; exact screening implementation/config/tests that produced the V3 results)
+- **Evidence generation commit:** `d736841a72407e837208ec665f8498f279dbd134` (clean implementation and repository state that produced the V3 exploratory report/results; matches the original report provenance)
+- **Evidence bundle build base commit:** `2a388487296bc71e6d299f0533aad81d0108d997` (clean repository base used to assemble the original V3 bundle; screening implementation unchanged)
+- **Evidence bundle update commit:** `6560410359bd716bfe40932b9b70449a2a23b20b` (Git commit that refreshed/added the V3 bundle in repository history)
+- **Current repository HEAD at provenance refresh:** `50a28a3bad175c5687747e31813ff3ddf420167a` (reviewed repo snapshot when this provenance metadata was refreshed; the corrected bundle is committed separately in the next commit)
+- **Original report provenance preserved:** `exploratory_72h_report.json` is unchanged and retains its original `d736841` provenance.
 - **Supersedes:** `exploratory_72h_screening_v2` / `exploratory_72h_evidence_bundle_v2` results for risk-control purposes; V2 realized-equity drawdown enforcement was incomplete and lacked mark-to-market entry blocking.
 - **Dataset window:** `2026-12-05_06`–`2026-12-08_05` (72 hours)
 - **Status:** `exploratory_only_not_formal_validation_or_test`

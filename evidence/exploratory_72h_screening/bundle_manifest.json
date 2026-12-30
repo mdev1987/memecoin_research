@@ -1,15 +1,17 @@
 {
-  "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
-  "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "current_repository_head": "50a28a3bad175c5687747e31813ff3ddf420167a",
+  "evidence_bundle_build_base_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "evidence_bundle_update_commit": "6560410359bd716bfe40932b9b70449a2a23b20b",
+  "evidence_generation_commit": "d736841a72407e837208ec665f8498f279dbd134",
   "file_count": 9,
   "files": {
     "README.md": {
-      "sha256": "d3bc48f1294388f433d2f348ab86738e542b188a062cd0b7d27c9be30302fb1e",
-      "size_bytes": 14730
+      "sha256": "14c1aae863c016c857a3c341bb3de2a07d78ff377e26d1c25d9e889df6900f08",
+      "size_bytes": 15345
     },
     "bundle_metadata.json": {
-      "sha256": "53640cc95fc0bdedef314cb5e88cb0fec91afd835154dabbcf1b2c7771d952cb",
-      "size_bytes": 8345
+      "sha256": "febc689f3ac7e1b69276ec79c6c19bd7f249bdc268b30758bd7dae21d6591ba7",
+      "size_bytes": 9672
     },
     "comparison_vs_v2.json": {
       "sha256": "671bb0617ae964c1b98519d73c9e2460b939d8981dcafd28666dcf4b39352039",
@@ -28,8 +30,8 @@
       "size_bytes": 418
     },
     "summary.json": {
-      "sha256": "ef4caa183925846588ae2e21ba84481450295c200c681f289bb15e5d0d8c3f2f",
-      "size_bytes": 181194
+      "sha256": "53afb2493193a362aa4c6a0f645d7088eb71c669195b7e5a30e44a72e50c64e4",
+      "size_bytes": 182521
     },
     "survival_analysis.json": {
       "sha256": "8701ad2ecac3451859bcc7e520d17617b5eb954412cda9f8918d5219fbf6d3a7",
@@ -41,10 +43,20 @@
     }
   },
   "provenance": {
-    "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
-    "current_repository_worktree_clean_at_generation": true,
-    "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "current_repository_head": "50a28a3bad175c5687747e31813ff3ddf420167a",
+    "current_repository_head_role": "reviewed repository snapshot observed when this provenance correction bundle was refreshed; corrected bundle committed separately",
+    "current_repository_worktree_clean_at_refresh": true,
+    "evidence_bundle_build_base_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "evidence_bundle_build_base_commit_role": "clean repository base used to assemble the original V3 evidence bundle; screening code identical to screening_code_commit",
+    "evidence_bundle_build_worktree_clean": true,
+    "evidence_bundle_update_commit": "6560410359bd716bfe40932b9b70449a2a23b20b",
+    "evidence_bundle_update_commit_role": "Git commit that refreshed/added the V3 evidence bundle in repository history",
+    "evidence_generation_commit": "d736841a72407e837208ec665f8498f279dbd134",
+    "evidence_generation_commit_role": "clean implementation and repository state that produced the V3 exploratory report/results; matches the original report provenance",
     "evidence_generation_worktree_clean": true,
+    "original_report_provenance_note": "exploratory_72h_report.json retains its original d736841 provenance unchanged; corrections are recorded only in bundle-level metadata/summary/manifest/README",
+    "original_report_provenance_preserved": true,
+    "provenance_schema_version": "stage1_experiment_provenance_v1",
     "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134",
     "screening_code_worktree_clean_at_screening": true
   },
