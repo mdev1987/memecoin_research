@@ -14,6 +14,7 @@ import os
 import random
 import sqlite3
 import statistics
+import subprocess
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -60,6 +61,33 @@ def _dump(path: Path, payload: Any) -> None:
         json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+
+
+def _git_provenance(repo: Path) -> dict[str, Any]:
+    def run(*args: str) -> str | None:
+        try:
+            proc = subprocess.run(
+                ["git", *args],
+                cwd=repo,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        return proc.stdout.strip()
+
+    head = run("rev-parse", "HEAD")
+    status = run("status", "--porcelain", "--untracked-files=no")
+    clean = status == "" if status is not None else None
+    return {
+        "screening_code_commit": head,
+        "screening_code_worktree_clean": clean,
+        "screening_code_worktree_status": status,
+        "current_repository_head": head,
+        "current_repository_worktree_clean": clean,
+        "current_repository_worktree_status": status,
+    }
 
 
 def _assert_data_gate(root: Path, hour_count: int) -> dict[str, Any]:
@@ -394,6 +422,7 @@ def _run_random_benchmark_cell(
                 "accepted_trades": 0,
                 "closed_trades": 0,
                 "unresolved_trades": 0,
+                "blocked_by_drawdown": False,
                 "net_pnl_sol": 0.0,
                 "net_expectancy_sol": 0.0,
             }
@@ -504,6 +533,11 @@ def _run_random_benchmark_cell(
                 break
             valid_count = int(result["signals_total"])
             selected = len(sampled)
+            if result.get("blocked_by_drawdown"):
+                # A latched drawdown block permanently rejects every later
+                # signal, so expanding the eligible sample cannot increase the
+                # accepted trade count to the target.
+                break
             if len(sampled) >= n_eligible or target_size >= n_eligible:
                 break
             target_size = min(n_eligible, max(target_size * 2, target_size + 1))
@@ -533,6 +567,7 @@ def _run_random_benchmark_cell(
             "accepted_trades": accepted,
             "closed_trades": closed,
             "unresolved_trades": unresolved,
+            "blocked_by_drawdown": bool(result.get("blocked_by_drawdown")),
             "net_pnl_sol": final_metrics["net_pnl_sol"],
             "net_expectancy_sol": final_metrics["net_expectancy_sol"],
         }
@@ -749,6 +784,14 @@ def main() -> None:
                         "final_realized_equity_sol": result[
                             "final_realized_equity_sol"
                         ],
+                        "final_mtm_equity_sol": result["final_mtm_equity_sol"],
+                        "peak_equity_sol": result["peak_equity_sol"],
+                        "max_mtm_drawdown_sol_seen_by_risk": result[
+                            "max_mtm_drawdown_sol_seen_by_risk"
+                        ],
+                        "max_realized_drawdown_sol_seen_by_risk": result[
+                            "max_realized_drawdown_sol_seen_by_risk"
+                        ],
                         "final_open_exposure_sol": result[
                             "final_open_exposure_sol"
                         ],
@@ -894,9 +937,10 @@ def main() -> None:
             ],
         }
         report = {
-            "schema_version": "exploratory_72h_screening_report_v2",
+            "schema_version": "exploratory_72h_screening_report_v3",
             "pipeline": "stage1_v1_2",
             "status": "exploratory_only_not_formal_validation_or_test",
+            "provenance": _git_provenance(repo),
             "dataset_window": {
                 "start_hour": cfg["window"]["start_hour"],
                 "end_hour": cfg["window"]["end_hour"],
@@ -934,6 +978,21 @@ def main() -> None:
             ),
             "risk_model": {
                 "sizing_entry_price": "expected executable entry price from actual reserves/costs",
+                "equity_valuation": "mark_to_market_including_open_positions",
+                "drawdown_control_metric": "mark_to_market_equity_drawdown_from_actual_peak",
+                "drawdown_peak": "highest actual portfolio equity including unrealized gains",
+                "drawdown_limits": {
+                    "max_portfolio_drawdown_fraction": float(
+                        cfg["risk"]["max_portfolio_drawdown_fraction"]
+                    ),
+                    "max_portfolio_drawdown_sol": float(
+                        cfg["risk"]["max_portfolio_drawdown_sol"]
+                    ),
+                },
+                "existing_positions_after_breach": (
+                    "not force-liquidated; existing open positions continue to follow "
+                    "shared exits while all subsequent entries are blocked"
+                ),
                 "drawdown_includes_open_risk": True,
                 "open_exposure_sol": (
                     "held position notional plus fixed and variable round-trip costs "

@@ -1,7 +1,9 @@
 """Chronological replay engine with shared exits and execution constraints."""
 from __future__ import annotations
 
+import heapq
 import math
+from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Any
 
@@ -542,6 +544,55 @@ def _simulate_trade_path(
     }
 
 
+def _price_series_for_pool(
+    store: Any,
+    pool: str,
+    cache: dict[str, tuple[Any, Any]],
+) -> tuple[Any, Any]:
+    cached = cache.get(pool)
+    if cached is not None:
+        return cached
+    if hasattr(store, "price_series_arrays"):
+        compact = store.price_series_arrays(pool)
+        if compact is not None:
+            cache[pool] = compact
+            return compact
+    starts: list[int] = []
+    closes: list[float] = []
+    for row in store.rows_1m(pool):
+        close = row.get("close")
+        if row.get("status") == "missing" or close is None:
+            continue
+        starts.append(int(row["bucket_start_epoch"]) + 60)
+        closes.append(float(close))
+    series = (starts, closes)
+    cache[pool] = series
+    return series
+
+
+def _mark_price(starts: Any, closes: Any, ts: int, fallback: float) -> float:
+    index = bisect_right(starts, ts) - 1
+    if index < 0:
+        return float(fallback)
+    return float(closes[index])
+
+
+def _active_mark_contribution(state: dict[str, Any], mark: float) -> float:
+    contribution = (
+        float(state["tokens_initial"]) * mark
+        - float(state["filled"])
+        - float(state["entry_fee"])
+    )
+    if state["partial_applied"]:
+        contribution += (
+            float(state["partial_proceeds"])
+            - float(state["partial_fee"])
+            + (float(state["tokens_remaining"]) - float(state["tokens_initial"]))
+            * mark
+        )
+    return contribution
+
+
 def run_backtest(
     signals: list[Signal],
     store: Any,
@@ -564,26 +615,169 @@ def run_backtest(
     )
     trades: list[dict[str, Any]] = []
     rejections: list[dict[str, Any]] = []
-    open_trades: list[dict[str, Any]] = []
+    price_cache: dict[str, tuple[Any, Any]] = {}
+    mark_states: list[dict[str, Any]] = []
+    event_heap: list[tuple[int, int, int, int, str, float | None]] = []
+    active_contribution_total = 0.0
+    event_sequence = 0
 
-    def close_matured(current_ts: int) -> None:
-        still_open = []
-        for trade in open_trades:
-            exit_ts = trade.get("exit_ts")
-            if exit_ts is not None and exit_ts <= current_ts:
-                portfolio.apply_realized_pnl(float(trade["pnl_sol"]))
-                portfolio.release_open_exposure(
-                    float(trade.get("reserved_exposure_sol") or 0.0)
-                )
-                portfolio.open_count = max(0, portfolio.open_count - 1)
-            else:
-                still_open.append(trade)
-        open_trades[:] = still_open
+    def advance_marks(target_ts: int | None) -> None:
+        nonlocal active_contribution_total
+        while event_heap and (
+            target_ts is None or event_heap[0][0] <= target_ts
+        ):
+            timestamp = event_heap[0][0]
+            while event_heap and event_heap[0][0] == timestamp:
+                (
+                    _ts,
+                    _priority,
+                    _seq,
+                    state_id,
+                    event_kind,
+                    event_value,
+                ) = heapq.heappop(event_heap)
+                state = mark_states[state_id]
+                if state["exited"]:
+                    continue
+                old_contribution = float(state["contribution"])
+                if event_kind == "price":
+                    if not state["entered"] or event_value is None:
+                        continue
+                    state["mark"] = float(event_value)
+                    new_contribution = _active_mark_contribution(
+                        state, float(event_value)
+                    )
+                    state["contribution"] = new_contribution
+                    active_contribution_total += (
+                        new_contribution - old_contribution
+                    )
+                elif event_kind == "entry":
+                    if state["entered"]:
+                        continue
+                    state["entered"] = True
+                    entry_ts = int(state["entry_ts"])
+                    mark = _mark_price(
+                        state["starts"],
+                        state["closes"],
+                        entry_ts,
+                        float(state["entry_price"]),
+                    )
+                    state["mark"] = mark
+                    new_contribution = _active_mark_contribution(state, mark)
+                    state["contribution"] = new_contribution
+                    active_contribution_total += new_contribution
+                elif event_kind == "partial":
+                    if not state["entered"]:
+                        continue
+                    state["partial_applied"] = True
+                    new_contribution = _active_mark_contribution(
+                        state, float(state["mark"])
+                    )
+                    state["contribution"] = new_contribution
+                    active_contribution_total += (
+                        new_contribution - old_contribution
+                    )
+                elif event_kind == "exit":
+                    if state["entered"]:
+                        active_contribution_total -= old_contribution
+                    state["contribution"] = 0.0
+                    state["entered"] = False
+                    state["exited"] = True
+                    portfolio.release_open_exposure(
+                        float(state["reserved_exposure_sol"])
+                    )
+                    portfolio.open_count = max(0, portfolio.open_count - 1)
+                    portfolio.apply_realized_pnl(
+                        float(state["pnl_sol"]), mark_to_market=False
+                    )
+            portfolio.update_mark_to_market(
+                float(portfolio.realized_equity_sol)
+                + active_contribution_total
+            )
+
+    def schedule_trade_marks(trade: dict[str, Any]) -> None:
+        nonlocal event_sequence
+        entry_ts = int(trade["entry_ts"])
+        exit_ts = int(trade["exit_ts"])
+        starts, closes = _price_series_for_pool(
+            store, trade["pool"], price_cache
+        )
+        entry_fee = float(trade.get("entry_fee_sol") or 0.0)
+        total_fees = float(trade.get("tx_fees_sol") or 0.0)
+        remaining_fees = max(0.0, total_fees - entry_fee)
+        partial_taken = bool(trade.get("partial_taken"))
+        partial_ts = trade.get("partial_ts")
+        partial_fee = 0.0
+        if partial_taken and partial_ts is not None:
+            partial_fee = min(entry_fee, remaining_fees)
+        state_id = len(mark_states)
+        state = {
+            "entry_ts": entry_ts,
+            "exit_ts": exit_ts,
+            "entry_price": float(trade["entry_price"]),
+            "filled": float(trade.get("entry_size_filled_sol") or 0.0),
+            "entry_fee": entry_fee,
+            "partial_taken": partial_taken,
+            "partial_ts": (
+                int(partial_ts) if partial_taken and partial_ts is not None else None
+            ),
+            "partial_proceeds": float(trade.get("partial_proceeds_sol") or 0.0),
+            "partial_fee": partial_fee,
+            "tokens_initial": float(trade.get("tokens_initial") or 0.0),
+            "tokens_remaining": float(
+                trade.get("tokens_remaining")
+                if trade.get("tokens_remaining") is not None
+                else trade.get("tokens_initial") or 0.0
+            ),
+            "pnl_sol": float(trade.get("pnl_sol") or 0.0),
+            "reserved_exposure_sol": float(
+                trade.get("reserved_exposure_sol") or 0.0
+            ),
+            "starts": starts,
+            "closes": closes,
+            "entered": False,
+            "exited": False,
+            "partial_applied": False,
+            "mark": float(trade["entry_price"]),
+            "contribution": 0.0,
+        }
+        mark_states.append(state)
+        event_sequence += 1
+        seq = event_sequence
+        heapq.heappush(
+            event_heap, (entry_ts, 1, seq, state_id, "entry", None)
+        )
+        left = bisect_right(starts, entry_ts)
+        right = bisect_right(starts, exit_ts)
+        for index in range(left, right):
+            heapq.heappush(
+                event_heap,
+                (
+                    int(starts[index]),
+                    0,
+                    seq,
+                    state_id,
+                    "price",
+                    float(closes[index]),
+                ),
+            )
+        if (
+            partial_taken
+            and partial_ts is not None
+            and int(partial_ts) <= exit_ts
+        ):
+            heapq.heappush(
+                event_heap,
+                (int(partial_ts), 2, seq, state_id, "partial", None),
+            )
+        heapq.heappush(
+            event_heap, (exit_ts, 3, seq, state_id, "exit", None)
+        )
 
     processed_signals = 0
     for signal in ordered:
         processed_signals += 1
-        close_matured(signal.signal_ts)
+        advance_marks(int(signal.signal_ts))
         # Fail closed on realized/near-realized drawdown and position capacity
         # before doing entry work. Proposed open-risk exposure is checked again
         # after the fill is sized below.
@@ -711,7 +905,7 @@ def run_backtest(
                 trade_cache[trade_key] = outcome
         record.update(outcome)
         trades.append(record)
-        open_trades.append(record)
+        schedule_trade_marks(record)
         portfolio.open_count += 1
         portfolio.add_open_exposure(reserved_exposure)
         if (
@@ -720,13 +914,7 @@ def run_backtest(
         ):
             break
 
-    for trade in open_trades:
-        if trade.get("exit_ts") is not None:
-            portfolio.apply_realized_pnl(float(trade["pnl_sol"]))
-            portfolio.release_open_exposure(
-                float(trade.get("reserved_exposure_sol") or 0.0)
-            )
-            portfolio.open_count = max(0, portfolio.open_count - 1)
+    advance_marks(None)
 
     return {
         "strategy": ordered[0].strategy if ordered else None,
@@ -741,7 +929,16 @@ def run_backtest(
         "signals_processed": processed_signals,
         "trades": trades,
         "rejections": rejections,
-        "final_realized_equity_sol": portfolio.equity_sol,
+        "final_realized_equity_sol": portfolio.realized_equity_sol,
+        "final_mtm_equity_sol": portfolio.mtm_equity_sol,
         "final_open_exposure_sol": portfolio.open_exposure_sol,
+        "peak_equity_sol": portfolio.peak_equity_sol,
+        "max_mtm_drawdown_sol_seen_by_risk": portfolio.max_mtm_drawdown_sol,
+        "max_mtm_drawdown_fraction_seen_by_risk": (
+            portfolio.max_mtm_drawdown_fraction
+        ),
+        "max_realized_drawdown_sol_seen_by_risk": (
+            portfolio.max_realized_drawdown_sol
+        ),
         "blocked_by_drawdown": portfolio.blocked_by_drawdown,
     }

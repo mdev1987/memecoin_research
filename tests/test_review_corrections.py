@@ -415,6 +415,84 @@ def test_portfolio_open_risk_and_simultaneous_position_enforcement():
     assert risked["rejections"][0]["reason"] == "drawdown_limit"
 
 
+def test_mtm_peak_and_reversal_trigger_drawdown_block_for_new_entries():
+    portfolio = PortfolioState(10.0, 2, 0.10, 0.55)
+    portfolio.update_mark_to_market(11.0)
+    assert portfolio.peak_equity_sol == pytest.approx(11.0)
+    assert not portfolio.blocked_by_drawdown
+    portfolio.update_mark_to_market(10.2)
+    assert portfolio.blocked_by_drawdown
+    assert portfolio.drawdown_sol == pytest.approx(0.8)
+    assert portfolio.can_open() == (False, "drawdown_limit")
+
+    pool = "pool"
+    rows_1m = [
+        _bar(6000 + 60 * i, high=1.0, low=0.9, close=1.0)
+        for i in range(22)
+    ]
+    rows_1m[1] = _bar(6060, high=1.2, low=0.9, close=1.2)
+    rows_1m[2] = _bar(6120, high=2.5, low=0.9, close=2.5)
+    rows_1m[3] = _bar(6180, high=1.1, low=0.9, close=1.0)
+    rows_1m[4] = _bar(6240, high=1.0, low=0.9, close=1.0)
+    rows_5m = [_bar(6000, high=1.0, low=0.9, close=1.0)]
+    swaps = [
+        _swap(6002, "buy", quote=1000.0, token=1000.0, delta=0.1),
+        _swap(6302, "buy", quote=1000.0, token=1000.0, delta=0.1),
+        _swap(7204, "sell", quote=1000.0, token=1000.0, delta=0.05),
+    ]
+    store = _EngineStore(
+        {pool: rows_1m},
+        {pool: rows_5m},
+        {pool: swaps},
+        atr={pool: [None]},
+    )
+    signals = [
+        Signal("trend_pullback", pool, "mint", 6000, 1.0, 0.5, 0.5, "first"),
+        Signal("trend_pullback", pool, "mint", 6240, 1.0, 0.5, 0.5, "second"),
+    ]
+    cfg = _cfg(
+        max_order_size_sol=0.5,
+        max_risk_per_trade_fraction=0.5,
+        max_portfolio_drawdown_sol=0.55,
+        max_portfolio_drawdown_fraction=0.10,
+        max_entry_chase_fraction=0.05,
+        partial_take_profit_r=10.0,
+        entry_delay_seconds=2,
+        exit_delay_seconds=2,
+        time_exit_seconds=1200,
+    )
+    result = run_backtest(signals, store, cfg)
+
+    assert len(result["trades"]) == 1
+    trade = result["trades"][0]
+    assert result["blocked_by_drawdown"] is True
+    assert result["max_mtm_drawdown_sol_seen_by_risk"] >= 0.55
+    assert result["max_realized_drawdown_sol_seen_by_risk"] < 0.55
+    assert any(
+        r["reason"] == "drawdown_limit" and r["pool"] == pool
+        for r in result["rejections"]
+    )
+    # The peak came from unrealized gain on the open trade; realized equity
+    # alone never came close to the limit before the reversal. The existing
+    # position is not force-liquidated at breach: it follows its shared
+    # 60-minute time exit, while the later entry is blocked.
+    assert result["peak_equity_sol"] > 10.0
+    assert trade["exit_reason"] == "time_exit"
+    assert trade["status"] == "closed"
+    assert trade["exit_ts"] == 7204
+    assert result["final_realized_equity_sol"] < 10.0
+    metrics = compute_metrics(
+        result["trades"],
+        result["rejections"],
+        initial_capital_sol=10.0,
+        signals_total=result["signals_total"],
+        delay_seconds=2.0,
+        store=store,
+    )
+    assert metrics["max_mtm_drawdown_sol"] >= 0.55
+    assert metrics["max_realized_drawdown_sol"] < 0.55
+
+
 def test_unresolved_writeoffs_count_in_win_rate_gross_loss_and_remain_visible():
     trades = [
         {
@@ -545,7 +623,7 @@ def test_exploratory_config_declares_independent_delay_matrix_and_coverage():
             encoding="utf-8"
         )
     )
-    assert cfg["schema_version"] == "exploratory_72h_screening_v2"
+    assert cfg["schema_version"] == "exploratory_72h_screening_v3"
     assert cfg["execution"]["entry_delays_seconds"] == [2, 5, 10]
     assert cfg["execution"]["exit_delays_seconds"] == [2, 5, 10]
     assert cfg["universe"]["coverage_window_minutes"] == 30
