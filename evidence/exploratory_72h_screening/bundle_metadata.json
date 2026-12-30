@@ -1,7 +1,9 @@
 {
   "archive_count": 72,
   "classification": "insufficient_evidence_for_formal_acceptance",
-  "config_schema_version": "exploratory_72h_screening_v2",
+  "comparison_vs_v2_location": "comparison_vs_v2.json",
+  "config_schema_version": "exploratory_72h_screening_v3",
+  "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
   "dataset_window": {
     "end_hour": "2026-12-08_05",
     "end_ts": 1796709600,
@@ -71,6 +73,7 @@
     "independent_entry_and_exit_delays": true
   },
   "eligibility_pool_minutes": 227989,
+  "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
   "limitations": [
     "72-hour window is far below the 240-hour maximum and lies in early Train-equivalent time only.",
     "Initial Survival Analysis is an eligibility check, not the formal 10-day Stage 2 gate.",
@@ -92,10 +95,10 @@
       "entry_5s_exit_5s": 1000
     },
     "trend_pullback": {
-      "entry_10s_exit_10s": 997,
-      "entry_10s_exit_2s": 998,
-      "entry_10s_exit_5s": 993,
-      "entry_2s_exit_10s": 1000,
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 999,
       "entry_2s_exit_2s": 1000,
       "entry_2s_exit_5s": 1000,
       "entry_5s_exit_10s": 1000,
@@ -115,18 +118,35 @@
     }
   },
   "pipeline": "stage1_v1_2",
-  "reviewed_commit": "1319389",
+  "provenance": {
+    "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "current_repository_worktree_clean_at_generation": true,
+    "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "evidence_generation_worktree_clean": true,
+    "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134",
+    "screening_code_worktree_clean_at_screening": true
+  },
+  "report_schema_version": "exploratory_72h_screening_report_v3",
   "risk_model": {
+    "drawdown_control_metric": "mark_to_market_equity_drawdown_from_actual_peak",
     "drawdown_includes_open_risk": true,
+    "drawdown_limits": {
+      "max_portfolio_drawdown_fraction": 0.1,
+      "max_portfolio_drawdown_sol": 1.0
+    },
+    "drawdown_peak": "highest actual portfolio equity including unrealized gains",
     "drawdown_reports": [
       "realized",
       "mark_to_market"
     ],
+    "equity_valuation": "mark_to_market_including_open_positions",
+    "existing_positions_after_breach": "not force-liquidated; existing open positions continue to follow shared exits while all subsequent entries are blocked",
     "open_exposure_sol": "held position notional plus fixed and variable round-trip costs reserved conservatively as worst-case loss",
     "sizing_entry_price": "expected executable entry price from actual reserves/costs",
     "unresolved_policy": "written off conservatively to zero remaining value; included in gross loss and win-rate denominator; separately visible"
   },
-  "schema_version": "exploratory_72h_evidence_bundle_v2",
+  "schema_version": "exploratory_72h_evidence_bundle_v3",
+  "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134",
   "seeds_per_benchmark": {
     "breakout_retest": {
       "entry_10s_exit_10s": 1000,
@@ -201,7 +221,7 @@
   },
   "test_summary": {
     "compileall_returncode": 0,
-    "pytest_output": "107 passed in 4.72s",
+    "pytest_output": "109 passed in 5.47s",
     "pytest_returncode": 0,
     "ruff_returncode": 0
   },
@@ -218,10 +238,10 @@
       "entry_5s_exit_5s": 0
     },
     "trend_pullback": {
-      "entry_10s_exit_10s": 3,
-      "entry_10s_exit_2s": 2,
-      "entry_10s_exit_5s": 7,
-      "entry_2s_exit_10s": 0,
+      "entry_10s_exit_10s": 0,
+      "entry_10s_exit_2s": 0,
+      "entry_10s_exit_5s": 0,
+      "entry_2s_exit_10s": 1,
       "entry_2s_exit_2s": 0,
       "entry_2s_exit_5s": 0,
       "entry_5s_exit_10s": 0,

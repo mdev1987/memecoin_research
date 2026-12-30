@@ -1,9 +1,12 @@
 # Exploratory 72-hour Screening Evidence (Stage 1 / early Train-equivalent window)
 
-- **Reviewed base commit:** `1319389` (review corrections applied in the evidence commit containing this bundle)
+- **Screening code commit:** `d736841a72407e837208ec665f8498f279dbd134` (clean worktree when screening ran; exact implementation that produced these results)
+- **Evidence generation commit:** `2a388487296bc71e6d299f0533aad81d0108d997` (clean repository base from which this bundle was generated)
+- **Current repository HEAD at evidence generation:** `2a388487296bc71e6d299f0533aad81d0108d997`; generated bundle committed in the subsequent evidence commit
+- **Supersedes:** `exploratory_72h_screening_v2` / `exploratory_72h_evidence_bundle_v2` results for risk-control purposes; V2 realized-equity drawdown enforcement was incomplete and lacked mark-to-market entry blocking.
 - **Dataset window:** `2026-12-05_06`–`2026-12-08_05` (72 hours)
 - **Status:** `exploratory_only_not_formal_validation_or_test`
-- **Config:** `exploratory_72h_config.yaml` (exploratory_72h_screening_v2, `exploratory_not_frozen`)
+- **Config:** `exploratory_72h_config.yaml` (exploratory_72h_screening_v3, `exploratory_not_frozen`)
 - **Data-quality gate:** 72h phase validation passed=`True` (hour_count=72); archives verified=72; normalized hours=72
 - **Exploratory feasibility classification:** `insufficient_evidence_for_formal_acceptance`
 
@@ -19,13 +22,16 @@
 | 60m | 337 | 1325 | 485 | 18 |
 | 240m | 165 | 1471 | 429 | 100 |
 
-## Shared eligibility and corrected review semantics
+## Shared eligibility and review-corrected risk semantics
 
 - Shared eligibility policy: liquidity >= 10.0 SOL, rolling 30m valid swap notional >= 1.0 SOL, complete non-missing 30m coverage, 21 valid completed 5m observations after migration; policy `shared_all_strategies_and_random_entry`.
 - Eligible pool-minutes universe: 227989 across 346/2165 migrated tokens.
 - Status-aware EMA: `valid` updates and counts, `no_trade` carries prior close/holds EMA without advancing warm-up, `missing`/gaps reset EMA and require 21 fresh valid observations.
 - Entry and exit delay matrix is independent 3x3: entry delays [2.0, 5.0, 10.0] seconds x exit delays [2.0, 5.0, 10.0] seconds (cell keys `entry_<d>s_exit_<d>s`).
-- Risk model sizes from expected executable entry price and costs; drawdown check reserves worst-case open exposure; True.
+- **Binding risk-control metric:** mark-to-market portfolio equity marked continuously at every 1m close/cash-flow event, with actual equity peak including unrealized gains. New entries are blocked as soon as MTM drawdown from that peak reaches either the 10% or 1 SOL approved limit (latched `blocked_by_drawdown=true`).
+- **Existing positions after breach:** not force-liquidated; existing open positions continue to follow shared exits while all subsequent entries are blocked.
+- Position sizing uses expected executable entry price, current MTM portfolio equity, and round-trip costs; a conservative worst-case open-position reserve and max-open-position check remain additional entry guards.
+- Metrics report realized and mark-to-market drawdown separately; the engine also reports peak equity and risk-controller-observed MTM/realized drawdowns.
 - Trailing stop from a completed 5m candle becomes active only for 1m bars starting at/after that 5m candle close (no retroactive same-candle application).
 - Unresolved exits are written off conservatively to zero remaining value, included in gross loss and win-rate denominator, and remain separately visible.
 - **StopDistance definition:** StopDistance is stop distance as a fraction of entry price: (entry_price - initial_stop_price) / entry_price
@@ -39,69 +45,82 @@
 
 ## Exploratory strategy backtest results (reserve-based, identical cost/risk/exit framework)
 
-| Strategy | Entry delay | Exit delay | Signals | Trades | Completed | Unresolved | Net expectancy SOL | Mean return | Win rate | Profit factor | Max MTM DD SOL | Max realized DD SOL | Partial fills | Rejected/canceled | Avg hold s |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| trend_pullback | 10s | 10s | 10095 | 152 | 151 | 1 | -0.006461 | -0.0302 | 0.0263 | 0.0839 | 1.0250 | 0.9821 | 0 | 9943 | 1286.3 |
-| trend_pullback | 10s | 2s | 10095 | 150 | 150 | 0 | -0.005814 | -0.0276 | 0.0200 | 0.0628 | 0.9131 | 0.8721 | 0 | 9945 | 1089.4 |
-| trend_pullback | 10s | 5s | 10095 | 152 | 152 | 0 | -0.005713 | -0.0274 | 0.0263 | 0.0921 | 0.9117 | 0.8683 | 0 | 9943 | 1105.8 |
-| trend_pullback | 2s | 10s | 10095 | 122 | 122 | 0 | -0.007458 | -0.0361 | 0.0246 | 0.0861 | 0.9556 | 0.9098 | 0 | 9973 | 1019.0 |
-| trend_pullback | 2s | 2s | 10095 | 120 | 120 | 0 | -0.007364 | -0.0347 | 0.0250 | 0.0858 | 0.9257 | 0.8837 | 0 | 9975 | 1023.0 |
-| trend_pullback | 2s | 5s | 10095 | 121 | 121 | 0 | -0.007565 | -0.0368 | 0.0248 | 0.0824 | 0.9592 | 0.9154 | 0 | 9974 | 1019.2 |
-| trend_pullback | 5s | 10s | 10095 | 121 | 121 | 0 | -0.007455 | -0.0361 | 0.0248 | 0.0914 | 0.9447 | 0.9021 | 0 | 9974 | 1021.0 |
-| trend_pullback | 5s | 2s | 10095 | 118 | 118 | 0 | -0.007511 | -0.0353 | 0.0169 | 0.0563 | 0.9245 | 0.8863 | 0 | 9977 | 1005.5 |
-| trend_pullback | 5s | 5s | 10095 | 121 | 121 | 0 | -0.007549 | -0.0368 | 0.0248 | 0.0870 | 0.9540 | 0.9134 | 0 | 9974 | 1016.3 |
-| breakout_retest | 10s | 10s | 380 | 77 | 76 | 1 | -0.005997 | -0.0087 | 0.3117 | 0.6254 | 0.7624 | 0.7344 | 0 | 303 | 1464.9 |
-| breakout_retest | 10s | 2s | 380 | 71 | 70 | 1 | -0.007155 | -0.0175 | 0.3099 | 0.5784 | 0.7809 | 0.7535 | 0 | 309 | 1441.4 |
-| breakout_retest | 10s | 5s | 380 | 76 | 75 | 1 | -0.005944 | -0.0082 | 0.3158 | 0.6269 | 0.7823 | 0.7549 | 0 | 304 | 1473.3 |
-| breakout_retest | 2s | 10s | 380 | 84 | 82 | 2 | -0.007734 | -0.0172 | 0.3333 | 0.5447 | 0.7512 | 0.6908 | 0 | 296 | 1507.3 |
-| breakout_retest | 2s | 2s | 380 | 84 | 82 | 2 | -0.007661 | -0.0182 | 0.3333 | 0.5482 | 0.7389 | 0.6748 | 0 | 296 | 1510.6 |
-| breakout_retest | 2s | 5s | 380 | 82 | 80 | 2 | -0.007615 | -0.0175 | 0.3293 | 0.5454 | 0.7226 | 0.6595 | 0 | 298 | 1508.8 |
-| breakout_retest | 5s | 10s | 380 | 84 | 83 | 1 | -0.006113 | -0.0094 | 0.3214 | 0.6059 | 0.7656 | 0.7103 | 0 | 296 | 1466.1 |
-| breakout_retest | 5s | 2s | 380 | 84 | 83 | 1 | -0.006557 | -0.0127 | 0.3095 | 0.5843 | 0.7674 | 0.7148 | 0 | 296 | 1464.0 |
-| breakout_retest | 5s | 5s | 380 | 83 | 82 | 1 | -0.006187 | -0.0098 | 0.3133 | 0.6008 | 0.7785 | 0.7270 | 0 | 297 | 1474.9 |
-| volume_momentum | 10s | 10s | 30 | 5 | 5 | 0 | 0.000345 | 0.0017 | 0.6000 | 1.6061 | 0.0114 | 0.0026 | 0 | 25 | 3613.0 |
-| volume_momentum | 10s | 2s | 30 | 5 | 5 | 0 | 0.000327 | 0.0016 | 0.6000 | 1.5647 | 0.0115 | 0.0027 | 0 | 25 | 3603.2 |
-| volume_momentum | 10s | 5s | 30 | 5 | 5 | 0 | 0.000327 | 0.0016 | 0.6000 | 1.5651 | 0.0115 | 0.0027 | 0 | 25 | 3606.0 |
-| volume_momentum | 2s | 10s | 30 | 5 | 5 | 0 | 0.000560 | 0.0028 | 0.6000 | 2.5835 | 0.0115 | 0.0016 | 0 | 25 | 3612.8 |
-| volume_momentum | 2s | 2s | 30 | 5 | 5 | 0 | 0.000561 | 0.0028 | 0.6000 | 2.6210 | 0.0115 | 0.0015 | 0 | 25 | 3602.8 |
-| volume_momentum | 2s | 5s | 30 | 5 | 5 | 0 | 0.000561 | 0.0028 | 0.6000 | 2.6210 | 0.0115 | 0.0015 | 0 | 25 | 3606.2 |
-| volume_momentum | 5s | 10s | 30 | 5 | 5 | 0 | 0.000550 | 0.0027 | 0.6000 | 2.5103 | 0.0115 | 0.0016 | 0 | 25 | 3612.6 |
-| volume_momentum | 5s | 2s | 30 | 5 | 5 | 0 | 0.000551 | 0.0028 | 0.6000 | 2.5452 | 0.0115 | 0.0016 | 0 | 25 | 3602.6 |
-| volume_momentum | 5s | 5s | 30 | 5 | 5 | 0 | 0.000543 | 0.0027 | 0.6000 | 2.4917 | 0.0115 | 0.0016 | 0 | 25 | 3608.0 |
+| Strategy | Entry delay | Exit delay | Signals | Trades | Completed | Unresolved | Net expectancy SOL | Mean return | Win rate | Profit factor | Max MTM DD SOL | Max realized DD SOL | Risk-seen MTM DD SOL | Blocked by drawdown | Partial fills | Rejected/canceled | Avg hold s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| trend_pullback | 10s | 10s | 10095 | 116 | 116 | 0 | -0.007241 | -0.0331 | 0.0172 | 0.0631 | 0.8828 | 0.8399 | 0.8828 | false | 0 | 9979 | 971.6 |
+| trend_pullback | 10s | 2s | 10095 | 116 | 116 | 0 | -0.007285 | -0.0333 | 0.0172 | 0.0625 | 0.8861 | 0.8451 | 0.8861 | false | 0 | 9979 | 963.8 |
+| trend_pullback | 10s | 5s | 10095 | 116 | 116 | 0 | -0.007258 | -0.0332 | 0.0172 | 0.0627 | 0.8853 | 0.8419 | 0.8853 | false | 0 | 9979 | 967.0 |
+| trend_pullback | 2s | 10s | 10095 | 114 | 114 | 0 | -0.007450 | -0.0347 | 0.0175 | 0.0618 | 0.8951 | 0.8493 | 0.8951 | false | 0 | 9981 | 1008.3 |
+| trend_pullback | 2s | 2s | 10095 | 113 | 113 | 0 | -0.007596 | -0.0356 | 0.0177 | 0.0590 | 0.9004 | 0.8584 | 0.9004 | false | 0 | 9982 | 1005.2 |
+| trend_pullback | 2s | 5s | 10095 | 114 | 114 | 0 | -0.007524 | -0.0352 | 0.0175 | 0.0583 | 0.9016 | 0.8578 | 0.9016 | false | 0 | 9981 | 1003.6 |
+| trend_pullback | 5s | 10s | 10095 | 114 | 114 | 0 | -0.007476 | -0.0349 | 0.0175 | 0.0614 | 0.8948 | 0.8523 | 0.8948 | false | 0 | 9981 | 1005.5 |
+| trend_pullback | 5s | 2s | 10095 | 114 | 114 | 0 | -0.007580 | -0.0356 | 0.0175 | 0.0577 | 0.9023 | 0.8642 | 0.9023 | false | 0 | 9981 | 997.7 |
+| trend_pullback | 5s | 5s | 10095 | 114 | 114 | 0 | -0.007549 | -0.0354 | 0.0175 | 0.0580 | 0.9012 | 0.8606 | 0.9012 | false | 0 | 9981 | 1000.7 |
+| breakout_retest | 10s | 10s | 380 | 70 | 69 | 1 | -0.007087 | -0.0132 | 0.3143 | 0.5820 | 0.7624 | 0.7344 | 0.7624 | false | 0 | 310 | 1461.5 |
+| breakout_retest | 10s | 2s | 380 | 69 | 68 | 1 | -0.007453 | -0.0180 | 0.3043 | 0.5661 | 0.7809 | 0.7535 | 0.7809 | false | 0 | 311 | 1467.7 |
+| breakout_retest | 10s | 5s | 380 | 69 | 68 | 1 | -0.007769 | -0.0185 | 0.3043 | 0.5474 | 0.7823 | 0.7549 | 0.7823 | false | 0 | 311 | 1471.1 |
+| breakout_retest | 2s | 10s | 380 | 82 | 80 | 2 | -0.007115 | -0.0132 | 0.3415 | 0.5720 | 0.6885 | 0.6281 | 0.6885 | false | 0 | 298 | 1500.9 |
+| breakout_retest | 2s | 2s | 380 | 82 | 80 | 2 | -0.007276 | -0.0157 | 0.3415 | 0.5674 | 0.6918 | 0.6276 | 0.6918 | false | 0 | 298 | 1515.9 |
+| breakout_retest | 2s | 5s | 380 | 80 | 78 | 2 | -0.007239 | -0.0141 | 0.3375 | 0.5645 | 0.7108 | 0.6477 | 0.7108 | false | 0 | 300 | 1527.8 |
+| breakout_retest | 5s | 10s | 380 | 74 | 73 | 1 | -0.007516 | -0.0140 | 0.3108 | 0.5525 | 0.7622 | 0.7068 | 0.7622 | false | 0 | 306 | 1503.3 |
+| breakout_retest | 5s | 2s | 380 | 74 | 73 | 1 | -0.007351 | -0.0139 | 0.3108 | 0.5603 | 0.7674 | 0.7148 | 0.7674 | false | 0 | 306 | 1495.5 |
+| breakout_retest | 5s | 5s | 380 | 74 | 73 | 1 | -0.007719 | -0.0165 | 0.2973 | 0.5397 | 0.7786 | 0.7270 | 0.7786 | false | 0 | 306 | 1499.7 |
+| volume_momentum | 10s | 10s | 30 | 5 | 5 | 0 | 0.000345 | 0.0017 | 0.6000 | 1.6061 | 0.0114 | 0.0026 | 0.0114 | false | 0 | 25 | 3613.0 |
+| volume_momentum | 10s | 2s | 30 | 5 | 5 | 0 | 0.000327 | 0.0016 | 0.6000 | 1.5647 | 0.0115 | 0.0027 | 0.0115 | false | 0 | 25 | 3603.2 |
+| volume_momentum | 10s | 5s | 30 | 5 | 5 | 0 | 0.000327 | 0.0016 | 0.6000 | 1.5651 | 0.0115 | 0.0027 | 0.0115 | false | 0 | 25 | 3606.0 |
+| volume_momentum | 2s | 10s | 30 | 5 | 5 | 0 | 0.000560 | 0.0028 | 0.6000 | 2.5835 | 0.0115 | 0.0016 | 0.0115 | false | 0 | 25 | 3612.8 |
+| volume_momentum | 2s | 2s | 30 | 5 | 5 | 0 | 0.000561 | 0.0028 | 0.6000 | 2.6210 | 0.0115 | 0.0015 | 0.0115 | false | 0 | 25 | 3602.8 |
+| volume_momentum | 2s | 5s | 30 | 5 | 5 | 0 | 0.000561 | 0.0028 | 0.6000 | 2.6210 | 0.0115 | 0.0015 | 0.0115 | false | 0 | 25 | 3606.2 |
+| volume_momentum | 5s | 10s | 30 | 5 | 5 | 0 | 0.000550 | 0.0027 | 0.6000 | 2.5103 | 0.0115 | 0.0016 | 0.0115 | false | 0 | 25 | 3612.6 |
+| volume_momentum | 5s | 2s | 30 | 5 | 5 | 0 | 0.000551 | 0.0028 | 0.6000 | 2.5452 | 0.0115 | 0.0016 | 0.0115 | false | 0 | 25 | 3602.6 |
+| volume_momentum | 5s | 5s | 30 | 5 | 5 | 0 | 0.000543 | 0.0027 | 0.6000 | 2.4917 | 0.0115 | 0.0016 | 0.0115 | false | 0 | 25 | 3608.0 |
+
+## Comparison vs superseded V2 screening
+
+Full per-cell deltas, rejection-reason deltas, sizing distributions, and trade-set accounting are in `comparison_vs_v2.json`. V2 is superseded for risk-control purposes; inputs (72h dataset, signals, survival eligibility) are unchanged.
+
+| Strategy | Accepted trades V2 | Accepted trades V3 | Expectancy V2 (SOL) | Expectancy V3 (SOL) | Max MTM DD V2 (SOL) | Max MTM DD V3 (SOL) | Max realized DD V2 (SOL) | Max realized DD V3 (SOL) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| trend_pullback | 118–152 | 113–116 | -0.007565 to -0.005713 | -0.007596 to -0.007241 | 0.9117 to 1.0250 | 0.8828 to 0.9023 | 0.8683 to 0.9821 | 0.8399 to 0.8642 |
+| breakout_retest | 71–84 | 69–82 | -0.007734 to -0.005944 | -0.007769 to -0.007087 | 0.7226 to 0.7823 | 0.6885 to 0.7823 | 0.6595 to 0.7549 | 0.6276 to 0.7549 |
+| volume_momentum | 5–5 | 5–5 | 0.000327 to 0.000561 | 0.000327 to 0.000561 | 0.0114 to 0.0115 | 0.0114 to 0.0115 | 0.0015 to 0.0027 | 0.0015 to 0.0027 |
+
+- Signals are byte-for-byte equivalent by count (Trend Pullback 10095, Breakout Retest 380, Volume Momentum 30); the change affects risk control, acceptance, sizing, and downstream Random Entry matching only.
+- Delay sensitivity is preserved in direction in every strategy/cell; see the full 27-cell result table and `comparison_vs_v2.json` for per-cell deltas.
 
 ## Random Entry benchmark (matched universe/trade count, identical exits/costs/latency)
 
 Matched-only statistics: unmatched seeds are recorded per seed in `exploratory_72h_report.json` and excluded from matched distributions.
 
-| Strategy | Entry delay | Exit delay | Target trades | Seeds | Matched seeds | Unmatched seeds | Random expectancy mean | Random median | Random p05 | Random p95 | Strategy expectancy | Percentile vs random |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| trend_pullback | 10s | 10s | 152 | 1000 | 997 | 3 | -0.004857 | -0.004869 | -0.006038 | -0.003729 | -0.006461 | 0.0030 |
-| trend_pullback | 10s | 2s | 150 | 1000 | 998 | 2 | -0.004883 | -0.004917 | -0.006052 | -0.003702 | -0.005814 | 0.1022 |
-| trend_pullback | 10s | 5s | 152 | 1000 | 993 | 7 | -0.004844 | -0.004888 | -0.005994 | -0.003671 | -0.005713 | 0.1098 |
-| trend_pullback | 2s | 10s | 122 | 1000 | 1000 | 0 | -0.005456 | -0.005524 | -0.007016 | -0.003782 | -0.007458 | 0.0220 |
-| trend_pullback | 2s | 2s | 120 | 1000 | 1000 | 0 | -0.005522 | -0.005594 | -0.007043 | -0.003877 | -0.007364 | 0.0210 |
-| trend_pullback | 2s | 5s | 121 | 1000 | 1000 | 0 | -0.005513 | -0.005561 | -0.007047 | -0.003870 | -0.007565 | 0.0180 |
-| trend_pullback | 5s | 10s | 121 | 1000 | 1000 | 0 | -0.005529 | -0.005657 | -0.007127 | -0.003795 | -0.007455 | 0.0230 |
-| trend_pullback | 5s | 2s | 118 | 1000 | 1000 | 0 | -0.005493 | -0.005566 | -0.007120 | -0.003828 | -0.007511 | 0.0300 |
-| trend_pullback | 5s | 5s | 121 | 1000 | 1000 | 0 | -0.005544 | -0.005583 | -0.007042 | -0.003834 | -0.007549 | 0.0190 |
-| breakout_retest | 10s | 10s | 77 | 1000 | 1000 | 0 | -0.006742 | -0.006663 | -0.010781 | -0.002889 | -0.005997 | 0.6130 |
-| breakout_retest | 10s | 2s | 71 | 1000 | 1000 | 0 | -0.006875 | -0.006899 | -0.011216 | -0.002517 | -0.007155 | 0.4590 |
-| breakout_retest | 10s | 5s | 76 | 1000 | 1000 | 0 | -0.006826 | -0.006733 | -0.010841 | -0.003053 | -0.005944 | 0.6230 |
-| breakout_retest | 2s | 10s | 84 | 1000 | 1000 | 0 | -0.006641 | -0.006688 | -0.010169 | -0.002910 | -0.007734 | 0.3300 |
-| breakout_retest | 2s | 2s | 84 | 1000 | 1000 | 0 | -0.006662 | -0.006775 | -0.010114 | -0.002909 | -0.007661 | 0.3480 |
-| breakout_retest | 2s | 5s | 82 | 1000 | 1000 | 0 | -0.006682 | -0.006726 | -0.010384 | -0.002828 | -0.007615 | 0.3590 |
-| breakout_retest | 5s | 10s | 84 | 1000 | 1000 | 0 | -0.006744 | -0.006821 | -0.010118 | -0.002992 | -0.006113 | 0.6310 |
-| breakout_retest | 5s | 2s | 84 | 1000 | 1000 | 0 | -0.006683 | -0.006769 | -0.010139 | -0.002827 | -0.006557 | 0.5500 |
-| breakout_retest | 5s | 5s | 83 | 1000 | 1000 | 0 | -0.006737 | -0.006782 | -0.010340 | -0.003178 | -0.006187 | 0.5950 |
-| volume_momentum | 10s | 10s | 5 | 1000 | 1000 | 0 | -0.006761 | -0.004711 | -0.026252 | -0.001422 | 0.000345 | 0.9760 |
-| volume_momentum | 10s | 2s | 5 | 1000 | 1000 | 0 | -0.006222 | -0.004727 | -0.017485 | -0.001384 | 0.000327 | 0.9780 |
-| volume_momentum | 10s | 5s | 5 | 1000 | 1000 | 0 | -0.006566 | -0.004683 | -0.024503 | -0.001184 | 0.000327 | 0.9730 |
-| volume_momentum | 2s | 10s | 5 | 1000 | 1000 | 0 | -0.006707 | -0.004629 | -0.027394 | -0.001357 | 0.000560 | 0.9800 |
-| volume_momentum | 2s | 2s | 5 | 1000 | 1000 | 0 | -0.006222 | -0.004678 | -0.019194 | -0.001349 | 0.000561 | 0.9760 |
-| volume_momentum | 2s | 5s | 5 | 1000 | 1000 | 0 | -0.006159 | -0.004603 | -0.018149 | -0.001476 | 0.000561 | 0.9820 |
-| volume_momentum | 5s | 10s | 5 | 1000 | 1000 | 0 | -0.006257 | -0.004663 | -0.023432 | -0.000873 | 0.000550 | 0.9700 |
-| volume_momentum | 5s | 2s | 5 | 1000 | 1000 | 0 | -0.006351 | -0.004644 | -0.023041 | -0.001752 | 0.000551 | 0.9820 |
-| volume_momentum | 5s | 5s | 5 | 1000 | 1000 | 0 | -0.006431 | -0.004703 | -0.023731 | -0.001664 | 0.000543 | 0.9840 |
+| Strategy | Entry delay | Exit delay | Target trades | Seeds | Matched seeds | Unmatched seeds | Blocked seeds | Random expectancy mean | Random median | Random p05 | Random p95 | Strategy expectancy | Percentile vs random |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| trend_pullback | 10s | 10s | 116 | 1000 | 1000 | 0 | 0 | -0.005438 | -0.005554 | -0.007019 | -0.003720 | -0.007241 | 0.0390 |
+| trend_pullback | 10s | 2s | 116 | 1000 | 1000 | 0 | 0 | -0.005393 | -0.005495 | -0.006784 | -0.003764 | -0.007285 | 0.0190 |
+| trend_pullback | 10s | 5s | 116 | 1000 | 1000 | 0 | 0 | -0.005420 | -0.005484 | -0.006833 | -0.003816 | -0.007258 | 0.0280 |
+| trend_pullback | 2s | 10s | 114 | 1000 | 999 | 1 | 0 | -0.005543 | -0.005627 | -0.007125 | -0.003762 | -0.007450 | 0.0270 |
+| trend_pullback | 2s | 2s | 113 | 1000 | 1000 | 0 | 0 | -0.005497 | -0.005595 | -0.007063 | -0.003749 | -0.007596 | 0.0220 |
+| trend_pullback | 2s | 5s | 114 | 1000 | 1000 | 0 | 0 | -0.005506 | -0.005601 | -0.007080 | -0.003765 | -0.007524 | 0.0240 |
+| trend_pullback | 5s | 10s | 114 | 1000 | 1000 | 0 | 0 | -0.005532 | -0.005679 | -0.007059 | -0.003799 | -0.007476 | 0.0280 |
+| trend_pullback | 5s | 2s | 114 | 1000 | 1000 | 0 | 0 | -0.005481 | -0.005579 | -0.006976 | -0.003765 | -0.007580 | 0.0160 |
+| trend_pullback | 5s | 5s | 114 | 1000 | 1000 | 0 | 0 | -0.005519 | -0.005593 | -0.007041 | -0.003773 | -0.007549 | 0.0250 |
+| breakout_retest | 10s | 10s | 70 | 1000 | 1000 | 0 | 0 | -0.006656 | -0.006604 | -0.010888 | -0.002761 | -0.007087 | 0.4140 |
+| breakout_retest | 10s | 2s | 69 | 1000 | 1000 | 0 | 0 | -0.006728 | -0.006664 | -0.011021 | -0.002578 | -0.007453 | 0.3800 |
+| breakout_retest | 10s | 5s | 69 | 1000 | 1000 | 0 | 0 | -0.006774 | -0.006785 | -0.010802 | -0.002769 | -0.007769 | 0.3520 |
+| breakout_retest | 2s | 10s | 82 | 1000 | 1000 | 0 | 0 | -0.006499 | -0.006570 | -0.009947 | -0.002762 | -0.007115 | 0.4280 |
+| breakout_retest | 2s | 2s | 82 | 1000 | 1000 | 0 | 0 | -0.006643 | -0.006857 | -0.009907 | -0.002906 | -0.007276 | 0.4280 |
+| breakout_retest | 2s | 5s | 80 | 1000 | 1000 | 0 | 0 | -0.006455 | -0.006488 | -0.009964 | -0.002777 | -0.007239 | 0.3840 |
+| breakout_retest | 5s | 10s | 74 | 1000 | 1000 | 0 | 0 | -0.006626 | -0.006744 | -0.010287 | -0.002756 | -0.007516 | 0.3700 |
+| breakout_retest | 5s | 2s | 74 | 1000 | 1000 | 0 | 0 | -0.006694 | -0.006728 | -0.010634 | -0.002796 | -0.007351 | 0.3910 |
+| breakout_retest | 5s | 5s | 74 | 1000 | 1000 | 0 | 0 | -0.006769 | -0.006738 | -0.010836 | -0.002763 | -0.007719 | 0.3540 |
+| volume_momentum | 10s | 10s | 5 | 1000 | 1000 | 0 | 0 | -0.006761 | -0.004711 | -0.026252 | -0.001422 | 0.000345 | 0.9760 |
+| volume_momentum | 10s | 2s | 5 | 1000 | 1000 | 0 | 0 | -0.006222 | -0.004727 | -0.017485 | -0.001384 | 0.000327 | 0.9780 |
+| volume_momentum | 10s | 5s | 5 | 1000 | 1000 | 0 | 0 | -0.006566 | -0.004683 | -0.024503 | -0.001184 | 0.000327 | 0.9730 |
+| volume_momentum | 2s | 10s | 5 | 1000 | 1000 | 0 | 0 | -0.006707 | -0.004629 | -0.027394 | -0.001357 | 0.000560 | 0.9800 |
+| volume_momentum | 2s | 2s | 5 | 1000 | 1000 | 0 | 0 | -0.006222 | -0.004678 | -0.019194 | -0.001349 | 0.000561 | 0.9760 |
+| volume_momentum | 2s | 5s | 5 | 1000 | 1000 | 0 | 0 | -0.006159 | -0.004603 | -0.018149 | -0.001476 | 0.000561 | 0.9820 |
+| volume_momentum | 5s | 10s | 5 | 1000 | 1000 | 0 | 0 | -0.006257 | -0.004663 | -0.023432 | -0.000873 | 0.000550 | 0.9700 |
+| volume_momentum | 5s | 2s | 5 | 1000 | 1000 | 0 | 0 | -0.006351 | -0.004644 | -0.023041 | -0.001752 | 0.000551 | 0.9820 |
+| volume_momentum | 5s | 5s | 5 | 1000 | 1000 | 0 | 0 | -0.006431 | -0.004703 | -0.023731 | -0.001664 | 0.000543 | 0.9840 |
 
 ## Limitations
 

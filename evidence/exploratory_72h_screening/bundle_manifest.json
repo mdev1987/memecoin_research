@@ -1,39 +1,53 @@
 {
-  "file_count": 8,
+  "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+  "file_count": 9,
   "files": {
     "README.md": {
-      "sha256": "9f67be4fe7b9e24d9b5e543a84c276d47cb0e10244a10ca7f5e4196e40f3ada4",
-      "size_bytes": 11413
+      "sha256": "d3bc48f1294388f433d2f348ab86738e542b188a062cd0b7d27c9be30302fb1e",
+      "size_bytes": 14730
     },
     "bundle_metadata.json": {
-      "sha256": "0478a804f47992726f3561407ddb93329822018a5533b49049c96fd070e02dd1",
-      "size_bytes": 7109
+      "sha256": "53640cc95fc0bdedef314cb5e88cb0fec91afd835154dabbcf1b2c7771d952cb",
+      "size_bytes": 8345
+    },
+    "comparison_vs_v2.json": {
+      "sha256": "671bb0617ae964c1b98519d73c9e2460b939d8981dcafd28666dcf4b39352039",
+      "size_bytes": 212106
     },
     "exploratory_72h_config.yaml": {
-      "sha256": "26f4b71ae197b743dca08b1e1a752dd775578d7fbb8eed3a6d9ef3876964c17c",
+      "sha256": "50e7add3fcb5b8204b414e9f3c557de12a2dbefcd3e4bcdf2112028d2c9157d3",
       "size_bytes": 3167
     },
     "exploratory_72h_report.json": {
-      "sha256": "bd47299b3ea47975c82fde27a621e151753d0c80aea0c883d3f5558d91dca69a",
-      "size_bytes": 11827545
+      "sha256": "679cffeec012e60a3d287674a5315644aada37168c89b52b96b7c92cda848774",
+      "size_bytes": 12962695
     },
     "market_metadata.json": {
       "sha256": "0f44d8b9bc42fb0b667349d7cf27538dd5ae7beacccc61dcba335e92c4a7cecc",
       "size_bytes": 418
     },
     "summary.json": {
-      "sha256": "e74b115e739b4b4659a3fd9af480d73ee5c4ff7755abab8ee16bcf060a5487ca",
-      "size_bytes": 173558
+      "sha256": "ef4caa183925846588ae2e21ba84481450295c200c681f289bb15e5d0d8c3f2f",
+      "size_bytes": 181194
     },
     "survival_analysis.json": {
       "sha256": "8701ad2ecac3451859bcc7e520d17617b5eb954412cda9f8918d5219fbf6d3a7",
       "size_bytes": 2180051
     },
     "test_and_lint_summary.json": {
-      "sha256": "0115d1f5d0e9028b7851d00d7a13eb56466e2ebcb79278345236eedb1c1d82d5",
+      "sha256": "91544d72f94fc1a7c8448bec91995d46453bd2b3640a97b9cbd1b3e27f8ab4e9",
       "size_bytes": 658
     }
   },
-  "reviewed_commit": "1319389",
-  "schema_version": "exploratory_72h_evidence_bundle_manifest_v2"
+  "provenance": {
+    "current_repository_head": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "current_repository_worktree_clean_at_generation": true,
+    "evidence_generation_commit": "2a388487296bc71e6d299f0533aad81d0108d997",
+    "evidence_generation_worktree_clean": true,
+    "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134",
+    "screening_code_worktree_clean_at_screening": true
+  },
+  "schema_version": "exploratory_72h_evidence_bundle_manifest_v3",
+  "screening_code_commit": "d736841a72407e837208ec665f8498f279dbd134"
 }
