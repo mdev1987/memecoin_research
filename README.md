@@ -140,11 +140,16 @@ dataset and 10-day sample-size feasibility gate are approved.
   evidence for formal acceptance; no strategy promoted; 120-hour expansion on
   hold / not justified pending explicit review and independent validation of
   any expanded window**. Evidence bundle: `evidence/exploratory_72h_screening/`
-  (compact copy at `data/reports/stage1_v1_2/phase_72h_exploratory/`). A
-  separate background 48-hour extension materialization window is **NOT
-  VALIDATED** as approved coverage until it independently passes archive,
-  accounting, normalization, candle, and evidence checks; hours beyond the
-  validated 72-hour window are not part of this screening. Raw replay data
+  (compact copy at `data/reports/stage1_v1_2/phase_72h_exploratory/`). The three previously DNS-failed hours
+  (`2026-12-08_06`, `_08`, `_09`) were subsequently recovered: the extension
+  phase manifest/metadata verify 48/48 archives, and fresh materialization
+  accounting confirms 120 contiguous research hours
+  (`2026-12-05_06`–`2026-12-10_05`, within the 240-hour cap) with all four
+  phases completed and zero failed archives. That materialization recovery
+  remains **NOT VALIDATED** as approved coverage: independent normalization
+  validation, phase candle validation, determinism, and an evidence report are
+  still pending, so it is not folded into the approved 48h/72h evidence or
+  this 72-hour exploratory screening. Raw replay data
   lives on `/mnt/HDD/Shrine_Replay_ZST/` and `/mnt/HDD/PumpAPI_Replay_Zst/`
   via worktree symlinks. The saved coverage snapshot still records 2,472
   indexed hours and 558 directly reachable contiguous hours
