@@ -2,38 +2,38 @@
   "file_count": 8,
   "files": {
     "README.md": {
-      "sha256": "48e431b6672fdad6f4063005af3288d64f81d812af34edbac5b23b7f333d48cd",
-      "size_bytes": 4570
+      "sha256": "9f67be4fe7b9e24d9b5e543a84c276d47cb0e10244a10ca7f5e4196e40f3ada4",
+      "size_bytes": 11413
     },
     "bundle_metadata.json": {
-      "sha256": "f4d3621eb8c5c67dadc0fdacdcf8982cd5605854b28d86b5de85573ae60dc207",
-      "size_bytes": 2279
+      "sha256": "0478a804f47992726f3561407ddb93329822018a5533b49049c96fd070e02dd1",
+      "size_bytes": 7109
     },
     "exploratory_72h_config.yaml": {
-      "sha256": "59f48097f39a1482108be1fc3bb5a0b89ee6f16527ea85d191531b1707472b44",
-      "size_bytes": 2801
+      "sha256": "26f4b71ae197b743dca08b1e1a752dd775578d7fbb8eed3a6d9ef3876964c17c",
+      "size_bytes": 3167
     },
     "exploratory_72h_report.json": {
-      "sha256": "312020da40f39f077ef048859efc3f2d482ce5ec58e355d1bad8b5ca075dc8d6",
-      "size_bytes": 183192
+      "sha256": "bd47299b3ea47975c82fde27a621e151753d0c80aea0c883d3f5558d91dca69a",
+      "size_bytes": 11827545
     },
     "market_metadata.json": {
       "sha256": "0f44d8b9bc42fb0b667349d7cf27538dd5ae7beacccc61dcba335e92c4a7cecc",
       "size_bytes": 418
     },
     "summary.json": {
-      "sha256": "f657fedbd104164b47a8883c65fa7667e121925406cd5ce5ba70eb265afc57e4",
-      "size_bytes": 38912
+      "sha256": "e74b115e739b4b4659a3fd9af480d73ee5c4ff7755abab8ee16bcf060a5487ca",
+      "size_bytes": 173558
     },
     "survival_analysis.json": {
-      "sha256": "ccf629f6d600245451629da925b04a5a3002535a58950786da9219ac98555bb6",
-      "size_bytes": 2187654
+      "sha256": "8701ad2ecac3451859bcc7e520d17617b5eb954412cda9f8918d5219fbf6d3a7",
+      "size_bytes": 2180051
     },
     "test_and_lint_summary.json": {
-      "sha256": "a1d71a2db6ff8147e6c283cce7774264c30abf59911989a5dc5a6576d656cad6",
-      "size_bytes": 657
+      "sha256": "0115d1f5d0e9028b7851d00d7a13eb56466e2ebcb79278345236eedb1c1d82d5",
+      "size_bytes": 658
     }
   },
-  "reviewed_commit": "90aa435",
-  "schema_version": "exploratory_72h_evidence_bundle_manifest_v1"
+  "reviewed_commit": "1319389",
+  "schema_version": "exploratory_72h_evidence_bundle_manifest_v2"
 }

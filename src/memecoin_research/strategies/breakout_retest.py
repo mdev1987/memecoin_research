@@ -1,6 +1,7 @@
 """Strategy 2: Breakout + Retest (exploratory deterministic baseline)."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from memecoin_research.features.volume import rolling_median
@@ -14,6 +15,7 @@ def generate_signals(
     candles_1m: list[dict[str, Any]],
     candles_5m: list[dict[str, Any]],
     params: dict[str, Any],
+    eligibility_check: Callable[[str, int], bool] | None = None,
 ) -> list[Signal]:
     lookback = int(params["resistance_lookback_5m"])
     max_wait = int(params["max_retest_wait_minutes"]) * 60
@@ -91,7 +93,11 @@ def generate_signals(
                             )
                             retest_low = min(low_f, prev_low)
                             stop = min(retest_low, resistance) * (1.0 - stop_buffer)
-                            if 0 < stop < close_f:
+                            eligible = (
+                                eligibility_check is None
+                                or eligibility_check(pool, end_ts)
+                            )
+                            if 0 < stop < close_f and eligible:
                                 signals.append(
                                     Signal(
                                         strategy="breakout_retest",

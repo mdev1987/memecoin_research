@@ -1,5 +1,5 @@
 project: memecoin_research
-status: stage_1_1_72h_validated_exploratory_screening_complete_no_promotion
+status: stage_1_1_72h_validated_review_corrected_exploratory_screening_complete_no_promotion
 
 sources:
   primary:
@@ -69,3 +69,18 @@ liquidity:
   min_pool_wsol_sol: 10.0
   window_minutes: 30
   min_window_volume_sol: 1.0
+
+exploratory_screening:
+  config: config/exploratory_72h.yaml
+  config_schema_version: exploratory_72h_screening_v2
+  report_schema_version: exploratory_72h_screening_report_v2
+  survival_schema_version: exploratory_72h_survival_v2
+  evidence_bundle: evidence/exploratory_72h_screening/
+  status: exploratory_only_not_formal_validation_or_test
+  classification: insufficient_evidence_for_formal_acceptance
+  definitions:
+    StopDistance: "(entry_price - initial_stop_price) / entry_price (fraction of entry price)"
+  limitations:
+    - "72-hour window is exploratory only and not formal Stage 2/3 or Validation/Test evidence."
+    - "No strategy is promoted; minimum sample thresholds (>=300 valid tokens, >=200 warm-up tokens, >=200 Validation signals per strategy, >=200 final Test trades, >=30 independent final Test token clusters) were not weakened."
+    - "Reserve-based execution uses actual pre-trade reserves and explicit conservative fee/slippage assumptions; unresolved exits are written off conservatively."

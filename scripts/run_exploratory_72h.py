@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
+import os
+import random
 import sqlite3
 import statistics
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -18,13 +22,15 @@ import yaml
 
 from memecoin_research.backtest.benchmark import (
     build_random_entry_signal,
-    sample_random_entry_times,
+    collect_strategy_stop_distances,
+    sample_stop_distance,
 )
 from memecoin_research.backtest.engine import EngineConfig, run_backtest
 from memecoin_research.backtest.metrics import compute_metrics
 from memecoin_research.backtest.store import SQLiteMarketStore
 from memecoin_research.data.fetch import parse_hour_label
 from memecoin_research.data.io import ZstdJsonlWriter
+from memecoin_research.eligibility import SharedEligibilityEvaluator, first_warmup_ready_ts
 from memecoin_research.execution.costs import CostModel
 from memecoin_research.strategies.breakout_retest import generate_signals as breakout_signals
 from memecoin_research.strategies.trend_pullback import generate_signals as trend_signals
@@ -41,6 +47,7 @@ from memecoin_research.validation.reports import exploratory_gate_status
 
 STRATEGIES = ("trend_pullback", "breakout_retest", "volume_momentum")
 SEED_BASE = 20261229
+_RANDOM_WORKER_STATE: dict[str, Any] | None = None
 
 
 def _load_json(path: Path) -> Any:
@@ -88,33 +95,6 @@ def _assert_data_gate(root: Path, hour_count: int) -> dict[str, Any]:
     }
 
 
-def _coverage_ok(rows_1m: list[dict[str, Any]], starts: list[int], eval_ts: int) -> bool:
-    bucket = (eval_ts // 60) * 60
-    from bisect import bisect_left
-
-    idx = bisect_left(starts, bucket)
-    if idx >= len(rows_1m) or starts[idx] != bucket:
-        return False
-    if rows_1m[idx].get("status") == "missing":
-        return False
-    lo = bisect_left(starts, eval_ts - 1800)
-    hi = bisect_left(starts, eval_ts - 60)
-    for row in rows_1m[lo:hi]:
-        if row.get("status") == "missing":
-            return False
-    return True
-
-
-def _post_reserve(swap: dict[str, Any]) -> float:
-    quote = float(swap["quote_reserve"])
-    delta = float(swap["quote_delta"])
-    if swap.get("side") == "buy":
-        return quote + delta
-    if swap.get("side") == "sell":
-        return max(0.0, quote - delta)
-    return quote
-
-
 def _survival_analysis(
     store: SQLiteMarketStore,
     connection: sqlite3.Connection,
@@ -128,6 +108,7 @@ def _survival_analysis(
     min_liq = float(survival_cfg["min_pool_wsol_sol"])
     min_vol = float(survival_cfg["min_window_volume_sol"])
     vol_window = int(survival_cfg["volume_window_minutes"]) * 60
+    required_valid = int(cfg["universe"].get("warmup_5m_candles", 21))
     tokens: list[dict[str, Any]] = []
     for index, migration in enumerate(migrations):
         pool = migration["pool"]
@@ -135,22 +116,16 @@ def _survival_analysis(
         rows_1m = store.rows_1m(pool)
         starts = [int(r["bucket_start_epoch"]) for r in rows_1m]
         rows_5m = store.rows_5m(pool)
-        eligible_5m = [
-            r
-            for r in rows_5m
-            if int(r["bucket_start_epoch"]) >= migration_ts
-            and r.get("status") != "missing"
-        ]
-        warmup_ready_ts = (
-            int(eligible_5m[20]["bucket_start_epoch"]) + 300 if len(eligible_5m) >= 21 else None
+        warmup_ready_ts = first_warmup_ready_ts(
+            rows_5m,
+            migration_ts,
+            required_valid=required_valid,
+            interval_seconds=300,
         )
         horizons_out: dict[str, Any] = {}
         for minutes in horizons:
             eval_ts = migration_ts + minutes * 60
-            coverage = (
-                eval_ts <= end_ts
-                and _coverage_ok(rows_1m, starts, eval_ts)
-            )
+            coverage = eval_ts <= end_ts and _coverage_ok(rows_1m, starts, eval_ts)
             cursor = connection.execute(
                 """
                 SELECT side, quote_reserve, quote_delta FROM swaps
@@ -207,7 +182,7 @@ def _survival_analysis(
             print(f"survival {index + 1}/{len(migrations)} tokens", flush=True)
     summary = summarize_survival(tokens, horizons)
     return {
-        "schema_version": "exploratory_72h_survival_v1",
+        "schema_version": "exploratory_72h_survival_v2",
         "pipeline": "stage1_v1_2",
         "status": "exploratory_initial_eligibility_not_final_stage2_gate",
         "policy": {
@@ -218,21 +193,44 @@ def _survival_analysis(
             "dead": "valid coverage but eligibility conditions fail",
             "unknown": "incomplete data coverage",
             "right_censored": "evaluation horizon exceeds dataset end",
-            "warmup": "21 completed 5m candles after migration (EMA21 warm-up estimate)",
+            "warmup": (
+                "21 valid completed 5m observations after migration; no_trade "
+                "holds EMA without counting toward warm-up; missing resets the "
+                "EMA window and requires 21 new valid observations"
+            ),
             "horizons_minutes": horizons,
             "min_pool_wsol_sol": min_liq,
             "min_window_volume_sol": min_vol,
             "volume_window_minutes": int(survival_cfg["volume_window_minutes"]),
+            "warmup_valid_5m_candles": required_valid,
         },
         "summary": summary,
         "tokens": tokens,
     }
 
 
+def _coverage_ok(rows_1m: list[dict[str, Any]], starts: list[int], eval_ts: int) -> bool:
+    bucket = (eval_ts // 60) * 60
+    from bisect import bisect_left
+
+    idx = bisect_left(starts, bucket)
+    if idx >= len(rows_1m) or starts[idx] != bucket:
+        return False
+    if rows_1m[idx].get("status") == "missing":
+        return False
+    lo = bisect_left(starts, eval_ts - 1800)
+    hi = bisect_left(starts, eval_ts - 60)
+    for row in rows_1m[lo:hi]:
+        if row.get("status") == "missing":
+            return False
+    return True
+
+
 def _generate_all_signals(
     store: SQLiteMarketStore,
     migrations: list[dict[str, Any]],
     cfg: dict[str, Any],
+    evaluator: SharedEligibilityEvaluator,
 ) -> dict[str, list[Any]]:
     signals: dict[str, list[Any]] = {name: [] for name in STRATEGIES}
     functions = {
@@ -240,6 +238,7 @@ def _generate_all_signals(
         "breakout_retest": breakout_signals,
         "volume_momentum": volume_signals,
     }
+    checker = evaluator.is_eligible
     for index, migration in enumerate(migrations):
         pool, mint = migration["pool"], migration["mint"]
         rows_1m = store.rows_1m(pool)
@@ -248,14 +247,23 @@ def _generate_all_signals(
             continue
         for name in STRATEGIES:
             signals[name].extend(
-                functions[name](pool, mint, rows_1m, rows_5m, cfg["strategies"][name])
+                functions[name](
+                    pool,
+                    mint,
+                    rows_1m,
+                    rows_5m,
+                    cfg["strategies"][name],
+                    eligibility_check=checker,
+                )
             )
         if (index + 1) % 250 == 0:
             print(f"signals {index + 1}/{len(migrations)} pools", flush=True)
     return signals
 
 
-def _engine_config(cfg: dict[str, Any], delay: float) -> EngineConfig:
+def _engine_config(
+    cfg: dict[str, Any], entry_delay: float, exit_delay: float
+) -> EngineConfig:
     execution = cfg["execution"]
     risk = cfg["risk"]
     exits = cfg["exits"]
@@ -274,8 +282,8 @@ def _engine_config(cfg: dict[str, Any], delay: float) -> EngineConfig:
         max_portfolio_drawdown_fraction=float(risk["max_portfolio_drawdown_fraction"]),
         max_portfolio_drawdown_sol=float(risk["max_portfolio_drawdown_sol"]),
         min_pool_wsol_sol=float(risk["min_pool_wsol_sol"]),
-        entry_delay_seconds=float(delay),
-        exit_delay_seconds=float(delay),
+        entry_delay_seconds=float(entry_delay),
+        exit_delay_seconds=float(exit_delay),
         max_entry_wait_seconds=int(execution["max_entry_wait_seconds"]),
         max_exit_wait_seconds=int(execution["max_exit_wait_seconds"]),
         max_entry_chase_fraction=float(execution["max_entry_chase_fraction"]),
@@ -288,65 +296,6 @@ def _engine_config(cfg: dict[str, Any], delay: float) -> EngineConfig:
         emergency_liquidity_min_sol=float(exits["emergency_liquidity_min_sol"]),
         costs=costs,
     )
-
-
-def _eligible_random_entries(
-    connection: sqlite3.Connection,
-    store: SQLiteMarketStore,
-    survival: dict[str, Any],
-    cfg: dict[str, Any],
-    start_ts: int,
-    end_ts: int,
-) -> list[tuple[int, str]]:
-    universe = cfg["universe"]
-    min_liq = float(universe["min_pool_wsol_sol"])
-    min_vol = float(universe["min_window_volume_sol"])
-    window = int(universe["volume_window_minutes"]) * 60
-    max_signal_ts = end_ts - int(universe["max_signal_wait_before_end_seconds"])
-    eligible: list[tuple[int, str]] = []
-    tokens = survival["tokens"]
-    for index, token in enumerate(tokens):
-        pool = token["pool"]
-        ready_ts = token.get("warmup_ready_ts")
-        if ready_ts is None:
-            continue
-        rows = store.rows_1m(pool)
-        if not rows:
-            continue
-        cursor = connection.execute(
-            """
-            SELECT ts, side, notional, quote_reserve, quote_delta FROM swaps
-            WHERE pool = ? ORDER BY ts, block, tx_index, ix_index, inner_index, breakdown_index
-            """,
-            (pool,),
-        )
-        swaps = [
-            (int(r[0]), r[1], float(r[2]), float(r[3]), float(r[4])) for r in cursor.fetchall()
-        ]
-        sidx = 0
-        left = 0
-        vol_sum = 0.0
-        last_post = token.get("opening_quote_reserve_sol")
-        for row in rows:
-            if row.get("status") == "missing":
-                continue
-            ts = int(row["bucket_start_epoch"]) + 60
-            if ts < ready_ts or ts > max_signal_ts:
-                continue
-            while sidx < len(swaps) and swaps[sidx][0] <= ts:
-                _, side, notional, quote_res, delta = swaps[sidx]
-                last_post = quote_res + delta if side == "buy" else max(0.0, quote_res - delta)
-                vol_sum += notional
-                sidx += 1
-            while left < sidx and swaps[left][0] <= ts - window:
-                vol_sum -= swaps[left][2]
-                left += 1
-            if last_post is not None and last_post >= min_liq and vol_sum >= min_vol:
-                eligible.append((ts, pool))
-        if (index + 1) % 250 == 0:
-            print(f"random grid {index + 1}/{len(tokens)} tokens", flush=True)
-    eligible.sort(key=lambda item: (item[0], item[1]))
-    return eligible
 
 
 def _summary(values: list[float]) -> dict[str, Any]:
@@ -362,9 +311,11 @@ def _summary(values: list[float]) -> dict[str, Any]:
             "positive_fraction": 0.0,
         }
     ordered = sorted(values)
+
     def percentile(p: float) -> float:
         index = round(p * (len(ordered) - 1))
         return ordered[index]
+
     return {
         "count": len(values),
         "mean": statistics.fmean(values),
@@ -377,6 +328,316 @@ def _summary(values: list[float]) -> dict[str, Any]:
     }
 
 
+def _delay_label(value: float) -> str:
+    return f"{int(value) if float(value).is_integer() else value}s"
+
+
+def _cell_key(entry_delay: float, exit_delay: float) -> str:
+    return f"entry_{_delay_label(entry_delay)}_exit_{_delay_label(exit_delay)}"
+
+
+def _parse_delays(values: list[Any]) -> list[float]:
+    result: list[float] = []
+    for value in values:
+        parsed = float(value)
+        if parsed <= 0:
+            raise SystemExit(f"delay must be positive, got {value!r}")
+        result.append(parsed)
+    if not result:
+        raise SystemExit("delay list must not be empty")
+    return result
+
+
+def _run_random_benchmark_cell(
+    *,
+    strategy: str,
+    entry_delay: float,
+    exit_delay: float,
+    target_accepted: int,
+    strategy_expectancy_sol: float,
+    stop_distances: list[float],
+    eligible: list[tuple[int, str]],
+    evaluator: SharedEligibilityEvaluator,
+    mint_by_pool: dict[str, str],
+    store: SQLiteMarketStore,
+    cfg: dict[str, Any],
+    seeds: int,
+    cell_seed_base: int,
+    price_series_cache: dict[str, tuple[list[int], list[float]]] | None = None,
+) -> dict[str, Any]:
+    engine_cfg = _engine_config(cfg, entry_delay, exit_delay)
+    initial_capital = float(cfg["risk"]["initial_capital_sol"])
+    n_eligible = len(eligible)
+    max_candidates = min(n_eligible, max(target_accepted * 60, 200))
+
+    def empty_stop_summary() -> dict[str, Any]:
+        return {
+            "source": "accepted strategy trades for this strategy/cell",
+            "definition": "(entry_price - initial_stop_price) / entry_price",
+            "count": 0,
+            "min": 0.0,
+            "p05": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+        }
+
+    if target_accepted == 0:
+        records = [
+            {
+                "seed": cell_seed_base + seed_index,
+                "matched": True,
+                "selected_opportunities": 0,
+                "sampled_opportunities": 0,
+                "valid_signals": 0,
+                "accepted_trades": 0,
+                "closed_trades": 0,
+                "unresolved_trades": 0,
+                "net_pnl_sol": 0.0,
+                "net_expectancy_sol": 0.0,
+            }
+            for seed_index in range(seeds)
+        ]
+        return {
+            "status": "completed",
+            "seeds": seeds,
+            "seed_base": cell_seed_base,
+            "matched_trade_count": 0,
+            "matched_seeds": seeds,
+            "unmatched_seeds": 0,
+            "matched_fraction": 1.0 if seeds else 0.0,
+            "eligible_pool_minutes": n_eligible,
+            "stop_distance_distribution": empty_stop_summary(),
+            "pnl_sol_distribution": _summary([0.0] * seeds),
+            "expectancy_sol_distribution": _summary([0.0] * seeds),
+            "mean_return_distribution": _summary([0.0] * seeds),
+            "max_drawdown_sol_distribution": _summary([0.0] * seeds),
+            "max_realized_drawdown_sol_distribution": _summary([0.0] * seeds),
+            "max_mtm_drawdown_sol_distribution": _summary([0.0] * seeds),
+            "win_rate_distribution": _summary([0.0] * seeds),
+            "accepted_trade_count_distribution": {
+                "count": seeds,
+                "mean": 0.0,
+                "min": 0,
+                "max": 0,
+            },
+            "strategy_expectancy_sol": strategy_expectancy_sol,
+            "strategy_expectancy_percentile_vs_random": 0.0,
+            "seed_records": records,
+        }
+
+    matched_pnls: list[float] = []
+    matched_expectancies: list[float] = []
+    matched_returns: list[float] = []
+    matched_drawdowns: list[float] = []
+    matched_realized_drawdowns: list[float] = []
+    matched_mtm_drawdowns: list[float] = []
+    matched_win_rates: list[float] = []
+    matched_accepted_counts: list[float] = []
+    records: list[dict[str, Any]] = []
+    matched_seeds = 0
+
+    for seed_index in range(seeds):
+        seed = cell_seed_base + seed_index
+        rng = random.Random(seed)
+        used_indices: set[int] = set()
+        sampled: dict[tuple[int, str], Any] = {}
+        trade_cache: dict[Any, Any] = {}
+        target_size = min(
+            max_candidates,
+            max(target_accepted * 10, target_accepted + 20, 1),
+        )
+        matched = False
+        result: dict[str, Any] | None = None
+        selected = 0
+        valid_count = 0
+        sampled_total = 0
+        while True:
+            while len(sampled) < target_size and len(used_indices) < n_eligible:
+                while True:
+                    index = rng.randrange(n_eligible)
+                    if index not in used_indices:
+                        used_indices.add(index)
+                        break
+                signal_ts, pool = eligible[index]
+                reference_price = evaluator.reference_price_for(pool, signal_ts)
+                signal = None
+                if reference_price is not None:
+                    stop_distance = sample_stop_distance(stop_distances, rng)
+                    if stop_distance is not None:
+                        signal = build_random_entry_signal(
+                            pool=pool,
+                            mint=mint_by_pool.get(pool, ""),
+                            signal_ts=signal_ts,
+                            rows_1m=None,
+                            reference_price=reference_price,
+                            stop_distance_fraction=stop_distance,
+                            eligibility_check=evaluator.is_eligible,
+                        )
+                sampled[(signal_ts, pool)] = signal
+            sampled_total = len(sampled)
+            ordered_keys = sorted(sampled)
+            rank_by_key = {key: i for i, key in enumerate(ordered_keys)}
+            valid_signals = [
+                sampled[key] for key in ordered_keys if sampled[key] is not None
+            ]
+            # Signals are already in the engine's canonical chronological
+            # ordering (signal_ts, pool, constant reason). Stopping exactly at
+            # the target-th accepted trade yields the chronological prefix of
+            # this fixed sample whose accepted count is exactly the target.
+            result = run_backtest(
+                valid_signals,
+                store,
+                engine_cfg,
+                trade_cache=trade_cache,
+                max_accepted_trades=target_accepted,
+                presorted=True,
+            )
+            accepted = len(result["trades"])
+            if accepted == target_accepted:
+                matched = True
+                cutoff = result["trades"][-1]
+                cutoff_key = (int(cutoff["signal_ts"]), cutoff["pool"])
+                selected = rank_by_key[cutoff_key] + 1
+                valid_count = int(result["signals_total"])
+                break
+            valid_count = int(result["signals_total"])
+            selected = len(sampled)
+            if len(sampled) >= n_eligible or target_size >= n_eligible:
+                break
+            target_size = min(n_eligible, max(target_size * 2, target_size + 1))
+        assert result is not None
+        accepted = len(result["trades"])
+        closed = sum(1 for t in result["trades"] if t.get("status") == "closed")
+        unresolved = sum(
+            1 for t in result["trades"] if t.get("status") == "unresolved"
+        )
+        final_metrics = compute_metrics(
+            result["trades"],
+            result["rejections"],
+            initial_capital_sol=initial_capital,
+            signals_total=int(result["signals_total"]),
+            delay_seconds=entry_delay,
+            entry_delay_seconds=entry_delay,
+            exit_delay_seconds=exit_delay,
+            store=store,
+            price_series_cache=price_series_cache,
+        )
+        record = {
+            "seed": seed,
+            "matched": matched,
+            "selected_opportunities": selected,
+            "sampled_opportunities": sampled_total,
+            "valid_signals": valid_count,
+            "accepted_trades": accepted,
+            "closed_trades": closed,
+            "unresolved_trades": unresolved,
+            "net_pnl_sol": final_metrics["net_pnl_sol"],
+            "net_expectancy_sol": final_metrics["net_expectancy_sol"],
+        }
+        records.append(record)
+        if matched:
+            matched_seeds += 1
+            matched_pnls.append(final_metrics["net_pnl_sol"])
+            matched_expectancies.append(final_metrics["net_expectancy_sol"])
+            matched_returns.append(final_metrics["mean_return_fraction"])
+            matched_drawdowns.append(final_metrics["max_drawdown_sol"])
+            matched_realized_drawdowns.append(
+                final_metrics["max_realized_drawdown_sol"]
+            )
+            matched_mtm_drawdowns.append(final_metrics["max_mtm_drawdown_sol"])
+            matched_win_rates.append(final_metrics["win_rate"])
+            matched_accepted_counts.append(float(accepted))
+        if (seed_index + 1) % 100 == 0:
+            print(
+                f"  {strategy} {_cell_key(entry_delay, exit_delay)} "
+                f"seeds {seed_index + 1}/{seeds} matched={matched_seeds}",
+                flush=True,
+            )
+
+    if stop_distances:
+        sorted_distances = sorted(stop_distances)
+
+        def _pct(p: float) -> float:
+            return sorted_distances[round(p * (len(sorted_distances) - 1))]
+
+        stop_summary = {
+            "source": "accepted strategy trades for this strategy/cell",
+            "definition": "(entry_price - initial_stop_price) / entry_price",
+            "count": len(sorted_distances),
+            "min": sorted_distances[0],
+            "p05": _pct(0.05),
+            "median": statistics.median(sorted_distances),
+            "p95": _pct(0.95),
+            "max": sorted_distances[-1],
+            "mean": statistics.fmean(sorted_distances),
+        }
+    else:
+        stop_summary = empty_stop_summary()
+    accepted_distribution = (
+        {
+            "count": len(matched_accepted_counts),
+            "mean": statistics.fmean(matched_accepted_counts),
+            "min": int(min(matched_accepted_counts)),
+            "max": int(max(matched_accepted_counts)),
+        }
+        if matched_accepted_counts
+        else {"count": 0, "mean": 0.0, "min": 0, "max": 0}
+    )
+    return {
+        "status": "completed",
+        "seeds": seeds,
+        "seed_base": cell_seed_base,
+        "matched_trade_count": target_accepted,
+        "matched_seeds": matched_seeds,
+        "unmatched_seeds": seeds - matched_seeds,
+        "matched_fraction": matched_seeds / seeds if seeds else 0.0,
+        "eligible_pool_minutes": n_eligible,
+        "stop_distance_distribution": stop_summary,
+        "pnl_sol_distribution": _summary(matched_pnls),
+        "expectancy_sol_distribution": _summary(matched_expectancies),
+        "mean_return_distribution": _summary(matched_returns),
+        "max_drawdown_sol_distribution": _summary(matched_drawdowns),
+        "max_realized_drawdown_sol_distribution": _summary(
+            matched_realized_drawdowns
+        ),
+        "max_mtm_drawdown_sol_distribution": _summary(matched_mtm_drawdowns),
+        "win_rate_distribution": _summary(matched_win_rates),
+        "accepted_trade_count_distribution": accepted_distribution,
+        "strategy_expectancy_sol": strategy_expectancy_sol,
+        "strategy_expectancy_percentile_vs_random": (
+            sum(1 for v in matched_expectancies if v < strategy_expectancy_sol)
+            / len(matched_expectancies)
+            if matched_expectancies
+            else 0.0
+        ),
+        "seed_records": records,
+    }
+
+def _run_random_cell_task(task: dict[str, Any]) -> tuple[str, str, dict[str, Any]]:
+    state = _RANDOM_WORKER_STATE
+    if state is None:
+        raise RuntimeError("random benchmark worker state not initialized")
+    payload = _run_random_benchmark_cell(
+        strategy=task["strategy"],
+        entry_delay=float(task["entry_delay"]),
+        exit_delay=float(task["exit_delay"]),
+        target_accepted=int(task["target_accepted"]),
+        strategy_expectancy_sol=float(task["strategy_expectancy_sol"]),
+        stop_distances=task["stop_distances"],
+        eligible=state["eligible"],
+        evaluator=state["evaluator"],
+        mint_by_pool=state["mint_by_pool"],
+        store=state["store"],
+        cfg=state["cfg"],
+        seeds=int(task["seeds"]),
+        cell_seed_base=int(task["cell_seed_base"]),
+        price_series_cache=state["price_series_cache"],
+    )
+    return task["strategy"], task["cell"], payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="experiments/stage1_phase_72h")
@@ -386,16 +647,23 @@ def main() -> None:
     )
     parser.add_argument("--config", default="config/exploratory_72h.yaml")
     parser.add_argument("--random-seeds", type=int, default=None)
+    parser.add_argument("--random-workers", type=int, default=None)
     parser.add_argument("--skip-random", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
-    root = (repo / args.root).resolve() if not Path(args.root).is_absolute() else Path(args.root)
+    root = (
+        (repo / args.root).resolve()
+        if not Path(args.root).is_absolute()
+        else Path(args.root)
+    )
     analysis_dir = (
         (repo / args.analysis_dir).resolve()
         if not Path(args.analysis_dir).is_absolute()
         else Path(args.analysis_dir)
     )
-    config_path = Path(args.config) if Path(args.config).is_absolute() else repo / args.config
+    config_path = (
+        Path(args.config) if Path(args.config).is_absolute() else repo / args.config
+    )
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     hour_count = int(cfg["window"]["hours"])
     gate = _assert_data_gate(root, hour_count)
@@ -403,151 +671,217 @@ def main() -> None:
     migrations = _load_json(analysis_dir / "migrations.json")
     start_ts = parse_hour_label(cfg["window"]["start_hour"]).start_epoch
     end_ts = parse_hour_label(cfg["window"]["end_hour"]).start_epoch + 3600
-    store = SQLiteMarketStore(db_path)
+    entry_delays = _parse_delays(cfg["execution"]["entry_delays_seconds"])
+    exit_delays = _parse_delays(cfg["execution"]["exit_delays_seconds"])
+    store = SQLiteMarketStore(db_path, cache_pools=512, cache_pools_5m=2500)
     connection = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    price_series_cache: dict[str, tuple[list[int], list[float]]] = {}
     try:
+        evaluator = SharedEligibilityEvaluator(
+            store=store,
+            connection=connection,
+            migrations=migrations,
+            cfg=cfg,
+            start_ts=start_ts,
+            end_ts=end_ts,
+        )
         print("running survival analysis", flush=True)
-        survival = _survival_analysis(store, connection, migrations, cfg, start_ts, end_ts)
+        survival = _survival_analysis(
+            store, connection, migrations, cfg, start_ts, end_ts
+        )
         _dump(analysis_dir / "reports/survival_analysis.json", survival)
-        print("survival summary", json.dumps(survival["summary"], sort_keys=True), flush=True)
+        print(
+            "survival summary",
+            json.dumps(survival["summary"], sort_keys=True),
+            flush=True,
+        )
 
         print("generating strategy signals", flush=True)
-        signals = _generate_all_signals(store, migrations, cfg)
+        signals = _generate_all_signals(store, migrations, cfg, evaluator)
         signal_counts = {name: len(signals[name]) for name in STRATEGIES}
         print("signal counts", json.dumps(signal_counts, sort_keys=True), flush=True)
+        print("computing shared eligibility universe", flush=True)
+        eligibility_stats = evaluator.stats()
+        _dump(analysis_dir / "reports/eligibility_stats.json", eligibility_stats)
+        print("preloading compact simulation market data", flush=True)
+        store.preload_for_simulation([m["pool"] for m in migrations])
 
-        delays = [
-            int(v) if float(v).is_integer() else float(v)
-            for v in cfg["execution"]["entry_delays_seconds"]
-        ]
         strategy_results: dict[str, Any] = {}
+        strategy_trades_by_cell: dict[str, dict[str, list[dict[str, Any]]]] = {}
         trades_store: dict[str, list[dict[str, Any]]] = {}
         for strategy in STRATEGIES:
             strategy_results[strategy] = {}
-            for delay in delays:
-                print(f"backtest {strategy} delay={delay}", flush=True)
-                cfg_engine = _engine_config(cfg, float(delay))
-                result = run_backtest(signals[strategy], store, cfg_engine)
-                metrics = compute_metrics(
-                    result["trades"],
-                    result["rejections"],
-                    initial_capital_sol=float(cfg["risk"]["initial_capital_sol"]),
-                    signals_total=result["signals_total"],
-                    delay_seconds=float(delay),
-                )
-                bootstrap_pnl = cluster_bootstrap_mean(result["trades"], value_key="pnl_sol")
-                bootstrap_ret = cluster_bootstrap_mean(
-                    result["trades"], value_key="return_fraction"
-                )
-                key = f"{strategy}_{delay}s"
-                trades_store[key] = result["trades"]
-                strategy_results[strategy][f"{delay}s"] = {
-                    "metrics": metrics,
-                    "cluster_bootstrap_pnl_sol": bootstrap_pnl,
-                    "cluster_bootstrap_return_fraction": bootstrap_ret,
-                    "rejections_sample": result["rejections"][:20],
-                }
-                print(
-                    f"  trades={metrics['accepted_trades']} "
-                    f"completed={metrics['completed_trades']} "
-                    f"expectancy={metrics['net_expectancy_sol']:.8f}",
-                    flush=True,
-                )
+            strategy_trades_by_cell[strategy] = {}
+            for entry_delay in entry_delays:
+                for exit_delay in exit_delays:
+                    cell = _cell_key(entry_delay, exit_delay)
+                    print(
+                        f"backtest {strategy} entry={entry_delay} exit={exit_delay}",
+                        flush=True,
+                    )
+                    cfg_engine = _engine_config(cfg, entry_delay, exit_delay)
+                    result = run_backtest(signals[strategy], store, cfg_engine)
+                    metrics = compute_metrics(
+                        result["trades"],
+                        result["rejections"],
+                        initial_capital_sol=float(cfg["risk"]["initial_capital_sol"]),
+                        signals_total=result["signals_total"],
+                        delay_seconds=entry_delay,
+                        entry_delay_seconds=entry_delay,
+                        exit_delay_seconds=exit_delay,
+                        store=store,
+                        price_series_cache=price_series_cache,
+                    )
+                    bootstrap_pnl = cluster_bootstrap_mean(
+                        result["trades"], value_key="pnl_sol"
+                    )
+                    bootstrap_ret = cluster_bootstrap_mean(
+                        result["trades"], value_key="return_fraction"
+                    )
+                    trades_key = f"{strategy}_{cell}"
+                    trades_store[trades_key] = result["trades"]
+                    strategy_trades_by_cell[strategy][cell] = result["trades"]
+                    strategy_results[strategy][cell] = {
+                        "entry_delay_seconds": entry_delay,
+                        "exit_delay_seconds": exit_delay,
+                        "metrics": metrics,
+                        "blocked_by_drawdown": result["blocked_by_drawdown"],
+                        "final_realized_equity_sol": result[
+                            "final_realized_equity_sol"
+                        ],
+                        "final_open_exposure_sol": result[
+                            "final_open_exposure_sol"
+                        ],
+                        "cluster_bootstrap_pnl_sol": bootstrap_pnl,
+                        "cluster_bootstrap_return_fraction": bootstrap_ret,
+                        "rejections_sample": result["rejections"][:20],
+                    }
+                    print(
+                        f"  trades={metrics['accepted_trades']} "
+                        f"completed={metrics['completed_trades']} "
+                        f"unresolved={metrics['unresolved_trades']} "
+                        f"expectancy={metrics['net_expectancy_sol']:.8f}",
+                        flush=True,
+                    )
 
         random_results: dict[str, Any] = {}
         random_config = cfg["random_entry"]
-        seeds = int(args.random_seeds if args.random_seeds is not None else random_config["seeds"])
+        seeds = int(
+            args.random_seeds
+            if args.random_seeds is not None
+            else random_config["seeds"]
+        )
         if args.skip_random or seeds <= 0:
             random_results = {"status": "skipped"}
         else:
-            print("building eligible random-entry grid", flush=True)
-            eligible = _eligible_random_entries(
-                connection, store, survival, cfg, start_ts, end_ts
-            )
+            eligible = evaluator.eligible_pool_minutes()
             print(f"random-entry eligible pool-minutes={len(eligible)}", flush=True)
-            signal_cache: dict[tuple[str, int], Any] = {}
             mint_by_pool = {m["pool"]: m["mint"] for m in migrations}
-            stop_buffer = float(cfg["strategies"]["trend_pullback"]["stop_buffer_fraction"])
-            random_cache: dict[tuple[float, int], dict[str, Any]] = {}
-            for strategy in STRATEGIES:
+            tasks: list[dict[str, Any]] = []
+            for strategy_index, strategy in enumerate(STRATEGIES):
                 random_results[strategy] = {}
-                for delay in delays:
-                    metrics = strategy_results[strategy][f"{delay}s"]["metrics"]
-                    matched_count = int(metrics["accepted_trades"])
-                    cache_key = (float(delay), matched_count)
-                    if cache_key in random_cache:
-                        random_results[strategy][f"{delay}s"] = random_cache[cache_key]
-                        continue
+                for entry_index, entry_delay in enumerate(entry_delays):
+                    for exit_index, exit_delay in enumerate(exit_delays):
+                        cell = _cell_key(entry_delay, exit_delay)
+                        metrics = strategy_results[strategy][cell]["metrics"]
+                        target_accepted = int(metrics["accepted_trades"])
+                        stop_distances = collect_strategy_stop_distances(
+                            strategy_trades_by_cell[strategy][cell]
+                        )
+                        cell_index = entry_index * len(exit_delays) + exit_index
+                        cell_seed_base = (
+                            SEED_BASE
+                            + strategy_index * 10_000_000
+                            + cell_index * 100_000
+                        )
+                        tasks.append(
+                            {
+                                "strategy": strategy,
+                                "cell": cell,
+                                "entry_delay": entry_delay,
+                                "exit_delay": exit_delay,
+                                "target_accepted": target_accepted,
+                                "strategy_expectancy_sol": float(
+                                    metrics["net_expectancy_sol"]
+                                ),
+                                "stop_distances": stop_distances,
+                                "seeds": seeds,
+                                "cell_seed_base": cell_seed_base,
+                            }
+                        )
+            workers = (
+                int(args.random_workers)
+                if args.random_workers is not None
+                else min(8, os.cpu_count() or 1)
+            )
+            workers = max(1, min(workers, len(tasks) if tasks else 1))
+            print(
+                f"random-entry benchmark cells={len(tasks)} seeds={seeds} "
+                f"workers={workers}",
+                flush=True,
+            )
+            if workers == 1:
+                for task in tasks:
                     print(
-                        f"random-entry benchmark delay={delay} "
-                        f"matched_count={matched_count} seeds={seeds}",
+                        f"random-entry benchmark {task['strategy']} {task['cell']} "
+                        f"matched_count={task['target_accepted']} seeds={seeds} "
+                        f"stop_distance_samples={len(task['stop_distances'])}",
                         flush=True,
                     )
-                    pnls: list[float] = []
-                    expectancies: list[float] = []
-                    returns: list[float] = []
-                    drawdowns: list[float] = []
-                    win_rates: list[float] = []
-                    for seed_index in range(seeds):
-                        seed = SEED_BASE + int(delay) * 100000 + seed_index
-                        picks = sample_random_entry_times(
-                            eligible, count=matched_count, seed=seed
+                    random_results[task["strategy"]][task["cell"]] = (
+                        _run_random_benchmark_cell(
+                            strategy=task["strategy"],
+                            entry_delay=float(task["entry_delay"]),
+                            exit_delay=float(task["exit_delay"]),
+                            target_accepted=int(task["target_accepted"]),
+                            strategy_expectancy_sol=float(
+                                task["strategy_expectancy_sol"]
+                            ),
+                            stop_distances=task["stop_distances"],
+                            eligible=eligible,
+                            evaluator=evaluator,
+                            mint_by_pool=mint_by_pool,
+                            store=store,
+                            cfg=cfg,
+                            seeds=seeds,
+                            cell_seed_base=int(task["cell_seed_base"]),
+                            price_series_cache=price_series_cache,
                         )
-                        random_signals = []
-                        for ts, pool in picks:
-                            cache_key_sig = (pool, ts)
-                            if cache_key_sig not in signal_cache:
-                                signal_cache[cache_key_sig] = build_random_entry_signal(
-                                    pool=pool,
-                                    mint=mint_by_pool.get(pool, ""),
-                                    signal_ts=ts,
-                                    rows_1m=store.rows_1m(pool),
-                                    stop_buffer_fraction=stop_buffer,
-                                )
-                            signal = signal_cache[cache_key_sig]
-                            if signal is not None:
-                                random_signals.append(signal)
-                        cfg_engine = _engine_config(cfg, float(delay))
-                        result = run_backtest(random_signals, store, cfg_engine)
-                        metric = compute_metrics(
-                            result["trades"],
-                            result["rejections"],
-                            initial_capital_sol=float(cfg["risk"]["initial_capital_sol"]),
-                            signals_total=result["signals_total"],
-                            delay_seconds=float(delay),
-                        )
-                        pnls.append(metric["net_pnl_sol"])
-                        expectancies.append(metric["net_expectancy_sol"])
-                        returns.append(metric["mean_return_fraction"])
-                        drawdowns.append(metric["max_drawdown_sol"])
-                        win_rates.append(metric["win_rate"])
-                        if (seed_index + 1) % 100 == 0:
-                            print(f"  seeds {seed_index + 1}/{seeds}", flush=True)
-                    payload = {
-                        "status": "completed",
-                        "seeds": seeds,
-                        "seed_base": SEED_BASE,
-                        "matched_trade_count": matched_count,
-                        "eligible_pool_minutes": len(eligible),
-                        "pnl_sol_distribution": _summary(pnls),
-                        "expectancy_sol_distribution": _summary(expectancies),
-                        "mean_return_distribution": _summary(returns),
-                        "max_drawdown_sol_distribution": _summary(drawdowns),
-                        "win_rate_distribution": _summary(win_rates),
-                        "strategy_expectancy_sol": metrics["net_expectancy_sol"],
-                        "strategy_expectancy_percentile_vs_random": (
-                            sum(1 for v in expectancies if v < metrics["net_expectancy_sol"])
-                            / len(expectancies)
-                            if expectancies
-                            else 0.0
-                        ),
+                    )
+            else:
+                global _RANDOM_WORKER_STATE
+                _RANDOM_WORKER_STATE = {
+                    "eligible": eligible,
+                    "evaluator": evaluator,
+                    "mint_by_pool": mint_by_pool,
+                    "store": store,
+                    "cfg": cfg,
+                    "price_series_cache": {},
+                }
+                context = multiprocessing.get_context("fork")
+                with ProcessPoolExecutor(
+                    max_workers=workers, mp_context=context
+                ) as executor:
+                    future_map = {
+                        executor.submit(_run_random_cell_task, task): task
+                        for task in tasks
                     }
-                    random_cache[cache_key] = payload
-                    random_results[strategy][f"{delay}s"] = payload
+                    for future in as_completed(future_map):
+                        task = future_map[future]
+                        strategy, cell, payload = future.result()
+                        random_results[strategy][cell] = payload
+                        print(
+                            f"random-entry done {strategy} {cell} "
+                            f"matched_seeds={payload.get('matched_seeds')}/"
+                            f"{payload.get('seeds')}",
+                            flush=True,
+                        )
 
-        # Save local trades for audit (compressed).
+        # Save local trades for audit (compressed), removing stale prior cells.
         trades_dir = analysis_dir / "trades"
         trades_dir.mkdir(parents=True, exist_ok=True)
+        for old in trades_dir.glob("*.jsonl.zst"):
+            old.unlink()
         for key, trades in trades_store.items():
             with ZstdJsonlWriter(trades_dir / f"{key}.jsonl.zst") as writer:
                 for trade in trades:
@@ -555,10 +889,12 @@ def main() -> None:
 
         sample_counts = {
             "valid_tokens": survival["summary"]["valid_tokens"],
-            "warmup_sufficient_tokens": survival["summary"]["warmup_sufficient_tokens"],
+            "warmup_sufficient_tokens": survival["summary"][
+                "warmup_sufficient_tokens"
+            ],
         }
         report = {
-            "schema_version": "exploratory_72h_screening_report_v1",
+            "schema_version": "exploratory_72h_screening_report_v2",
             "pipeline": "stage1_v1_2",
             "status": "exploratory_only_not_formal_validation_or_test",
             "dataset_window": {
@@ -577,6 +913,39 @@ def main() -> None:
             "config_schema_version": cfg["schema_version"],
             "config_status": cfg["status"],
             "config": cfg,
+            "delay_matrix": {
+                "entry_delays_seconds": entry_delays,
+                "exit_delays_seconds": exit_delays,
+                "cells": [
+                    {
+                        "cell_key": _cell_key(entry_delay, exit_delay),
+                        "entry_delay_seconds": entry_delay,
+                        "exit_delay_seconds": exit_delay,
+                    }
+                    for entry_delay in entry_delays
+                    for exit_delay in exit_delays
+                ],
+                "independent_entry_and_exit_delays": True,
+                "cell_key_format": "entry_<entry_delay>s_exit_<exit_delay>s",
+            },
+            "stop_distance_definition": (
+                "StopDistance is stop distance as a fraction of entry price: "
+                "(entry_price - initial_stop_price) / entry_price"
+            ),
+            "risk_model": {
+                "sizing_entry_price": "expected executable entry price from actual reserves/costs",
+                "drawdown_includes_open_risk": True,
+                "open_exposure_sol": (
+                    "held position notional plus fixed and variable round-trip costs "
+                    "reserved conservatively as worst-case loss"
+                ),
+                "drawdown_reports": ["realized", "mark_to_market"],
+                "unresolved_policy": (
+                    "written off conservatively to zero remaining value; included in "
+                    "gross loss and win-rate denominator; separately visible"
+                ),
+            },
+            "eligibility": eligibility_stats,
             "survival": {
                 "status": survival["status"],
                 "policy": survival["policy"],

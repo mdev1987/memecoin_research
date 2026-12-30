@@ -1,3 +1,5 @@
+import pytest
+
 from memecoin_research.backtest.benchmark import (
     build_random_entry_signal,
     sample_random_entry_times,
@@ -65,6 +67,17 @@ def test_trend_pullback_generates_deterministic_signal():
     assert first == second and len(first) >= 1
     assert first[0].signal_ts == last_end + 60
     assert 0 < first[0].stop_price < first[0].reference_price
+    assert (
+        trend_signals(
+            "pool",
+            "mint",
+            bars_1m,
+            bars_5m,
+            params,
+            eligibility_check=lambda pool, ts: False,
+        )
+        == []
+    )
 
 
 def test_breakout_retest_generates_signal():
@@ -94,6 +107,17 @@ def test_breakout_retest_generates_signal():
     assert len(signals) == 1
     assert signals[0].signal_ts == breakout_end + 60
     assert 0 < signals[0].stop_price < signals[0].reference_price
+    assert (
+        breakout_signals(
+            "pool",
+            "mint",
+            bars_1m,
+            bars_5m,
+            params,
+            eligibility_check=lambda pool, ts: False,
+        )
+        == []
+    )
 
 
 def test_volume_momentum_generates_signal():
@@ -148,6 +172,17 @@ def test_volume_momentum_generates_signal():
     assert len(signals) == 1
     assert signals[0].signal_ts == setup_end + 60
     assert 0 < signals[0].stop_price < signals[0].reference_price
+    assert (
+        volume_signals(
+            "pool",
+            "mint",
+            bars_1m,
+            bars_5m,
+            params,
+            eligibility_check=lambda pool, ts: False,
+        )
+        == []
+    )
 
 
 def test_random_entry_split_and_bootstrap_helpers():
@@ -169,11 +204,18 @@ def test_random_entry_split_and_bootstrap_helpers():
             }
         )
     signal = build_random_entry_signal(
-        pool="pool", mint="mint", signal_ts=30 * 60, rows_1m=rows, stop_buffer_fraction=0.02
+        pool="pool",
+        mint="mint",
+        signal_ts=30 * 60,
+        rows_1m=rows,
+        stop_distance_fraction=0.02,
     )
     assert signal is not None and signal.strategy == "random_entry"
-    picks = sample_random_entry_times([("a", 1), ("b", 2), ("c", 3)], count=2, seed=7)
-    assert picks == sample_random_entry_times([("a", 1), ("b", 2), ("c", 3)], count=2, seed=7)
+    assert signal.stop_price == pytest.approx(signal.reference_price * 0.98)
+    eligible = [(60, "a"), (120, "b"), (180, "c")]
+    picks = sample_random_entry_times(eligible, count=2, seed=7)
+    assert picks == sample_random_entry_times(eligible, count=2, seed=7)
+    assert all((ts, pool) in eligible for ts, pool in picks)
     parts = assign_partitions(
         [
             {"mint": "m1", "timestamp": 0},

@@ -1,7 +1,7 @@
 {
   "archive_count": 72,
   "classification": "insufficient_evidence_for_formal_acceptance",
-  "config_schema_version": "exploratory_72h_screening_v1",
+  "config_schema_version": "exploratory_72h_screening_v2",
   "dataset_window": {
     "end_hour": "2026-12-08_05",
     "end_ts": 1796709600,
@@ -9,6 +9,68 @@
     "start_hour": "2026-12-05_06",
     "start_ts": 1796450400
   },
+  "delay_matrix": {
+    "cell_key_format": "entry_<entry_delay>s_exit_<exit_delay>s",
+    "cells": [
+      {
+        "cell_key": "entry_2s_exit_2s",
+        "entry_delay_seconds": 2.0,
+        "exit_delay_seconds": 2.0
+      },
+      {
+        "cell_key": "entry_2s_exit_5s",
+        "entry_delay_seconds": 2.0,
+        "exit_delay_seconds": 5.0
+      },
+      {
+        "cell_key": "entry_2s_exit_10s",
+        "entry_delay_seconds": 2.0,
+        "exit_delay_seconds": 10.0
+      },
+      {
+        "cell_key": "entry_5s_exit_2s",
+        "entry_delay_seconds": 5.0,
+        "exit_delay_seconds": 2.0
+      },
+      {
+        "cell_key": "entry_5s_exit_5s",
+        "entry_delay_seconds": 5.0,
+        "exit_delay_seconds": 5.0
+      },
+      {
+        "cell_key": "entry_5s_exit_10s",
+        "entry_delay_seconds": 5.0,
+        "exit_delay_seconds": 10.0
+      },
+      {
+        "cell_key": "entry_10s_exit_2s",
+        "entry_delay_seconds": 10.0,
+        "exit_delay_seconds": 2.0
+      },
+      {
+        "cell_key": "entry_10s_exit_5s",
+        "entry_delay_seconds": 10.0,
+        "exit_delay_seconds": 5.0
+      },
+      {
+        "cell_key": "entry_10s_exit_10s",
+        "entry_delay_seconds": 10.0,
+        "exit_delay_seconds": 10.0
+      }
+    ],
+    "entry_delays_seconds": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "exit_delays_seconds": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "independent_entry_and_exit_delays": true
+  },
+  "eligibility_pool_minutes": 227989,
   "limitations": [
     "72-hour window is far below the 240-hour maximum and lies in early Train-equivalent time only.",
     "Initial Survival Analysis is an eligibility check, not the formal 10-day Stage 2 gate.",
@@ -17,31 +79,96 @@
     "Reserve-based execution uses actual pre-trade reserves and explicit conservative fee/slippage assumptions.",
     "Unresolvable/failed exits are conservatively written off to zero remaining value."
   ],
-  "reviewed_commit": "90aa435",
-  "schema_version": "exploratory_72h_evidence_bundle_v1",
-  "seeds_per_benchmark": {
+  "matched_seeds_per_benchmark": {
     "breakout_retest": {
-      "10s": 1000,
-      "2s": 1000,
-      "5s": 1000
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
     },
     "trend_pullback": {
-      "10s": 1000,
-      "2s": 1000,
-      "5s": 1000
+      "entry_10s_exit_10s": 997,
+      "entry_10s_exit_2s": 998,
+      "entry_10s_exit_5s": 993,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
     },
     "volume_momentum": {
-      "10s": 1000,
-      "2s": 1000,
-      "5s": 1000
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
+    }
+  },
+  "pipeline": "stage1_v1_2",
+  "reviewed_commit": "1319389",
+  "risk_model": {
+    "drawdown_includes_open_risk": true,
+    "drawdown_reports": [
+      "realized",
+      "mark_to_market"
+    ],
+    "open_exposure_sol": "held position notional plus fixed and variable round-trip costs reserved conservatively as worst-case loss",
+    "sizing_entry_price": "expected executable entry price from actual reserves/costs",
+    "unresolved_policy": "written off conservatively to zero remaining value; included in gross loss and win-rate denominator; separately visible"
+  },
+  "schema_version": "exploratory_72h_evidence_bundle_v2",
+  "seeds_per_benchmark": {
+    "breakout_retest": {
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
+    },
+    "trend_pullback": {
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
+    },
+    "volume_momentum": {
+      "entry_10s_exit_10s": 1000,
+      "entry_10s_exit_2s": 1000,
+      "entry_10s_exit_5s": 1000,
+      "entry_2s_exit_10s": 1000,
+      "entry_2s_exit_2s": 1000,
+      "entry_2s_exit_5s": 1000,
+      "entry_5s_exit_10s": 1000,
+      "entry_5s_exit_2s": 1000,
+      "entry_5s_exit_5s": 1000
     }
   },
   "signal_counts": {
-    "breakout_retest": 415,
-    "trend_pullback": 11148,
-    "volume_momentum": 36
+    "breakout_retest": 380,
+    "trend_pullback": 10095,
+    "volume_momentum": 30
   },
   "status": "exploratory_only_not_formal_validation_or_test",
+  "stop_distance_definition": "StopDistance is stop distance as a fraction of entry price: (entry_price - initial_stop_price) / entry_price",
   "survival_summary": {
     "per_horizon": {
       "240m": {
@@ -70,12 +197,47 @@
     },
     "token_count": 2165,
     "valid_tokens": 1733,
-    "warmup_sufficient_tokens": 2136
+    "warmup_sufficient_tokens": 587
   },
   "test_summary": {
     "compileall_returncode": 0,
-    "pytest_output": "96 passed in 4.26s",
+    "pytest_output": "107 passed in 4.72s",
     "pytest_returncode": 0,
     "ruff_returncode": 0
+  },
+  "unmatched_seeds_per_benchmark": {
+    "breakout_retest": {
+      "entry_10s_exit_10s": 0,
+      "entry_10s_exit_2s": 0,
+      "entry_10s_exit_5s": 0,
+      "entry_2s_exit_10s": 0,
+      "entry_2s_exit_2s": 0,
+      "entry_2s_exit_5s": 0,
+      "entry_5s_exit_10s": 0,
+      "entry_5s_exit_2s": 0,
+      "entry_5s_exit_5s": 0
+    },
+    "trend_pullback": {
+      "entry_10s_exit_10s": 3,
+      "entry_10s_exit_2s": 2,
+      "entry_10s_exit_5s": 7,
+      "entry_2s_exit_10s": 0,
+      "entry_2s_exit_2s": 0,
+      "entry_2s_exit_5s": 0,
+      "entry_5s_exit_10s": 0,
+      "entry_5s_exit_2s": 0,
+      "entry_5s_exit_5s": 0
+    },
+    "volume_momentum": {
+      "entry_10s_exit_10s": 0,
+      "entry_10s_exit_2s": 0,
+      "entry_10s_exit_5s": 0,
+      "entry_2s_exit_10s": 0,
+      "entry_2s_exit_2s": 0,
+      "entry_2s_exit_5s": 0,
+      "entry_5s_exit_10s": 0,
+      "entry_5s_exit_2s": 0,
+      "entry_5s_exit_5s": 0
+    }
   }
 }

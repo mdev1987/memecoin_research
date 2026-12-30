@@ -1,4 +1,4 @@
-schema_version: exploratory_72h_screening_v1
+schema_version: exploratory_72h_screening_v2
 status: exploratory_not_frozen
 purpose: >
   Exploratory 72-hour screening only. Parameters are predetermined baseline
@@ -14,8 +14,12 @@ universe:
   min_pool_wsol_sol: 10.0
   volume_window_minutes: 30
   min_window_volume_sol: 1.0
+  coverage_window_minutes: 30
   warmup_5m_candles: 21
   max_signal_wait_before_end_seconds: 3900
+  eligibility_policy: shared_all_strategies_and_random_entry
+  warmup_status_policy: valid_counts_no_trade_holds_missing_resets
+  coverage_policy_first_signal_minute: complete_non_missing_window
 survival:
   horizons_minutes: [30, 60, 240]
   min_pool_wsol_sol: 10.0
@@ -88,4 +92,6 @@ strategies:
 random_entry:
   seeds: 1000
   matched_trade_counts: true
+  matching_policy: expand_eligible_sample_until_accepted_matches_target
+  stop_distance_sampling: accepted_strategy_train_trade_distribution
   entry_grid_interval: 1m

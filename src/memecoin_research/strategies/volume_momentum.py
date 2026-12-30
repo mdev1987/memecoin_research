@@ -1,10 +1,11 @@
 """Strategy 3: Volume + Momentum (exploratory deterministic baseline)."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from memecoin_research.features.momentum import rate_of_change
-from memecoin_research.features.trend import ema_series
+from memecoin_research.features.trend import ema_series_status_aware
 from memecoin_research.features.volume import rolling_median
 
 from .base import Signal, candle_end, is_bullish, is_missing
@@ -16,6 +17,7 @@ def generate_signals(
     candles_1m: list[dict[str, Any]],
     candles_5m: list[dict[str, Any]],
     params: dict[str, Any],
+    eligibility_check: Callable[[str, int], bool] | None = None,
 ) -> list[Signal]:
     lookback = int(params["volume_median_lookback"])
     multiple = float(params["volume_multiple_threshold"])
@@ -29,19 +31,11 @@ def generate_signals(
     ema_fast_p = int(params.get("ema_fast", 9))
     ema_mid_p = int(params.get("ema_mid", 21))
 
-    closes = [float(row["close"]) if row.get("close") is not None else 0.0 for row in candles_5m]
-    ema_fast_all: list[float | None] = [None] * len(candles_5m)
-    ema_mid_all: list[float | None] = [None] * len(candles_5m)
-    segment_start = 0
-    for index in range(len(candles_5m) + 1):
-        boundary = index == len(candles_5m) or is_missing(candles_5m[index])
-        if not boundary:
-            continue
-        if index > segment_start:
-            ema_fast_all[segment_start:index] = ema_series(closes[segment_start:index], ema_fast_p)
-            ema_mid_all[segment_start:index] = ema_series(closes[segment_start:index], ema_mid_p)
-        segment_start = index + 1
+    # Status-aware EMAs: valid updates, no_trade holds, missing resets.
+    ema_fast_all = ema_series_status_aware(candles_5m, ema_fast_p, interval_seconds=300)
+    ema_mid_all = ema_series_status_aware(candles_5m, ema_mid_p, interval_seconds=300)
 
+    closes = [float(row["close"]) if row.get("close") is not None else None for row in candles_5m]
     volumes = [float(row.get("volume_sol") or 0.0) for row in candles_5m]
     setups: dict[int, dict[str, Any]] = {}
     for idx in range(len(candles_5m)):
@@ -49,12 +43,14 @@ def generate_signals(
             continue
         if is_missing(candles_5m[idx]) or ema_fast_all[idx] is None or ema_mid_all[idx] is None:
             continue
+        if closes[idx] is None:
+            continue
         ef, em = float(ema_fast_all[idx]), float(ema_mid_all[idx])
-        close_p = closes[idx]
+        close_p = float(closes[idx])
         surge = True
         for back in range(confirm_n):
             j = idx - back
-            if j < lookback:
+            if j < lookback or is_missing(candles_5m[j]):
                 surge = False
                 break
             median = rolling_median(volumes[j - lookback : j], lookback)
@@ -66,6 +62,9 @@ def generate_signals(
         pressure = True
         for back in range(pressure_n):
             j = idx - back
+            if j < 0 or is_missing(candles_5m[j]):
+                pressure = False
+                break
             row = candles_5m[j]
             buy = float(row.get("buy_volume_sol") or 0.0)
             sell = float(row.get("sell_volume_sol") or 0.0)
@@ -74,7 +73,15 @@ def generate_signals(
                 break
         if not pressure:
             continue
-        roc = rate_of_change(closes[: idx + 1], roc_lookback)
+        roc_window = closes[idx - roc_lookback : idx + 1]
+        if any(value is None for value in roc_window):
+            continue
+        if any(
+            is_missing(candles_5m[j])
+            for j in range(idx - roc_lookback, idx + 1)
+        ):
+            continue
+        roc = rate_of_change([float(value) for value in roc_window], roc_lookback)
         momentum_ok = (
             roc is not None
             and roc >= min_roc
@@ -82,7 +89,7 @@ def generate_signals(
             and ef > em
             and close_p <= ef * (1.0 + max_ext)
         )
-        if momentum_ok:
+        if momentum_ok and candles_5m[idx].get("low") is not None:
             setups[candle_end(candles_5m[idx])] = {
                 "setup_bar_end": candle_end(candles_5m[idx]),
                 "signal_bar_low": float(candles_5m[idx]["low"]),
@@ -111,7 +118,11 @@ def generate_signals(
             if end_ts - last_signal_ts >= cooldown:
                 structural_low = min(float(bar["low"]), float(active_setup["signal_bar_low"]))
                 stop = structural_low * (1.0 - stop_buffer)
-                if 0 < stop < close_p:
+                eligible = (
+                    eligibility_check is None
+                    or eligibility_check(pool, end_ts)
+                )
+                if 0 < stop < close_p and eligible:
                     signals.append(
                         Signal(
                             strategy="volume_momentum",

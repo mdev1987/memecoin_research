@@ -9,10 +9,13 @@ memecoin strategies:
 
 The project starts with **Stage 1 (Data Foundation)**. The 24-hour, 48-hour,
 and 72-hour data-quality gates have passed. Under the revised progressive plan,
-initial survival eligibility and exploratory strategy/Random Entry screening
-are complete for the 72-hour early Train-equivalent window; all three strategy
-baselines had negative net expectancy after costs and none is promoted.
-Results are exploratory, not proof. Formal Stage 2/3 optimization and final
+initial survival eligibility and review-corrected exploratory
+strategy/Random Entry screening are complete for the 72-hour early
+Train-equivalent window under `exploratory_72h_screening_v2`; no strategy is
+promoted. Trend Pullback and Breakout Retest had negative net expectancy after
+costs, while Volume Momentum produced only 5 trades per cell with a positive
+point estimate far below the unchanged sample thresholds. Results are
+exploratory, not proof. Formal Stage 2/3 optimization and final
 Validation/Test remain gated until the full Stage 1 dataset and 10-day
 sample-size feasibility gate are approved.
 
@@ -94,24 +97,40 @@ sample-size feasibility gate are approved.
   96 tests + Ruff + compileall passed. Evidence bundle:
   `evidence/stage1_v1_2_72h/` (compact copy at
   `data/reports/stage1_v1_2/phase_72h/`).
-- **Exploratory 72-hour screening completed (early Train-equivalent window):**
-  Initial Survival Analysis: 2,165 migrated tokens, 1,733 valid tokens
-  (>=300 target passed), 2,136 warm-up-sufficient tokens (>=200 target passed);
-  alive at 30m/60m/240m = 470/337/165. Strategy screening with actual-reserve
-  execution, identical 10 SOL portfolio / 2 open positions / 0.2 SOL max order /
-  0.25% risk / 10% drawdown rules, 2s/5s/10s delays, fees/slippage, partial
-  fills and failed-exit handling: all three strategies had negative net
-  expectancy (Trend Pullback -0.00541 to -0.00549 SOL/trade, 184–186 trades;
-  Breakout Retest -0.00759 to -0.00796 SOL, 92–98 trades; Volume Momentum
-  -0.0329 to -0.0331 SOL, 6 trades). Random Entry (1,000 seeds per
-  strategy/delay; 257,940 eligible pool-minutes) had negative mean expectancy
-  in every benchmark; Trend Pullback was less negative than random
-  (percentile ~0.81) but still unprofitable, Breakout Retest was ~random
-  (0.46–0.49), and Volume Momentum was worse (0.03–0.05). Classification:
-  **insufficient evidence for formal acceptance; no strategy promoted**.
-  Evidence bundle: `evidence/exploratory_72h_screening/` (compact copy at
-  `data/reports/stage1_v1_2/phase_72h_exploratory/`). All 556 remaining
-  reachable Shrine hours are not downloaded.
+- **Review-corrected exploratory 72-hour screening completed (early
+  Train-equivalent window, `exploratory_72h_screening_v2`):** Initial Survival
+  Analysis: 2,165 migrated tokens, 1,733 valid tokens (>=300 target passed),
+  587 warm-up-sufficient tokens under valid-only warm-up/reset semantics
+  (>=200 target passed); alive at 30m/60m/240m = 470/337/165. Shared eligibility
+  universe: 227,989 pool-minutes across 346 tokens. Strategy screening uses
+  actual-reserve execution, identical 10 SOL portfolio / 2 open positions /
+  0.2 SOL max order / 0.25% risk / 10% drawdown rules including worst-case open
+  exposure, executable-entry-price/cost sizing, non-retroactive 5m trailing
+  stops, fees/slippage, partial fills, conservative unresolved write-offs, and
+  an independent 3x3 matrix of 2s/5s/10s entry and exit delays. Signals: Trend
+  Pullback 10,095; Breakout Retest 380; Volume Momentum 30. Trend Pullback and
+  Breakout Retest had negative net expectancy in every delay cell (Trend
+  `-0.007565` to `-0.005713` SOL/trade, 118–152 trades; Breakout `-0.007734` to
+  `-0.005944` SOL, 71–84 trades). Volume Momentum had only 5 trades per cell
+  (`+0.000327` to `+0.000561` SOL/trade), far below the `>=200` trades and
+  `>=30` token-cluster thresholds, so it is not evidence and is not promoted.
+  Random Entry (1,000 seeds per strategy/cell; matched accepted trade counts;
+  `StopDistance = (entry_price - initial_stop_price) / entry_price` sampled
+  from that strategy/cell accepted Train-trade distribution; per-seed
+  accounting; unmatched seeds recorded and excluded from matched statistics)
+  had matched-only mean expectancy around `-0.0068` to `-0.0062` SOL for
+  Breakout/Volume Momentum and `-0.0055` to `-0.0048` for Trend Pullback.
+  Trend Pullback was worse than 89.0–98.2% of matched Random Entry seeds;
+  Breakout Retest was statistically close to random (percentile 0.330–0.631);
+  Volume Momentum's 5-trade point estimate exceeded random (percentile
+  0.970–0.984) but is underpowered. All 1,000 seeds matched in 24/27 cells;
+  Trend Pullback entry-10s cells matched 993–998/1,000 seeds with 2–7 unmatched
+  seeds recorded separately. Classification: **insufficient evidence for
+  formal acceptance; no strategy promoted**. Evidence bundle:
+  `evidence/exploratory_72h_screening/` (compact copy at
+  `data/reports/stage1_v1_2/phase_72h_exploratory/`). Hours beyond the
+  validated 72-hour window are not part of this screening and require
+  explicit, separately validated materialization before use.
   Raw replay data lives on `/mnt/HDD/Shrine_Replay_ZST/` and
   `/mnt/HDD/PumpAPI_Replay_Zst/` via worktree symlinks. The saved coverage
   snapshot still records 2,472 indexed hours and 558 directly reachable
@@ -122,8 +141,9 @@ sample-size feasibility gate are approved.
   checks, initial Token Survival Analysis eligibility, then exploratory
   screening of Trend Following + Pullback, Breakout + Retest, Volume + Momentum,
   and Random Entry under identical universe/costs/sizing/risk/exit rules,
-  2s/5s/10s execution delays, failed/partial-order handling, and comparison
-  against Random Entry; 120h = robustness check; 168h = extended validation;
+  independent 2s/5s/10s entry and exit delays (3x3 matrix), failed/partial-order
+  handling, and comparison against Random Entry; 120h = robustness check;
+  168h = extended validation;
   240h maximum = formal evaluation if necessary. 72h screening is exploratory,
   not proof. The final 10-day split
   remains 60% Train (Days 1–6), 20% Validation (Days 7–8), 20% final Test
@@ -227,9 +247,9 @@ experiments/             Local experiment records
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | Data foundation, validation, candles, coverage, reconciliation | 24h, 48h, and 72h data-quality validation passed with evidence bundles (72/240 contiguous); 96h-240h pending |
-| 2 | Token survival analysis | Initial 72h eligibility completed (2,165 tokens, 1,733 valid, 2,136 warm-up); formal Stage 2 blocked by full Stage 1 / 10-day feasibility gate |
-| 3 | Strategy implementations and Random Entry baseline | Exploratory 72h screening completed (all three strategies negative net expectancy; Random Entry benchmark complete; no promotion); formal implementation/optimization blocked; formal configs remain draft |
-| 4 | Reserve-based execution simulation and latency testing | Exploratory reserve-based execution using actual pre-trade reserves and configured costs tested at 2s/5s/10s; formal Stage 4 pending |
+| 2 | Token survival analysis | Initial 72h eligibility completed (2,165 tokens, 1,733 valid, 587 warm-up under valid-only/reset semantics); formal Stage 2 blocked by full Stage 1 / 10-day feasibility gate |
+| 3 | Strategy implementations and Random Entry baseline | Review-corrected exploratory 72h screening completed (Trend/Breakout negative, Volume Momentum only 5 trades/cell not evidence; matched Random Entry benchmark with per-seed accounting; no promotion); formal implementation/optimization blocked; formal configs remain draft |
+| 4 | Reserve-based execution simulation and latency testing | Exploratory reserve-based execution using actual pre-trade reserves and configured costs tested on independent entry/exit 2s/5s/10s delay matrix; formal Stage 4 pending |
 | 5 | Risk management | Exploratory screening enforced plan sizing, max open positions, max order, min liquidity, drawdown limits; formal Stage 5 pending |
 | 6 | Chronological validation and strategy freeze | Not started; final 10-day 60/20/20 split preserved |
 | 7 | Frozen out-of-sample test | Not started; final Test untouched |

@@ -1,20 +1,19 @@
 # Data Contract — Stage 1 (`stage1_v1_1` normalization, `stage1_v1_2` phase candles)
 
-Document version: **1.2.3 (72-hour validation and exploratory screening results)**
-Revision date: **2026-12-29**
+Document version: **1.2.4 (72-hour validation, review-corrected exploratory screening, and StopDistance/risk definitions)**
+Revision date: **2026-12-30**
 Status: **Stage 1.1 normalization contract preserved at `stage1_v1_1`;
 phase-continuous candle, coverage, unlocalized-quarantine, and cumulative-cap
 metadata contract implemented at `stage1_v1_2`; 24-hour, 48-hour, and 72-hour
 validation results recorded in `docs/STAGE1_PLAN.md`. The 72-hour data-quality
 gate passed with evidence at `evidence/stage1_v1_2_72h/` (72/240 contiguous).
 Under the revised progressive plan, initial survival eligibility and
-exploratory strategy/Random Entry screening were completed for the early
-72-hour Train-equivalent window; all three strategy baselines had negative net
-expectancy after costs and none was promoted. Evidence:
-`evidence/exploratory_72h_screening/`. These results are not formal Stage 2/3
-or final Validation/Test evidence; formal work, Validation/Test use, and daily
-expansion to the 240-hour maximum remain gated by the full Stage 1 dataset and
-10-day feasibility gate.**
+review-corrected exploratory strategy/Random Entry screening were completed for
+the early 72-hour Train-equivalent window under `exploratory_72h_screening_v2`;
+no strategy is promoted. Evidence: `evidence/exploratory_72h_screening/`.
+These results are not formal Stage 2/3 or final Validation/Test evidence;
+formal work, Validation/Test use, and daily expansion to the 240-hour maximum
+remain gated by the full Stage 1 dataset and 10-day feasibility gate.**
 
 The frozen `stage1_v1` baseline and its reports/artifacts remain unchanged at
 `data/baseline/stage1_v1/` and the original `data/reports/`,
@@ -290,7 +289,8 @@ Status semantics:
 - `no_trade`: verified covered interval with zero validated swaps and no
   quarantined/invalid trade event affecting the minute. OHLC carries the
   previous valid close (or null before any valid close), volumes are `0.0`,
-  `trade_count=0`, and EMA state holds (no update).
+  `trade_count=0`, and EMA state holds (no update and no advance of the
+  21-valid-observation warm-up counter).
 - `missing`: hour not verified covered, a quarantined/invalid trade event
   affects that `(mint, pool, minute)`, or the pool has
   `unlocalized_quarantine_event` coverage in that archive hour. OHLC, volumes,
@@ -438,6 +438,20 @@ per-hour report (unchanged by the candle/coverage revision).
 - The frozen source manifest `data/metadata/manifest.json` remains
   byte-identical; phase manifests are separate files and never copy/mutate the
   frozen manifest.
+- **Exploratory screening metric and risk definitions:** `StopDistance` is stop
+  distance as a fraction of entry price:
+  `(entry_price - initial_stop_price) / entry_price`. Position sizing uses the
+  expected executable entry price and round-trip costs from actual reserves.
+  Drawdown limits include worst-case open-position exposure plus proposed
+  entry exposure, and max open positions are enforced. Metrics report realized
+  and mark-to-market drawdown separately. Unresolved exits are conservatively
+  written off to zero remaining value and included in gross loss and win-rate
+  denominator while remaining separately visible. Random Entry uses the same
+  shared eligibility universe, matches each strategy/cell accepted trade count
+  per seed, samples `StopDistance` from that strategy/cell accepted Train-data
+  trade distribution, and records per-seed selected opportunities, valid
+  signals, accepted/closed/unresolved counts; unmatched seeds are recorded and
+  never counted as matched.
 - **10-day sample-size feasibility gate:** do not weaken minimum sample
   requirements. At or before 240 hours, check Stage 2 population targets
   (>=300 valid tokens, >=200 with sufficient warm-up) and later unchanged
@@ -488,11 +502,15 @@ per-hour report (unchanged by the candle/coverage revision).
       reports, 31,917-pool phase universe, 510/510 revised artifacts verified,
       29/29 baseline preserved, deterministic repeat matched; evidence
       `evidence/stage1_v1_2_72h/`).
-- [x] Initial survival eligibility and exploratory screening on the 72-hour
-      early Train-equivalent window (2,165 tokens, 1,733 valid, 2,136 warm-up;
-      all three strategy baselines negative net expectancy; Random Entry
-      benchmark complete; exploratory only, not formal Stage 2/3 or final
-      Validation/Test; evidence `evidence/exploratory_72h_screening/`).
+- [x] Initial survival eligibility and review-corrected exploratory screening
+      on the 72-hour early Train-equivalent window (2,165 tokens, 1,733 valid,
+      587 warm-up under valid-only/reset semantics; 227,989 eligible
+      pool-minutes; Trend Pullback and Breakout Retest negative net expectancy,
+      Volume Momentum only 5 trades/cell positive point estimate far below
+      thresholds, none promoted; Random Entry 1,000 seeds/cell with matched-only
+      statistics and unmatched seeds recorded; exploratory only, not formal
+      Stage 2/3 or final Validation/Test; evidence
+      `evidence/exploratory_72h_screening/`).
 - [ ] Daily 24-hour expansion to the 240-hour maximum (next robustness gate
       120h requires an explicit decision; no automatic expansion).
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.

@@ -1,9 +1,10 @@
 """Strategy 1: Trend Following + Pullback (exploratory deterministic baseline)."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
-from memecoin_research.features.trend import ema_series
+from memecoin_research.features.trend import ema_series_status_aware
 
 from .base import Signal, candle_end, is_bullish, is_missing
 
@@ -14,6 +15,7 @@ def generate_signals(
     candles_1m: list[dict[str, Any]],
     candles_5m: list[dict[str, Any]],
     params: dict[str, Any],
+    eligibility_check: Callable[[str, int], bool] | None = None,
 ) -> list[Signal]:
     fast = int(params["ema_fast"])
     mid = int(params["ema_mid"])
@@ -22,21 +24,9 @@ def generate_signals(
     max_ext = float(params["excessive_extension_fraction"])
     cooldown = int(params.get("signal_cooldown_seconds", 300))
 
-    closes_5m = [float(row["close"]) if row.get("close") is not None else 0.0 for row in candles_5m]
-    # Reset EMA on missing candles by splitting into contiguous covered segments.
-    ema_fast: list[float | None] = [None] * len(candles_5m)
-    ema_mid: list[float | None] = [None] * len(candles_5m)
-    segment_start = 0
-    for index in range(len(candles_5m) + 1):
-        boundary = index == len(candles_5m) or is_missing(candles_5m[index])
-        if not boundary:
-            continue
-        if index > segment_start:
-            seg_fast = ema_series(closes_5m[segment_start:index], fast)
-            seg_mid = ema_series(closes_5m[segment_start:index], mid)
-            ema_fast[segment_start:index] = seg_fast
-            ema_mid[segment_start:index] = seg_mid
-        segment_start = index + 1
+    # Status-aware EMA: valid updates, no_trade holds, missing resets.
+    ema_fast = ema_series_status_aware(candles_5m, fast, interval_seconds=300)
+    ema_mid = ema_series_status_aware(candles_5m, mid, interval_seconds=300)
 
     # Latest completed 5m context at each 1m bar end.
     context: list[tuple[int, dict[str, Any], float, float] | None] = []
@@ -85,7 +75,11 @@ def generate_signals(
                         pullback_low = min(lows) if lows else float(bar["low"])
                         stop = pullback_low * (1.0 - stop_buffer)
                         reference = float(bar["close"])
-                        if 0 < stop < reference:
+                        eligible = (
+                            eligibility_check is None
+                            or eligibility_check(pool, end_ts)
+                        )
+                        if 0 < stop < reference and eligible:
                             signals.append(
                                 Signal(
                                     strategy="trend_pullback",
