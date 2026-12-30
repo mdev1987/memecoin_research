@@ -1,5 +1,5 @@
 project: memecoin_research
-status: stage_1_1_72h_validated_review_corrected_exploratory_screening_complete_no_promotion
+status: stage_1_1_72h_validated_mtm_corrected_v3_exploratory_screening_complete_no_promotion
 
 sources:
   primary:
@@ -72,8 +72,8 @@ liquidity:
 
 exploratory_screening:
   config: config/exploratory_72h.yaml
-  config_schema_version: exploratory_72h_screening_v2
-  report_schema_version: exploratory_72h_screening_report_v2
+  config_schema_version: exploratory_72h_screening_v3
+  report_schema_version: exploratory_72h_screening_report_v3
   survival_schema_version: exploratory_72h_survival_v2
   evidence_bundle: evidence/exploratory_72h_screening/
   status: exploratory_only_not_formal_validation_or_test

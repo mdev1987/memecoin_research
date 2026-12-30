@@ -1,6 +1,6 @@
 # Data Contract — Stage 1 (`stage1_v1_1` normalization, `stage1_v1_2` phase candles)
 
-Document version: **1.2.4 (72-hour validation, review-corrected exploratory screening, and StopDistance/risk definitions)**
+Document version: **1.2.5 (72-hour validation, mark-to-market V3 exploratory screening, provenance, and StopDistance/risk definitions)**
 Revision date: **2026-12-30**
 Status: **Stage 1.1 normalization contract preserved at `stage1_v1_1`;
 phase-continuous candle, coverage, unlocalized-quarantine, and cumulative-cap
@@ -8,9 +8,10 @@ metadata contract implemented at `stage1_v1_2`; 24-hour, 48-hour, and 72-hour
 validation results recorded in `docs/STAGE1_PLAN.md`. The 72-hour data-quality
 gate passed with evidence at `evidence/stage1_v1_2_72h/` (72/240 contiguous).
 Under the revised progressive plan, initial survival eligibility and
-review-corrected exploratory strategy/Random Entry screening were completed for
-the early 72-hour Train-equivalent window under `exploratory_72h_screening_v2`;
-no strategy is promoted. Evidence: `evidence/exploratory_72h_screening/`.
+mark-to-market-corrected exploratory strategy/Random Entry screening (V3)
+were completed for the early 72-hour Train-equivalent window under
+`exploratory_72h_screening_v3`; V2 results are superseded for risk-control
+purposes; no strategy is promoted. Evidence: `evidence/exploratory_72h_screening/`.
 These results are not formal Stage 2/3 or final Validation/Test evidence;
 formal work, Validation/Test use, and daily expansion to the 240-hour maximum
 remain gated by the full Stage 1 dataset and 10-day feasibility gate.**
@@ -441,17 +442,30 @@ per-hour report (unchanged by the candle/coverage revision).
 - **Exploratory screening metric and risk definitions:** `StopDistance` is stop
   distance as a fraction of entry price:
   `(entry_price - initial_stop_price) / entry_price`. Position sizing uses the
-  expected executable entry price and round-trip costs from actual reserves.
-  Drawdown limits include worst-case open-position exposure plus proposed
-  entry exposure, and max open positions are enforced. Metrics report realized
-  and mark-to-market drawdown separately. Unresolved exits are conservatively
+  expected executable entry price, current mark-to-market portfolio equity,
+  and round-trip costs from actual reserves. The binding drawdown control is
+  mark-to-market portfolio equity marked continuously at every 1m close and
+  cash-flow event, with the actual equity peak including unrealized gains;
+  entries are blocked (latched) when MTM drawdown reaches the approved 10% or
+  1 SOL limit. Existing open positions after breach are not force-liquidated;
+  they continue to follow shared exits while all subsequent entries are
+  blocked. Conservative worst-case open-position exposure and max open
+  positions remain additional entry guards. Metrics report realized and
+  mark-to-market drawdown separately. Unresolved exits are conservatively
   written off to zero remaining value and included in gross loss and win-rate
   denominator while remaining separately visible. Random Entry uses the same
   shared eligibility universe, matches each strategy/cell accepted trade count
   per seed, samples `StopDistance` from that strategy/cell accepted Train-data
   trade distribution, and records per-seed selected opportunities, valid
-  signals, accepted/closed/unresolved counts; unmatched seeds are recorded and
-  never counted as matched.
+  signals, accepted/closed/unresolved/blocked counts; unmatched seeds are
+  recorded and never counted as matched.
+- **Exploratory evidence provenance:** evidence reports and bundles explicitly
+  distinguish `screening_code_commit` (exact clean implementation commit that
+  produced screening results), `evidence_generation_commit` (clean repository
+  base from which the evidence bundle was generated), and
+  `current_repository_head` (repository HEAD observed at evidence generation),
+  in addition to bundle hashes. Historical V2 results are linked to their
+  supersession and comparison evidence (`comparison_vs_v2.json`).
 - **10-day sample-size feasibility gate:** do not weaken minimum sample
   requirements. At or before 240 hours, check Stage 2 population targets
   (>=300 valid tokens, >=200 with sufficient warm-up) and later unchanged

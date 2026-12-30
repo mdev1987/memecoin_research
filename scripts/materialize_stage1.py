@@ -721,12 +721,30 @@ def validate_cumulative_materialization(
         else 0
     )
     existing_contiguous = existing_span == len(existing_hours)
-    if existing_hours and not existing_contiguous:
-        raise ValueError(
-            "existing research materialization is not one contiguous historical "
-            f"window: {len(existing_hours)} verified hours span {existing_span} hours"
-        )
     requested_set = set(normalized_requested)
+    if existing_hours and not existing_contiguous:
+        # A failed/interrupted phase may have left verified archives on both
+        # sides of missing hours. Allow recovery only when the requested
+        # contiguous window fills every gap so the resulting cumulative
+        # research window is contiguous; unrelated discontiguous extensions
+        # remain fail-closed.
+        candidate_hours = existing_hours | requested_set
+        candidate_ordered = sorted(
+            candidate_hours, key=lambda item: parse_hour_label(item).start_epoch
+        )
+        candidate_span = (
+            (
+                parse_hour_label(candidate_ordered[-1]).start_epoch
+                - parse_hour_label(candidate_ordered[0]).start_epoch
+            )
+            // 3600
+            + 1
+        )
+        if scope != "research" or candidate_span != len(candidate_hours):
+            raise ValueError(
+                "existing research materialization is not one contiguous historical "
+                f"window: {len(existing_hours)} verified hours span {existing_span} hours"
+            )
     overlapping = sorted(existing_hours & requested_set)
     new_hours = sorted(requested_set - existing_hours)
     evidence_summary = {

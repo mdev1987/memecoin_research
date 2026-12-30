@@ -647,6 +647,52 @@ def test_interrupted_materialization_recovery_report_and_extension(tmp_path, mon
     assert accounting_after["failed_archives"] == []
 
 
+def test_interrupted_phase_retry_can_fill_leading_and_interior_gaps(
+    tmp_path, monkeypatch
+):
+    module = _load_script("materialize_stage1")
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    module.materialize_phase(tmp_path, start_hour="2026-12-05_06", count=3)
+
+    fail_hours = {"2026-12-05_09", "2026-12-05_11"}
+    monkeypatch.setattr(
+        module, "download_archive", _fake_download_factory(fail_hours=fail_hours)
+    )
+    with pytest.raises(RuntimeError, match="materialization failed"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-05_09", count=6)
+
+    accounting = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_09", 6)
+    )
+    assert accounting["existing_research_hours_count"] == 7
+    assert accounting["research_window_contiguous"] is False
+    assert accounting["incomplete_phases"] == ["manifest_2026-12-05_09_6h.json"]
+    assert {item["hour"] for item in accounting["failed_archives"]} == fail_hours
+
+    # Unrelated requests cannot bypass unresolved gaps.
+    with pytest.raises(ValueError, match="contiguous historical window"):
+        module.materialize_phase(tmp_path, start_hour="2026-12-06_06", count=3)
+
+    # Retrying the same phase window is allowed because it fills every gap
+    # and yields one contiguous cumulative research window.
+    monkeypatch.setattr(module, "download_archive", _fake_download_factory())
+    recovered = module.materialize_phase(tmp_path, start_hour="2026-12-05_09", count=6)
+    validation = recovered["cumulative_validation"]
+    assert validation["cumulative_research_hours"] == 9
+    assert validation["new_research_hours"] == 2
+    assert validation["research_window_contiguous"] is True
+    assert validation["within_cap"] is True
+    accounting_after = module.build_materialization_accounting_report(
+        tmp_path, _consecutive("2026-12-05_06", 9)
+    )
+    assert accounting_after["completed_phases"] == [
+        "manifest_2026-12-05_06_3h.json",
+        "manifest_2026-12-05_09_6h.json",
+    ]
+    assert accounting_after["incomplete_phases"] == []
+    assert accounting_after["failed_archives"] == []
+
+
 def test_corrupt_or_incomplete_phase_manifest_fails_closed(tmp_path):
     module = _load_script("materialize_stage1")
     manifest_dir = tmp_path / "data/metadata/phase_manifests"

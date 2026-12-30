@@ -1,27 +1,29 @@
 # Stage 1 — Data Foundation Plan
 
-Document version: **1.6 (Stage 1.1 72-hour validation, independent-review
-corrections, corrected exploratory screening, and revised progressive plan)**
+Document version: **1.7 (Stage 1.1 72-hour validation, mark-to-market
+drawdown correction, V3 exploratory screening, and revised progressive plan)**
 Revision date: **2026-12-30**
 Status: **Stage 1.1 corrected contract and revised phase-continuous
 `stage1_v1_2` candles validated on 24, 48, and 72 consecutive hours; the
 72-hour data-quality gate passed with an evidence bundle at
 `evidence/stage1_v1_2_72h/` (72/240 contiguous hours). Independent review
-corrections to the exploratory harness were implemented with regression tests
-and the 72-hour exploratory screening was rerun on the existing validated
-cache under `exploratory_72h_screening_v2` (status-aware EMA, valid-only
-warm-up with reset semantics, one shared eligibility evaluator for all
-strategies and Random Entry, independent 3x3 entry/exit delay matrix,
-non-retroactive 5m trailing-stop chronology, executable-entry-price sizing
-with costs and open-risk drawdown/max-position checks, conservative unresolved
-write-offs, and per-seed matched Random Entry with strategy StopDistance
-sampling). No strategy is promoted; classification remains **insufficient
-evidence for formal acceptance**. These results are exploratory only and are
-not formal Stage 2/3 or Validation/Test evidence. Formal Stage 2/3
-implementation, optimization, paper/live deployment, final Validation/Test
-use, and daily expansion beyond validated phases remain gated by the full
-Stage 1 dataset and 10-day feasibility gate, and minimum sample thresholds are
-never weakened.**
+corrections to the exploratory harness were implemented with regression tests,
+then the binding drawdown control was corrected to mark-to-market portfolio
+equity with the actual MTM equity peak and entry blocking, and the 72-hour
+exploratory screening was rerun on the existing validated cache under
+`exploratory_72h_screening_v3` (status-aware EMA, valid-only warm-up with reset
+semantics, one shared eligibility evaluator for all strategies and Random
+Entry, independent 3x3 entry/exit delay matrix, non-retroactive 5m trailing-stop
+chronology, executable-entry-price/cost sizing, MTM drawdown/max-position
+checks, conservative unresolved write-offs, per-seed matched Random Entry with
+strategy StopDistance sampling, and explicit evidence provenance). V2 results
+are superseded for risk-control purposes. No strategy is promoted;
+classification remains **insufficient evidence for formal acceptance**. These
+results are exploratory only and are not formal Stage 2/3 or Validation/Test
+evidence. Formal Stage 2/3 implementation, optimization, paper/live deployment,
+final Validation/Test use, and daily expansion beyond validated phases remain
+gated by the full Stage 1 dataset and 10-day feasibility gate, and minimum
+sample thresholds are never weakened.**
 
 Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
 begins. No strategy optimization belongs in this stage. The active project plan
@@ -729,8 +731,8 @@ existing hours). Evidence bundle: `evidence/stage1_v1_2_72h/`, compact copy
   validated candles and accepted normalized swaps for 2,165 migrated pools
   (4,608,432 1m rows, 920,851 5m rows before swap extraction); all execution
   assumptions are explicit in `config/exploratory_72h.yaml`
-  (`exploratory_72h_screening_v2`) and are not frozen formal strategy
-  parameters. The corrected exploratory rerun reused this existing validated
+  (`exploratory_72h_screening_v3`) and are not frozen formal strategy
+  parameters. The corrected exploratory reruns reused this existing validated
   cache without re-downloading or modifying frozen data.
 
 **72-hour data-quality Go/No-Go decision:** PASS for all 72-hour data-quality
@@ -740,25 +742,34 @@ phase candles, comparison, determinism, baseline protection, tests/lint).
 screening under the revised progressive plan. This is not approval for formal
 Stage 2/3 optimization, Validation/Test, or paper/live deployment.
 
-### Exploratory 72-hour screening results (review-corrected rerun, 2026-12-30)
+### Exploratory 72-hour screening results (mark-to-market-corrected V3 rerun, 2026-12-30)
 
 This screening uses only the early 72-hour Train-equivalent window
 (`2026-12-05_06`–`2026-12-08_05`) and does not touch final Validation/Test.
 Explicit exploratory assumptions are in `config/exploratory_72h.yaml`
-(`exploratory_72h_screening_v2`, `exploratory_not_frozen`), not formal frozen
+(`exploratory_72h_screening_v3`, `exploratory_not_frozen`), not formal frozen
 strategy parameters. Evidence bundle: `evidence/exploratory_72h_screening/`,
-compact copy `data/reports/stage1_v1_2/phase_72h_exploratory/`. The prior
-provisional v1 numbers are superseded by this corrected rerun.
+compact copy `data/reports/stage1_v1_2/phase_72h_exploratory/`. Provenance is
+explicit: the screening ran from clean screening-code commit `d736841`
+(`screening_code_commit`); the bundle records `screening_code_commit`,
+`evidence_generation_commit`, and `current_repository_head` in the report
+provenance, summary, bundle metadata, and manifest. V2 results (`66cfffd`,
+`exploratory_72h_screening_v2`) are superseded for risk-control purposes and
+retained only in the comparison evidence (`comparison_vs_v2.json`).
 
-**Review corrections applied before the rerun:**
+**Review corrections applied before the V3 rerun:**
 
+- **Mark-to-market drawdown is the binding risk-control metric.** Open positions are marked continuously at every 1m close and cash-flow event; portfolio equity includes unrealized PnL and the peak is the actual highest portfolio equity including unrealized gains. When MTM drawdown from that peak reaches 10% or 1 SOL, new entries are blocked and `blocked_by_drawdown` latches true.
+- **Existing positions after breach:** open positions are not force-liquidated; they continue to follow their shared exits (stop/partial/trailing/time/emergency), while all subsequent new entries are rejected. Final/post-breach MTM drawdown can therefore exceed the limit only through already-held positions.
+- **Explicit realized vs MTM reporting:** metrics report realized and mark-to-market drawdown separately; the engine also reports peak equity and risk-controller-observed MTM/realized drawdowns. Across all 27 strategy cells, metrics MTM drawdown matched risk-controller-observed MTM drawdown within `1e-13` SOL.
+- **Regression coverage:** an unrealized-profit peak followed by reversal that breaches the MTM limit blocks new entries while realized-equity drawdown remains below the limit, and the existing position follows its shared time exit instead of being force-liquidated; the test distinguishes the MTM peak from the realized-equity peak. Additional regressions cover interrupted-phase gap-fill recovery and all prior V2 review corrections.
 - Status-aware EMA and warm-up: only `valid` 5m observations update EMA and count toward the 21-observation warm-up; `no_trade` carries the prior close and holds EMA without advancing warm-up; `missing` or gaps reset EMA and require 21 fresh valid observations.
 - One shared eligibility evaluator (migration known, 30m complete non-missing 1m coverage, 21 valid warm-up observations, post-swap WSOL liquidity >= 10 SOL, trailing 30m swap notional volume >= 1 SOL) used identically by all strategies and Random Entry.
-- Independent 3x3 entry/exit delay matrix (`entry_<entry>s_exit_<exit>s`, each delay in 2s/5s/10s) instead of one shared delay.
+- Independent 3x3 entry/exit delay matrix (`entry_<entry>s_exit_<exit>s`, each delay in 2s/5s/10s).
 - Trailing stop from a completed 5m candle becomes effective only for 1m bars starting at/after that 5m close (no retroactive application to the same 5m candle low); exit delay is simulated explicitly.
-- Risk sizing uses expected executable entry price and round-trip costs (fixed point on actual reserves); drawdown checks include worst-case open-position exposure and enforce max open positions; metrics report realized and mark-to-market drawdown separately.
+- Position sizing uses expected executable entry price, current MTM portfolio equity, and round-trip costs (fixed point on actual reserves); conservative worst-case open-position reserve and max open positions are additional entry guards.
 - Unresolved exits are written off conservatively to zero remaining value and count in gross loss and win-rate denominator while remaining separately visible.
-- Random Entry matches the actual accepted trade count of each strategy/cell per seed, expands eligible samples until matched or exhausted, samples StopDistance from that strategy/cell accepted Train-data trade distribution, records selected opportunities / valid signals / accepted / closed / unresolved per seed, and records mismatched seeds as unmatched without counting them as matched.
+- Random Entry matches the actual accepted trade count of each strategy/cell per seed, expands eligible samples until matched or exhausted (stopping early when a latched drawdown block makes the target unreachable), samples StopDistance from that strategy/cell accepted Train-data trade distribution, records selected opportunities / valid signals / accepted / closed / unresolved / blocked status per seed, and records mismatched seeds as unmatched without counting them as matched.
 
 **Initial Survival Analysis eligibility (exploratory, not final Stage 2 gate):**
 2,165 migrated tokens analyzed; 1,733 valid tokens (at least one evaluable
@@ -781,37 +792,39 @@ priority fee (0 tip), 1% max pool share partial-fill cap, 2% max entry chase,
 5m ATR(14) x 2 non-retroactive trailing stop, 60-minute time exit, emergency
 liquidity exit below 10 SOL; failed entries cancel, unresolved exits
 conservatively written off; portfolio: 10 SOL initial capital, max 2 open
-positions, max 0.2 SOL order, 0.25% risk per trade, 10% / 1 SOL drawdown
-limit including worst-case open exposure. Execution and shared exits apply
-identically to strategies and Random Entry. `StopDistance` is defined as
+positions, max 0.2 SOL order, 0.25% risk per trade, 10% / 1 SOL mark-to-market
+drawdown limit from the actual MTM peak (entry-blocking, latched on breach;
+existing positions follow shared exits) plus conservative worst-case
+open-position reserve and max-open-position checks. Execution and shared exits
+apply identically to strategies and Random Entry. `StopDistance` is defined as
 stop distance as a fraction of entry price:
 `(entry_price - initial_stop_price) / entry_price`.
 
 **Signals:** Trend Following + Pullback 10,095; Breakout + Retest 380;
 Volume + Momentum 30.
 
-**Strategy results (27 entry/exit delay cells):**
+**Strategy results (27 entry/exit delay cells, V3 MTM-enforced):**
 
 | Strategy | Entry s | Exit s | Trades | Completed | Unresolved | Net expectancy SOL | Mean return | Win rate | Profit factor | Max MTM DD SOL | Max realized DD SOL |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Trend Following + Pullback | 10 | 10 | 152 | 151 | 1 | -0.006461 | -3.02% | 2.63% | 0.0839 | 1.0250 | 0.9821 |
-| Trend Following + Pullback | 10 | 2 | 150 | 150 | 0 | -0.005814 | -2.76% | 2.00% | 0.0628 | 0.9131 | 0.8721 |
-| Trend Following + Pullback | 10 | 5 | 152 | 152 | 0 | -0.005713 | -2.74% | 2.63% | 0.0921 | 0.9117 | 0.8683 |
-| Trend Following + Pullback | 2 | 10 | 122 | 122 | 0 | -0.007458 | -3.61% | 2.46% | 0.0861 | 0.9556 | 0.9098 |
-| Trend Following + Pullback | 2 | 2 | 120 | 120 | 0 | -0.007364 | -3.47% | 2.50% | 0.0858 | 0.9257 | 0.8837 |
-| Trend Following + Pullback | 2 | 5 | 121 | 121 | 0 | -0.007565 | -3.68% | 2.48% | 0.0824 | 0.9592 | 0.9154 |
-| Trend Following + Pullback | 5 | 10 | 121 | 121 | 0 | -0.007455 | -3.61% | 2.48% | 0.0914 | 0.9447 | 0.9021 |
-| Trend Following + Pullback | 5 | 2 | 118 | 118 | 0 | -0.007511 | -3.53% | 1.69% | 0.0563 | 0.9245 | 0.8863 |
-| Trend Following + Pullback | 5 | 5 | 121 | 121 | 0 | -0.007549 | -3.68% | 2.48% | 0.0870 | 0.9540 | 0.9134 |
-| Breakout + Retest | 10 | 10 | 77 | 76 | 1 | -0.005997 | -0.87% | 31.17% | 0.6254 | 0.7624 | 0.7344 |
-| Breakout + Retest | 10 | 2 | 71 | 70 | 1 | -0.007155 | -1.75% | 30.99% | 0.5784 | 0.7809 | 0.7535 |
-| Breakout + Retest | 10 | 5 | 76 | 75 | 1 | -0.005944 | -0.82% | 31.58% | 0.6269 | 0.7823 | 0.7549 |
-| Breakout + Retest | 2 | 10 | 84 | 82 | 2 | -0.007734 | -1.72% | 33.33% | 0.5447 | 0.7512 | 0.6908 |
-| Breakout + Retest | 2 | 2 | 84 | 82 | 2 | -0.007661 | -1.82% | 33.33% | 0.5482 | 0.7389 | 0.6748 |
-| Breakout + Retest | 2 | 5 | 82 | 80 | 2 | -0.007615 | -1.75% | 32.93% | 0.5454 | 0.7226 | 0.6595 |
-| Breakout + Retest | 5 | 10 | 84 | 83 | 1 | -0.006113 | -0.94% | 32.14% | 0.6059 | 0.7656 | 0.7103 |
-| Breakout + Retest | 5 | 2 | 84 | 83 | 1 | -0.006557 | -1.27% | 30.95% | 0.5843 | 0.7674 | 0.7148 |
-| Breakout + Retest | 5 | 5 | 83 | 82 | 1 | -0.006187 | -0.98% | 31.33% | 0.6008 | 0.7785 | 0.7270 |
+| Trend Following + Pullback | 10 | 10 | 116 | 116 | 0 | -0.007241 | -3.31% | 1.72% | 0.0631 | 0.8828 | 0.8399 |
+| Trend Following + Pullback | 10 | 2 | 116 | 116 | 0 | -0.007285 | -3.33% | 1.72% | 0.0625 | 0.8861 | 0.8451 |
+| Trend Following + Pullback | 10 | 5 | 116 | 116 | 0 | -0.007258 | -3.32% | 1.72% | 0.0627 | 0.8853 | 0.8419 |
+| Trend Following + Pullback | 2 | 10 | 114 | 114 | 0 | -0.007450 | -3.47% | 1.75% | 0.0618 | 0.8951 | 0.8493 |
+| Trend Following + Pullback | 2 | 2 | 113 | 113 | 0 | -0.007596 | -3.56% | 1.77% | 0.0590 | 0.9004 | 0.8584 |
+| Trend Following + Pullback | 2 | 5 | 114 | 114 | 0 | -0.007524 | -3.52% | 1.75% | 0.0583 | 0.9016 | 0.8578 |
+| Trend Following + Pullback | 5 | 10 | 114 | 114 | 0 | -0.007476 | -3.49% | 1.75% | 0.0614 | 0.8948 | 0.8523 |
+| Trend Following + Pullback | 5 | 2 | 114 | 114 | 0 | -0.007580 | -3.56% | 1.75% | 0.0577 | 0.9023 | 0.8642 |
+| Trend Following + Pullback | 5 | 5 | 114 | 114 | 0 | -0.007549 | -3.54% | 1.75% | 0.0580 | 0.9012 | 0.8606 |
+| Breakout + Retest | 10 | 10 | 70 | 69 | 1 | -0.007087 | -1.32% | 31.43% | 0.5820 | 0.7624 | 0.7344 |
+| Breakout + Retest | 10 | 2 | 69 | 68 | 1 | -0.007453 | -1.80% | 30.43% | 0.5661 | 0.7809 | 0.7535 |
+| Breakout + Retest | 10 | 5 | 69 | 68 | 1 | -0.007769 | -1.85% | 30.43% | 0.5474 | 0.7823 | 0.7549 |
+| Breakout + Retest | 2 | 10 | 82 | 80 | 2 | -0.007115 | -1.32% | 34.15% | 0.5720 | 0.6885 | 0.6281 |
+| Breakout + Retest | 2 | 2 | 82 | 80 | 2 | -0.007276 | -1.57% | 34.15% | 0.5674 | 0.6918 | 0.6276 |
+| Breakout + Retest | 2 | 5 | 80 | 78 | 2 | -0.007239 | -1.41% | 33.75% | 0.5645 | 0.7108 | 0.6477 |
+| Breakout + Retest | 5 | 10 | 74 | 73 | 1 | -0.007516 | -1.40% | 31.08% | 0.5525 | 0.7622 | 0.7068 |
+| Breakout + Retest | 5 | 2 | 74 | 73 | 1 | -0.007351 | -1.39% | 31.08% | 0.5603 | 0.7674 | 0.7148 |
+| Breakout + Retest | 5 | 5 | 74 | 73 | 1 | -0.007719 | -1.65% | 29.73% | 0.5397 | 0.7786 | 0.7270 |
 | Volume + Momentum | 10 | 10 | 5 | 5 | 0 | 0.000345 | 0.17% | 60.00% | 1.6061 | 0.0114 | 0.0026 |
 | Volume + Momentum | 10 | 2 | 5 | 5 | 0 | 0.000327 | 0.16% | 60.00% | 1.5647 | 0.0115 | 0.0027 |
 | Volume + Momentum | 10 | 5 | 5 | 5 | 0 | 0.000327 | 0.16% | 60.00% | 1.5651 | 0.0115 | 0.0027 |
@@ -822,42 +835,93 @@ Volume + Momentum 30.
 | Volume + Momentum | 5 | 2 | 5 | 5 | 0 | 0.000551 | 0.28% | 60.00% | 2.5452 | 0.0115 | 0.0016 |
 | Volume + Momentum | 5 | 5 | 5 | 5 | 0 | 0.000543 | 0.27% | 60.00% | 2.4917 | 0.0115 | 0.0016 |
 
-Trend Pullback and Breakout Retest had negative net expectancy after
-realistic costs in every entry/exit delay cell. Trend Pullback trades
-cluster around the 10% drawdown limit with many signals rejected by
-drawdown/open-risk/max-open-position constraints; Breakout Retest had `1–2`
-unresolved exits per cell; Volume Momentum produced only 5 trades per cell
-(positive point estimate +0.000327 to +0.000561 SOL/trade, 60% win rate),
-far below the `>=200` trade and `>=30` independent-cluster thresholds, so
-it is not interpretable as evidence and is not promoted.
+Trend Pullback and Breakout Retest had negative net expectancy after realistic
+costs in every entry/exit delay cell. Trend Pullback expectancy ranged
+`-0.007596` to `-0.007241` SOL/trade across 113–116 trades/cell
+(`1.72–1.77%` win rate), with every cell's max MTM drawdown `0.8828–0.9023`
+SOL below the 1 SOL limit (realized `0.8399–0.8642` SOL). Breakout Retest
+expectancy ranged `-0.007769` to `-0.007087` SOL/trade across 69–82
+trades/cell (`29.73–34.15%` win rate, `1–2` unresolved/cell), max MTM drawdown
+`0.6885–0.7823` SOL (realized `0.6276–0.7549` SOL). Volume Momentum remained
+at only 5 trades/cell (`+0.000327` to `+0.000561` SOL/trade, `60.00%` win
+rate, max MTM `0.0114–0.0115` SOL), far below the `>=200` trades and `>=30`
+independent-cluster thresholds, so it is not interpretable as evidence and is
+not promoted. No strategy replay cell latched `blocked_by_drawdown=true`
+because the MTM/reserve entry guards kept realized replay MTM drawdown below
+1 SOL; the regression test directly verifies the breach block/latch and
+existing-position policy.
+
+**Comparison vs superseded V2 (`comparison_vs_v2.json`):** the 72h dataset,
+shared universe, and signal counts are unchanged (Trend 10,095; Breakout 380;
+Volume 30). Full per-cell deltas, rejection-reason deltas, sizing
+distributions, and trade-set accounting are recorded in the evidence bundle.
+
+- **Accepted/rejected trades and sizing:** V2 accepted trades were Trend
+  118–152, Breakout 71–84, Volume 5 per cell; V3 is Trend 113–116, Breakout
+  69–82, Volume 5. Drawdown-limit rejections increased for Trend from
+  9,056–9,130 to 9,145–9,225 and Breakout from 5–18 to 8–20; Volume remained
+  zero. Because rejecting an earlier entry can free capacity for a later
+  signal, accepted trade sets shifted: across 27 cells, Trend had 979 common
+  trades (198 V2-only, 52 V3-only), Breakout 673 common (52 V2-only, 1
+  V3-only), and Volume all 45 common. MTM-equity sizing changed mean filled
+  size from `0.19594–0.19798` to `0.19763–0.19833` SOL for Trend and from
+  `0.15797–0.16147` to `0.15624–0.15934` SOL for Breakout (Volume unchanged
+  at `0.20000`); 23 common Trend trades and 264 common Breakout trades changed
+  filled size/PnL.
+- **Net PnL and expectancy:** Trend net PnL per cell moved from
+  `-0.9821` to `-0.8683` SOL (V2) to `-0.8642` to `-0.8399` SOL (V3), while
+  expectancy narrowed to `-0.007596` to `-0.007241` SOL/trade (V2
+  `-0.007565` to `-0.005713`); Breakout net PnL moved from `-0.6496` to
+  `-0.4517` SOL to `-0.5966` to `-0.4961` SOL and expectancy to `-0.007769`
+  to `-0.007087` (V2 `-0.007734` to `-0.005944`); Volume was unchanged.
+  No cell became positive or met sample thresholds.
+- **Drawdown:** the V2 P1 breach (Trend entry-10s/exit-10s max MTM drawdown
+  `1.0250` SOL with `blocked_by_drawdown=false`) is removed: V3 max MTM
+  drawdown is `0.8828` SOL for that cell and `0.8828–0.9023` across Trend
+  cells (V2 `0.9117–1.0250`); Breakout max MTM is `0.6885–0.7823` (V2
+  `0.7226–0.7823`); Volume unchanged `0.0114–0.0115`. Max realized drawdown
+  is separately reported (`0.8399–0.8642` Trend, `0.6276–0.7549` Breakout,
+  `0.0015–0.0027` Volume).
+- **Delay sensitivity:** the independent 3x3 matrix is preserved and all 27
+  cells are shown above. Trend entry-10s/exit-10s remains the least-negative
+  V3 cell (`-0.007241` SOL/trade) and entry-2s/exit-2s the worst
+  (`-0.007596`); Breakout ranges from `-0.007087` (entry-10s/exit-10s) to
+  `-0.007769` (entry-10s/exit-5s); Volume delay differences remain tiny
+  (`+0.000327` to `+0.000561`). Delay sensitivity did not alter the
+  no-promotion outcome.
 
 **Random Entry comparison (1,000 reproducible seeds per strategy/cell, 27
 cells; matched-only statistics, unmatched seeds recorded separately):**
-all 1,000 seeds matched in 24 cells; Trend Pullback entry-10s cells matched
-993–998/1,000 seeds (2–7 unmatched seeds each, 99.3–99.8%), which are
-recorded per seed and excluded from matched distributions rather than
-counted as matched.
+all 1,000 seeds matched in 26/27 cells; Trend entry-2s/exit-10s matched
+999/1,000 (1 unmatched seed recorded per seed and excluded). No Random Entry
+seed latched `blocked_by_drawdown` in any cell.
 
-- Trend Pullback strategy expectancy `-0.007565` to `-0.005713` SOL/trade
-  was worse than 89.0–98.2% of matched Random Entry seeds in its cells
-  (percentile vs random `0.018–0.110`; matched random mean expectancy
-  `-0.005544` to `-0.004844` SOL/trade).
-- Breakout Retest strategy expectancy `-0.007734` to `-0.005944` SOL/trade
-  was statistically close to Random Entry (percentile `0.330–0.631`; matched
-  random mean `-0.006875` to `-0.006641` SOL/trade).
-- Volume Momentum strategy expectancy `+0.000327` to `+0.000561` SOL/trade
+- Trend Pullback V3 expectancy `-0.007596` to `-0.007241` SOL/trade was worse
+  than 96.1–98.4% of matched Random Entry seeds (percentile `0.016–0.039`;
+  matched random mean `-0.005543` to `-0.005393` SOL/trade; V2 percentile
+  `0.018–0.110`, random mean `-0.005544` to `-0.004844`). Trend remains worse
+  than Random Entry in every cell.
+- Breakout Retest V3 expectancy `-0.007769` to `-0.007087` SOL/trade was
+  statistically close to Random Entry (percentile `0.352–0.428`; random mean
+  `-0.006774` to `-0.006455` SOL/trade; V2 percentile `0.330–0.631`).
+- Volume Momentum V3 expectancy `+0.000327` to `+0.000561` SOL/trade
   exceeded matched random mean `-0.006761` to `-0.006159` SOL/trade
-  (percentile `0.970–0.984`), but with only 5 trades/cell this is not
-  evidence of edge.
+  (percentile `0.970–0.984`, unchanged), but with only 5 trades/cell this is
+  not evidence of edge.
 
 **Exploratory 72-hour Go/No-Go decision:** **No promotion / insufficient
 evidence for formal acceptance.** The 72-hour data-quality gate remains PASS,
 and the initial Survival Analysis population minimums are met, but no strategy
 is viable or adequately sampled after costs; thresholds were not weakened and
-no formal Validation/Test was consumed. The next progressive gate (120-hour
-robustness validation) still requires an explicit decision; do not proceed
-automatically to formal Stage 2/3, optimization, paper/live trading, or final
-Test.
+no formal Validation/Test was consumed. **120-hour expansion decision: NOT
+JUSTIFIED / ON HOLD.** The corrected MTM-enforced V3 results still show no
+promotable strategy (Trend and Breakout negative in every cell, Volume only 5
+trades/cell), the background 48-hour extension materialization is tracked
+separately and is not approved coverage until it independently passes archive,
+accounting, normalization, candle, and evidence checks, and formal Stage 2/3,
+optimization, paper/live trading, or final Test remain blocked. Do not proceed
+automatically to 120-hour expansion or later gates; revisit only after explicit
+review approval and complete independent validation of any expanded window.
 
 ### 10-day sample-size feasibility gate
 
@@ -965,9 +1029,10 @@ Stage 1 acceptance evidence:
 - [x] Progressive 48-hour data-quality validation (`stage1_v1_2`: 48/48 archives, 48/48 candle reports, 23,842-pool phase universe, 342/342 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_48h/`; 48h Go/No-Go PASS).
 - [x] 72-hour raw materialization (72/240 contiguous hours, 3 completed 24-hour phase manifests, within cap/hour limit, zero incomplete/failed phases or archives).
 - [x] Progressive 72-hour data-quality validation (`stage1_v1_2`: 72/72 archives, 72/72 candle reports, 31,917-pool phase universe, 510/510 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_72h/`; 72h Go/No-Go PASS).
-- [x] Independent review corrections implemented with regression tests: status-aware EMA/warm-up and reset semantics, shared eligibility evaluator for all strategies and Random Entry, per-strategy signals tied to eligibility, corrected trailing-stop chronology, executable-entry-price/cost sizing with open-risk drawdown and position limits, conservative unresolved write-offs in win rate/gross loss, independent 3x3 entry/exit delay matrix, and per-seed matched Random Entry with strategy StopDistance sampling and unmatched-seed accounting; 107 tests + Ruff + compileall pass.
-- [x] Corrected exploratory 72-hour screening rerun on preserved validated cache (`exploratory_72h_screening_v2`): 2,165 tokens (1,733 valid, 587 warm-up under valid-only/reset semantics); 227,989 eligible pool-minutes; 27 delay cells per strategy; Trend Pullback and Breakout Retest negative net expectancy, Volume Momentum only 5 trades/cell positive point estimate but far below thresholds, none promoted; Random Entry 1,000 seeds/cell with matched-only stats and unmatched seeds recorded (Trend entry-10s 993–998/1000 matched); classification **insufficient evidence for formal acceptance**; evidence `evidence/exploratory_72h_screening/`; exploratory only, not formal Stage 2/3 or Validation/Test.
-- [ ] Next robustness gate (120h) and subsequent daily expansion to the 240-hour maximum (explicit decision required; no automatic expansion).
+- [x] Independent review corrections implemented with regression tests (V2): status-aware EMA/warm-up and reset semantics, shared eligibility evaluator for all strategies and Random Entry, per-strategy signals tied to eligibility, corrected trailing-stop chronology, executable-entry-price/cost sizing with open-risk drawdown and position limits, conservative unresolved write-offs in win rate/gross loss, independent 3x3 entry/exit delay matrix, and per-seed matched Random Entry with strategy StopDistance sampling and unmatched-seed accounting.
+- [x] Mark-to-market drawdown correction and V3 exploratory 72-hour rerun on preserved validated cache (`exploratory_72h_screening_v3`): actual MTM peak including unrealized gains is the binding 10% / 1 SOL drawdown control with entry blocking and explicit post-breach existing-position treatment (not force-liquidated; shared exits continue); regression test distinguishes MTM peak from realized-equity peak; realized vs MTM reporting remains separate; trend/breakout remain negative in every cell, Volume Momentum only 5 trades/cell not evidence; Random Entry 1,000 seeds/cell matched-only (26/27 cells 1000 matched, 1 unmatched recorded); no promotion; classification **insufficient evidence for formal acceptance**; evidence bundle records `screening_code_commit`, `evidence_generation_commit`, and `current_repository_head` and includes V2/V3 comparison; 109 tests + Ruff + compileall pass.
+- [x] Background 48-hour extension materializer recovery: allow retry of an incomplete phase window that fills all existing gaps while preserving fail-closed rejection of unrelated discontiguous windows; regression test added; background window remains **NOT VALIDATED** as approved coverage until its own archive, accounting, normalization, candle, and evidence checks complete.
+- [ ] Next robustness gate (120h) and subsequent daily expansion to the 240-hour maximum — **on hold / not justified** after V3 review-corrected exploratory results; explicit decision required, no automatic expansion.
 - [ ] Daily 24-hour expansion through the 240-hour maximum.
 - [ ] Final Stage 1 audit and 10-day sample-size feasibility gate.
 
@@ -984,6 +1049,7 @@ data-quality checks pass (now passed), uses the preserved early-window
 Train-equivalent data, does not consume final Validation/Test, and cannot be
 represented as formal acceptance proof. All formal strategy configs remain
 draft and disabled; explicit exploratory assumptions live separately in
-`config/exploratory_72h.yaml`. The corrected 72-hour exploratory screening
-produced no promotable strategy; 120h robustness validation and further
-expansion require an explicit decision.
+`config/exploratory_72h.yaml`. The corrected mark-to-market-enforced V3
+72-hour exploratory screening produced no promotable strategy; 120h robustness
+validation and further expansion are on hold and require an explicit decision
+after review and independent validation of any expanded materialization window.
