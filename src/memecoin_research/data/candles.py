@@ -983,6 +983,10 @@ def generate_phase_candles(
     staging_dir: Path | None = None,
     max_workers: int = 1,
     on_hour: Callable[[int, list[dict[str, Any]], dict[str, Any]], None] | None = None,
+    on_hour_start: Callable[[int, dict[str, Any]], None] | None = None,
+    on_hour_chunk: Callable[[int, list[dict[str, Any]]], None] | None = None,
+    on_hour_end: Callable[[int], None] | None = None,
+    pool_chunk_size: int = 2048,
 ) -> dict[str, Any]:
     """Generate continuous 1m candles over a phase, hour by hour.
 
@@ -992,10 +996,30 @@ def generate_phase_candles(
     Carry-forward state persists across hour boundaries and missing/unlocalized
     coverage resets it. To keep memory bounded on multi-day phases, normalized
     hours are staged once to compact disk-backed files and emitted one hour at
-    a time through ``on_hour``.
+    a time through ``on_hour``. For very large pool universes, callers may
+    instead supply ``on_hour_start``/``on_hour_chunk``/``on_hour_end`` to
+    receive deterministic, sorted pool chunks without retaining all hour rows
+    in memory at once. Chunk boundaries never split a pool, so derived
+    intervals and validation remain semantically identical.
     """
     if window_end_epoch <= window_start_epoch:
         raise ValueError("window_end_epoch must be greater than window_start_epoch")
+    if on_hour is not None and on_hour_chunk is not None:
+        raise ValueError("on_hour and on_hour_chunk are mutually exclusive")
+    if on_hour_chunk is not None and (
+        on_hour_start is None or on_hour_end is None
+    ):
+        raise ValueError(
+            "on_hour_start and on_hour_end are required with on_hour_chunk"
+        )
+    if on_hour_chunk is None and (
+        on_hour_start is not None or on_hour_end is not None
+    ):
+        raise ValueError(
+            "on_hour_start/on_hour_end require on_hour_chunk"
+        )
+    if pool_chunk_size <= 0:
+        raise ValueError("pool_chunk_size must be positive")
     start_bucket = (window_start_epoch // 60) * 60
     end_bucket = (window_end_epoch // 60) * 60
     covered = set(covered_hour_starts)
@@ -1398,10 +1422,14 @@ def generate_phase_candles(
         carry_state: dict[str, float | None] = {}
         sorted_pools = sorted(metadata)
         first_hour = (start_bucket // 3600) * 3600
+        streaming = on_hour_chunk is not None
         for hour_start in range(first_hour, end_bucket, 3600):
             hour_candles: list[dict[str, Any]] = []
+            chunk_pool_count = 0
             hour_start_bucket = max(hour_start, start_bucket)
             hour_end_bucket = min(hour_start + 3600, end_bucket)
+            if streaming and on_hour_start is not None:
+                on_hour_start(hour_start, hour_data_quality(hour_start))
             swaps_path = swaps_paths.get(hour_start)
             if swaps_path is not None and swaps_path.exists():
                 with swaps_path.open("rb") as handle:
@@ -1627,9 +1655,22 @@ def generate_phase_candles(
                 cand_idx = pool_cand_end
                 if processed_any:
                     carry_state[pool] = previous_valid_close
+                if streaming:
+                    chunk_pool_count += 1
+                    if chunk_pool_count >= pool_chunk_size:
+                        if hour_candles and on_hour_chunk is not None:
+                            on_hour_chunk(hour_start, hour_candles)
+                        hour_candles = []
+                        chunk_pool_count = 0
             # Free this hour's staging arrays before processing the next hour.
             del hour_candidates
-            if on_hour is not None:
+            if streaming:
+                if hour_candles and on_hour_chunk is not None:
+                    on_hour_chunk(hour_start, hour_candles)
+                hour_candles = []
+                if on_hour_end is not None:
+                    on_hour_end(hour_start)
+            elif on_hour is not None:
                 on_hour(hour_start, hour_candles, hour_data_quality(hour_start))
         return diagnostics
     finally:

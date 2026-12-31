@@ -1385,6 +1385,82 @@ def test_run_candles_phase_writes_versioned_hour_reports_with_continuous_carry(
     assert phase_report["aggregate"]["1m"]["rows"] > 0
 
 
+def test_streaming_candle_writer_matches_full_hour_candle_outputs(tmp_path):
+    pipeline = _load_script("run_stage1")
+    root = tmp_path / "phase_stream_equivalence"
+    pool = address("phase-stream-pool")
+    mint = address("phase-stream-mint")
+    other_pool = address("phase-stream-other-pool")
+    other_mint = address("phase-stream-other-mint")
+    rows1 = _creation_events(pool=pool, mint=mint, timestamp=H1_START)
+    rows1.append(
+        trade_event(
+            sig=signature("phase-stream-trade-1"),
+            block=101,
+            tx_index=1,
+            pool=pool,
+            mint=mint,
+            timestamp=H1_START + 45 * 60,
+            quote_raw=4_000_000_000,
+        )
+    )
+    rows1.append(
+        trade_event(
+            sig=signature("phase-stream-invalid"),
+            block=101,
+            tx_index=2,
+            pool=pool,
+            mint=mint,
+            timestamp=H1_START + 59 * 60 + 27,
+            quote_raw=0,
+        )
+    )
+    rows2 = [
+        trade_event(
+            sig=signature("phase-stream-trade-2"),
+            block=102,
+            tx_index=1,
+            pool=other_pool,
+            mint=other_mint,
+            timestamp=H2_START + 60,
+            quote_raw=1_000_000_000,
+        )
+    ]
+    write_raw_rows(root / "data/raw/shrine" / f"{H1}.jsonl.zst", rows1)
+    write_raw_rows(root / "data/raw/shrine" / f"{H2}.jsonl.zst", rows2)
+    pipeline.run_normalize_hour(root, H1)
+    pipeline.run_normalize_hour(root, H2)
+
+    pipeline.run_candles_phase(
+        root, [H1, H2], max_workers=1, stream_candles=False
+    )
+    tracked = []
+    for hour in (H1, H2):
+        reports_dir = root / "data/reports/stage1_v1_2"
+        tracked.extend(
+            [
+                root / "data/candles/stage1_v1_2" / f"{hour}.1m.jsonl.zst",
+                root / "data/candles/stage1_v1_2" / f"{hour}.5m.jsonl.zst",
+                root / "data/candles/stage1_v1_2" / f"{hour}.15m.jsonl.zst",
+                reports_dir / f"{hour}.candles.json",
+            ]
+        )
+    tracked.append(
+        root / "data/reports/stage1_v1_2" / f"phase_candles_{H1}_{H2}_2h.json"
+    )
+    baseline = {path: path.read_bytes() for path in tracked}
+
+    pipeline.run_candles_phase(
+        root,
+        [H1, H2],
+        max_workers=1,
+        stream_candles=True,
+        pool_chunk_size=1,
+    )
+    for path in tracked:
+        assert path.read_bytes() == baseline[path], path.name
+
+
 def test_unlocalized_quarantined_non_trade_pumpswap_event_adds_coverage(tmp_path):
     pool = address("unlocalized-other-action-pool")
     mint = address("unlocalized-other-action-mint")

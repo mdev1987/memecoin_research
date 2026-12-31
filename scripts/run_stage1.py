@@ -37,7 +37,7 @@ from memecoin_research.data.coverage import (
     summarize_materialization,
 )
 from memecoin_research.data.fetch import load_manifest, parse_hour_label, save_json_atomic
-from memecoin_research.data.io import iter_zstd_json
+from memecoin_research.data.io import ZstdJsonlWriter, iter_zstd_json
 from memecoin_research.data.migrations import (
     analyze_migration_decisions,
     collect_candidates,
@@ -357,6 +357,45 @@ def _is_number(value: Any) -> bool:
     )
 
 
+_VALIDATION_BOOLEAN_KEYS = (
+    "all_statuses_allowed",
+    "all_buckets_utc_aligned",
+    "valid_ohlc_finite_and_consistent",
+    "no_trade_zero_volume",
+    "no_trade_carries_previous_valid_close",
+    "missing_values_not_fabricated",
+    "missing_resets_carry_and_ema_window",
+)
+
+
+def _validation_payload(
+    *,
+    missing_rows: int,
+    no_trade_rows: int,
+    missing_reason_counts: Counter[str],
+    missing_buckets: set[int],
+) -> dict[str, Any]:
+    return {
+        "all_statuses_allowed": True,
+        "all_buckets_utc_aligned": True,
+        "valid_ohlc_finite_and_consistent": True,
+        "no_trade_zero_volume": True,
+        "no_trade_carries_previous_valid_close": True,
+        "missing_values_not_fabricated": True,
+        "missing_resets_carry_and_ema_window": True,
+        "missing_row_count": missing_rows,
+        "no_trade_row_count": no_trade_rows,
+        "missing_reason_counts": dict(sorted(missing_reason_counts.items())),
+        "missing_bucket_start_epochs": sorted(missing_buckets),
+        "missing_bucket_start_utc": [
+            datetime.fromtimestamp(bucket, tz=UTC)
+            .isoformat()
+            .replace("+00:00", "Z")
+            for bucket in sorted(missing_buckets)
+        ],
+    }
+
+
 def _validate_candles(
     candles: list[dict[str, Any]],
     *,
@@ -489,32 +528,19 @@ def _validate_candles(
                 if candle.get(field) is not None:
                     raise ValueError(f"missing candle fabricated value in {field}")
         seen_pool.add(pool)
-    return {
-        "all_statuses_allowed": True,
-        "all_buckets_utc_aligned": True,
-        "valid_ohlc_finite_and_consistent": True,
-        "no_trade_zero_volume": True,
-        "no_trade_carries_previous_valid_close": True,
-        "missing_values_not_fabricated": True,
-        "missing_resets_carry_and_ema_window": True,
-        "missing_row_count": missing_rows,
-        "no_trade_row_count": no_trade_rows,
-        "missing_reason_counts": dict(sorted(missing_reason_counts.items())),
-        "missing_bucket_start_epochs": sorted(missing_buckets),
-        "missing_bucket_start_utc": [
-            datetime.fromtimestamp(bucket, tz=UTC)
-            .isoformat()
-            .replace("+00:00", "Z")
-            for bucket in sorted(missing_buckets)
-        ],
-    }
+    return _validation_payload(
+        missing_rows=missing_rows,
+        no_trade_rows=no_trade_rows,
+        missing_reason_counts=missing_reason_counts,
+        missing_buckets=missing_buckets,
+    )
 
 
-def _write_candle_hour_report(
+def _candle_hour_report_payload(
     root: Path,
     hour_start: int,
-    candles_1m: list[dict[str, Any]],
     data_quality: dict[str, Any],
+    intervals_report: dict[str, Any],
     *,
     covered_hour_starts: list[int],
     phase_start: int,
@@ -524,35 +550,12 @@ def _write_candle_hour_report(
     hour = hour_label_for_start(hour_start)
     window_start = hour_start
     window_end = hour_start + 3600
-    candles_5m = derive_candles(candles_1m, factor=5)
-    candles_15m = derive_candles(candles_1m, factor=15)
-    interval_rows = {
-        "1m": (candles_1m, 60),
-        "5m": (candles_5m, 300),
-        "15m": (candles_15m, 900),
-    }
-    intervals_report: dict[str, Any] = {}
-    for interval, (rows, interval_seconds) in interval_rows.items():
-        validation = _validate_candles(
-            rows, interval=interval, interval_seconds=interval_seconds
-        )
-        path = _candle_path(root, hour, interval)
-        write_candles(path, rows)
-        digest = digest_archive(path)
-        intervals_report[interval] = {
-            "path": str(path),
-            "size_bytes": digest.size_bytes,
-            "sha256": digest.sha256,
-            "summary": summarize_candles(rows),
-            "validation": validation,
-            "derived_from": "1m" if interval != "1m" else None,
-        }
     input_normalized = (
         _file_identity(root, normalized_path)
         if normalized_path is not None and normalized_path.exists()
         else None
     )
-    report = {
+    return {
         "schema_version": CANDLE_SCHEMA_VERSION,
         "pipeline": PIPELINE,
         "hour": hour,
@@ -600,13 +603,234 @@ def _write_candle_hour_report(
         "data_quality": data_quality,
         "intervals": intervals_report,
     }
-    save_json_atomic(_report_path(root, hour, "candles"), report)
+
+
+def _save_candle_hour_report(root: Path, report: dict[str, Any]) -> None:
+    save_json_atomic(_report_path(root, report["hour"], "candles"), report)
     print(
-        f"candles {hour} "
-        f"1m_valid={intervals_report['1m']['summary']['by_status'].get('valid', 0)} "
-        f"1m_missing={intervals_report['1m']['validation']['missing_row_count']}"
+        f"candles {report['hour']} "
+        f"1m_valid={report['intervals']['1m']['summary']['by_status'].get('valid', 0)} "
+        f"1m_missing={report['intervals']['1m']['validation']['missing_row_count']}"
     )
+
+
+def _write_candle_hour_report(
+    root: Path,
+    hour_start: int,
+    candles_1m: list[dict[str, Any]],
+    data_quality: dict[str, Any],
+    *,
+    covered_hour_starts: list[int],
+    phase_start: int,
+    phase_end: int,
+    normalized_path: Path | None,
+) -> dict[str, Any]:
+    hour = hour_label_for_start(hour_start)
+    candles_5m = derive_candles(candles_1m, factor=5)
+    candles_15m = derive_candles(candles_1m, factor=15)
+    interval_rows = {
+        "1m": (candles_1m, 60),
+        "5m": (candles_5m, 300),
+        "15m": (candles_15m, 900),
+    }
+    intervals_report: dict[str, Any] = {}
+    for interval, (rows, interval_seconds) in interval_rows.items():
+        validation = _validate_candles(
+            rows, interval=interval, interval_seconds=interval_seconds
+        )
+        path = _candle_path(root, hour, interval)
+        write_candles(path, rows)
+        digest = digest_archive(path)
+        intervals_report[interval] = {
+            "path": str(path),
+            "size_bytes": digest.size_bytes,
+            "sha256": digest.sha256,
+            "summary": summarize_candles(rows),
+            "validation": validation,
+            "derived_from": "1m" if interval != "1m" else None,
+        }
+    report = _candle_hour_report_payload(
+        root,
+        hour_start,
+        data_quality,
+        intervals_report,
+        covered_hour_starts=covered_hour_starts,
+        phase_start=phase_start,
+        phase_end=phase_end,
+        normalized_path=normalized_path,
+    )
+    _save_candle_hour_report(root, report)
     return report
+
+
+class _CandleHourStreamWriter:
+    """Stream one hour of candles and derived intervals to deterministic files."""
+
+    def __init__(
+        self,
+        root: Path,
+        hour_start: int,
+        data_quality: dict[str, Any],
+        *,
+        covered_hour_starts: list[int],
+        phase_start: int,
+        phase_end: int,
+        normalized_path: Path | None,
+    ) -> None:
+        self.root = root
+        self.hour_start = hour_start
+        self.data_quality = data_quality
+        self.covered_hour_starts = covered_hour_starts
+        self.phase_start = phase_start
+        self.phase_end = phase_end
+        self.normalized_path = normalized_path
+        self._intervals = ("1m", "5m", "15m")
+        self._seconds = {"1m": 60, "5m": 300, "15m": 900}
+        self._temps: dict[str, Path] = {}
+        self._writers: dict[str, ZstdJsonlWriter] = {}
+        self._stats: dict[str, dict[str, Any]] = {}
+        self._finished = False
+
+    def start(self) -> None:
+        hour = hour_label_for_start(self.hour_start)
+        try:
+            for interval in self._intervals:
+                path = _candle_path(self.root, hour, interval)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temp = path.with_name(f".{path.name}.tmp")
+                writer = ZstdJsonlWriter(temp)
+                writer.__enter__()
+                self._temps[interval] = temp
+                self._writers[interval] = writer
+                self._stats[interval] = {
+                    "rows": 0,
+                    "pools": 0,
+                    "by_status": Counter(),
+                    "missing_row_count": 0,
+                    "no_trade_row_count": 0,
+                    "missing_reason_counts": Counter(),
+                    "missing_buckets": set(),
+                    "flags": {key: True for key in _VALIDATION_BOOLEAN_KEYS},
+                }
+        except Exception:
+            self.abort()
+            raise
+
+    def add_chunk(self, candles_1m: list[dict[str, Any]]) -> None:
+        if self._finished:
+            raise RuntimeError("cannot add chunks after hour finalization")
+        rows_by_interval = {
+            "1m": candles_1m,
+            "5m": derive_candles(candles_1m, factor=5),
+            "15m": derive_candles(candles_1m, factor=15),
+        }
+        for interval in self._intervals:
+            rows = rows_by_interval[interval]
+            validation = _validate_candles(
+                rows,
+                interval=interval,
+                interval_seconds=self._seconds[interval],
+            )
+            stats = self._stats[interval]
+            stats["rows"] += len(rows)
+            stats["pools"] += len({str(candle.get("pool")) for candle in rows})
+            stats["by_status"].update(str(candle.get("status")) for candle in rows)
+            stats["missing_row_count"] += int(
+                validation["missing_row_count"]
+            )
+            stats["no_trade_row_count"] += int(
+                validation["no_trade_row_count"]
+            )
+            stats["missing_reason_counts"].update(
+                validation["missing_reason_counts"]
+            )
+            stats["missing_buckets"].update(
+                validation["missing_bucket_start_epochs"]
+            )
+            for key in _VALIDATION_BOOLEAN_KEYS:
+                stats["flags"][key] = stats["flags"][key] and bool(
+                    validation.get(key, False)
+                )
+            writer = self._writers[interval]
+            for candle in rows:
+                writer.write(candle)
+
+    def finish(self) -> dict[str, Any]:
+        if self._finished:
+            raise RuntimeError("hour already finalized")
+        hour = hour_label_for_start(self.hour_start)
+        writers = self._writers
+        self._writers = {}
+        try:
+            for interval in self._intervals:
+                writers[interval].__exit__(None, None, None)
+        except Exception:
+            self.abort()
+            raise
+        intervals_report: dict[str, Any] = {}
+        try:
+            for interval in self._intervals:
+                path = _candle_path(self.root, hour, interval)
+                temp = self._temps.pop(interval)
+                temp.replace(path)
+                digest = digest_archive(path)
+                stats = self._stats[interval]
+                by_status = dict(sorted(stats["by_status"].items()))
+                validation = _validation_payload(
+                    missing_rows=stats["missing_row_count"],
+                    no_trade_rows=stats["no_trade_row_count"],
+                    missing_reason_counts=stats["missing_reason_counts"],
+                    missing_buckets=stats["missing_buckets"],
+                )
+                for key in _VALIDATION_BOOLEAN_KEYS:
+                    validation[key] = stats["flags"][key]
+                summary = {
+                    "rows": stats["rows"],
+                    "pools": stats["pools"],
+                    "by_status": by_status,
+                    "by_interval_status": (
+                        {interval: dict(by_status)} if stats["rows"] else {}
+                    ),
+                }
+                intervals_report[interval] = {
+                    "path": str(path),
+                    "size_bytes": digest.size_bytes,
+                    "sha256": digest.sha256,
+                    "summary": summary,
+                    "validation": validation,
+                    "derived_from": "1m" if interval != "1m" else None,
+                }
+        except Exception:
+            self.abort()
+            raise
+        report = _candle_hour_report_payload(
+            self.root,
+            self.hour_start,
+            self.data_quality,
+            intervals_report,
+            covered_hour_starts=self.covered_hour_starts,
+            phase_start=self.phase_start,
+            phase_end=self.phase_end,
+            normalized_path=self.normalized_path,
+        )
+        _save_candle_hour_report(self.root, report)
+        self._finished = True
+        return report
+
+    def abort(self) -> None:
+        writers = self._writers
+        self._writers = {}
+        for writer in writers.values():
+            try:
+                writer.__exit__(None, None, None)
+            except Exception:
+                pass
+        for temp in list(self._temps.values()):
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError:
+                pass
+        self._temps = {}
 
 
 def _contiguous_hour_groups(hours: list[str]) -> list[list[str]]:
@@ -774,6 +998,8 @@ def run_candles_phase(
     *,
     max_workers: int | None = None,
     staging_dir: Path | None = None,
+    stream_candles: bool = True,
+    pool_chunk_size: int | None = None,
 ) -> dict[str, Any]:
     specs = sorted(
         {parse_hour_label(hour).label: parse_hour_label(hour) for hour in hours}.values(),
@@ -825,16 +1051,75 @@ def run_candles_phase(
         )
         hour_reports[report["hour"]] = report
 
-    try:
-        diagnostics = generate_phase_candles(
-            normalized_paths,
-            window_start_epoch=phase_start,
-            window_end_epoch=phase_end,
+    active_writers: dict[int, _CandleHourStreamWriter] = {}
+
+    def on_hour_start(
+        hour_start: int, hour_data_quality: dict[str, Any]
+    ) -> None:
+        writer = _CandleHourStreamWriter(
+            root,
+            hour_start,
+            hour_data_quality,
             covered_hour_starts=covered_hour_starts,
-            staging_dir=staging_path,
-            max_workers=workers,
-            on_hour=on_hour,
+            phase_start=phase_start,
+            phase_end=phase_end,
+            normalized_path=path_by_hour.get(hour_start),
         )
+        writer.start()
+        active_writers[hour_start] = writer
+
+    def on_hour_chunk(
+        hour_start: int, hour_candles: list[dict[str, Any]]
+    ) -> None:
+        active_writers[hour_start].add_chunk(hour_candles)
+
+    def on_hour_end(hour_start: int) -> None:
+        writer = active_writers.pop(hour_start)
+        report = writer.finish()
+        hour_reports[report["hour"]] = report
+
+    try:
+        if stream_candles:
+            if pool_chunk_size is None:
+                configured_chunk = os.environ.get("STAGE1_CANDLE_POOL_CHUNK")
+                try:
+                    chunk_size = (
+                        int(configured_chunk) if configured_chunk else 2048
+                    )
+                except ValueError:
+                    chunk_size = 2048
+            else:
+                chunk_size = pool_chunk_size
+            if chunk_size <= 0:
+                raise ValueError("pool_chunk_size must be positive")
+            try:
+                diagnostics = generate_phase_candles(
+                    normalized_paths,
+                    window_start_epoch=phase_start,
+                    window_end_epoch=phase_end,
+                    covered_hour_starts=covered_hour_starts,
+                    staging_dir=staging_path,
+                    max_workers=workers,
+                    on_hour_start=on_hour_start,
+                    on_hour_chunk=on_hour_chunk,
+                    on_hour_end=on_hour_end,
+                    pool_chunk_size=chunk_size,
+                )
+            except Exception:
+                for writer in list(active_writers.values()):
+                    writer.abort()
+                active_writers.clear()
+                raise
+        else:
+            diagnostics = generate_phase_candles(
+                normalized_paths,
+                window_start_epoch=phase_start,
+                window_end_epoch=phase_end,
+                covered_hour_starts=covered_hour_starts,
+                staging_dir=staging_path,
+                max_workers=workers,
+                on_hour=on_hour,
+            )
     finally:
         if owns_staging_dir:
             shutil.rmtree(staging_path, ignore_errors=True)
