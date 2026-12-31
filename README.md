@@ -161,9 +161,19 @@ dataset and 10-day sample-size feasibility gate are approved.
   ~725k-pool 11-hour candle expansion exceed environment memory/runtime
   without completing. Phase candle validation, full deterministic rerun,
   summary/verify, and the separate extension evidence bundle therefore did not
-  pass. Cumulative 120-hour coverage is **not approved**, and the extension
-  is not folded into the approved 48h/72h evidence or this 72-hour exploratory
-  screening. Raw replay data
+  pass. Diagnostic investigation (`docs/EXTENSION_ANOMALY_INVESTIGATION.md`)
+  confirmed the pool cardinality is already present in the raw Shrine `pool`
+  field rather than introduced by extraction/dedup, concentrated in the
+  `2026-12-09` burst; a 10-trade on-chain spot check matched real PumpSwap AMM
+  pool accounts and successful transactions at the recorded blocks
+  (`evidence/extension_anomaly_investigation/`), but provider clarification
+  and/or broader checks are still required before accepting all burst pools.
+  The 674,159
+  `same_identity_different_payload` rows are separate non-accepted-lane
+  identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not
+  explain the pool burst. Cumulative 120-hour coverage is **not approved**,
+  and the extension is not folded into the approved 48h/72h evidence or this
+  72-hour exploratory screening. Raw replay data
   lives on `/mnt/HDD/Shrine_Replay_ZST/` and `/mnt/HDD/PumpAPI_Replay_Zst/`
   via worktree symlinks. The saved coverage snapshot still records 2,472
   indexed hours and 558 directly reachable contiguous hours
