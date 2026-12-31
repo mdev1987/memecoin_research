@@ -1,0 +1,820 @@
+{
+  "schema_version": "extension_anomaly_pool_account_sample_v1",
+  "checked_at_utc": "2026-12-31T08:16:43Z",
+  "rpc_endpoint": "https://api.mainnet-beta.solana.com",
+  "selection": "50 evenly spaced sorted unique staging-metadata pool labels per anomaly hour (2026-12-09_19 and _20), deduplicated; deterministic.",
+  "pumpswap_amm_program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+  "sample_count": 100,
+  "distinct_hour_counts": {
+    "2026-12-09_19": 50,
+    "2026-12-09_20": 50
+  },
+  "all_exist": true,
+  "all_owned_by_pumpswap_amm": true,
+  "rpc_contexts": {
+    "apiVersion": "4.5.2",
+    "slot": 488123879
+  },
+  "rows": [
+    {
+      "hour": "2026-12-09_19",
+      "pool": "118Kjv7HGmoVEnXRupC43AaB2aaAyitKHaW1Kdz1SJp",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "2GsodyVNuhUzrJDhjbYWc7PfWhSzArGpZDUaUWhH7Wjj",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2589120
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "2bZSAprpTTxEyzBPSu2rR78sDxhCyRy8njXt539U4Hgv",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "2wEQTYoo6S1yaKTKxrDrAsMjvuz5yTeMLn3pwQqm6sTt",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "3Gymwwn3iDzrxdhrUmr3pfwYELi3kh21J7dAAZd43Vau",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "3ckioRrp8L8SpgW7h5xtk5LH8nbihAGEr5bkxciFuYnS",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "3xZhx7pgwm59zaqR2WoySNH5G489rjc5CHE5XwKosY4K",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978881
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "4Jk7ptnEhrTygzPvuKGgCu4XTrPugCqfZx9ymoPa8Y4j",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2108200
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "4edswJmPbBpmaEcBvDDcJypYmxpaizPaaZgRrHASP4xK",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "4zimLJvvkxwJSuC1vPX61Dp3Ac1mv9TKxS9d4gyaC3Jv",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "5LZRV76yhbCMk2nT6E2bi8iXnFPRWpfb6sKWgmdzBsfX",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "5g8aTXrD62HgKhRtu2PwAq6tjTmZ8YsbxnBAWABVWAtv",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2716857
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "61dyL18rVjC7zGpGnKoq9FYAsVcDdFieCNmPgWR5JbCh",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "6Mcw3AHc6Tw9Jme6HybcWqo73t8CxZVJJ6A48VAfUCxM",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "6gyQPSXejwaxbhPLAQhUhdcDw1MTiAyTmBHSehCDNGHg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2359440
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "72zgTuunjC3XyBrr9yrwuvRCCzBcxDJ25nPw4BL3VkkS",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "7Nvp8VTE2HgC11vXHGuAP39jfjht2TNsb1swbobxLns7",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "7itXJzMHcuJsyjb6VGrfnofnRMnrcpPqL6meWerSkqei",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "84vKeTAdbhuRGUyWKVuwG9gaiP7vJmmnuMjUts9SsRPg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "8QRvN4yu3ouyTCTEzJiLNgnZxkPqdTJb91jTPdybrpkj",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "8k99WXJZS2Snx7H3Lfam4XSCzKzDzQsydAn4crcVreM",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "962tGNE9xLAei4Y5Bcwys5kDTeGVmiXX51x2Qt3r2zXr",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "9Ri5ynpcNeZA2vMfmwFZkvLhagtu7spnyeQNasQKV88w",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "9mPiDzcsWk3QPK3WADUZKaM7JwEv1vxU4n2FsafJjxaW",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "A7LUnmd5Qg6J89awiegvC7HcVnuXScfEgEnimoENN67Q",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "AT3BmyqWoEdQguRSN8KtgbM5Vw47aKeHUKav1wr9z2wK",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "AnXKakJtuwXLEHaG34Z8xKx1FMHwSXnaeiADdQ268jZS",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "B7uUAUd5b3jUuntPpKz7x6EQgP4rnmamkTKKrCyWXXPo",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "BTXby7UDJSnaeNdSiWNu7xzVnaaXLcqmrsv6raNX1B5h",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "Bo6d6UztmGsYdrRuuNNQqQ7x1ENV9rkKv4xZvAALw47N",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "C94fUPRgimd9AhTpiyiHTdxa1iygDEwLjF2VxRWhobeB",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2359440
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "CUXmcWfnkQaavs5haJRtycwSfM3TCmakvY3EsxR2YsMC",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "CpPG8fcMLnZmTR9Ay1xb4a8f79v7c8FdBk9PVn2bCxUQ",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "DA2W4skeTAXN1P67PhQickf4BmdWj1MiLHSEWXbLmeQV",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "DVcqKPFJGcRkR8DLWzjThLemZ9ZUwxE2q1j9ajReEpMu",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "DqMcfS8vVy23vPvYzyiDSPZKh2aBZ6ey9HFbUij9aVjJ",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "EBJCPZikAXVRbuzsqtiwqMRckwqSLtcgGKQrkTxdeS8g",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2359440
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "EWkcdMWpWsJUk9CvCxGkgQYz4YnB1ADensPFjrBAbyqm",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "ErHcqpS5hfaReRPnGERkS7qgpQbUkYiRZhjXC6Levn3Q",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2716857
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "FC2UfDnarnDbk14paJdVwwzoAoT56xW42VE5FFUc762w",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "FY2sfhM577azTvGL8BXPvubkDiuhTDuL54N8ZtTMLDih",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "FsetgcpYVjKo7Ny7G2pg3S5KySLzV6wjVjPPNypb617N",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "GDMK5mm8bm7H4hoRXoxCMFuEJn1Eha2uTrpsKL9nJbuL",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "GZGi8sLU7XyCnt3EFHHdB5WzDpAbEwqH86kDvRL4wj1i",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "GuAyiRWnvMCJFDkuYficttaCpUtBGZbrifh9fbrzLcRS",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "HEhkvGb6i7ePcobtL3dmTwsVhcvXtd5iw1S4RGny9Fo1",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "HaSThW11W74rR86VKnPsuZ27oz93E5tvVEbURDU6vgY1",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "Hvgd1FjCnMncXJD5u6optgcJyGJw6wYXad3eAPUm1usL",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "KzfmaXwnsJ1ewrG5j1oasA1VYqJb2TsaXVe6P2EnMrm",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_19",
+      "pool": "f7J6oZHpPNe7FxdhtJEqSjtr9VTi3qzBGZRQYKTVdyt",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "118fFFyfMgwELF9JoUceNoRmnHxncPJwUT8ARNDqS7J",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "2Hb1p22sYJjYAd8fApUwjjDZ63RJqPdXpsUp2E9we4f4",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "2fuJVM6qprjJoku2iJtSZMpFWgA58wgKQ3kA6xDh452d",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2716857
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "31tFJuP6WX7RCoZsLSZ3TsEwBfYsyzua2o6QwgUcCKvy",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "3MekcCqBUXwSL3p9zq9pxBSpHxmrFAnPHAr7P5NwNmwr",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "3hXDS3GriULFZVYmuAU9t1yv3rbtweDmRhfQDgwAmAdL",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "43PH7ktn45ZbrMRe6vRJWB35i7bzqUbbCSMBnTcDd9Wb",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "4PVPBbBVQVvU2Tzjt7b3iZqrus6H7snkJ1xR7RcjrSNi",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "4jJ9xV1kwEp1wDeSWUWVyLisHBURHVmwvqYvmV9BfmDf",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "54zt7YSPZDimPS5XWN8rHPY7D3XvXUKGctWFmmGKvXfL",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "5QLnmJeVVtwTDeWbKRbUxCu5innCCj1bz3pcAYAdB2FQ",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "5jt6hDjZNo29oRAw5EK1da2oWhNGPGtbMu1iCtDLvVaZ",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "65jkTLmk4xEbhTnHCE2xEbkaKRdPyz4kA9sCoaGrZxmA",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "6RnkMTY7ELiT6CUTernG9iJkYe2uyktGFcrmPCZQAjqU",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "6mHuXzU3DXQ8Uxfo3yGYTHCyFy9mjnz11oTQwVXHdGj3",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "76ZY4pYLtuEia5pkNjK2zrNebdMd3Yhh7NfoUYPVwEFa",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "7Rwk2tMzNxwqKE8CtCskmb3PnsCQKNiP4Z2oZX1bchQ6",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "7mLiY8N4tg4qbXyJzxAHZWQ9YKimE2sLiN6aWNELQnih",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "86c2wpeBNbq4pu2Lous1RqRf9X8B18tjXM3erTRVufbN",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "8S4phy4nn4AvKdeXXAeYEWRHHvVzXNyo3Rk41xw13sSg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "8meKgKEoeWXDe3itYv6avN5PqAkxrVMfgYjhLyBR6uTL",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2978880
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "97Gyf6bwfGhfcqCPCyJXJwrVVAcsLcQXpHQjF3ciaDBu",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2359440
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "9STZLhgj5JMpSp1qiu3tj7avZVSuvh9mJ2e2P4vXP9Sa",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "9nDCNi7MPVHuzDCXMT7tK33J7bfDafJdK2fs2KtL56Mq",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "A7pFtBxiND2M9nmJPxyyLqhjxjLT9ChkWfFgNEdFKc6v",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "ATu52pMcpr1zhFFfJ1imMThLeeKinUYR14Qg5qdCUQxn",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "Aow8fJYUm83hUXd4AzwoNmQ4g6ZWfJpo7BLCzerMH9n",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "B9oBdnm2HrPn7nu1k5Nuw2anpv6SdGR4EecqcM7nzBsX",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "BVS3YLiqhZCSJ6tDmXRmYcYprCuGkNa49Mzv11upyCN4",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "BpgcyfKvBMWADVST6HJ4uwRoYibjw3YzG21iDNY8TZbv",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "CAGvS2Jg5DXrouzcdsefTu2NbcnLTXrnMMz2gQeaaNf2",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "CVmWxyxBoAUTeLqTsRxSqnfWnX8jjEAA44BH7PW1xWyA",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "CpiYJQGu7U5PkeamtQR8LhoJaf7g7XJGWCq12hzuFrTg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "DA71RTL3CY1BfWrCiPauJVGGMbHqoAz8bu1cyTEjLMbt",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "DVjrYNg5pYnqzBnigp474umnRgoxTnxU9mtXBJcBPEGt",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2596080
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "DqLtP9zrqh7UoY2kURUFDjk2PqSY6gevb86tmgoQCgh5",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2359440
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "EAwNVEkomxBnpU9vH9MWRbCFdg9VCC9BGStj1NgPtP1g",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2707440
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "EWBJp3WKkQTE8QYLHTRYrN31higan37VpiJhLsE3My8v",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "EqTndkhzPSDwogXRzU8hYfamHp2YPcnPNVYeNYtfQoVg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2108200
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "FAsG51gZNNzyXgvkb577Xf5j3nFBaeSBGKTCccyP8ovc",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "FWkF4ZWs7dUZRHVRSahxniSZ2VkF4iY8SeKWN8rba5YB",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "FrLrQN686Wo1vjdrWE7YZ2eKn5zm3oNK9wnRC9shRbJY",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "GBxsxfYdXV9NaTMUMUFXmNP4pSpEiWnatF2tTAgQhVYy",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2179320
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "GXgi7V2wjwq8bMP7w7SWrXDWDDtJ6XMYdMMdTnVSbrSS",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "GsBm89x7euh19f77vc54KEMzXNvHyuREt9GnNy2dpnRv",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "HD1cHXbHb9nzg3MKmbvF7EGNTLXrhpXWaGBRtuJep86h",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "HYca3aU1YLoN3bRMEyVSNVUdUTWa9tuae8NTtCq4gtjg",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "HtCsUqnK3dNDHurqUBYH5CJvPnLuQ7EuUxcMZmwr4bB7",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "JDrVbBKV5KkQienKQTPBsHwx66Ek6oubY2ppUNrUuDLN",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2108200
+    },
+    {
+      "hour": "2026-12-09_20",
+      "pool": "fDHe1ztz3UbZXkbwGRU6kP7Xyo1o9Mg4JXYxW24kURm",
+      "exists": true,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "owner_is_pumpswap_amm": true,
+      "lamports": 2985840
+    }
+  ]
+}

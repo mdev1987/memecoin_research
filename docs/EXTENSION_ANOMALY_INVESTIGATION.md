@@ -166,6 +166,12 @@ transactions involving real PumpSwap pool accounts. This does not by itself
 prove every one of the ~708k burst pools/trades, but it rules out fabricated
 pool labels or extraction of arbitrary transaction accounts for the sample.
 
+A broader deterministic pool-account sample (50 evenly spaced sorted staging
+pool labels per anomaly hour, 100 unique pools total) checked through
+`getMultipleAccounts` found 100/100 existing and owned by the PumpSwap AMM
+program (artifact
+`evidence/extension_anomaly_investigation/onchain_pool_account_sample_2026-12-31.json`).
+
 ## 4. Same-Identity Conflict Diagnosis
 
 Across the 48 extension hour reports, `same_identity_different_payload`

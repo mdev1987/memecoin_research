@@ -164,8 +164,9 @@ dataset and 10-day sample-size feasibility gate are approved.
   pass. Diagnostic investigation (`docs/EXTENSION_ANOMALY_INVESTIGATION.md`)
   confirmed the pool cardinality is already present in the raw Shrine `pool`
   field rather than introduced by extraction/dedup, concentrated in the
-  `2026-12-09` burst; a 10-trade on-chain spot check matched real PumpSwap AMM
-  pool accounts and successful transactions at the recorded blocks
+  `2026-12-09` burst; an on-chain spot check matched real PumpSwap AMM pool
+  accounts, successful transactions at the recorded blocks, and 100/100
+  sampled burst pools owned by the PumpSwap AMM program
   (`evidence/extension_anomaly_investigation/`), but provider clarification
   and/or broader checks are still required before accepting all burst pools.
   The 674,159
