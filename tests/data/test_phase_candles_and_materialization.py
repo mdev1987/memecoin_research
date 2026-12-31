@@ -1461,6 +1461,92 @@ def test_streaming_candle_writer_matches_full_hour_candle_outputs(tmp_path):
         assert path.read_bytes() == baseline[path], path.name
 
 
+def test_resume_phase_candles_from_reused_staging_matches_full_phase(tmp_path):
+    pool = address("phase-resume-pool")
+    mint = address("phase-resume-mint")
+    later_pool = address("phase-resume-later-pool")
+    later_mint = address("phase-resume-later-mint")
+    rows1 = _creation_events(pool=pool, mint=mint, timestamp=H1_START)
+    rows1.append(
+        trade_event(
+            sig=signature("phase-resume-trade-1"),
+            block=101,
+            tx_index=1,
+            pool=pool,
+            mint=mint,
+            timestamp=H1_START + 45 * 60,
+            quote_raw=4_000_000_000,
+        )
+    )
+    rows2 = [
+        trade_event(
+            sig=signature("phase-resume-trade-2"),
+            block=102,
+            tx_index=1,
+            pool=later_pool,
+            mint=later_mint,
+            timestamp=H2_START + 5 * 60,
+            quote_raw=1_000_000_000,
+        )
+    ]
+    path1, path2 = _normalize_two_hours(tmp_path, rows1, rows2, name="phase_resume")
+
+    def collect(chunks: dict[int, list[dict]]) -> dict:
+        return {
+            "on_hour_start": lambda _hour, _quality: None,
+            "on_hour_chunk": lambda hour, rows: chunks.setdefault(hour, []).extend(rows),
+            "on_hour_end": lambda _hour: None,
+        }
+
+    full_chunks: dict[int, list[dict]] = {}
+    generate_phase_candles(
+        [path1, path2],
+        window_start_epoch=H1_START,
+        window_end_epoch=H2_START + 3600,
+        covered_hour_starts=[H1_START, H2_START],
+        max_workers=1,
+        pool_chunk_size=1,
+        **collect(full_chunks),
+    )
+    carry = {}
+    for row in full_chunks[H1_START]:
+        carry[row["pool"]] = row["close"]
+
+    from memecoin_research.data.candles import _stage_hour_worker
+
+    stage_root = tmp_path / "reused_stage"
+    run_dir = stage_root / "run-existing"
+    run_dir.mkdir(parents=True)
+    for path, hour_start in ((path1, H1_START), (path2, H2_START)):
+        _stage_hour_worker(
+            (
+                str(path),
+                str(run_dir / f"meta_{hour_start}.pkl"),
+                str(run_dir / f"swaps_{hour_start}.pkl"),
+                None,
+                H1_START,
+                H2_START + 3600,
+            )
+        )
+
+    resumed_chunks: dict[int, list[dict]] = {}
+    generate_phase_candles(
+        [path1, path2],
+        window_start_epoch=H1_START,
+        window_end_epoch=H2_START + 3600,
+        covered_hour_starts=[H1_START, H2_START],
+        staging_dir=stage_root,
+        reuse_staging_run_dir=run_dir,
+        resume_from_hour_start=H2_START,
+        initial_carry_state=carry,
+        max_workers=1,
+        pool_chunk_size=1,
+        **collect(resumed_chunks),
+    )
+    assert set(resumed_chunks) == {H2_START}
+    assert resumed_chunks[H2_START] == full_chunks[H2_START]
+
+
 def test_unlocalized_quarantined_non_trade_pumpswap_event_adds_coverage(tmp_path):
     pool = address("unlocalized-other-action-pool")
     mint = address("unlocalized-other-action-mint")

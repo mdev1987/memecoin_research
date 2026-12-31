@@ -987,6 +987,9 @@ def generate_phase_candles(
     on_hour_chunk: Callable[[int, list[dict[str, Any]]], None] | None = None,
     on_hour_end: Callable[[int], None] | None = None,
     pool_chunk_size: int = 2048,
+    reuse_staging_run_dir: Path | None = None,
+    resume_from_hour_start: int | None = None,
+    initial_carry_state: dict[str, float | None] | None = None,
 ) -> dict[str, Any]:
     """Generate continuous 1m candles over a phase, hour by hour.
 
@@ -1020,6 +1023,11 @@ def generate_phase_candles(
         )
     if pool_chunk_size <= 0:
         raise ValueError("pool_chunk_size must be positive")
+    if resume_from_hour_start is not None:
+        if resume_from_hour_start % 3600 != 0:
+            raise ValueError("resume_from_hour_start must align to an hour")
+        if on_hour is not None:
+            raise ValueError("resume_from_hour_start requires streaming callbacks")
     start_bucket = (window_start_epoch // 60) * 60
     end_bucket = (window_end_epoch // 60) * 60
     covered = set(covered_hour_starts)
@@ -1039,7 +1047,13 @@ def generate_phase_candles(
         else Path(staging_dir)
     )
     base_work_dir.mkdir(parents=True, exist_ok=True)
-    run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=base_work_dir))
+    reuse_run_dir = reuse_staging_run_dir is not None
+    if reuse_run_dir:
+        run_dir = Path(reuse_staging_run_dir)
+        if not run_dir.is_dir():
+            raise FileNotFoundError(f"missing staging run dir: {run_dir}")
+    else:
+        run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=base_work_dir))
     dedup_db_path = run_dir / "phase_dedup.sqlite"
     connection: sqlite3.Connection | None = None
     try:
@@ -1051,20 +1065,26 @@ def generate_phase_candles(
             swaps_path = run_dir / f"swaps_{hour_start}.pkl"
             meta_paths[hour_start] = meta_path
             swaps_paths[hour_start] = swaps_path
-            tasks.append(
-                (
-                    str(path),
-                    str(meta_path),
-                    str(swaps_path),
-                    pools,
-                    start_bucket,
-                    end_bucket,
+            if reuse_run_dir:
+                if not meta_path.exists() or not swaps_path.exists():
+                    raise FileNotFoundError(
+                        f"incomplete staging run dir for hour {hour_start}: {run_dir}"
+                    )
+            else:
+                tasks.append(
+                    (
+                        str(path),
+                        str(meta_path),
+                        str(swaps_path),
+                        pools,
+                        start_bucket,
+                        end_bucket,
+                    )
                 )
-            )
         if len(tasks) == 1 or max_workers <= 1:
             for task in tasks:
                 _stage_hour_worker(task)
-        else:
+        elif tasks:
             with ProcessPoolExecutor(
                 max_workers=min(max_workers, len(tasks))
             ) as executor:
@@ -1419,11 +1439,16 @@ def generate_phase_candles(
                 ],
             }
 
-        carry_state: dict[str, float | None] = {}
+        carry_state: dict[str, float | None] = dict(initial_carry_state or {})
         sorted_pools = sorted(metadata)
         first_hour = (start_bucket // 3600) * 3600
         streaming = on_hour_chunk is not None
         for hour_start in range(first_hour, end_bucket, 3600):
+            if (
+                resume_from_hour_start is not None
+                and hour_start < resume_from_hour_start
+            ):
+                continue
             hour_candles: list[dict[str, Any]] = []
             chunk_pool_count = 0
             hour_start_bucket = max(hour_start, start_bucket)
@@ -1680,7 +1705,8 @@ def generate_phase_candles(
             except sqlite3.Error:
                 pass
         dedup_db_path.unlink(missing_ok=True)
-        shutil.rmtree(run_dir, ignore_errors=True)
+        if not reuse_run_dir:
+            shutil.rmtree(run_dir, ignore_errors=True)
         if owns_work_dir:
             shutil.rmtree(base_work_dir, ignore_errors=True)
 
