@@ -174,7 +174,15 @@ dataset and 10-day sample-size feasibility gate are approved.
   identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not
   explain the pool burst. Cumulative 120-hour coverage is **not approved**,
   and the extension is not folded into the approved 48h/72h evidence or this
-  72-hour exploratory screening. Raw replay data
+  72-hour exploratory screening. Separately, the next 48-hour raw phase
+  (`2026-12-10_06`–`2026-12-12_05`) has been materialized: the retry recovered
+  the 13 DNS-failed hours, all 13 newly downloaded archives pass `zstd -t`,
+  phase manifest/metadata verify 48/48 archives with zero failures, cumulative
+  raw materialization accounting is 168 contiguous hours
+  (`2026-12-05_06`–`2026-12-12_05`, within the 240-hour cap), and phase
+  metadata `phase_2026-12-10_06_48h.json` is present. This new phase remains
+  **raw materialization only**: it has not been normalized, validated,
+  reviewed, or approved, and cumulative 168-hour coverage is **not approved**. Raw replay data
   lives on `/mnt/HDD/Shrine_Replay_ZST/` and `/mnt/HDD/PumpAPI_Replay_Zst/`
   via worktree symlinks. The saved coverage snapshot still records 2,472
   indexed hours and 558 directly reachable contiguous hours
