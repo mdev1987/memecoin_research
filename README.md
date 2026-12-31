@@ -108,9 +108,13 @@ dataset and 10-day sample-size feasibility gate are approved.
   drawdown remain reported separately (metrics matched risk-observed MTM
   within `1e-13` SOL across all 27 cells), and a regression test distinguishes
   the MTM peak from the realized-equity peak. Screening ran from clean code
-  commit `d736841`; evidence records `screening_code_commit`,
-  `evidence_generation_commit`, and `current_repository_head` plus
-  `comparison_vs_v2.json`. Inputs are unchanged from V2: Initial Survival
+  commit `d736841`; the corrected bundle explicitly records
+  `screening_code_commit` and `evidence_generation_commit` (`d736841`),
+  `evidence_bundle_build_base_commit` (`2a38848`),
+  `evidence_bundle_update_commit` (`6560410`), and `current_repository_head`
+  at provenance refresh (`50a28a3`), with provenance correction commit
+  `9d29076`, regenerated verified manifest hashes, preserved original report
+  provenance, and `comparison_vs_v2.json`. Inputs are unchanged from V2: Initial Survival
   Analysis 2,165 migrated tokens, 1,733 valid tokens (`>=300` passed), 587
   warm-up-sufficient (`>=200` passed), alive at 30m/60m/240m = 470/337/165;
   shared eligibility 227,989 pool-minutes across 346 tokens; signals Trend
@@ -145,11 +149,21 @@ dataset and 10-day sample-size feasibility gate are approved.
   phase manifest/metadata verify 48/48 archives, and fresh materialization
   accounting confirms 120 contiguous research hours
   (`2026-12-05_06`–`2026-12-10_05`, within the 240-hour cap) with all four
-  phases completed and zero failed archives. That materialization recovery
-  remains **NOT VALIDATED** as approved coverage: independent normalization
-  validation, phase candle validation, determinism, and an evidence report are
-  still pending, so it is not folded into the approved 48h/72h evidence or
-  this 72-hour exploratory screening. Raw replay data
+  phases completed and zero failed archives. A separate independent validation
+  attempt normalized all 48 extension hours (47,181,777 raw lines, 0 malformed,
+  27 GB), completed migration/pool reconstruction for 48/48 hours (1,482
+  migrations, 160 complete-gate accepts), and generated quarantine/duplicates
+  aggregates. It is **NOT VALIDATED** as approved coverage: phase-continuous
+  candle generation was blocked by genuine extreme pool-count anomalies in
+  `2026-12-09_19` and `2026-12-09_20` (423,799 and 287,283 unique WSOL
+  PumpSwap pools versus 2,541 in `2026-12-09_18`; extension pool universe
+  724,670 versus 31,917 in the approved 72-hour phase), making the required
+  ~725k-pool 11-hour candle expansion exceed environment memory/runtime
+  without completing. Phase candle validation, full deterministic rerun,
+  summary/verify, and the separate extension evidence bundle therefore did not
+  pass. Cumulative 120-hour coverage is **not approved**, and the extension
+  is not folded into the approved 48h/72h evidence or this 72-hour exploratory
+  screening. Raw replay data
   lives on `/mnt/HDD/Shrine_Replay_ZST/` and `/mnt/HDD/PumpAPI_Replay_Zst/`
   via worktree symlinks. The saved coverage snapshot still records 2,472
   indexed hours and 558 directly reachable contiguous hours

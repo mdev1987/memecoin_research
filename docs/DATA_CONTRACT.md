@@ -460,12 +460,16 @@ per-hour report (unchanged by the candle/coverage revision).
   signals, accepted/closed/unresolved/blocked counts; unmatched seeds are
   recorded and never counted as matched.
 - **Exploratory evidence provenance:** evidence reports and bundles explicitly
-  distinguish `screening_code_commit` (exact clean implementation commit that
-  produced screening results), `evidence_generation_commit` (clean repository
-  base from which the evidence bundle was generated), and
-  `current_repository_head` (repository HEAD observed at evidence generation),
-  in addition to bundle hashes. Historical V2 results are linked to their
-  supersession and comparison evidence (`comparison_vs_v2.json`).
+  distinguish `screening_code_commit` (exact clean screening implementation
+  commit), `evidence_generation_commit` (clean implementation/repository state
+  that produced the experiment results; `d736841` for V3),
+  `evidence_bundle_build_base_commit` (`2a38848` clean bundle-assembly base),
+  `evidence_bundle_update_commit` (`6560410`, commit that refreshed the V3
+  bundle), and `current_repository_head` (`50a28a3`, reviewed repository
+  snapshot observed at provenance refresh), in addition to bundle hashes.
+  The provenance-metadata correction commit is `9d29076`; original report
+  outputs/provenance remain untouched. Historical V2 results are linked to
+  their supersession and comparison evidence (`comparison_vs_v2.json`).
 - **10-day sample-size feasibility gate:** do not weaken minimum sample
   requirements. At or before 240 hours, check Stage 2 population targets
   (>=300 valid tokens, >=200 with sufficient warm-up) and later unchanged
