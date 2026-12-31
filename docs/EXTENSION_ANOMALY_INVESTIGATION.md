@@ -172,6 +172,16 @@ pool labels per anomaly hour, 100 unique pools total) checked through
 program (artifact
 `evidence/extension_anomaly_investigation/onchain_pool_account_sample_2026-12-31.json`).
 
+A still broader deterministic sample of 1,000 unique burst pools (500 evenly
+spaced sorted staging pool labels per anomaly hour; 423,799 and 287,283
+metadata pools in `_19` and `_20`) found 1,000/1,000 existing and owned by the
+PumpSwap AMM program, with 0 missing (10 `getMultipleAccounts` batches;
+artifact
+`evidence/extension_anomaly_investigation/onchain_pool_account_sample_1000_2026-12-31.json`).
+This further reduces the likelihood that the pool fan-out is fabricated or
+mis-extracted, but it is still a finite sample and does not alone prove the
+full ~708k burst population.
+
 ## 4. Same-Identity Conflict Diagnosis
 
 Across the 48 extension hour reports, `same_identity_different_payload`
@@ -217,12 +227,13 @@ applied silently to already-approved historical outputs.
    `zero_net_token` events.
 2. **On-chain spot checks support genuineness of the sampled burst trades,
    but upstream clarification is still required for acceptance.** The 10/10
-   matched sample confirms real PumpSwap pools and successful transactions at
-   the recorded blocks, yet the extraordinary one-minute fan-out (tens of
-   thousands of distinct pools across a few hundred blocks) and the missing
-   PumpAPI comparison coverage for those hours still require Shrine/provider
-   clarification and/or a broader on-chain check before approving the
-   extension.
+   matched transaction sample confirms real PumpSwap pools and successful
+   transactions at the recorded blocks, and 1,000/1,000 sampled burst pools
+   exist and are owned by the PumpSwap AMM program, yet the extraordinary
+   one-minute fan-out (tens of thousands of distinct pools across a few hundred
+   blocks) and the missing PumpAPI comparison coverage for those hours still
+   require Shrine/provider clarification before accepting the full population
+   and approving the extension.
 3. **Do not drop pools merely to fit memory.** If the burst is confirmed valid,
    complete deterministic partitioned/streaming candle generation while
    preserving every Data Contract semantic. If the burst is an upstream
