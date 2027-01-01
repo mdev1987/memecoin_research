@@ -1,6 +1,6 @@
 # External Provenance Attestation — Stage 1.1 Recovered 48-Hour Extension
 
-- **Attestation date (UTC):** 2027-01-01T12:43:14Z
+- **Attestation date (UTC):** 2027-01-01T13:09:01Z
 - **Scope:** Recovered extension `2026-12-08_06`–`2026-12-10_05` and compact evidence bundle `evidence/stage1_v1_2_extension/`
 - **Status:** External provenance record only. It is stored outside the evidence bundle so the reviewed bundle files and their manifest hashes remain unchanged.
 
@@ -16,27 +16,45 @@ modifying the bundle.
 
 ## Provenance fields
 
-| Field | Value |
+| Field | Verified value |
 |---|---|
-| Screened/streaming code commits | `7999e1489186146d7a487bfb1609523cc953a73a` (`7999e14`, deterministic streamed/partitioned phase candle generation); `e8f45cf8b82ed5737065d963f69287c7122a0258` (`e8f45cf`, resumable streaming from retained staging; final extension production source state) |
+| Screening/streaming commits | `7999e1489186146d7a487bfb1609523cc953a73a` (`7999e14`, deterministic streamed/partitioned phase candle generation); `e8f45cf8b82ed5737065d963f69287c7122a0258` (`e8f45cf`, resumable streaming from retained staging) |
+| Final extension production-source commit | `e8f45cf8b82ed5737065d963f69287c7122a0258` (`e8f45cf`; final production-source state, unchanged through evidence generation and bundle commit) |
 | Evidence-generation commit | `ac4cd9854c82e6cff83e3b60d0c1338cf633ee54` (`ac4cd98`, repository HEAD and clean source state when final repeat candles, summary/verify, determinism comparison, and the compact evidence bundle were produced) |
 | Evidence-bundle build base commit | `ac4cd9854c82e6cff83e3b60d0c1338cf633ee54` (`ac4cd98`) |
-| Evidence-bundle update commit | `941d38da924de036ae5a67d476b8a13839f4c7a9` (`941d38d`, initial committed bundle and documentation; no earlier committed bundle revision exists) |
-| Final evidence/repository commit at attestation | `941d38da924de036ae5a67d476b8a13839f4c7a9` (`941d38d`) |
-| Remote state at attestation | `origin/main` = `941d38da924de036ae5a67d476b8a13839f4c7a9`; working tree clean |
+| Evidence-bundle update commit | `941d38da924de036ae5a67d476b8a13839f4c7a9` (`941d38d`, commit that added the compact evidence bundle and docs; no earlier committed bundle revision exists) |
+| Final evidence commit | `941d38da924de036ae5a67d476b8a13839f4c7a9` (`941d38d`; the evidence bundle and its manifest are byte-identical in all subsequent documentation-only commits) |
+| First documentation-only descendant commit (added initial attestation and correction docs) | `9641bf821fc3abed4737f52d8822d81be43d55cc` (`9641bf8`; parent is `941d38da924de036ae5a67d476b8a13839f4c7a9`) |
+| Repository state observed before this attestation correction | Local `HEAD` = `origin/main` = `9641bf821fc3abed4737f52d8822d81be43d55cc` (`9641bf8`); `git ls-remote origin refs/heads/main` confirmed the same commit; working tree clean |
+| Parent commit of this documentation-only attestation correction commit | `9641bf821fc3abed4737f52d8822d81be43d55cc` (`9641bf8`, verified local `HEAD` at edit time) |
 | Frozen manifest path | `data/metadata/manifest.json` |
 | Frozen manifest SHA-256 | `e9aaecee949ea9c1ca2cfc7a0239f6c3d6ed74c5265cc7b9fc41a580dde35134` |
 | Extension bundle manifest SHA-256 | `844db6ad69bfd47e9a74733b752230e43a747dec563af2f502e4e8cb0bcdf94a` |
 
-Production source trees were checked between the final code commit and the
-evidence commit: `git diff e8f45cf ac4cd98 -- src scripts tests` is empty, and
-`git diff ac4cd98 941d38d -- src scripts tests` is empty. Commit `ac4cd98`
-adds the broader on-chain PumpSwap pool sample evidence; the extension
-pipeline code was unchanged from `e8f45cf`.
+Production source trees were independently checked:
 
-This attestation document is committed as a documentation-only descendant of
-`941d38d`. Its own commit hash cannot be embedded in this file without
-circularity; Git history records that final documentation commit.
+- `git diff --exit-code e8f45cf ac4cd98 -- src scripts tests` — empty (exit 0).
+- `git diff --exit-code ac4cd98 941d38d -- src scripts tests` — empty (exit 0).
+- `git diff --exit-code 941d38d -- data/metadata/manifest.json data/baseline/stage1_v1 evidence/stage1_v1_2_extension` — empty (exit 0).
+
+Commit `ac4cd98` adds the broader on-chain PumpSwap pool sample evidence; the
+extension pipeline code was unchanged from `e8f45cf`. Commit `941d38d` adds the
+compact evidence bundle and documentation without changing production source
+files.
+
+## Commit identity and self-reference
+
+- `941d38d` identifies the existing evidence-bundle commit.
+- `9641bf8` is the first documentation-only descendant of `941d38d`; it added
+  the initial provenance attestation and quarantine-correction documents without
+  modifying evidence or source code.
+- This attestation correction is maintained outside the evidence bundle and is
+  committed as a further documentation-only descendant of the final evidence
+  commit `941d38d`, with verified parent `9641bf8`.
+- This document intentionally does **not** embed its own correction-commit
+  hash. The exact commit that introduced this revision can be recovered from
+  Git history using `git log --follow -- docs/EXTENSION_PROVENANCE_ATTESTATION.md`.
+  No later documentation commit changes the evidence bundle or frozen baseline.
 
 ## Reviewed bundle identity
 
@@ -64,7 +82,7 @@ root and compared against the first extension root.
 - Approved historical coverage: **72 hours** (`2026-12-05_06`–`2026-12-08_05`)
 - Cumulative technical materialization: **120 contiguous hours** (`2026-12-05_06`–`2026-12-10_05`)
 - Next phase `2026-12-10_06`–`2026-12-12_05`: **raw materialization only**; 168-hour coverage not approved
-- Provider clarification: **REQUIRED** for the full ~708k burst pool population
+- Provider clarification: **REQUIRED** for the full burst pool population
   (708,683-pool union in `2026-12-09_19`–`_20`; 724,670 extension universe)
 - 120-hour robustness experiment: **ON HOLD / NOT APPROVED**
 - Strategy promotion: **NONE**
@@ -72,5 +90,6 @@ root and compared against the first extension root.
 - Thresholds: **UNCHANGED**
 
 Related documentation clarification: `docs/QUARANTINE_ANALYSIS_CORRECTION.md`
-records the original report's prose percentage inconsistency without altering
-the preserved evidence file or its hashes.
+records the original report's prose percentage inconsistency and resolves the
+2,544-versus-2,487 scope difference without altering the preserved evidence
+file or its hashes.

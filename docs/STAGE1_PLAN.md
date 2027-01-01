@@ -1,12 +1,19 @@
 # Stage 1 — Data Foundation Plan
 
-Document version: **1.7 (Stage 1.1 72-hour validation, mark-to-market
-drawdown correction, V3 exploratory screening, and revised progressive plan)**
-Revision date: **2026-12-30**
+Document version: **1.8 (Stage 1.1 72-hour validation, recovered 48-hour
+extension technical validation, mark-to-market drawdown correction, V3
+exploratory screening, and revised progressive plan)**
+Revision date: **2027-01-01**
 Status: **Stage 1.1 corrected contract and revised phase-continuous
 `stage1_v1_2` candles validated on 24, 48, and 72 consecutive hours; the
 72-hour data-quality gate passed with an evidence bundle at
-`evidence/stage1_v1_2_72h/` (72/240 contiguous hours). Independent review
+`evidence/stage1_v1_2_72h/` (72/240 contiguous hours). The recovered 48-hour
+extension (`2026-12-08_06`–`2026-12-10_05`) subsequently passed technical
+validation (48/48 archives/candles, 341/341 artifacts, deterministic repeat)
+with a separate evidence bundle at `evidence/stage1_v1_2_extension/`; it
+remains **NOT VALIDATED as approved coverage** pending provider clarification,
+cumulative 120-hour technical materialization is not approved, and the
+168-hour phase is raw-materialization only. Independent review
 corrections to the exploratory harness were implemented with regression tests,
 then the binding drawdown control was corrected to mark-to-market portfolio
 equity with the actual MTM equity peak and entry blocking, and the 72-hour
@@ -25,10 +32,42 @@ final Validation/Test use, and daily expansion beyond validated phases remain
 gated by the full Stage 1 dataset and 10-day feasibility gate, and minimum
 sample thresholds are never weakened.**
 
-Stage 1 must pass before Stage 2 survival analysis or Stage 3 strategy work
-begins. No strategy optimization belongs in this stage. The active project plan
-is `docs/PROJECT_PLAN.md` (Revision 2, 2026-12-27); the previous approved plan
-is archived unchanged at `docs/archive/PROJECT_PLAN_v1_approved.md`.
+Formal Stage 2 survival analysis and formal Stage 3 strategy work must remain
+gated by full Stage 1 acceptance, including the final Stage 1 audit and the
+10-day sample-size feasibility gate. Limited exploratory analysis may proceed
+only within explicitly authorized and validated early-window phases; it does
+not mean Stage 1 has passed its final acceptance gate and is not formal Stage
+2/3 evidence. No strategy optimization belongs in this stage. The active
+project plan is `docs/PROJECT_PLAN.md` (Revision 2, 2026-12-27); the previous
+approved plan is archived unchanged at
+`docs/archive/PROJECT_PLAN_v1_approved.md`.
+
+### Formal Stage 2/3 gate versus authorized exploratory analysis
+
+- **Exploratory analysis** is permitted only within explicitly authorized and
+  validated data windows. It may include initial survival eligibility
+  analysis, exploratory strategy screening, preliminary comparison against
+  Random Entry, and diagnostic analysis of data availability and sample
+  adequacy.
+- **Exploratory results** are not formal Stage 2 acceptance evidence, are not
+  formal Stage 3 strategy acceptance evidence, do not freeze final strategy
+  parameters, do not consume the final Validation/Test partitions, do not
+  authorize strategy promotion, and do not authorize paper or live deployment.
+- **Formal Stage 2** remains gated by the full Stage 1 acceptance requirements
+  and the formal sample-size feasibility gate.
+- **Formal Stage 3** formal strategy implementation, optimization, acceptance,
+  and final evaluation remain gated by the approved data foundation and
+  project plan. This plan does not redefine the strategy or risk methodology.
+- The existing 72-hour screening is classified as **`EXPLORATORY — NOT FORMAL
+  STAGE 2/3 EVIDENCE`**. Its original experiment configuration, evidence,
+  historical results, Random Entry comparison, no-promotion decision, and the
+  unchanged 60/20/20 final chronological split are preserved; it is not
+  retrospectively reclassified as formal Train/Validation/Test evidence.
+- Minimum thresholds remain unchanged: `>=300` valid tokens, `>=200` tokens
+  with sufficient warm-up, `>=200` Validation signals per strategy, `>=200`
+  completed final Test trades, and `>=30` independent final Test token
+  clusters; insufficient samples continue to produce an insufficient-evidence
+  decision.
 
 The frozen Stage 1 `stage1_v1` baseline (commit `b3d97b9`, 29 artifacts) remains
 preserved at `data/baseline/stage1_v1/` and at the original `data/reports/`,
@@ -1038,7 +1077,7 @@ Stage 1 acceptance evidence:
 - [x] Progressive 72-hour data-quality validation (`stage1_v1_2`: 72/72 archives, 72/72 candle reports, 31,917-pool phase universe, 510/510 artifacts verified, 29/29 baseline preserved, comparison explained, deterministic repeat matched; evidence bundle `evidence/stage1_v1_2_72h/`; 72h Go/No-Go PASS).
 - [x] Independent review corrections implemented with regression tests (V2): status-aware EMA/warm-up and reset semantics, shared eligibility evaluator for all strategies and Random Entry, per-strategy signals tied to eligibility, corrected trailing-stop chronology, executable-entry-price/cost sizing with open-risk drawdown and position limits, conservative unresolved write-offs in win rate/gross loss, independent 3x3 entry/exit delay matrix, and per-seed matched Random Entry with strategy StopDistance sampling and unmatched-seed accounting.
 - [x] Mark-to-market drawdown correction and V3 exploratory 72-hour rerun on preserved validated cache (`exploratory_72h_screening_v3`): actual MTM peak including unrealized gains is the binding 10% / 1 SOL drawdown control with entry blocking and explicit post-breach existing-position treatment (not force-liquidated; shared exits continue); regression test distinguishes MTM peak from realized-equity peak; realized vs MTM reporting remains separate; trend/breakout remain negative in every cell, Volume Momentum only 5 trades/cell not evidence; Random Entry 1,000 seeds/cell matched-only (26/27 cells 1000 matched, 1 unmatched recorded); no promotion; classification **insufficient evidence for formal acceptance**; evidence bundle explicitly records `screening_code_commit` (`d736841`), `evidence_generation_commit` (`d736841`), `evidence_bundle_build_base_commit` (`2a38848`), `evidence_bundle_update_commit` (`6560410`), and `current_repository_head` at refresh (`50a28a3`), with provenance correction commit `9d29076`, regenerated verified manifest hashes, preserved original report provenance, and V2/V3 comparison; 109 tests + Ruff + compileall pass.
-- [x] Background 48-hour extension materializer recovery and validation: allow retry of an incomplete phase window that fills all existing gaps while preserving fail-closed rejection of unrelated discontiguous windows; regression test added. The three DNS-failed hours (`2026-12-08_06`, `_08`, `_09`) were recovered, all three passed `zstd -t`, the 48-hour phase manifest/metadata verify 48/48 archives, and fresh independent materialization accounting confirms `cumulative_research_hours=120`, span 120 contiguous (`2026-12-05_06`–`2026-12-10_05`), `within_cap=true` (max 240), four completed phases, and zero failed archives. In a separate validation root (`experiments/stage1_phase_48h_extension/`), all 48 extension hours were independently normalized (47,181,777 raw lines; 0 malformed; 27 GB normalized), migration/pool reconstruction completed for 48/48 hours (1,482 migrations, 160 complete-gate accepts), quarantine/duplicates aggregates were generated (9,653,575 quarantined; 3,415 canonical duplicate extra rows), and deterministic resumable streaming/partitioned candle generation was implemented (48/48 hour reports; 1m 490,516,960 rows, 5m 98,100,819, 15m 32,698,077; all interval validations passed), followed by summary/verify (48/48 archives; 341/341 artifacts; 29/29 baseline preserved) and a fresh separate-root deterministic repeat (196/196 `stage1_v1_2` files semantically identical with 144 candle artifacts byte-identical, 152/152 pre-stream snapshot artifacts unchanged, 146/146 preserved `stage1_v1_1` files semantically identical). Compact evidence bundle: `evidence/stage1_v1_2_extension/`. **Blocker for approval only:** hours `2026-12-09_19` and `2026-12-09_20` contain genuine extreme pool-count anomalies (423,798 and 287,281 unique accepted WSOL PumpSwap pools versus 2,541 in `2026-12-09_18`; staging metadata pool counts are 423,799 and 287,283 including non-accepted pools; extension pool universe 724,670 versus 31,917 in the approved 72-hour phase). Diagnostic investigation (`docs/EXTENSION_ANOMALY_INVESTIGATION.md`) confirmed the pool cardinality is already present in the raw Shrine `pool` field rather than introduced by extraction/dedup, concentrated in the `2026-12-09` burst; an on-chain spot check matched real PumpSwap AMM pool accounts and successful transactions at the recorded blocks, and 1,000/1,000 broader sampled burst pools were owned by the PumpSwap AMM program (`evidence/extension_anomaly_investigation/`), but Shrine/provider clarification for all ~708k burst pools remains unresolved before accepting the full population. No pools were dropped to fit memory. The 674,159 `same_identity_different_payload` rows are separate non-accepted-lane identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not explain the pool burst. The extension **technically validated** but remains **NOT VALIDATED as approved coverage**, cumulative 120-hour coverage is **not approved**, and it is not folded into prior approved 48h/72h evidence or the 72h exploratory screening. Independent re-verification of the existing 72-hour phase also passed (72/72 archives; 510/510 revised summary artifacts; 0 failures).
+- [x] Background 48-hour extension materializer recovery and validation: allow retry of an incomplete phase window that fills all existing gaps while preserving fail-closed rejection of unrelated discontiguous windows; regression test added. The three DNS-failed hours (`2026-12-08_06`, `_08`, `_09`) were recovered, all three passed `zstd -t`, the 48-hour phase manifest/metadata verify 48/48 archives, and fresh independent materialization accounting confirms `cumulative_research_hours=120`, span 120 contiguous (`2026-12-05_06`–`2026-12-10_05`), `within_cap=true` (max 240), four completed phases, and zero failed archives. In a separate validation root (`experiments/stage1_phase_48h_extension/`), all 48 extension hours were independently normalized (47,181,777 raw lines; 0 malformed; 27 GB normalized), migration/pool reconstruction completed for 48/48 hours (1,482 migrations, 160 complete-gate accepts), quarantine/duplicates aggregates were generated (9,653,575 quarantined; 3,415 canonical duplicate extra rows), and deterministic resumable streaming/partitioned candle generation was implemented (48/48 hour reports; 1m 490,516,960 rows, 5m 98,100,819, 15m 32,698,077; all interval validations passed), followed by summary/verify (48/48 archives; 341/341 artifacts; 29/29 baseline preserved) and a fresh separate-root deterministic repeat (196/196 `stage1_v1_2` files semantically identical with 144 candle artifacts byte-identical, 152/152 pre-stream snapshot artifacts unchanged, 146/146 preserved `stage1_v1_1` files semantically identical). Compact evidence bundle: `evidence/stage1_v1_2_extension/`. **Blocker for approval only:** hours `2026-12-09_19` and `2026-12-09_20` contain genuine extreme pool-count anomalies (423,798 and 287,281 unique accepted WSOL PumpSwap pools versus 2,541 in `2026-12-09_18`; staging metadata pool counts are 423,799 and 287,283 including non-accepted pools; extension pool universe 724,670 versus 31,917 in the approved 72-hour phase). Diagnostic investigation (`docs/EXTENSION_ANOMALY_INVESTIGATION.md`) confirmed the pool cardinality is already present in the raw Shrine `pool` field rather than introduced by extraction/dedup, concentrated in the `2026-12-09` burst; an on-chain spot check matched real PumpSwap AMM pool accounts and successful transactions at the recorded blocks, and a deterministic systematic evenly spaced sample of 1,000 burst pools (500 sorted staging pool labels per anomaly hour; not random or statistically representative) found 1,000/1,000 existing accounts owned by the PumpSwap AMM program (`evidence/extension_anomaly_investigation/`), but that sample does not establish correctness of the full burst population and Shrine/provider clarification for all 708,683 burst pools remains unresolved before accepting the full population. No pools were dropped to fit memory. The 674,159 `same_identity_different_payload` rows are separate non-accepted-lane identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not explain the pool burst. The extension **technically validated** but remains **NOT VALIDATED as approved coverage**, cumulative 120-hour coverage is **not approved**, and it is not folded into prior approved 48h/72h evidence or the 72h exploratory screening. Independent re-verification of the existing 72-hour phase also passed (72/72 archives; 510/510 revised summary artifacts; 0 failures).
 - [x] Raw materialization of the next 48-hour phase (`2026-12-10_06`–`2026-12-12_05`): retry recovered the 13 DNS-failed hours, all 13 newly downloaded archives pass `zstd -t`, phase manifest/metadata verify 48/48 archives with zero failures, cumulative raw accounting is 168 contiguous hours (`2026-12-05_06`–`2026-12-12_05`, within cap), and `phase_2026-12-10_06_48h.json` was written. This is **raw materialization only**; the new phase has not been normalized/validated/approved and cumulative 168-hour coverage remains **not approved**.
 - [x] Independent read-only review of the extension evidence bundle: all 18 bundle manifest hashes/sizes, 29/29 baseline artifact hashes, frozen manifest SHA-256, accounting/determinism/status consistency, and git diff scope verified; compileall, Ruff (`All checks passed!`), and pytest (`111 passed in 5.94s`) reproduced. Extension pipeline execution artifacts and deterministic repeat were produced in this workspace and hash-verified, not independently re-executed end-to-end by the reviewer. Minor narrative caveats corrected/noted (accepted-vs-staging pool counts in this plan; `quarantine_analysis.json` finding text percentage vs authoritative aggregate fields) without changing hashes or accounting. External provenance attestation recorded at `docs/EXTENSION_PROVENANCE_ATTESTATION.md`; transparent documentation correction preserving the original report at `docs/QUARANTINE_ANALYSIS_CORRECTION.md`.
 - [ ] Extension independent review acceptance and coverage approval (technical validation, deterministic repeat, and evidence bundle complete; approval blocked pending provider clarification for the full burst pool population) — extension remains **NOT VALIDATED as approved coverage**.

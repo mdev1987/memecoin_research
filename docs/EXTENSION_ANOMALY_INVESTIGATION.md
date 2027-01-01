@@ -3,7 +3,7 @@
 **Date:** 2026-12-31 (updated 2027-01-01)  
 **Scope:** Recovered historical extension `2026-12-08_06`–`2026-12-10_05`  
 **Affected hours:** `2026-12-09_19` and `2026-12-09_20`  
-**Status:** Diagnostic investigation complete; extension technical validation subsequently completed via resumable streaming/partitioned candle generation (48/48 candles, summary/verify, deterministic repeat, evidence bundle `evidence/stage1_v1_2_extension/`). The extension remains **NOT VALIDATED as approved coverage** pending Shrine/provider clarification for the full ~708k burst pool population. No approved evidence, frozen baseline artifacts, or Data Contract semantics were changed.
+**Status:** Diagnostic investigation complete; extension technical validation subsequently completed via resumable streaming/partitioned candle generation (48/48 candles, summary/verify, deterministic repeat, evidence bundle `evidence/stage1_v1_2_extension/`). The extension remains **NOT VALIDATED as approved coverage** pending Shrine/provider clarification for the full 708,683-pool two-hour burst union (724,670-pool extension universe). No approved evidence, frozen baseline artifacts, or Data Contract semantics were changed.
 
 ## 1. Summary
 
@@ -174,24 +174,49 @@ Solana mainnet RPC (`getMultipleAccounts` and `getTransaction` with
 
 The sampled burst trades are therefore real successful on-chain PumpSwap
 transactions involving real PumpSwap pool accounts. This does not by itself
-prove every one of the ~708k burst pools/trades, but it rules out fabricated
-pool labels or extraction of arbitrary transaction accounts for the sample.
+prove every one of the 708,683 pools in the two-hour burst union or all
+historical event fields, but it rules out fabricated pool labels or extraction
+of arbitrary transaction accounts for the sampled transactions.
 
-A broader deterministic pool-account sample (50 evenly spaced sorted staging
-pool labels per anomaly hour, 100 unique pools total) checked through
-`getMultipleAccounts` found 100/100 existing and owned by the PumpSwap AMM
-program (artifact
+A broader deterministic systematic pool-account sample (50 evenly spaced
+sorted staging pool labels per anomaly hour, 100 unique pools total) checked
+through `getMultipleAccounts` found 100/100 existing and owned by the PumpSwap
+AMM program (artifact
 `evidence/extension_anomaly_investigation/onchain_pool_account_sample_2026-12-31.json`).
 
-A still broader deterministic sample of 1,000 unique burst pools (500 evenly
-spaced sorted staging pool labels per anomaly hour; 423,799 and 287,283
-metadata pools in `_19` and `_20`) found 1,000/1,000 existing and owned by the
-PumpSwap AMM program, with 0 missing (10 `getMultipleAccounts` batches;
-artifact
+A still broader deterministic systematic sample selected 1,000 unique burst
+pools. From the sorted staging pool labels for each anomaly hour, 500 evenly
+spaced labels were selected per hour (500 from `2026-12-09_19` and 500 from
+`2026-12-09_20`; 1,000 total; 423,799 and 287,283 staging metadata pools in
+the two hours respectively) and verified through Solana mainnet RPC
+`getMultipleAccounts` in 10 batches (artifact
 `evidence/extension_anomaly_investigation/onchain_pool_account_sample_1000_2026-12-31.json`).
-This further reduces the likelihood that the pool fan-out is fabricated or
-mis-extracted, but it is still a finite sample and does not alone prove the
-full ~708k burst population.
+The result was 1,000/1,000 selected pool accounts existing and owned by the
+PumpSwap AMM program, with 0 missing.
+
+This sample is **deterministic and systematic** (evenly spaced entries from
+sorted staging pool labels), **not random and not a statistically
+representative probability sample** of the full burst population.
+
+What the sample establishes:
+
+- The selected pool accounts exist on-chain and are owned by the PumpSwap AMM
+  program.
+
+What the sample does **not** prove:
+
+- The correctness of all 708,683 burst-pool identities.
+- The completeness of Shrine's event population.
+- The validity of every historical event.
+- The absence of missing or duplicated events across the entire population.
+- The correctness of every pool's historical metadata.
+- The validity of the entire 724,670-pool extension universe.
+
+AMM ownership alone is not sufficient to prove the correctness of all
+historical event fields. The sample therefore reduces the likelihood that the
+pool fan-out is fabricated or mis-extracted, but it does not substitute for
+Shrine/provider clarification or establish correctness of the full burst
+population.
 
 ## 4. Same-Identity Conflict Diagnosis
 
@@ -232,27 +257,36 @@ applied silently to already-approved historical outputs.
 
 ## 5. Interpretation and Decision
 
-1. **Pool extraction/dedup is not the cause of the 724,670-pool universe.**
-   The pool fan-out exists in the raw Shrine field. It is concentrated in one
-   short burst and consists overwhelmingly of one-trade, multi-breakdown,
-   `zero_net_token` events.
-2. **On-chain spot checks support genuineness of the sampled burst trades,
-   but upstream clarification is still required for acceptance.** The 10/10
-   matched transaction sample confirms real PumpSwap pools and successful
-   transactions at the recorded blocks, and 1,000/1,000 sampled burst pools
-   exist and are owned by the PumpSwap AMM program, yet the extraordinary
-   one-minute fan-out (tens of thousands of distinct pools across a few hundred
-   blocks) and the missing PumpAPI comparison coverage for those hours still
-   require Shrine/provider clarification before accepting the full population
-   and approving the extension.
-3. **Do not drop pools merely to fit memory.** Deterministic streaming and
-   resumable partition generation have now been implemented and used to
-   technically validate the complete extension while preserving every Data
-   Contract semantic. If the burst is confirmed valid, the existing technical
-   validation can be considered for review/approval. If the burst is an
-   upstream artifact, define a reviewed, versioned handling/quarantine policy;
-   do not silently remove rows or weaken validation.
-4. **The 674,159 conflicts are a separate, non-accepted-lane identity-key
+1. **The unusually large pool cardinality already exists in the raw Shrine
+   `pool` field.** Repository extraction and deduplication are not established
+   as the source of the burst. It is concentrated in one short burst and
+   consists overwhelmingly of one-trade, multi-breakdown, `zero_net_token`
+   events.
+2. **On-chain verification supports genuineness of the sampled pool accounts
+   and transactions, but the sample does not establish correctness of the full
+   burst population.** The 10/10 matched transaction sample confirms real
+   PumpSwap pools and successful transactions at the recorded blocks, and the
+   deterministic systematic 1,000-pool sample found 1,000/1,000 selected
+   accounts existing and owned by the PumpSwap AMM program. However, that
+   finite, non-random sample does not prove the correctness of all 708,683
+   burst-pool identities or all historical event fields, and the missing
+   PumpAPI comparison coverage for those hours leaves upstream correctness
+   unresolved.
+3. **Shrine/provider clarification remains necessary before approving expanded
+   coverage.** The extraordinary one-minute fan-out (tens of thousands of
+   distinct pools across a few hundred blocks) still requires provider
+   clarification before accepting the full population. The extension remains
+   technically validated but **NOT VALIDATED as approved coverage**;
+   cumulative 120-hour and 168-hour coverage remain **not approved**; the
+   120-hour robustness experiment remains **on hold**; no strategy is promoted.
+4. **Do not drop pools merely to fit memory.** Deterministic streaming and
+   resumable partition generation have been implemented and used to technically
+   validate the complete extension while preserving every Data Contract
+   semantic. If the burst is confirmed valid, the existing technical validation
+   can be considered for review/approval. If the burst is an upstream artifact,
+   define a reviewed, versioned handling/quarantine policy; do not silently
+   remove rows or weaken validation.
+5. **The 674,159 conflicts are a separate, non-accepted-lane identity-key
    collision.** They do not explain the pool-count burst and do not remove any
    accepted PumpSwap buy/sell trade in this extension.
 

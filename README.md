@@ -164,11 +164,15 @@ dataset and 10-day sample-size feasibility gate are approved.
   is already present in the raw Shrine `pool` field and concentrated in
   `2026-12-09_19`–`_20` (423,798 and 287,281 unique WSOL PumpSwap pools;
   extension pool universe 724,670 versus 31,917 in the approved 72-hour phase).
-  An on-chain spot check matched real PumpSwap AMM pool accounts, successful
-  transactions at the recorded blocks, and 1,000/1,000 broader sampled burst
-  pools owned by the PumpSwap AMM program
-  (`evidence/extension_anomaly_investigation/`), but provider clarification for
-  all ~708k burst pools remains unresolved before accepting the full population.
+  An on-chain spot check matched real PumpSwap AMM pool accounts and successful
+  transactions at the recorded blocks, and a deterministic systematic evenly
+  spaced sample of 1,000 burst pools (500 sorted staging pool labels per
+  anomaly hour; not random or statistically representative) found 1,000/1,000
+  selected accounts existing and owned by the PumpSwap AMM program
+  (`evidence/extension_anomaly_investigation/`). The sample supports ownership
+  of the selected pool accounts but does not establish correctness of the full
+  burst population, and provider clarification for all 708,683 pools in the
+  two-hour burst union remains unresolved before accepting the full population.
   No pools were dropped to fit memory. The 674,159
   `same_identity_different_payload` rows are separate non-accepted-lane
   identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not
@@ -176,8 +180,9 @@ dataset and 10-day sample-size feasibility gate are approved.
   and the extension is not folded into the approved 48h/72h evidence or this
   72-hour exploratory screening; the 120-hour robustness gate remains on hold.
   External provenance attestation: `docs/EXTENSION_PROVENANCE_ATTESTATION.md`;
-  quarantine-analysis narrative correction (original evidence preserved
-  unchanged): `docs/QUARANTINE_ANALYSIS_CORRECTION.md`. Separately, the next 48-hour raw phase
+  quarantine-analysis scope and narrative correction (original evidence
+  preserved unchanged): `docs/QUARANTINE_ANALYSIS_CORRECTION.md`. Separately,
+  the next 48-hour raw phase
   (`2026-12-10_06`–`2026-12-12_05`) has been materialized: the retry recovered
   the 13 DNS-failed hours, all 13 newly downloaded archives pass `zstd -t`,
   phase manifest/metadata verify 48/48 archives with zero failures, cumulative
