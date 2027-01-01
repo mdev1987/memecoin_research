@@ -174,7 +174,10 @@ dataset and 10-day sample-size feasibility gate are approved.
   identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not
   explain the pool burst. Cumulative 120-hour coverage is **not approved**,
   and the extension is not folded into the approved 48h/72h evidence or this
-  72-hour exploratory screening; the 120-hour robustness gate remains on hold. Separately, the next 48-hour raw phase
+  72-hour exploratory screening; the 120-hour robustness gate remains on hold.
+  External provenance attestation: `docs/EXTENSION_PROVENANCE_ATTESTATION.md`;
+  quarantine-analysis narrative correction (original evidence preserved
+  unchanged): `docs/QUARANTINE_ANALYSIS_CORRECTION.md`. Separately, the next 48-hour raw phase
   (`2026-12-10_06`–`2026-12-12_05`) has been materialized: the retry recovered
   the 13 DNS-failed hours, all 13 newly downloaded archives pass `zstd -t`,
   phase manifest/metadata verify 48/48 archives with zero failures, cumulative
