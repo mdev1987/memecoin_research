@@ -149,32 +149,32 @@ dataset and 10-day sample-size feasibility gate are approved.
   phase manifest/metadata verify 48/48 archives, and fresh materialization
   accounting confirms 120 contiguous research hours
   (`2026-12-05_06`–`2026-12-10_05`, within the 240-hour cap) with all four
-  phases completed and zero failed archives. A separate independent validation
-  attempt normalized all 48 extension hours (47,181,777 raw lines, 0 malformed,
-  27 GB), completed migration/pool reconstruction for 48/48 hours (1,482
-  migrations, 160 complete-gate accepts), and generated quarantine/duplicates
-  aggregates. It is **NOT VALIDATED** as approved coverage: phase-continuous
-  candle generation was blocked by genuine extreme pool-count anomalies in
-  `2026-12-09_19` and `2026-12-09_20` (423,799 and 287,283 unique WSOL
-  PumpSwap pools versus 2,541 in `2026-12-09_18`; extension pool universe
-  724,670 versus 31,917 in the approved 72-hour phase), making the required
-  ~725k-pool 11-hour candle expansion exceed environment memory/runtime
-  without completing. Phase candle validation, full deterministic rerun,
-  summary/verify, and the separate extension evidence bundle therefore did not
-  pass. Diagnostic investigation (`docs/EXTENSION_ANOMALY_INVESTIGATION.md`)
-  confirmed the pool cardinality is already present in the raw Shrine `pool`
-  field rather than introduced by extraction/dedup, concentrated in the
-  `2026-12-09` burst; an on-chain spot check matched real PumpSwap AMM pool
-  accounts, successful transactions at the recorded blocks, and 100/100
-  sampled burst pools owned by the PumpSwap AMM program
-  (`evidence/extension_anomaly_investigation/`), but provider clarification
-  and/or broader checks are still required before accepting all burst pools.
-  The 674,159
+  phases completed and zero failed archives. A separate validation root normalized all 48 extension hours (47,181,777 raw lines, 0
+  malformed, 27 GB), completed migration/pool reconstruction for 48/48 hours
+  (1,482 migrations, 160 complete-gate accepts), generated quarantine/duplicates
+  aggregates, and — after deterministic resumable streaming/partitioned candle
+  generation was implemented — completed phase-continuous candles (48/48 hour
+  reports; 1m 490,516,960 rows, 5m 98,100,819, 15m 32,698,077; all interval
+  validations passed), summary/verify (48/48 archives, 341/341 artifacts, 29/29
+  baseline preserved), and a fresh separate-root deterministic repeat (196/196
+  `stage1_v1_2` files semantically identical, 152/152 pre-stream snapshot
+  artifacts unchanged, 146/146 preserved `stage1_v1_1` files semantically
+  identical). Compact evidence bundle: `evidence/stage1_v1_2_extension/`.
+  The extension is **NOT VALIDATED as approved coverage**: the pool cardinality
+  is already present in the raw Shrine `pool` field and concentrated in
+  `2026-12-09_19`–`_20` (423,798 and 287,281 unique WSOL PumpSwap pools;
+  extension pool universe 724,670 versus 31,917 in the approved 72-hour phase).
+  An on-chain spot check matched real PumpSwap AMM pool accounts, successful
+  transactions at the recorded blocks, and 1,000/1,000 broader sampled burst
+  pools owned by the PumpSwap AMM program
+  (`evidence/extension_anomaly_investigation/`), but provider clarification for
+  all ~708k burst pools remains unresolved before accepting the full population.
+  No pools were dropped to fit memory. The 674,159
   `same_identity_different_payload` rows are separate non-accepted-lane
   identity-key collisions with zero `PUMPSWAP:buy`/`sell` conflicts and do not
   explain the pool burst. Cumulative 120-hour coverage is **not approved**,
   and the extension is not folded into the approved 48h/72h evidence or this
-  72-hour exploratory screening. Separately, the next 48-hour raw phase
+  72-hour exploratory screening; the 120-hour robustness gate remains on hold. Separately, the next 48-hour raw phase
   (`2026-12-10_06`–`2026-12-12_05`) has been materialized: the retry recovered
   the 13 DNS-failed hours, all 13 newly downloaded archives pass `zstd -t`,
   phase manifest/metadata verify 48/48 archives with zero failures, cumulative

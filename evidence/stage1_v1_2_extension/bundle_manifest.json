@@ -1,0 +1,81 @@
+{
+  "correction_commit": null,
+  "file_count": 18,
+  "files": {
+    "README.md": {
+      "sha256": "fc2a6412410c288ce93ed233d225984e4b4d0344b9c8f58c9306f779e3952d3e",
+      "size_bytes": 7514
+    },
+    "accounting_report.json": {
+      "sha256": "b0af30d38f8bcea6962eaa513f5675bc5185c9e4c47e644aaa0d7557b77385cc",
+      "size_bytes": 14662
+    },
+    "archive_manifest_verification.json": {
+      "sha256": "a8daf7927b321fce4fee5b1f11a06e34ba85ab17e4c0819e0301a1d7f653bfcb",
+      "size_bytes": 20835
+    },
+    "artifact_hashes.json": {
+      "sha256": "cb8983541b0f12f0980765d67490a114bd0423cc7881fba571bf1fc4b7bb6cc2",
+      "size_bytes": 58774
+    },
+    "baseline_verification.json": {
+      "sha256": "d5c68fefbfac4c6185c64fa01aa18d6e649b95f00dcdf1b75eb268c8876bf7ef",
+      "size_bytes": 10552
+    },
+    "bundle_metadata.json": {
+      "sha256": "7b0d5f0cf7d79bdfacb118e879f258d51360371d9ad9ddabbfa761146acc33cf",
+      "size_bytes": 3994
+    },
+    "candle_validation_phase_48h.json": {
+      "sha256": "666643e74f4ea0aba6edc5e6b78c918ae1b0f5697d77a48f0cfadc9915abd7f3",
+      "size_bytes": 235670
+    },
+    "coverage.json": {
+      "sha256": "c130098aa091fe6da7f976ba4355afb634c74c6d1203fffe8aa45d2a227082af",
+      "size_bytes": 102235
+    },
+    "determinism_v1_2.json": {
+      "sha256": "844138c45f4a3c4f2040c91cddecb84b76187cbe7769994552efee3f42de3831",
+      "size_bytes": 88900
+    },
+    "duplicates_reorg_summary.json": {
+      "sha256": "ea64e0bedc9771470906170e16fd13842c4fde22823f9921f862b267b65b4744",
+      "size_bytes": 1301
+    },
+    "materialization.json": {
+      "sha256": "193250bd61915ac88491ea2c70452104c77ed0a74650a311526ba109446b9cc1",
+      "size_bytes": 15537
+    },
+    "migrations_summary.json": {
+      "sha256": "53344ed1fdcb11bad1c0f6ac3d5059acffe75d23be0d92326be52fcd3d0bfb7e",
+      "size_bytes": 123620
+    },
+    "normalization_summary.json": {
+      "sha256": "09f9eb3febd1399292f16ce52bb52bd58b72609f6ce07879e252723ed9fcf3a2",
+      "size_bytes": 4293
+    },
+    "phase_manifest.json": {
+      "sha256": "bbf514e46354fdb85422bbf5232007e4650b79d6a3ecb13c8f7135643851f205",
+      "size_bytes": 32763
+    },
+    "quarantine_analysis.json": {
+      "sha256": "aec5ee71e0c0616ff4770dd5f9e8565d8dc8b80ff6acecd4769577cc630acf5f",
+      "size_bytes": 1038890
+    },
+    "quarantine_summary.json": {
+      "sha256": "024000c28466f89b8b9516b88f1223a59626c531b5b145e6b0605436888da966",
+      "size_bytes": 1334
+    },
+    "summary.json": {
+      "sha256": "badec95554c02938d92650512292be4f0b3eb98e1407c30c28b4c847a176f480",
+      "size_bytes": 23723
+    },
+    "test_and_lint_summary.json": {
+      "sha256": "e2063dee962d2230b9bb9d8b367bff569f64692ce80cea6ffb6a3542ab159cd0",
+      "size_bytes": 673
+    }
+  },
+  "phase_id": "2026-12-08_06_48h_extension",
+  "reviewed_commit": null,
+  "schema_version": "stage1_evidence_bundle_manifest_v1_2"
+}

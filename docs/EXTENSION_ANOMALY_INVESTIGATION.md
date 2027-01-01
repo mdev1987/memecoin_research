@@ -1,9 +1,9 @@
 # Recovered 48-Hour Extension — Pool-Count and Identity-Conflict Investigation
 
-**Date:** 2026-12-31  
+**Date:** 2026-12-31 (updated 2027-01-01)  
 **Scope:** Recovered historical extension `2026-12-08_06`–`2026-12-10_05`  
 **Affected hours:** `2026-12-09_19` and `2026-12-09_20`  
-**Status:** Diagnostic investigation only. The extension remains **NOT VALIDATED**. No approved evidence, normalized data, candles, frozen baseline artifacts, or Data Contract semantics were changed.
+**Status:** Diagnostic investigation complete; extension technical validation subsequently completed via resumable streaming/partitioned candle generation (48/48 candles, summary/verify, deterministic repeat, evidence bundle `evidence/stage1_v1_2_extension/`). The extension remains **NOT VALIDATED as approved coverage** pending Shrine/provider clarification for the full ~708k burst pool population. No approved evidence, frozen baseline artifacts, or Data Contract semantics were changed.
 
 ## 1. Summary
 
@@ -35,6 +35,17 @@ the same transaction (for example `PUMPFUN_MAYHEM:create` + `buy`, or
 rows does not include `action`. They occur in protocols/actions outside the
 accepted PumpSwap research-trade lane; there are **zero** conflict rows for
 `PUMPSWAP:buy` or `PUMPSWAP:sell`.
+
+After the diagnostic investigation, the extension was technically validated
+without dropping any pool: streaming/resumable phase candle generation produced
+48/48 hour reports over the full 724,670-pool universe, summary/verify passed
+48/48 archives and 341/341 artifacts, and a fresh separate-root deterministic
+repeat matched all 196 `stage1_v1_2` files and preserved 146 `stage1_v1_1` files
+semantically (details in `evidence/stage1_v1_2_extension/`). This technical
+completion does **not** approve coverage: provider clarification for the full
+burst pool population remains unresolved, cumulative 120-hour coverage is not
+approved, and no 120h/168h robustness experiment or strategy promotion is
+authorized.
 
 ## 2. Pool-Count Stage Reconciliation
 
@@ -234,22 +245,28 @@ applied silently to already-approved historical outputs.
    blocks) and the missing PumpAPI comparison coverage for those hours still
    require Shrine/provider clarification before accepting the full population
    and approving the extension.
-3. **Do not drop pools merely to fit memory.** If the burst is confirmed valid,
-   complete deterministic partitioned/streaming candle generation while
-   preserving every Data Contract semantic. If the burst is an upstream
-   artifact, define a reviewed, versioned handling/quarantine policy; do not
-   silently remove rows or weaken validation.
+3. **Do not drop pools merely to fit memory.** Deterministic streaming and
+   resumable partition generation have now been implemented and used to
+   technically validate the complete extension while preserving every Data
+   Contract semantic. If the burst is confirmed valid, the existing technical
+   validation can be considered for review/approval. If the burst is an
+   upstream artifact, define a reviewed, versioned handling/quarantine policy;
+   do not silently remove rows or weaken validation.
 4. **The 674,159 conflicts are a separate, non-accepted-lane identity-key
    collision.** They do not explain the pool-count burst and do not remove any
    accepted PumpSwap buy/sell trade in this extension.
 
 ## 6. Status Boundaries
 
-- Recovered 48-hour extension: **NOT VALIDATED**.
+- Recovered 48-hour extension: technical validation passed (48/48 raw archives,
+  48/48 candles, 341/341 artifacts, deterministic repeat matched; evidence
+  bundle `evidence/stage1_v1_2_extension/`) but **NOT VALIDATED as approved
+  coverage** pending provider clarification for the full burst population.
 - Cumulative 120-hour coverage: **not approved**.
 - Cumulative 168-hour coverage: **not approved**; materialization alone does
-  not approve coverage.
+  not approve coverage. The next 48-hour phase (`2026-12-10_06`–`2026-12-12_05`)
+  is raw materialization only and has not been normalized or validated.
 - 120-hour/168-hour robustness experiments: **on hold / not approved**.
 - Strategy promotion: **none**.
 - Approved 24h/48h/72h data-quality gates, Evidence Bundles, and frozen baseline
-  remain unchanged.
+  remain unchanged; thresholds and the final 60/20/20 split are unchanged.

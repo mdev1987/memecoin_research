@@ -1,0 +1,122 @@
+{
+  "accounting_status": {
+    "completed_phases": [
+      "manifest_2026-12-05_06_24h.json",
+      "manifest_2026-12-06_06_24h.json",
+      "manifest_2026-12-07_06_24h.json",
+      "manifest_2026-12-08_06_48h.json"
+    ],
+    "failed_archives": [],
+    "failed_phases": [],
+    "incomplete_phases": []
+  },
+  "approval_status": "not_validated",
+  "approved_coverage": false,
+  "approved_coverage_hours": 72,
+  "approved_coverage_window": {
+    "end_hour": "2026-12-08_05",
+    "start_hour": "2026-12-05_06"
+  },
+  "baseline_artifacts_verified": 29,
+  "branch": "main",
+  "burst_pool_onchain_sample": {
+    "owned_by_pumpswap_amm": 1000,
+    "sample_size": 1000,
+    "scope": "finite deterministic sample; does not approve all burst pools"
+  },
+  "candle_version": "stage1_v1_2",
+  "code_validation_commit": "ac4cd98",
+  "comparison_vs_stage1_v1_1": {
+    "included": false,
+    "reason": "No independent pre-review stage1_v1_1 candle artifacts exist for recovered extension hours; omitted rather than fabricated."
+  },
+  "correction_commit": null,
+  "cumulative_validation": {
+    "completed_phases": [
+      "manifest_2026-12-05_06_24h.json",
+      "manifest_2026-12-06_06_24h.json",
+      "manifest_2026-12-07_06_24h.json",
+      "manifest_2026-12-08_06_48h.json"
+    ],
+    "cumulative_research_hours": 120,
+    "diagnostic_samples_not_counted": false,
+    "existing_research_hours": 72,
+    "failed_archives": [],
+    "failed_phases": [],
+    "incomplete_phases": [],
+    "materialization_evidence": {
+      "completed_phases": [
+        "manifest_2026-12-05_06_24h.json",
+        "manifest_2026-12-06_06_24h.json",
+        "manifest_2026-12-07_06_24h.json",
+        "manifest_2026-12-08_06_48h.json"
+      ],
+      "failed_archives": [],
+      "failed_phases": [],
+      "incomplete_phases": [],
+      "materialization_metadata_count": 4,
+      "phase_manifest_count": 4
+    },
+    "max_initial_hours": 240,
+    "new_research_hours": 48,
+    "overlapping_research_hours": [],
+    "requested_hours": 48,
+    "research_window_contiguous": true,
+    "research_window_end": "2026-12-10_05",
+    "research_window_span_hours": 120,
+    "research_window_start": "2026-12-05_06",
+    "scope": "research",
+    "within_cap": true,
+    "within_hour_limit": true
+  },
+  "data_contract_version": "1.2",
+  "determinism": {
+    "artifact": "determinism_v1_2.json",
+    "pre_stream_snapshot_changed_files": 0,
+    "pre_stream_snapshot_file_count": 152,
+    "preserved_v1_1_changed_files": 0,
+    "preserved_v1_1_file_count": 146,
+    "repeat_passed": true,
+    "v1_2_changed_files": 0,
+    "v1_2_file_count": 196
+  },
+  "extension_status": "technical_validation_passed_not_approved_coverage",
+  "extension_window_utc": {
+    "end_hour": "2026-12-10_05",
+    "span_hours": 48,
+    "start_hour": "2026-12-08_06"
+  },
+  "historical_window_utc": {
+    "end_hour": "2026-12-10_05",
+    "span_hours": 120,
+    "start_hour": "2026-12-05_06"
+  },
+  "manifest_request_window": {
+    "requested_end_hour": "2026-12-10_05",
+    "requested_hour_count": 48,
+    "requested_start_hour": "2026-12-08_06"
+  },
+  "manifest_schema_version": "stage1_phase_manifest_v1",
+  "metadata_schema_version": "stage1_materialization_phase_v1_2",
+  "normalization_version": "stage1_v1_1",
+  "phase_id": "2026-12-08_06_48h_extension",
+  "phase_root": "experiments/stage1_phase_48h_extension",
+  "provider_clarification_required": true,
+  "provider_clarification_status": "unresolved_for_full_burst_population",
+  "quarantine_analysis_included": true,
+  "requested_hours": 48,
+  "reviewed_commit": null,
+  "robustness_experiment_status": "on_hold_not_approved",
+  "schema_version": "stage1_evidence_bundle_v1_2",
+  "strategy_promotion": "none",
+  "successfully_materialized_hours": 48,
+  "technical_validation_passed": true,
+  "test_summary": {
+    "compileall_returncode": 0,
+    "pytest_output": "111 passed in 4.48s",
+    "pytest_returncode": 0,
+    "ruff_returncode": 0
+  },
+  "verified_archives": 48,
+  "verified_artifacts": 341
+}
