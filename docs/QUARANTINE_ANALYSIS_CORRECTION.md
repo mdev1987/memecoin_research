@@ -44,7 +44,7 @@ different populations. Both counts are correct for their stated scope:
 | `pumpswap_trade_dispositions.scope_excluded` | 1,200,838 | All canonical-unique PUMPSWAP `buy`/`sell` rows with final disposition `scope_excluded` |
 | `quarantine_reasons.unsupported_non_wsol_quote.rows_total` | 1,200,895 | All canonical-unique PUMPSWAP `buy`/`sell` rows with a non-WSOL quote mint |
 | `quarantine_reasons.unsupported_non_wsol_quote.rows_quarantined` | 57 | Non-WSOL PUMPSWAP trade rows whose final disposition was overridden to `quarantined` by an additional fail-closed reason |
-| Non-WSOL remainder (`rows_total - rows_quarantined`, equal to `pumpswap_trade_dispositions.scope_excluded` and the summed per-hour `rows_scope_excluded_or_reference` fields) | 1,200,838 | Non-WSOL PUMPSWAP trade rows left in `scope_excluded` |
+| Non-WSOL remainder (`rows_total - rows_quarantined`, equal to `pumpswap_trade_dispositions.scope_excluded` and the summed per-hour `hours.<hour>.quarantine_reasons.unsupported_non_wsol_quote.rows_scope_excluded_or_reference` fields) | 1,200,838 | Non-WSOL PUMPSWAP trade rows left in `scope_excluded` |
 
 ### Why the counts differ by 57
 
@@ -75,10 +75,11 @@ Source-code trace (`src/memecoin_research/data/normalize.py` and
   `quarantine_reasons.unsupported_non_wsol_quote` has `rows_total=1,200,895`
   and `rows_quarantined=57`; `1,200,895 - 57 = 1,200,838`, which equals
   `pumpswap_trade_dispositions.scope_excluded` and the sum of the 48 per-hour
-  `rows_scope_excluded_or_reference` fields. The aggregate itself omits that
-  per-hour field; the derived value is therefore stated from the aggregate
-  counts and verified against the per-hour records. Also
-  `1,200,838 + 57 = 1,200,895`, and
+  `hours.<hour>.quarantine_reasons.unsupported_non_wsol_quote.rows_scope_excluded_or_reference`
+  fields. The aggregate `quarantine_reasons.unsupported_non_wsol_quote` object
+  omits `rows_scope_excluded_or_reference`; the derived value is therefore
+  stated from the aggregate counts and verified against the per-hour records.
+  Also `1,200,838 + 57 = 1,200,895`, and
   `27,301,291 accepted + 2,544 quarantined + 1,200,838 scope_excluded =
   28,504,673` total canonical PumpSwap trade rows.
 
@@ -98,6 +99,11 @@ Per-hour differences
 `_20` (1), `2026-12-09_00` (13), `_07` (2), `_11` (1), `_12` (2), `_13` (1),
 `_15` (1), `_18` (2), `_19` (2), `_20` (4), `_21` (6), `2026-12-10_03` (3),
 and `_04` (7).
+
+A standalone read-only audit record for this 40/17/57 breakdown, including the
+18 input artifact paths and SHA-256 hashes, exact predicates, reproduction
+script, command, and output hash, is maintained outside the original extension
+bundle at `evidence/quarantine_scope_audit/README.md`.
 
 ## Percentage calculations and denominators
 
