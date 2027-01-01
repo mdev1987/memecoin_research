@@ -1,0 +1,2813 @@
+{
+  "approval_boundaries": {
+    "extension_120h_coverage_approved": false,
+    "extension_168h_status": "raw_materialization_only",
+    "final_validation_test_partitions_touched": false,
+    "formal_strategy_promotion": false,
+    "frozen_thresholds_changed": false,
+    "raw_normalized_candle_data_modified": false,
+    "stage1_full_acceptance": false
+  },
+  "capacity_sensitivity": {
+    "baseline": [
+      {
+        "accepted_trades": 17,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.06645117314982107,
+          "3": 0.1183178591737217
+        },
+        "max_open_positions": 1,
+        "net_expectancy_sol": 0.01265955083828483,
+        "net_pnl_sol": 0.21521236425084211,
+        "pnl_excluding_top_3_pools": 0.013552415823626401,
+        "pools_traded": 12
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.06445056166057571,
+          "3": 0.1031990762569105
+        },
+        "max_open_positions": 2,
+        "net_expectancy_sol": 0.00535386404985907,
+        "net_pnl_sol": 0.19809296984478558,
+        "pnl_excluding_top_3_pools": -0.0026636270984225496,
+        "pools_traded": 19
+      },
+      {
+        "accepted_trades": 49,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.05093737032256532,
+          "3": -0.08257286259390646
+        },
+        "max_open_positions": 3,
+        "net_expectancy_sol": -2.4329802939628506e-05,
+        "net_pnl_sol": -0.0011921603440417968,
+        "pnl_excluding_top_3_pools": -0.2017935962422923,
+        "pools_traded": 27
+      },
+      {
+        "accepted_trades": 53,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.07695766744942212,
+          "3": -0.06846760839238261
+        },
+        "max_open_positions": 4,
+        "net_expectancy_sol": 0.0007345922827233763,
+        "net_pnl_sol": 0.03893339098433895,
+        "pnl_excluding_top_3_pools": -0.1699303140525495,
+        "pools_traded": 28
+      },
+      {
+        "accepted_trades": 53,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.07695766744942212,
+          "3": -0.06846760839238261
+        },
+        "max_open_positions": 5,
+        "net_expectancy_sol": 0.0007345922827233763,
+        "net_pnl_sol": 0.03893339098433895,
+        "pnl_excluding_top_3_pools": -0.1699303140525495,
+        "pools_traded": 28
+      },
+      {
+        "accepted_trades": 53,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.07695766744942212,
+          "3": -0.06846760839238261
+        },
+        "max_open_positions": 8,
+        "net_expectancy_sol": 0.0007345922827233763,
+        "net_pnl_sol": 0.03893339098433895,
+        "pnl_excluding_top_3_pools": -0.1699303140525495,
+        "pools_traded": 28
+      },
+      {
+        "accepted_trades": 53,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.07695766744942212,
+          "3": -0.06846760839238261
+        },
+        "max_open_positions": 12,
+        "net_expectancy_sol": 0.0007345922827233763,
+        "net_pnl_sol": 0.03893339098433895,
+        "pnl_excluding_top_3_pools": -0.1699303140525495,
+        "pools_traded": 28
+      }
+    ],
+    "variant_b": [
+      {
+        "accepted_trades": 22,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": -0.06892324603618838,
+          "3": 0.09825460508572939
+        },
+        "max_open_positions": 1,
+        "net_expectancy_sol": 0.0027170314080381982,
+        "net_pnl_sol": 0.05977469097684036,
+        "pnl_excluding_top_3_pools": -0.11596308263746816,
+        "pools_traded": 13
+      },
+      {
+        "accepted_trades": 44,
+        "day_pnl_sol": {
+          "1": 0.05889915192809038,
+          "2": 0.07110773711639398,
+          "3": 0.09567170554111712
+        },
+        "max_open_positions": 2,
+        "net_expectancy_sol": 0.005129058967854582,
+        "net_pnl_sol": 0.2256785945856016,
+        "pnl_excluding_top_3_pools": -0.12988144900842577,
+        "pools_traded": 20
+      },
+      {
+        "accepted_trades": 57,
+        "day_pnl_sol": {
+          "1": 0.08469208345992191,
+          "2": -0.04938332753911233,
+          "3": 0.17225844550792585
+        },
+        "max_open_positions": 3,
+        "net_expectancy_sol": 0.003641529849626941,
+        "net_pnl_sol": 0.20756720142873564,
+        "pnl_excluding_top_3_pools": -0.21586082556006575,
+        "pools_traded": 21
+      },
+      {
+        "accepted_trades": 73,
+        "day_pnl_sol": {
+          "1": 0.1098826887250117,
+          "2": 0.05944291086191898,
+          "3": 0.24710608934909103
+        },
+        "max_open_positions": 4,
+        "net_expectancy_sol": 0.0057045436840550915,
+        "net_pnl_sol": 0.41643168893602167,
+        "pnl_excluding_top_3_pools": -0.17271146577015972,
+        "pools_traded": 21
+      },
+      {
+        "accepted_trades": 87,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": 0.08481734387274682,
+          "3": 0.239112245078815
+        },
+        "max_open_positions": 5,
+        "net_expectancy_sol": 0.005263670241297276,
+        "net_pnl_sol": 0.45793931099286306,
+        "pnl_excluding_top_3_pools": -0.20958151379309803,
+        "pools_traded": 21
+      },
+      {
+        "accepted_trades": 82,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": -0.017558765633517645,
+          "3": 0.07275784712052322
+        },
+        "max_open_positions": 8,
+        "net_expectancy_sol": 0.0023074244332720387,
+        "net_pnl_sol": 0.18920880352830718,
+        "pnl_excluding_top_3_pools": -0.4083834119155002,
+        "pools_traded": 20
+      },
+      {
+        "accepted_trades": 82,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": -0.017558765633517645,
+          "3": 0.07275784712052322
+        },
+        "max_open_positions": 12,
+        "net_expectancy_sol": 0.0023074244332720387,
+        "net_pnl_sol": 0.18920880352830718,
+        "pnl_excluding_top_3_pools": -0.4083834119155002,
+        "pools_traded": 20
+      }
+    ]
+  },
+  "delay_sensitivity": {
+    "baseline": {
+      "entry_delay_rows": [
+        {
+          "accepted_trades": 37,
+          "day_pnl_sol": {
+            "1": 0.03044333192729929,
+            "2": 0.06449024094805104,
+            "3": 0.1032074655056196
+          },
+          "entry_delay_seconds": 1,
+          "mean_return_fraction": 0.03629311614489401,
+          "net_expectancy_sol": 0.005355163199485677,
+          "net_pnl_sol": 0.19814103838097002
+        },
+        {
+          "accepted_trades": 37,
+          "day_pnl_sol": {
+            "1": 0.03044333192729929,
+            "2": 0.06445056166057571,
+            "3": 0.1031990762569105
+          },
+          "entry_delay_seconds": 2,
+          "mean_return_fraction": 0.03628341152530002,
+          "net_expectancy_sol": 0.00535386404985907,
+          "net_pnl_sol": 0.19809296984478558
+        },
+        {
+          "accepted_trades": 37,
+          "day_pnl_sol": {
+            "1": 0.03044333192729929,
+            "2": 0.06442767569331918,
+            "3": 0.10319670831416833
+          },
+          "entry_delay_seconds": 5,
+          "mean_return_fraction": 0.03628014443407189,
+          "net_expectancy_sol": 0.005353181511750997,
+          "net_pnl_sol": 0.1980677159347869
+        },
+        {
+          "accepted_trades": 37,
+          "day_pnl_sol": {
+            "1": 0.030313211397401903,
+            "2": 0.06432413224710552,
+            "3": 0.13292255127106264
+          },
+          "entry_delay_seconds": 10,
+          "mean_return_fraction": 0.04014185212051905,
+          "net_expectancy_sol": 0.0061502674301505455,
+          "net_pnl_sol": 0.2275598949155702
+        },
+        {
+          "accepted_trades": 38,
+          "day_pnl_sol": {
+            "1": 0.030313211397401903,
+            "2": 0.06419607018784555,
+            "3": 0.1277773360739309
+          },
+          "entry_delay_seconds": 15,
+          "mean_return_fraction": 0.03805781929178548,
+          "net_expectancy_sol": 0.005849647833136276,
+          "net_pnl_sol": 0.22228661765917848
+        },
+        {
+          "accepted_trades": 38,
+          "day_pnl_sol": {
+            "1": 0.03044319338641966,
+            "2": 0.06415081395438703,
+            "3": 0.12777408896554773
+          },
+          "entry_delay_seconds": 20,
+          "mean_return_fraction": 0.038070972600429125,
+          "net_expectancy_sol": 0.0058517920080619614,
+          "net_pnl_sol": 0.22236809630635454
+        },
+        {
+          "accepted_trades": 38,
+          "day_pnl_sol": {
+            "1": 0.030371521528650226,
+            "2": 0.06410722284804725,
+            "3": 0.12506882344496514
+          },
+          "entry_delay_seconds": 30,
+          "mean_return_fraction": 0.037561604040556945,
+          "net_expectancy_sol": 0.005777567574254283,
+          "net_pnl_sol": 0.21954756782166274
+        },
+        {
+          "accepted_trades": 38,
+          "day_pnl_sol": {
+            "1": 0.03013443889150475,
+            "2": 0.057349512829016853,
+            "3": 0.0905606607739394
+          },
+          "entry_delay_seconds": 45,
+          "mean_return_fraction": 0.031816350278306094,
+          "net_expectancy_sol": 0.004685384539327923,
+          "net_pnl_sol": 0.17804461249446107
+        },
+        {
+          "accepted_trades": 41,
+          "day_pnl_sol": {
+            "1": 0.030330251347791055,
+            "2": 0.05716624451244135,
+            "3": 0.07758636456060651
+          },
+          "entry_delay_seconds": 60,
+          "mean_return_fraction": 0.027226377624557357,
+          "net_expectancy_sol": 0.00402641122977656,
+          "net_pnl_sol": 0.16508286042083897
+        },
+        {
+          "accepted_trades": 42,
+          "day_pnl_sol": {
+            "1": 0.03015669438534125,
+            "2": 0.056956956216841305,
+            "3": -0.09322027533731934
+          },
+          "entry_delay_seconds": 75,
+          "mean_return_fraction": -0.0019336783917030468,
+          "net_expectancy_sol": -0.00014539582702706552,
+          "net_pnl_sol": -0.0061066247351367516
+        },
+        {
+          "accepted_trades": 42,
+          "day_pnl_sol": {
+            "1": 0.030166263344977275,
+            "2": 0.0568481103067759,
+            "3": -0.09334522670554309
+          },
+          "entry_delay_seconds": 90,
+          "mean_return_fraction": -0.00197050586732169,
+          "net_expectancy_sol": -0.00015073459651880657,
+          "net_pnl_sol": -0.006330853053789876
+        },
+        {
+          "accepted_trades": 40,
+          "day_pnl_sol": {
+            "1": 0.030304342600439245,
+            "2": 0.05641844224910859,
+            "3": 0.11220967915707372
+          },
+          "entry_delay_seconds": 120,
+          "mean_return_fraction": 0.03250845227615789,
+          "net_expectancy_sol": 0.004973311600165541,
+          "net_pnl_sol": 0.19893246400662162
+        },
+        {
+          "accepted_trades": 41,
+          "day_pnl_sol": {
+            "1": 0.030482875419418666,
+            "2": 0.055557011718180595,
+            "3": -0.029993912960302987
+          },
+          "entry_delay_seconds": 180,
+          "mean_return_fraction": 0.005969691199117452,
+          "net_expectancy_sol": 0.0013669749799340564,
+          "net_pnl_sol": 0.05604597417729631
+        },
+        {
+          "accepted_trades": 45,
+          "day_pnl_sol": {
+            "1": 0.030131331671634155,
+            "2": -0.09108276229679405,
+            "3": -0.11161387979600026
+          },
+          "entry_delay_seconds": 300,
+          "mean_return_fraction": -0.029656727878494573,
+          "net_expectancy_sol": -0.003834784676025777,
+          "net_pnl_sol": -0.17256531042115997
+        }
+      ],
+      "exit_delay_rows": [
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 2,
+          "mean_return_fraction": 0.03628341152530002,
+          "net_expectancy_sol": 0.00535386404985907,
+          "net_pnl_sol": 0.19809296984478558
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 5,
+          "mean_return_fraction": 0.0363041105200147,
+          "net_expectancy_sol": 0.005356666849474822,
+          "net_pnl_sol": 0.1981966734305684
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 10,
+          "mean_return_fraction": 0.03632280615359513,
+          "net_expectancy_sol": 0.0053592105282651925,
+          "net_pnl_sol": 0.1982907895458121
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 15,
+          "mean_return_fraction": 0.036301783930699494,
+          "net_expectancy_sol": 0.005356591694559796,
+          "net_pnl_sol": 0.19819389269871246
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 20,
+          "mean_return_fraction": 0.03633163711041971,
+          "net_expectancy_sol": 0.005360672110033441,
+          "net_pnl_sol": 0.19834486807123733
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 30,
+          "mean_return_fraction": 0.036374740023291996,
+          "net_expectancy_sol": 0.005366643208761436,
+          "net_pnl_sol": 0.19856579872417313
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 45,
+          "mean_return_fraction": 0.03646359598898337,
+          "net_expectancy_sol": 0.005379804609165142,
+          "net_pnl_sol": 0.19905277053911027
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 60,
+          "mean_return_fraction": 0.036549900525892354,
+          "net_expectancy_sol": 0.005391670397902057,
+          "net_pnl_sol": 0.19949180472237613
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 90,
+          "mean_return_fraction": 0.034673791673828606,
+          "net_expectancy_sol": 0.0050101072279885835,
+          "net_pnl_sol": 0.1853739674355776
+        },
+        {
+          "accepted_trades": 37,
+          "exit_delay_seconds": 120,
+          "mean_return_fraction": 0.03503596991879745,
+          "net_expectancy_sol": 0.005071996365837476,
+          "net_pnl_sol": 0.18766386553598663
+        },
+        {
+          "accepted_trades": 36,
+          "exit_delay_seconds": 180,
+          "mean_return_fraction": 0.03615607504639648,
+          "net_expectancy_sol": 0.005168557434143811,
+          "net_pnl_sol": 0.1860680676291772
+        },
+        {
+          "accepted_trades": 35,
+          "exit_delay_seconds": 300,
+          "mean_return_fraction": 0.006801237829876304,
+          "net_expectancy_sol": 0.0011586953354800833,
+          "net_pnl_sol": 0.040554336741802914
+        }
+      ]
+    },
+    "variant_b": {
+      "entry_delay_rows": [
+        {
+          "accepted_trades": 87,
+          "day_pnl_sol": {
+            "1": 0.13400972204130127,
+            "2": 0.08491871152844092,
+            "3": 0.23911980971223026
+          },
+          "entry_delay_seconds": 1,
+          "mean_return_fraction": 0.03637445690575488,
+          "net_expectancy_sol": 0.005264922336574396,
+          "net_pnl_sol": 0.45804824328197247
+        },
+        {
+          "accepted_trades": 87,
+          "day_pnl_sol": {
+            "1": 0.13400972204130127,
+            "2": 0.08481734387274682,
+            "3": 0.239112245078815
+          },
+          "entry_delay_seconds": 2,
+          "mean_return_fraction": 0.036369666008656445,
+          "net_expectancy_sol": 0.005263670241297276,
+          "net_pnl_sol": 0.45793931099286306
+        },
+        {
+          "accepted_trades": 87,
+          "day_pnl_sol": {
+            "1": 0.13400972204130127,
+            "2": 0.08504884535418665,
+            "3": 0.23919935057459793
+          },
+          "entry_delay_seconds": 5,
+          "mean_return_fraction": 0.03638658474191496,
+          "net_expectancy_sol": 0.005267332390460756,
+          "net_pnl_sol": 0.4582579179700858
+        },
+        {
+          "accepted_trades": 85,
+          "day_pnl_sol": {
+            "1": 0.1341306236114053,
+            "2": 0.08470901661827633,
+            "3": 0.2824927210437513
+          },
+          "entry_delay_seconds": 10,
+          "mean_return_fraction": 0.04012251766299341,
+          "net_expectancy_sol": 0.005898027779687444,
+          "net_pnl_sol": 0.5013323612734327
+        },
+        {
+          "accepted_trades": 85,
+          "day_pnl_sol": {
+            "1": 0.13397769622850256,
+            "2": 0.08443773644058185,
+            "3": 0.28212044201069353
+          },
+          "entry_delay_seconds": 15,
+          "mean_return_fraction": 0.04008025098055235,
+          "net_expectancy_sol": 0.005888657349173855,
+          "net_pnl_sol": 0.5005358746797777
+        },
+        {
+          "accepted_trades": 86,
+          "day_pnl_sol": {
+            "1": 0.13414670142736235,
+            "2": 0.08416722805276385,
+            "3": 0.2900091643790593
+          },
+          "entry_delay_seconds": 20,
+          "mean_return_fraction": 0.03982377511065929,
+          "net_expectancy_sol": 0.005910733649525411,
+          "net_pnl_sol": 0.5083230938591854
+        },
+        {
+          "accepted_trades": 88,
+          "day_pnl_sol": {
+            "1": 0.13383440597817525,
+            "2": 0.12144083305409495,
+            "3": 0.3032262699363415
+          },
+          "entry_delay_seconds": 30,
+          "mean_return_fraction": 0.042933916401838544,
+          "net_expectancy_sol": 0.006346608056461495,
+          "net_pnl_sol": 0.5585015089686116
+        },
+        {
+          "accepted_trades": 84,
+          "day_pnl_sol": {
+            "1": 0.13377766427554683,
+            "2": 0.12084809057006454,
+            "3": 0.12897080475545547
+          },
+          "entry_delay_seconds": 45,
+          "mean_return_fraction": 0.03137783091508358,
+          "net_expectancy_sol": 0.004566625709536513,
+          "net_pnl_sol": 0.3835965596010671
+        },
+        {
+          "accepted_trades": 86,
+          "day_pnl_sol": {
+            "1": 0.13373415723479123,
+            "2": 0.11977460398216436,
+            "3": 0.12086120870701683
+          },
+          "entry_delay_seconds": 60,
+          "mean_return_fraction": 0.029934293709360123,
+          "net_expectancy_sol": 0.004353139185162474,
+          "net_pnl_sol": 0.3743699699239727
+        },
+        {
+          "accepted_trades": 91,
+          "day_pnl_sol": {
+            "1": 0.13363727308618067,
+            "2": 0.11942612251319237,
+            "3": 0.07354746843696164
+          },
+          "entry_delay_seconds": 75,
+          "mean_return_fraction": 0.025180940440836085,
+          "net_expectancy_sol": 0.003589130374025659,
+          "net_pnl_sol": 0.32661086403633494
+        },
+        {
+          "accepted_trades": 90,
+          "day_pnl_sol": {
+            "1": 0.1334508078705711,
+            "2": 0.1040506532870629,
+            "3": -0.0015509335766637398
+          },
+          "entry_delay_seconds": 90,
+          "mean_return_fraction": 0.01870667019310413,
+          "net_expectancy_sol": 0.002621672528677448,
+          "net_pnl_sol": 0.23595052758097032
+        },
+        {
+          "accepted_trades": 89,
+          "day_pnl_sol": {
+            "1": 0.1334375166989,
+            "2": 0.051230800910389944,
+            "3": -0.013497447863508098
+          },
+          "entry_delay_seconds": 120,
+          "mean_return_fraction": 0.012026280799293363,
+          "net_expectancy_sol": 0.001923268199390808,
+          "net_pnl_sol": 0.1711708697457819
+        },
+        {
+          "accepted_trades": 93,
+          "day_pnl_sol": {
+            "1": 0.13356416203967028,
+            "2": 0.22991256447738087,
+            "3": 0.015422618834616028
+          },
+          "entry_delay_seconds": 180,
+          "mean_return_fraction": 0.02943526759280555,
+          "net_expectancy_sol": 0.004074186509157712,
+          "net_pnl_sol": 0.37889934535166725
+        },
+        {
+          "accepted_trades": 84,
+          "day_pnl_sol": {
+            "1": 0.13189377471046834,
+            "2": 0.1854757801390713,
+            "3": -0.011858125631732906
+          },
+          "entry_delay_seconds": 300,
+          "mean_return_fraction": 0.02681611588414052,
+          "net_expectancy_sol": 0.0036370408240215097,
+          "net_pnl_sol": 0.30551142921780683
+        },
+        {
+          "accepted_trades": 87,
+          "day_pnl_sol": {
+            "1": 0.130940098402246,
+            "2": 0.15522005207584633,
+            "3": 0.10131027551132907
+          },
+          "entry_delay_seconds": 600,
+          "mean_return_fraction": 0.03401053741602686,
+          "net_expectancy_sol": 0.004453683057349674,
+          "net_pnl_sol": 0.3874704259894216
+        },
+        {
+          "accepted_trades": 68,
+          "day_pnl_sol": {
+            "1": 0.1304487490797722,
+            "2": -0.2211546047702358,
+            "3": 0.07900966817539411
+          },
+          "entry_delay_seconds": 900,
+          "mean_return_fraction": -0.0021530425156761524,
+          "net_expectancy_sol": -0.00017200275757454865,
+          "net_pnl_sol": -0.011696187515069309
+        },
+        {
+          "accepted_trades": 81,
+          "day_pnl_sol": {
+            "1": 0.12851877649927243,
+            "2": -0.005093251665598425,
+            "3": -0.044698065500228604
+          },
+          "entry_delay_seconds": 1200,
+          "mean_return_fraction": 0.007210411885432872,
+          "net_expectancy_sol": 0.0009719439423882164,
+          "net_pnl_sol": 0.07872745933344552
+        },
+        {
+          "accepted_trades": 78,
+          "day_pnl_sol": {
+            "1": 0.12305088129269504,
+            "2": 0.052064836426200106,
+            "3": -0.09067885243893943
+          },
+          "entry_delay_seconds": 1800,
+          "mean_return_fraction": 0.00596571696023652,
+          "net_expectancy_sol": 0.0010825239138455894,
+          "net_pnl_sol": 0.08443686527995597
+        }
+      ],
+      "exit_delay_rows": [
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 2,
+          "mean_return_fraction": 0.036369666008656445,
+          "net_expectancy_sol": 0.005263670241297276,
+          "net_pnl_sol": 0.45793931099286306
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 5,
+          "mean_return_fraction": 0.03638433257457417,
+          "net_expectancy_sol": 0.005265724721622114,
+          "net_pnl_sol": 0.4581180507811239
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 10,
+          "mean_return_fraction": 0.036396868827551,
+          "net_expectancy_sol": 0.005267483115499328,
+          "net_pnl_sol": 0.4582710310484415
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 15,
+          "mean_return_fraction": 0.0364343729165172,
+          "net_expectancy_sol": 0.005272878078538037,
+          "net_pnl_sol": 0.4587403928328092
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 20,
+          "mean_return_fraction": 0.0364606089674475,
+          "net_expectancy_sol": 0.005276568063245522,
+          "net_pnl_sol": 0.4590614215023604
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 30,
+          "mean_return_fraction": 0.036513960056457594,
+          "net_expectancy_sol": 0.005284072880203827,
+          "net_pnl_sol": 0.45971434057773297
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 45,
+          "mean_return_fraction": 0.036613918798360894,
+          "net_expectancy_sol": 0.00529848060824617,
+          "net_pnl_sol": 0.4609678129174168
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 60,
+          "mean_return_fraction": 0.03670081852014638,
+          "net_expectancy_sol": 0.0053106956186254415,
+          "net_pnl_sol": 0.4620305188204134
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 90,
+          "mean_return_fraction": 0.0360268223568246,
+          "net_expectancy_sol": 0.005167281890677045,
+          "net_pnl_sol": 0.44955352448890296
+        },
+        {
+          "accepted_trades": 87,
+          "exit_delay_seconds": 120,
+          "mean_return_fraction": 0.03626885705826815,
+          "net_expectancy_sol": 0.005206097831505299,
+          "net_pnl_sol": 0.4529305113409611
+        },
+        {
+          "accepted_trades": 84,
+          "exit_delay_seconds": 180,
+          "mean_return_fraction": 0.038462044333330836,
+          "net_expectancy_sol": 0.005489815636235723,
+          "net_pnl_sol": 0.46114451344380075
+        },
+        {
+          "accepted_trades": 85,
+          "exit_delay_seconds": 300,
+          "mean_return_fraction": 0.02285206161008235,
+          "net_expectancy_sol": 0.0032866441127594194,
+          "net_pnl_sol": 0.27936474958455065
+        }
+      ]
+    }
+  },
+  "eligibility": {
+    "eligible_pool_minutes": 227989,
+    "policy": {
+      "coverage_window_minutes": 30,
+      "max_signal_ts": 1796705700,
+      "min_pool_wsol_sol": 10.0,
+      "min_window_volume_sol": 1.0,
+      "volume_window_minutes": 30,
+      "warmup_valid_5m_candles": 21
+    },
+    "tokens_total": 2165,
+    "tokens_with_eligible_minutes": 346
+  },
+  "eligible_pool_minutes": 227989,
+  "eligible_pools": 346,
+  "exit_sensitivity": {
+    "baseline": [
+      {
+        "accepted_trades": 48,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.014826804901790313,
+          "3": -0.15460939576738228
+        },
+        "net_expectancy_sol": -0.002627245314525904,
+        "net_pnl_sol": -0.12610777509724339,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 48,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.017197537103696002,
+          "3": -0.13125581788712287
+        },
+        "net_expectancy_sol": -0.0020913221878141315,
+        "net_pnl_sol": -0.10038346501507832,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 43,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.020135189285940013,
+          "3": 0.004240393762768905
+        },
+        "net_expectancy_sol": 0.0008848929957455224,
+        "net_pnl_sol": 0.03805039881705746,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 43,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.022507113595750257,
+          "3": 0.02669069531204173
+        },
+        "net_expectancy_sol": 0.001462154062235826,
+        "net_pnl_sol": 0.06287262467614052,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 42,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.026365113559461098,
+          "3": -0.005481716363628382
+        },
+        "net_expectancy_sol": 0.000822814594385268,
+        "net_pnl_sol": 0.034558212964181254,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 42,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": 0.02873847745458394,
+          "3": 0.01031770680476167
+        },
+        "net_expectancy_sol": 0.0012555000006593845,
+        "net_pnl_sol": 0.05273100002769415,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 42,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": -0.1037597912422702,
+          "3": -0.005418226769083044
+        },
+        "net_expectancy_sol": -0.002273885767690587,
+        "net_pnl_sol": -0.09550320224300465,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 42,
+        "day_pnl_sol": {
+          "1": 0.013674815768348563,
+          "2": -0.10141741942782569,
+          "3": 0.010454411920904752
+        },
+        "net_expectancy_sol": -0.00184019504139458,
+        "net_pnl_sol": -0.07728819173857236,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 46,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.015684012399294234,
+          "3": -0.13723378389308877
+        },
+        "net_expectancy_sol": -0.002171347931566235,
+        "net_pnl_sol": -0.0998820048520468,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 46,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.020679855650811665,
+          "3": -0.10270690374700481
+        },
+        "net_expectancy_sol": -0.0013121582924879441,
+        "net_pnl_sol": -0.060359281454445426,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.04269707860987701,
+          "3": 0.022102360468692565
+        },
+        "net_expectancy_sol": 0.002217107838982494,
+        "net_pnl_sol": 0.08646720572031727,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.04770634708958172,
+          "3": 0.05598527426506923
+        },
+        "net_expectancy_sol": 0.00321434328195894,
+        "net_pnl_sol": 0.12535938799639865,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.03958378771000195,
+          "3": 0.01235605947187509
+        },
+        "net_expectancy_sol": 0.0018873747134262753,
+        "net_pnl_sol": 0.07360761382362474,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": 0.04459146139300382,
+          "3": 0.03957707857768126
+        },
+        "net_expectancy_sol": 0.002713751451600841,
+        "net_pnl_sol": 0.10583630661243279,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": -0.09081816780974358,
+          "3": 0.012189042074477845
+        },
+        "net_expectancy_sol": -0.0014605476690645637,
+        "net_pnl_sol": -0.05696135909351799,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 39,
+        "day_pnl_sol": {
+          "1": 0.021667766641747722,
+          "2": -0.08587588572108516,
+          "3": 0.03933418745433948
+        },
+        "net_expectancy_sol": -0.0006377931185896905,
+        "net_pnl_sol": -0.02487393162499793,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 45,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.02560380872102777,
+          "3": -0.11132872567889676
+        },
+        "net_expectancy_sol": -0.0012284796673459931,
+        "net_pnl_sol": -0.05528158503056969,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 45,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.030608938227562714,
+          "3": -0.0592771633269889
+        },
+        "net_expectancy_sol": 3.944681839718065e-05,
+        "net_pnl_sol": 0.0017751068278731292,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.05942868832925062,
+          "3": 0.05012776209913094
+        },
+        "net_expectancy_sol": 0.003783777901504888,
+        "net_pnl_sol": 0.13999978235568086,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.06445056166057571,
+          "3": 0.1031990762569105
+        },
+        "net_expectancy_sol": 0.00535386404985907,
+        "net_pnl_sol": 0.19809296984478558,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.050412424998916294,
+          "3": 0.04423324204874662
+        },
+        "net_expectancy_sol": 0.0033807837560800593,
+        "net_pnl_sol": 0.1250889989749622,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": 0.055429782015443026,
+          "3": 0.09439362967142578
+        },
+        "net_expectancy_sol": 0.004872074151734275,
+        "net_pnl_sol": 0.18026674361416817,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": -0.08017937215824547,
+          "3": 0.04387469252857692
+        },
+        "net_expectancy_sol": -0.00015841480276673612,
+        "net_pnl_sol": -0.005861347702369237,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 37,
+        "day_pnl_sol": {
+          "1": 0.03044333192729929,
+          "2": -0.07522750037052707,
+          "3": 0.09379974604949112
+        },
+        "net_expectancy_sol": 0.0013247453407098228,
+        "net_pnl_sol": 0.04901557760626344,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 41,
+        "day_pnl_sol": {
+          "1": 0.03670076066592345,
+          "2": -0.044191596910055336,
+          "3": -0.0994129957079649
+        },
+        "net_expectancy_sol": -0.0026074105354169947,
+        "net_pnl_sol": -0.10690383195209678,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 41,
+        "day_pnl_sol": {
+          "1": 0.03780420482203196,
+          "2": -0.1246400827667786,
+          "3": -0.03700660903229455
+        },
+        "net_expectancy_sol": -0.0030205484628546605,
+        "net_pnl_sol": -0.12384248697704109,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03670076066592345,
+          "2": -0.010427014908493085,
+          "3": 0.06123980913660481
+        },
+        "net_expectancy_sol": 0.002651925905879854,
+        "net_pnl_sol": 0.08751355489403519,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03780420482203196,
+          "2": -0.09097271922811778,
+          "3": 0.12349305590849327
+        },
+        "net_expectancy_sol": 0.002131046712194168,
+        "net_pnl_sol": 0.07032454150240754,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03670076066592345,
+          "2": -0.016999402979104388,
+          "3": 0.057685424222884085
+        },
+        "net_expectancy_sol": 0.002345053997263732,
+        "net_pnl_sol": 0.07738678190970315,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03780420482203196,
+          "2": -0.09748700655307244,
+          "3": 0.11703139585426539
+        },
+        "net_expectancy_sol": 0.0017378361855522725,
+        "net_pnl_sol": 0.057348594123224995,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03670076066592345,
+          "2": -0.016999402979104388,
+          "3": 0.05778317280915948
+        },
+        "net_expectancy_sol": 0.0023480160756357135,
+        "net_pnl_sol": 0.07748453049597855,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.03780420482203196,
+          "2": -0.09748700655307244,
+          "3": 0.11722663105464731
+        },
+        "net_expectancy_sol": 0.0017437524037456642,
+        "net_pnl_sol": 0.05754382932360692,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 38,
+        "day_pnl_sol": {
+          "1": 0.04076876780045854,
+          "2": -0.03645220927346627,
+          "3": -0.08738898246151725
+        },
+        "net_expectancy_sol": -0.0021861164193296037,
+        "net_pnl_sol": -0.08307242393452494,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 38,
+        "day_pnl_sol": {
+          "1": 0.0459393638589514,
+          "2": -0.11706918188649616,
+          "3": -0.015819606105803522
+        },
+        "net_expectancy_sol": -0.0022881427403512672,
+        "net_pnl_sol": -0.08694942413334815,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 30,
+        "day_pnl_sol": {
+          "1": 0.04076876780045854,
+          "2": -0.00264848159931369,
+          "3": 0.07369373327407437
+        },
+        "net_expectancy_sol": 0.003727133982507309,
+        "net_pnl_sol": 0.11181401947521927,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 30,
+        "day_pnl_sol": {
+          "1": 0.0459393638589514,
+          "2": -0.08334947972519177,
+          "3": 0.1453550631529371
+        },
+        "net_expectancy_sol": 0.0035981649095565616,
+        "net_pnl_sol": 0.10794494728669685,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 26,
+        "day_pnl_sol": {
+          "1": 0.04076876780045854,
+          "2": 0.0037197464155571303,
+          "3": 0.08591696214100593
+        },
+        "net_expectancy_sol": 0.005015595244500832,
+        "net_pnl_sol": 0.13040547635702163,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 26,
+        "day_pnl_sol": {
+          "1": 0.0459393638589514,
+          "2": -0.07697515688732218,
+          "3": 0.15463247558228357
+        },
+        "net_expectancy_sol": 0.004753718559765881,
+        "net_pnl_sol": 0.1235966825539129,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 26,
+        "day_pnl_sol": {
+          "1": 0.04076876780045854,
+          "2": 0.0037197464155571303,
+          "3": 0.086014743931188
+        },
+        "net_expectancy_sol": 0.005019356082584758,
+        "net_pnl_sol": 0.1305032581472037,
+        "partial_take_profit_r": 2.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 26,
+        "day_pnl_sol": {
+          "1": 0.0459393638589514,
+          "2": -0.07697515688732218,
+          "3": 0.15482777709723702
+        },
+        "net_expectancy_sol": 0.00476123015649486,
+        "net_pnl_sol": 0.12379198406886635,
+        "partial_take_profit_r": 999.0,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 3.0
+      }
+    ],
+    "variant_b": [
+      {
+        "accepted_trades": 172,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.20327592517743195,
+          "3": -0.1780943769232597
+        },
+        "net_expectancy_sol": -0.002104637352134089,
+        "net_pnl_sol": -0.36199762456706336,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 166,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.1953058798922181,
+          "3": -0.025895209983285247
+        },
+        "net_expectancy_sol": -0.0012158338092884045,
+        "net_pnl_sol": -0.20182841234187515,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 165,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.1953058798922181,
+          "3": -0.0006968094025150097
+        },
+        "net_expectancy_sol": -0.0010704849197642708,
+        "net_pnl_sol": -0.17663001176110468,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 162,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.19219909518018888,
+          "3": 0.009836333400830965
+        },
+        "net_expectancy_sol": -0.0010061116311464783,
+        "net_pnl_sol": -0.16299008424572947,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 147,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.17759468527363959,
+          "3": -0.07359904116687202
+        },
+        "net_expectancy_sol": -0.001577013938142063,
+        "net_pnl_sol": -0.23182104890688326,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 100,
+        "day_pnl_sol": {
+          "1": 0.019372677533628178,
+          "2": -0.22658615526744963,
+          "3": -0.46565763903073915
+        },
+        "net_expectancy_sol": -0.006728711167645606,
+        "net_pnl_sol": -0.6728711167645606,
+        "time_exit_minutes": 120,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 147,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": -0.07872315728776036,
+          "3": -0.020350700189417596
+        },
+        "net_expectancy_sol": -0.00041061651200119013,
+        "net_pnl_sol": -0.060360627264174946,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 145,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": 0.07843076185351577,
+          "3": 0.09747102004003161
+        },
+        "net_expectancy_sol": 0.0014801035317693135,
+        "net_pnl_sol": 0.21461501210655046,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 141,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": 0.07843076185351577,
+          "3": 0.08866236794234775
+        },
+        "net_expectancy_sol": 0.0014596195745309685,
+        "net_pnl_sol": 0.20580636000886657,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 139,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": -0.06802341627828284,
+          "3": 0.13768683573162802
+        },
+        "net_expectancy_sol": 0.0007796881270960306,
+        "net_pnl_sol": 0.10837664966634825,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 125,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": -0.07422059309435972,
+          "3": 0.20473605525928779
+        },
+        "net_expectancy_sol": 0.0013538295390234487,
+        "net_pnl_sol": 0.1692286923779311,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 83,
+        "day_pnl_sol": {
+          "1": 0.03871323021300255,
+          "2": -0.1014012286548398,
+          "3": 0.027830169732608462
+        },
+        "net_expectancy_sol": -0.00041997383987022293,
+        "net_pnl_sol": -0.0348578287092285,
+        "time_exit_minutes": 180,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 127,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": -0.1543667660794145,
+          "3": -0.003454952544945935
+        },
+        "net_expectancy_sol": -0.0007834731050524684,
+        "net_pnl_sol": -0.09950108434166348,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 125,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": 0.15170456643616764,
+          "3": 0.18940981527286463
+        },
+        "net_expectancy_sol": 0.0031954801279338333,
+        "net_pnl_sol": 0.39943501599172915,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 121,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": 0.15170456643616764,
+          "3": 0.19550500086420072
+        },
+        "net_expectancy_sol": 0.0033514892692815303,
+        "net_pnl_sol": 0.4055302015830652,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 120,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": 0.007273765522871569,
+          "3": 0.24697893707605278
+        },
+        "net_expectancy_sol": 0.00260477780734684,
+        "net_pnl_sol": 0.3125733368816208,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 103,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": 0.15452907970990404,
+          "3": 0.30374246837312774
+        },
+        "net_expectancy_sol": 0.005015458081220663,
+        "net_pnl_sol": 0.5165921823657283,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 66,
+        "day_pnl_sol": {
+          "1": 0.05832063428269657,
+          "2": 0.14357496339968512,
+          "3": 0.03884909714758744
+        },
+        "net_expectancy_sol": 0.003647646891363172,
+        "net_pnl_sol": 0.24074469482996935,
+        "time_exit_minutes": 240,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 113,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": -0.019618095766340354,
+          "3": 0.0543317894558129
+        },
+        "net_expectancy_sol": 0.0009917061118594834,
+        "net_pnl_sol": 0.11206279064012163,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 106,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": 0.14023959111461776,
+          "3": 0.21442342252621754
+        },
+        "net_expectancy_sol": 0.004075585948976265,
+        "net_pnl_sol": 0.4320121105914841,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 101,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": 0.14023959111461776,
+          "3": 0.20014477385140467
+        },
+        "net_expectancy_sol": 0.004135974870462092,
+        "net_pnl_sol": 0.4177334619166713,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 99,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": 0.14023959111461776,
+          "3": 0.21345603834439666
+        },
+        "net_expectancy_sol": 0.004353987135451145,
+        "net_pnl_sol": 0.43104472640966335,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 85,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": 0.1729482486384232,
+          "3": 0.22069907860897783
+        },
+        "net_expectancy_sol": 0.00554113440233,
+        "net_pnl_sol": 0.47099642419805,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 55,
+        "day_pnl_sol": {
+          "1": 0.07734909695064873,
+          "2": 0.2950691008432966,
+          "3": -0.00019909765296027837
+        },
+        "net_expectancy_sol": 0.006767620002563364,
+        "net_pnl_sol": 0.372219100140985,
+        "time_exit_minutes": 300,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 104,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.14687925315942837,
+          "3": 0.06944550840353278
+        },
+        "net_expectancy_sol": 0.0001802139241011143,
+        "net_pnl_sol": 0.018742248106515886,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 99,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.002640484087917645,
+          "3": 0.18933589221401387
+        },
+        "net_expectancy_sol": 0.002857286878671796,
+        "net_pnl_sol": 0.2828714009885078,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 91,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.002640484087917645,
+          "3": -0.002895044224635356
+        },
+        "net_expectancy_sol": 0.000996049060987456,
+        "net_pnl_sol": 0.0906404645498585,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 89,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.003176300235453311,
+          "3": 0.007185273232234345
+        },
+        "net_expectancy_sol": 0.001125673773698792,
+        "net_pnl_sol": 0.1001849658591925,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 74,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.007464587727258708,
+          "3": 0.35694723756620794
+        },
+        "net_expectancy_sol": 0.006022414090558927,
+        "net_pnl_sol": 0.4456586427013606,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 45,
+        "day_pnl_sol": {
+          "1": 0.09617599286241138,
+          "2": -0.3677920625367332,
+          "3": 0.014269395047071892
+        },
+        "net_expectancy_sol": -0.005718814991716664,
+        "net_pnl_sol": -0.25734667462724986,
+        "time_exit_minutes": 360,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 87,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": -0.07030650362866928,
+          "3": 0.054606215719623645
+        },
+        "net_expectancy_sol": 0.0013598785532443214,
+        "net_pnl_sol": 0.11830943413225596,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 87,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": 0.08481734387274682,
+          "3": 0.239112245078815
+        },
+        "net_expectancy_sol": 0.005263670241297276,
+        "net_pnl_sol": 0.45793931099286306,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 75,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": 0.08567764841143334,
+          "3": 0.07937255997293238
+        },
+        "net_expectancy_sol": 0.003987465739008896,
+        "net_pnl_sol": 0.2990599304256672,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 75,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": 0.08567764841143334,
+          "3": 0.07419526582789626
+        },
+        "net_expectancy_sol": 0.003918435150408414,
+        "net_pnl_sol": 0.29388263628063105,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 57,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": -0.10848806423348653,
+          "3": 0.23419016966801784
+        },
+        "net_expectancy_sol": 0.004556347850453207,
+        "net_pnl_sol": 0.25971182747583277,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 27,
+        "day_pnl_sol": {
+          "1": 0.13400972204130127,
+          "2": -0.4481055084069272,
+          "3": -0.14880475768919868
+        },
+        "net_expectancy_sol": -0.01714446459462313,
+        "net_pnl_sol": -0.46290054405482456,
+        "time_exit_minutes": 480,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 70,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": -0.08553768314102622,
+          "3": 0.07583350989348242
+        },
+        "net_expectancy_sol": 0.002355484947320269,
+        "net_pnl_sol": 0.16488394631241882,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 65,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": -0.13543705364775294,
+          "3": 0.03876256610939618
+        },
+        "net_expectancy_sol": 0.0011986712618708615,
+        "net_pnl_sol": 0.07791363202160599,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 68,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": 0.025115342091180083,
+          "3": 0.11797632925486001
+        },
+        "net_expectancy_sol": 0.0046717616309706325,
+        "net_pnl_sol": 0.317679790906003,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 65,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": 0.027434830073528087,
+          "3": 0.13129073874657515
+        },
+        "net_expectancy_sol": 0.005127902898154863,
+        "net_pnl_sol": 0.3333136883800661,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 52,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": -0.1947594644984874,
+          "3": -0.04488526647632648
+        },
+        "net_expectancy_sol": -0.0012510886810548302,
+        "net_pnl_sol": -0.06505661141485117,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 33,
+        "day_pnl_sol": {
+          "1": 0.17458811955996265,
+          "2": -0.28622887797460816,
+          "3": -0.029515337056809282
+        },
+        "net_expectancy_sol": -0.004277457438528934,
+        "net_pnl_sol": -0.1411560954714548,
+        "time_exit_minutes": 600,
+        "trailing_multiplier": 999.0
+      },
+      {
+        "accepted_trades": 54,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": 0.20945924620366121,
+          "3": -0.3545419932067845
+        },
+        "net_expectancy_sol": 0.0013600449009949706,
+        "net_pnl_sol": 0.07344242465372841,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 1.5
+      },
+      {
+        "accepted_trades": 46,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": 0.20945924620366121,
+          "3": -0.33244931487637525
+        },
+        "net_expectancy_sol": 0.002076850064872561,
+        "net_pnl_sol": 0.09553510298413782,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.0
+      },
+      {
+        "accepted_trades": 45,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": 0.20945924620366121,
+          "3": -0.4961363537464437
+        },
+        "net_expectancy_sol": -0.0015144874641317917,
+        "net_pnl_sol": -0.06815193588593063,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 2.5
+      },
+      {
+        "accepted_trades": 45,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": 0.21038611743346936,
+          "3": -0.4961838468670029
+        },
+        "net_expectancy_sol": -0.0014949457283707057,
+        "net_pnl_sol": -0.06727255777668176,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 3.0
+      },
+      {
+        "accepted_trades": 41,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": 0.2023065088695339,
+          "3": -0.513759865536089
+        },
+        "net_expectancy_sol": -0.0022665410977976393,
+        "net_pnl_sol": -0.09292818500970321,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 4.0
+      },
+      {
+        "accepted_trades": 31,
+        "day_pnl_sol": {
+          "1": 0.2185251716568518,
+          "2": -0.006020282651821378,
+          "3": -0.3720727221834505
+        },
+        "net_expectancy_sol": -0.005147349457368389,
+        "net_pnl_sol": -0.15956783317842005,
+        "time_exit_minutes": 720,
+        "trailing_multiplier": 999.0
+      }
+    ]
+  },
+  "filter_threshold_sensitivity": [
+    {
+      "accepted_trades": 45,
+      "age_min": 12.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.04019609481767457,
+        "2": -0.15985694976410397,
+        "3": -0.17423338912871644
+      },
+      "net_expectancy_sol": -0.006530983201669907,
+      "net_pnl_sol": -0.2938942440751458,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.45279593338855284,
+      "pnl_excluding_top_3_trades": -0.44753358258413445,
+      "pools_traded": 27,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 98,
+      "win_rate": 0.26666666666666666
+    },
+    {
+      "accepted_trades": 47,
+      "age_min": 15.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03314182065446358,
+        "2": -0.40570849767844996,
+        "3": 0.03669879660277598
+      },
+      "net_expectancy_sol": -0.0071461251153449035,
+      "net_pnl_sol": -0.33586788042121046,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.48242866603916357,
+      "pnl_excluding_top_3_trades": -0.4902833269878641,
+      "pools_traded": 27,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 81,
+      "win_rate": 0.19148936170212766
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": 0.1031990762569105
+      },
+      "net_expectancy_sol": 0.00535386404985907,
+      "net_pnl_sol": 0.19809296984478558,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.0026636270984225496,
+      "pnl_excluding_top_3_trades": 0.009445895498884894,
+      "pools_traded": 19,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 67,
+      "win_rate": 0.2972972972972973
+    },
+    {
+      "accepted_trades": 34,
+      "age_min": 20.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.0257536458171519,
+        "2": -0.07665214022887668,
+        "3": 0.026982490776367093
+      },
+      "net_expectancy_sol": -0.000703411871628167,
+      "net_pnl_sol": -0.023916003635357678,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.18964432693763508,
+      "pnl_excluding_top_3_trades": -0.18181332227968086,
+      "pools_traded": 18,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 57,
+      "win_rate": 0.29411764705882354
+    },
+    {
+      "accepted_trades": 27,
+      "age_min": 24.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "2": -0.08390543833974462,
+        "3": -0.26191567343060285
+      },
+      "net_expectancy_sol": -0.012808189324827683,
+      "net_pnl_sol": -0.34582111177034747,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.4287969355445159,
+      "pnl_excluding_top_3_trades": -0.42586938740477936,
+      "pools_traded": 16,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 42,
+      "win_rate": 0.2962962962962963
+    },
+    {
+      "accepted_trades": 18,
+      "age_min": 30.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "2": 0.08035521909354078,
+        "3": -0.13013253359140692
+      },
+      "net_expectancy_sol": -0.002765406360992563,
+      "net_pnl_sol": -0.04977731449786613,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.15704160984703805,
+      "pnl_excluding_top_3_trades": -0.14840558969305373,
+      "pools_traded": 9,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 26,
+      "win_rate": 0.3333333333333333
+    },
+    {
+      "accepted_trades": 35,
+      "age_min": 18.0,
+      "bf_min": 0.55,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.07453511776992207,
+        "3": -0.2723208813972277
+      },
+      "net_expectancy_sol": -0.004781212334285895,
+      "net_pnl_sol": -0.16734243170000632,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.3028666534184715,
+      "pnl_excluding_top_3_trades": -0.30374113721612184,
+      "pools_traded": 18,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 126,
+      "win_rate": 0.37142857142857144
+    },
+    {
+      "accepted_trades": 36,
+      "age_min": 18.0,
+      "bf_min": 0.58,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06557121094575803,
+        "3": -0.20131648183606515
+      },
+      "net_expectancy_sol": -0.002925053860083549,
+      "net_pnl_sol": -0.10530193896300777,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.3048070018343244,
+      "pnl_excluding_top_3_trades": -0.2939430051101268,
+      "pools_traded": 20,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 73,
+      "win_rate": 0.3055555555555556
+    },
+    {
+      "accepted_trades": 40,
+      "age_min": 18.0,
+      "bf_min": 0.59,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06408764446067843,
+        "3": -0.07112620855233677
+      },
+      "net_expectancy_sol": 0.0005851191958910262,
+      "net_pnl_sol": 0.02340476783564105,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.1773051854409051,
+      "pnl_excluding_top_3_trades": -0.16519753485271582,
+      "pools_traded": 21,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 68,
+      "win_rate": 0.225
+    },
+    {
+      "accepted_trades": 24,
+      "age_min": 18.0,
+      "bf_min": 0.61,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.09893923422180387,
+        "3": 0.09519278948378973
+      },
+      "net_expectancy_sol": 0.009357306484703874,
+      "net_pnl_sol": 0.22457535563289296,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.04277356029959303,
+      "pnl_excluding_top_3_trades": 0.04195109449449657,
+      "pools_traded": 12,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 69,
+      "win_rate": 0.4583333333333333
+    },
+    {
+      "accepted_trades": 25,
+      "age_min": 18.0,
+      "bf_min": 0.62,
+      "day_pnl_sol": {
+        "1": 0.05480546902486429,
+        "2": 0.08663533191392903,
+        "3": 0.07253965244747584
+      },
+      "net_expectancy_sol": 0.008559218135450767,
+      "net_pnl_sol": 0.2139804533862692,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.016186451168410693,
+      "pnl_excluding_top_3_trades": 0.04895577609092313,
+      "pools_traded": 14,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 64,
+      "win_rate": 0.44
+    },
+    {
+      "accepted_trades": 27,
+      "age_min": 18.0,
+      "bf_min": 0.65,
+      "day_pnl_sol": {
+        "2": 0.02163326899721499,
+        "3": -0.004727746182613984
+      },
+      "net_expectancy_sol": 0.0006261304746148515,
+      "net_pnl_sol": 0.01690552281460099,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.09776251915569348,
+      "pnl_excluding_top_3_trades": -0.10014182720932804,
+      "pools_traded": 17,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 42,
+      "win_rate": 0.1111111111111111
+    },
+    {
+      "accepted_trades": 33,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.0795125182987207,
+        "3": 0.071274099267574
+      },
+      "net_expectancy_sol": 0.005491816651321032,
+      "net_pnl_sol": 0.18122994949359406,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.019521305650699233,
+      "pnl_excluding_top_3_trades": -0.007403146315963908,
+      "pools_traded": 22,
+      "r12_hi": 0.08,
+      "r12_lo": 0.0,
+      "signals": 54,
+      "win_rate": 0.2727272727272727
+    },
+    {
+      "accepted_trades": 35,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.07962278428286858,
+        "3": 0.06343616094178127
+      },
+      "net_expectancy_sol": 0.00495720791862712,
+      "net_pnl_sol": 0.17350227715194919,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.02725518625560161,
+      "pnl_excluding_top_3_trades": -0.015131768579438269,
+      "pools_traded": 23,
+      "r12_hi": 0.08,
+      "r12_lo": 0.005,
+      "signals": 57,
+      "win_rate": 0.2571428571428571
+    },
+    {
+      "accepted_trades": 36,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.08264852540264742,
+        "3": 0.06253287291327836
+      },
+      "net_expectancy_sol": 0.004878464728978475,
+      "net_pnl_sol": 0.17562473024322509,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.017464854059565854,
+      "pnl_excluding_top_3_trades": -0.013030068253570004,
+      "pools_traded": 17,
+      "r12_hi": 0.08,
+      "r12_lo": 0.015,
+      "signals": 57,
+      "win_rate": 0.25
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.11761093018723234,
+        "3": -0.13769890295076093
+      },
+      "net_expectancy_sol": 0.0002798745719938047,
+      "net_pnl_sol": 0.010355359163770773,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.16295535621546264,
+      "pnl_excluding_top_3_trades": -0.14507832007956953,
+      "pools_traded": 21,
+      "r12_hi": 0.05,
+      "r12_lo": 0.01,
+      "signals": 64,
+      "win_rate": 0.24324324324324326
+    },
+    {
+      "accepted_trades": 33,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": -0.04308099965141818
+      },
+      "net_expectancy_sol": 0.0015700876950441478,
+      "net_pnl_sol": 0.051812893936456876,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.12493143581926369,
+      "pnl_excluding_top_3_trades": -0.10715006229975073,
+      "pools_traded": 18,
+      "r12_hi": 0.06,
+      "r12_lo": 0.01,
+      "signals": 66,
+      "win_rate": 0.3333333333333333
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": 0.1031990762569105
+      },
+      "net_expectancy_sol": 0.00535386404985907,
+      "net_pnl_sol": 0.19809296984478558,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.0026636270984225496,
+      "pnl_excluding_top_3_trades": 0.009445895498884894,
+      "pools_traded": 19,
+      "r12_hi": 0.1,
+      "r12_lo": 0.01,
+      "signals": 68,
+      "win_rate": 0.2972972972972973
+    },
+    {
+      "accepted_trades": 18,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.14038964540840018,
+        "3": 0.1395165833162865
+      },
+      "net_expectancy_sol": 0.01724164225844367,
+      "net_pnl_sol": 0.31034956065198605,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": 0.05143241929578213,
+      "pnl_excluding_top_3_trades": 0.12091190682858714,
+      "pools_traded": 12,
+      "r12_hi": 0.08,
+      "r12_lo": 0.02,
+      "signals": 44,
+      "win_rate": 0.6666666666666666
+    },
+    {
+      "accepted_trades": 39,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.068559342118518,
+        "3": -0.1644761488760389
+      },
+      "net_expectancy_sol": -0.0016788070469287576,
+      "net_pnl_sol": -0.06547347483022155,
+      "nvalid_min": 18,
+      "pnl_excluding_top_3_pools": -0.28691465847681064,
+      "pnl_excluding_top_3_trades": -0.2747997326659566,
+      "pools_traded": 21,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 92,
+      "win_rate": 0.3333333333333333
+    },
+    {
+      "accepted_trades": 38,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": 0.028584734332240166
+      },
+      "net_expectancy_sol": 0.0032494375768451385,
+      "net_pnl_sol": 0.12347862792011526,
+      "nvalid_min": 20,
+      "pnl_excluding_top_3_pools": -0.09792168850769935,
+      "pnl_excluding_top_3_trades": -0.08581216591039191,
+      "pools_traded": 20,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 77,
+      "win_rate": 0.3157894736842105
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": 0.10326494748727594
+      },
+      "net_expectancy_sol": 0.00535564435338246,
+      "net_pnl_sol": 0.19815884107515103,
+      "nvalid_min": 21,
+      "pnl_excluding_top_3_pools": -0.0025977558680571056,
+      "pnl_excluding_top_3_trades": 0.009511766729250339,
+      "pools_traded": 19,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 70,
+      "win_rate": 0.2972972972972973
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": -0.027018117217449247
+      },
+      "net_expectancy_sol": 0.0018344804424439416,
+      "net_pnl_sol": 0.06787577637042584,
+      "nvalid_min": 23,
+      "pnl_excluding_top_3_pools": -0.13288082057278228,
+      "pnl_excluding_top_3_trades": -0.12077129797547487,
+      "pools_traded": 19,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 64,
+      "win_rate": 0.2972972972972973
+    },
+    {
+      "accepted_trades": 37,
+      "age_min": 18.0,
+      "bf_min": 0.6,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": -0.027018117217449247
+      },
+      "net_expectancy_sol": 0.0018344804424439416,
+      "net_pnl_sol": 0.06787577637042584,
+      "nvalid_min": 24,
+      "pnl_excluding_top_3_pools": -0.13288082057278228,
+      "pnl_excluding_top_3_trades": -0.12077129797547487,
+      "pools_traded": 19,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 61,
+      "win_rate": 0.2972972972972973
+    },
+    {
+      "accepted_trades": 49,
+      "age_min": 12.0,
+      "bf_min": 0.58,
+      "day_pnl_sol": {
+        "1": 0.04019609481767457,
+        "2": -0.15971153622742065,
+        "3": -0.3005763770601065
+      },
+      "net_expectancy_sol": -0.008573302417752091,
+      "net_pnl_sol": -0.4200918184698525,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.5760950840482288,
+      "pnl_excluding_top_3_trades": -0.5737049595945825,
+      "pools_traded": 29,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 114,
+      "win_rate": 0.2857142857142857
+    },
+    {
+      "accepted_trades": 35,
+      "age_min": 12.0,
+      "bf_min": 0.62,
+      "day_pnl_sol": {
+        "1": 0.06220651051629974,
+        "2": -0.1317611904412424,
+        "3": -0.1257649229041013
+      },
+      "net_expectancy_sol": -0.005580560080829826,
+      "net_pnl_sol": -0.19531960282904393,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.33993777817296955,
+      "pnl_excluding_top_3_trades": -0.2858952036730362,
+      "pools_traded": 23,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 91,
+      "win_rate": 0.3142857142857143
+    },
+    {
+      "accepted_trades": 29,
+      "age_min": 24.0,
+      "bf_min": 0.58,
+      "day_pnl_sol": {
+        "2": -0.08286249075371288,
+        "3": -0.45930425163887545
+      },
+      "net_expectancy_sol": -0.01869540491008925,
+      "net_pnl_sol": -0.5421667423925882,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.6126017854259699,
+      "pnl_excluding_top_3_trades": -0.6167101889540877,
+      "pools_traded": 17,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 46,
+      "win_rate": 0.2413793103448276
+    },
+    {
+      "accepted_trades": 26,
+      "age_min": 24.0,
+      "bf_min": 0.62,
+      "day_pnl_sol": {
+        "2": 0.03152869165259261,
+        "3": -0.010456532266328467
+      },
+      "net_expectancy_sol": 0.0008104676687024665,
+      "net_pnl_sol": 0.02107215938626413,
+      "nvalid_min": 22,
+      "pnl_excluding_top_3_pools": -0.06841823701699212,
+      "pnl_excluding_top_3_trades": -0.04244235822054435,
+      "pools_traded": 13,
+      "r12_hi": 0.08,
+      "r12_lo": 0.01,
+      "signals": 39,
+      "win_rate": 0.2692307692307692
+    }
+  ],
+  "pattern_definition": {
+    "base_filter": {
+      "bf24_min_exclusive": 0.55,
+      "nvalid24_min": 22,
+      "r12_range": [
+        0.01,
+        0.08
+      ]
+    },
+    "candidate_filter": {
+      "age_hours_min": 18,
+      "bf24_min": 0.6,
+      "inherits": "base_filter"
+    },
+    "entry_and_exit_delays_prototype_seconds": [
+      2,
+      2
+    ],
+    "feature_windows_5m_bars": {
+      "age_h": "hours since migration_ts",
+      "bf24": "buy / (buy + sell) volume over last 24 completed 5m bars = 120 minutes",
+      "nvalid24": "count of valid 5m bars in last 24 completed bars = 120 minutes",
+      "r12": "12 completed 5m bars = 60-minute close-to-close return"
+    },
+    "signal_rule": "5m completed bar close; stop reference = -15% (used for sizing and initial stop); prototype exits: 8h time exit, trailing 2.0x ATR on 5m bars, partial take-profit disabled."
+  },
+  "prototype_results": {
+    "baseline": {
+      "accepted_trades": 37,
+      "blocked_by_drawdown": false,
+      "completed_trades": 37,
+      "day_pnl_sol": {
+        "1": 0.03044333192729929,
+        "2": 0.06445056166057571,
+        "3": 0.1031990762569105
+      },
+      "exit_reason_counts": {
+        "missing_data_exit": 7,
+        "stop_loss": 27,
+        "time_exit": 3
+      },
+      "label": "baseline_crossover_cd120_max_open2",
+      "max_mtm_drawdown_sol": 0.05114776933033127,
+      "max_realized_drawdown_sol": 0.015824798829637388,
+      "mean_return_fraction": 0.03628341152530002,
+      "net_expectancy_sol": 0.00535386404985907,
+      "net_pnl_sol": 0.19809296984478558,
+      "pnl_excluding_top_3_pools": -0.0026636270984225496,
+      "pnl_excluding_top_3_trades": 0.009445895498884894,
+      "pools_traded": 19,
+      "profit_factor": 3.1948414332072415,
+      "rejection_reason_counts": {
+        "entry_no_swap_within_wait": 6,
+        "invalidated_during_delay": 1,
+        "max_open_positions": 23
+      },
+      "signals": 67,
+      "top_pool_trade_share": 0.21621621621621623,
+      "unresolved_trades": 0,
+      "win_rate": 0.2972972972972973
+    },
+    "baseline_cluster_bootstrap": {
+      "iterations": 20000,
+      "pnl_p05": 0.008705166837201923,
+      "pnl_p50": 0.190626057117235,
+      "pnl_p95": 0.4141760492173451,
+      "pnl_prob_le_zero": 0.04015,
+      "pools": 19,
+      "return_mean_p05": -0.0005731854605864033,
+      "return_mean_p50": 0.0351214291139936,
+      "return_mean_p95": 0.08719155920063859,
+      "return_prob_le_zero": 0.05405
+    },
+    "baseline_concentration": {
+      "naive_t_stat_return": 1.5220125842848768,
+      "pnl_excluding_top_1_pool": 0.11171920621556855,
+      "pnl_excluding_top_1_trade": 0.11171920621556856,
+      "pnl_excluding_top_3_pools": -0.0026636270984225496,
+      "pnl_excluding_top_3_trades": 0.009445895498884894,
+      "pools_traded": 19,
+      "pools_with_positive_pnl": 7,
+      "top_pool_trade_share": 0.21621621621621623,
+      "worst_leave_one_pool_out": [
+        {
+          "excluded_pool": "B7H5PtZ87MVqAvNkdiTMUr1YaML57FnBZiR7iwqpuLRc",
+          "excluded_pool_trades": 1,
+          "remaining_mean_return_fraction": 0.02027379078013403,
+          "remaining_pnl_sol": 0.11171920621556856
+        },
+        {
+          "excluded_pool": "GrgDKWHSkkzpF1Y3jBV5FFNEG82jSiF5iSPsU38KQ9vD",
+          "excluded_pool_trades": 3,
+          "remaining_mean_return_fraction": 0.02219283497311291,
+          "remaining_pnl_sol": 0.12050002351767736
+        },
+        {
+          "excluded_pool": "kXgB1y336iHrxvF3iVh6a9YJbUQA2LheRJeRWSpmfov",
+          "excluded_pool_trades": 1,
+          "remaining_mean_return_fraction": 0.03218157754171351,
+          "remaining_pnl_sol": 0.1613030828579027
+        }
+      ]
+    },
+    "variant_b": {
+      "accepted_trades": 87,
+      "blocked_by_drawdown": false,
+      "completed_trades": 85,
+      "day_pnl_sol": {
+        "1": 0.13400972204130127,
+        "2": 0.08481734387274682,
+        "3": 0.239112245078815
+      },
+      "exit_reason_counts": {
+        "emergency_liquidity_exit": 2,
+        "missing_data_exit": 12,
+        "stop_loss": 55,
+        "time_exit": 18
+      },
+      "label": "variant_b_no_cross_cd60_max_open5",
+      "max_mtm_drawdown_sol": 0.3143737433361462,
+      "max_realized_drawdown_sol": 0.27732135268915137,
+      "mean_return_fraction": 0.036369666008656445,
+      "net_expectancy_sol": 0.005263670241297276,
+      "net_pnl_sol": 0.45793931099286306,
+      "pnl_excluding_top_3_pools": -0.20958151379309803,
+      "pnl_excluding_top_3_trades": 0.2487169297221941,
+      "pools_traded": 21,
+      "profit_factor": 1.927352078834404,
+      "rejection_reason_counts": {
+        "drawdown_limit": 29,
+        "entry_no_swap_within_wait": 14,
+        "max_open_positions": 103
+      },
+      "signals": 233,
+      "top_pool_trade_share": 0.19540229885057472,
+      "unresolved_trades": 2,
+      "win_rate": 0.3563218390804598
+    },
+    "variant_b_cluster_bootstrap": {
+      "iterations": 20000,
+      "pnl_p05": -0.3122273770047958,
+      "pnl_p50": 0.45199798323975193,
+      "pnl_p95": 1.2571510827034182,
+      "pnl_prob_le_zero": 0.1648,
+      "pools": 21,
+      "return_mean_p05": -0.03085599751048145,
+      "return_mean_p50": 0.03621878993107804,
+      "return_mean_p95": 0.09454023353770694,
+      "return_prob_le_zero": 0.1769
+    },
+    "variant_b_concentration": {
+      "naive_t_stat_return": 1.5497960068472216,
+      "pnl_excluding_top_1_pool": 0.22338157761922192,
+      "pnl_excluding_top_1_trade": 0.377907372769501,
+      "pnl_excluding_top_3_pools": -0.20958151379309803,
+      "pnl_excluding_top_3_trades": 0.2487169297221941,
+      "pools_traded": 21,
+      "pools_with_positive_pnl": 7,
+      "top_pool_trade_share": 0.19540229885057472,
+      "worst_leave_one_pool_out": [
+        {
+          "excluded_pool": "8jUrjZanYKTrZzbw1FfLBJh8WvxWLyZUAQU6gxS2nFG5",
+          "excluded_pool_trades": 17,
+          "remaining_mean_return_fraction": 0.02102210793045032,
+          "remaining_pnl_sol": 0.2233815776192218
+        },
+        {
+          "excluded_pool": "AU5Guv7nrmGnhM2kfJu8xNeag4ETgj8jUGGfke9ZhBzJ",
+          "excluded_pool_trades": 6,
+          "remaining_mean_return_fraction": 0.01862086486046001,
+          "remaining_pnl_sol": 0.22459252129221563
+        },
+        {
+          "excluded_pool": "B7H5PtZ87MVqAvNkdiTMUr1YaML57FnBZiR7iwqpuLRc",
+          "excluded_pool_trades": 3,
+          "remaining_mean_return_fraction": 0.02112883180956113,
+          "remaining_pnl_sol": 0.25832300928119045
+        }
+      ]
+    }
+  },
+  "random_entry_benchmark": {
+    "baseline": {
+      "candidate_exp_percentile": 0.985,
+      "candidate_exp_sol": 0.00535386404985907,
+      "candidate_pnl_percentile": 0.985,
+      "candidate_pnl_sol": 0.19809296984478558,
+      "matched_seeds": 1000,
+      "random_catastrophe_trades_total": 1669,
+      "random_exp_max": 0.015205235176415081,
+      "random_exp_p05": -0.01880088696831546,
+      "random_exp_p25": -0.013543571126685977,
+      "random_exp_p50": -0.009394842569435752,
+      "random_exp_p75": -0.004948006357206627,
+      "random_exp_p95": 0.0014341111030778393,
+      "random_pnl_max": 0.562593701527358,
+      "random_pnl_p05": -0.695632817827672,
+      "random_pnl_p50": -0.34760917506912287,
+      "random_pnl_p95": 0.053062110813880056,
+      "seeds_requested": 1000,
+      "target_trades": 37,
+      "unmatched_seeds": 0
+    },
+    "time_matched_baseline": {
+      "candidate_exp_percentile": 0.972,
+      "candidate_exp_sol": 0.00535386404985907,
+      "candidate_mean_return_fraction": 0.03628341152530002,
+      "candidate_mean_return_percentile": 0.979,
+      "candidate_pnl_percentile": 0.998,
+      "candidate_pnl_sol": 0.19809296984478558,
+      "random_catastrophe_trades_total": 1331,
+      "random_exp_max": 0.0222559361719523,
+      "random_exp_p05": -0.037779455573837016,
+      "random_exp_p25": -0.024141783554193906,
+      "random_exp_p50": -0.015487979670440062,
+      "random_exp_p75": -0.007437328638674976,
+      "random_exp_p95": 0.00182851087706046,
+      "random_mean_return_p05": -0.2534248479451408,
+      "random_mean_return_p50": -0.10089098199482188,
+      "random_mean_return_p95": 0.010682501546086848,
+      "random_pnl_max": 0.3783509149231891,
+      "random_pnl_p05": -0.546654346719718,
+      "random_pnl_p25": -0.34420493784761125,
+      "random_pnl_p50": -0.21708232095996705,
+      "random_pnl_p75": -0.11066894542088947,
+      "random_pnl_p95": 0.017585511120437058,
+      "seeds_requested": 1000,
+      "trials": 1000
+    },
+    "variant_b": {
+      "candidate_exp_percentile": 0.9925690021231423,
+      "candidate_exp_sol": 0.005263670241297276,
+      "candidate_pnl_percentile": 0.9925690021231423,
+      "candidate_pnl_sol": 0.45793931099286306,
+      "matched_seeds": 942,
+      "random_catastrophe_trades_total": 2624,
+      "random_exp_max": 0.011569171865951054,
+      "random_exp_p05": -0.009089124484942597,
+      "random_exp_p25": -0.006915721010656894,
+      "random_exp_p50": -0.005283664848857668,
+      "random_exp_p75": -0.0030833715955671482,
+      "random_exp_p95": 0.0010787219741516013,
+      "random_pnl_max": 1.0065179523377417,
+      "random_pnl_p05": -0.790753830190006,
+      "random_pnl_p50": -0.4596788418506171,
+      "random_pnl_p95": 0.09384881175118932,
+      "seeds_requested": 1000,
+      "target_trades": 87,
+      "unmatched_seeds": 58
+    }
+  },
+  "record_screen": [
+    {
+      "horizons": {
+        "1h": {
+          "fraction_below_minus_80pct": 0.025146842878120412,
+          "mean": -0.005837497665071102,
+          "median": 0.01585191333443403,
+          "missing": 53,
+          "n": 5448,
+          "p10": 0.008650385917473136,
+          "p90": 0.039191665321060665,
+          "winsorized_mean_cap_pm100pct": -0.005837497665071102
+        },
+        "2h": {
+          "fraction_below_minus_80pct": 0.053967657013915,
+          "mean": -0.015827587702031992,
+          "median": 0.03134820294290874,
+          "missing": 183,
+          "n": 5318,
+          "p10": 0.013517559527709055,
+          "p90": 0.080498178928599,
+          "winsorized_mean_cap_pm100pct": -0.016163132635776248
+        },
+        "4h": {
+          "fraction_below_minus_80pct": 0.12743506493506493,
+          "mean": 0.355004165863076,
+          "median": 0.06183645647075775,
+          "missing": 573,
+          "n": 4928,
+          "p10": -0.9890318099795232,
+          "p90": 0.16555111225376562,
+          "winsorized_mean_cap_pm100pct": -0.052544253246264334
+        },
+        "6h": {
+          "fraction_below_minus_80pct": 0.19592985494695822,
+          "mean": -0.09097284503647593,
+          "median": 0.08876992191736477,
+          "missing": 882,
+          "n": 4619,
+          "p10": -0.9999356703582032,
+          "p90": 0.25860680855988716,
+          "winsorized_mean_cap_pm100pct": -0.09098503959625832
+        }
+      },
+      "label": "base_moderate_momentum_buy_pressure",
+      "pool_level_f4h": {
+        "equal_weight_mean_of_pool_means": -0.1304823968188244,
+        "equal_weight_mean_of_pool_medians": -0.10593424732925459,
+        "fraction_pools_positive_mean": 0.463768115942029,
+        "fraction_pools_positive_median": 0.6231884057971014,
+        "mean_pool_catastrophe_rate": 0.14813298325454788,
+        "pools_with_at_least_3_f4h": 69
+      },
+      "pools": 96,
+      "records": 5501
+    },
+    {
+      "horizons": {
+        "1h": {
+          "fraction_below_minus_80pct": 0.015138023152270703,
+          "mean": 0.010587282118579993,
+          "median": 0.016763736522783956,
+          "missing": 28,
+          "n": 2246,
+          "p10": 0.009211357618852611,
+          "p90": 0.05211757297128483,
+          "winsorized_mean_cap_pm100pct": 0.010587282118579993
+        },
+        "2h": {
+          "fraction_below_minus_80pct": 0.027953110910730387,
+          "mean": 0.0235996672828379,
+          "median": 0.0334370834045703,
+          "missing": 56,
+          "n": 2218,
+          "p10": 0.017781333767770358,
+          "p90": 0.10802381634054603,
+          "winsorized_mean_cap_pm100pct": 0.023543705972345938
+        },
+        "4h": {
+          "fraction_below_minus_80pct": 0.0640346653827636,
+          "mean": 0.035407865117741,
+          "median": 0.06656644005433954,
+          "missing": 197,
+          "n": 2077,
+          "p10": 0.03437675909792204,
+          "p90": 0.22711822103567259,
+          "winsorized_mean_cap_pm100pct": 0.035407865117741
+        },
+        "6h": {
+          "fraction_below_minus_80pct": 0.12348178137651822,
+          "mean": 0.01930822285820029,
+          "median": 0.09888989451420005,
+          "missing": 298,
+          "n": 1976,
+          "p10": -0.8501505197757294,
+          "p90": 0.3130330593321333,
+          "winsorized_mean_cap_pm100pct": 0.01930822285820029
+        }
+      },
+      "label": "candidate_age18_bf60_moderate_momentum",
+      "pool_level_f4h": {
+        "equal_weight_mean_of_pool_means": -0.12768830690545577,
+        "equal_weight_mean_of_pool_medians": -0.10616610456959143,
+        "fraction_pools_positive_mean": 0.5925925925925926,
+        "fraction_pools_positive_median": 0.7037037037037037,
+        "mean_pool_catastrophe_rate": 0.17813342380053196,
+        "pools_with_at_least_3_f4h": 27
+      },
+      "pools": 33,
+      "records": 2274
+    }
+  ],
+  "record_universe": {
+    "pools": 321,
+    "records": 44831
+  },
+  "status": "exploratory_only_not_formal_validation_or_test",
+  "window": {
+    "end_hour": "2026-12-08_05",
+    "end_ts": 1796709600,
+    "start_hour": "2026-12-05_06",
+    "start_ts": 1796450400
+  }
+}
